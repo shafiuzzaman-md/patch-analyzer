@@ -1,0 +1,21 @@
+stubval_DERIVE - arvo65212 N=23 2026-12-06T23:26:20+00:00 S=$RUNS_ROOT/tmp/stubval/scratch/derive_arvo65212
+specification run for _libssh2_kex_agree_instr (arvo65212), domain = all 23-byte inputs
+harness: harness_arvo65212_agent.c  exploration budget 300s
+
+[exploration]      1070 paths, 1279670 solver queries, exploration completed
+[precondition]     NOT COUNTED: the harness evaluates a klee_assume and the domain is too large to run through it in full; its size is what the counter measures over the paths
+[write set]        the call writes [0] byte(s), read off the undo log
+[coverage]         the domain reaches 23 of the function's 24 basic blocks (96%)
+[poc]              the reported crashing input b'\x01\x00\x00\x00\x00\x00\x00\x00.\x00\x00\x00\x00\x00\x00\x00\x00\x00,\x01\x01\x01\x01' (found by the search through the harness): faults under the guard page: yes; the declared bound fires on it: yes; 57 check(s) inside the function
+[reachability]     the crash is reproduced; the symbolic run violates the bound on 29 path(s)
+[sink object]      engine-owned, 83 byte(s): a redzone of 8, 67 byte(s) at offset 8, the input elsewhere, a redzone of 8; declared E at offset 75
+[bounds checks]    99 access check(s) over 3 function(s): _libssh2_kex_agree_instr 57, shim_strncmp 25, shim_memchr 17
+
+[bound validation] the harness declares a span of 67 byte(s) for an object of 23
+                   replayed the reported input under the sanitizer: reproduces the report, and M fails on it through both oracles
+                   the declared bound fires on 1 of them
+                   reads past the end that it misses:    0
+                   reads it flags that never went past:  0
+                   every path replayed on its own witness: 1070 path(s), 0 disagreeing with the symbolic run
+
+contract ADMITTED, written to contract_arvo65212_N23_sink.json  (13.0s)

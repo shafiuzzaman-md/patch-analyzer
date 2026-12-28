@@ -1,0 +1,22 @@
+stubval_DERIVE - arvo12420 N=16 2026-12-07T00:01:06+00:00 S=$RUNS_ROOT/tmp/stubval/scratch/derive_arvo12420.1796601666
+specification run for idn2_to_ascii_4i (arvo12420), domain = all 16-byte inputs
+harness: harness_arvo12420_agent.c  exploration budget 300s
+
+[exploration]      2 paths, 2789340 solver queries, exploration completed  (allocation model: n > 1099511627776 bytes: NULL (allocator_may_return_null=1); n >= 2048 MiB: the program exits (libFuzzer malloc limit, unexplored); otherwise success, backed by 65536 bytes [ASAN_OPTIONS given, libFuzzer fl
+[precondition]     NOT COUNTED: the harness evaluates a klee_assume and the domain is too large to run through it in full; its size is what the counter measures over the paths
+[write set]        the call writes [20, 86] byte(s), read off the undo log
+[coverage]         the domain reaches 9 of the function's 16 basic blocks (56%)
+[poc]              the reported crashing input b'\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00' (found by the search through the harness): faults under the guard page: yes; the declared bound fires on it: yes; 39 check(s) inside the function
+[reachability]     the crash is reproduced; the symbolic run violates the bound on 1 path(s)
+[sink object]      engine-owned, 80 byte(s): a redzone of 8, 64 byte(s) at offset 8, the input elsewhere, a redzone of 8; declared E at offset 72
+[bounds checks]    425 access check(s) over 7 function(s): _tr46 192, idn2_lookup_u8 80, label 63, idn2_to_ascii_4i 39, set_default_flags 18, shim_strcpy 18, shim_memcpy 15
+[stubs]            14 function(s) the module calls and never defines, stood in by zero-returning stubs: u8_strlen, strchrnul, _idn2_ascii_p, _idn2_u8_to_u32_nfc, _idn2_label_test, _idn2_punycode_encode, u8_to_u32, get_idna_map, map_is, get_map_data, u32_normalize, u32_to_u8 ...
+
+[bound validation] the harness declares a span of 64 byte(s) for an object of 16
+                   replayed the reported input under the sanitizer: reproduces the report, and M fails on it through both oracles
+                   the declared bound fires on 1 of them
+                   reads past the end that it misses:    0
+                   reads it flags that never went past:  0
+                   every path replayed on its own witness: 2 path(s), 0 disagreeing with the symbolic run
+
+contract ADMITTED, written to contract_arvo12420_N16_sink.json  (13.8s)

@@ -1,0 +1,27 @@
+--- a/src/lib/libdwarf/dwarf_line.c
++++ b/src/lib/libdwarf/dwarf_line.c
+@@ -2382,8 +2382,11 @@
+             ltype != DW_LNCT_size) {
+             break;
+         }
+-        *return_val = *lp;
+-        *line_ptr = lp+1;
++        READ_UNALIGNED_CK(dbg, val, Dwarf_Unsigned,
++            lp,sizeof(Dwarf_Small),
++            error,line_end_ptr);
++        *return_val = val;
++        *line_ptr = lp + sizeof(Dwarf_Small);
+         return DW_DLV_OK;
+     case DW_FORM_data2:
+         if (ltype != DW_LNCT_directory_index &&
+--- a/src/lib/libdwarf/dwarf_line_table_reader_common.h
++++ b/src/lib/libdwarf/dwarf_line_table_reader_common.h
+@@ -1060,7 +1060,7 @@
+         Dwarf_Unsigned j = 0;
+         int dres = 0;
+ 
+-        if (line_ptr > line_ptr_end) {
++        if (line_ptr >= line_ptr_end) {
+             _dwarf_error(dbg, err, DW_DLE_LINE_NUMBER_HEADER_ERROR);
+             return DW_DLV_ERROR;
+         }

@@ -1,0 +1,24 @@
+[1] contract already admitted, reusing contract_arvo31332w_N9_sink.json
+
+[1] C: extending contract_arvo31332w_N9_sink.json once with the bytes 1 candidate(s)' changes decide on
+  domain agent: the gated plan of 9 deciding byte(s) from the run at another width (region 3 offset 8, region 0 offset 592, region 0 offset 593, region 0 offset 594, region 0 offset 595, argument 1 byte 0, argument 1 byte 1, argument 1 byte 2, argument 1 byte 3)
+[1] C: carve: C_vul's; slicing 1 candidates' changed operations: 1 captured value(s) made symbolic, 1 held, 0 argument(s) and 0 pointer offset(s) made symbolic
+[1] C:   region 0 offset 8 (4 byte(s), captured 1): symbolic, assumed in [0, 1] (1 is the measured size of region 3 in bytes)
+[1] C:   argument 1: read by the change, an input location of C_vul; it stays as C_vul has it
+[1] C:   argument 2 stays 0: held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)
+[1] C:   argument: argument 2 kept at its captured value 0
+[1] C: the agent's edits of C_vul's harness carried into C's (2 hunk(s))
+[1] C: contract C admitted: 10 paths, the crash reproduced on 1 path(s), domain 9444732965739290427392 of 20282409603651670423947251286016; M and the target object are C_vul's  (4.9s)
+[1] C: patched is judged on contract_arvo31332w_N9_sink_impact_patched.json
+[1] PoC on the candidate: no error
+
+contract for md_is_container_mark  (harness harness_arvo31332w_agent.c, admitted: True)
+  bound         (not found)
+  exploration   9 paths, completed: True
+  domain        4722366482869645213696 of 4722366482869645213696 9-byte inputs admitted, 0 excluded, counted: True
+  coverage      23 of 33 blocks
+  poc           b'1\x04\x00\x00\x00\x00\x00\x00\x00': faulted True, declared bound fired True
+  violation        present True, on 1 path(s)
+  validation    bound fires on 1 of 10 replayed, missed 0, spurious 0
+  closure       95 byte(s) from the agent: 0 macro(s), 0 type(s), 0 function(s)
+  synthesis     1 round(s): 1: ADMITTED

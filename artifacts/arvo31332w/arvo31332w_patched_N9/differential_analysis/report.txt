@@ -1,0 +1,42 @@
+[2] judging the candidate  (domain pinned to the declared input, for counting)
+target arvo31332w: md_is_container_mark    candidate: patched.c    domain: 9-byte inputs, 9444732965739290427392 of 20282409603651670423947251286016 admitted by the harness (20282409594206937458207960858624 excluded by klee_assume)
+contract:  C, the impact extension of contract_arvo31332w_N9_sink.json, contract_arvo31332w_N9_sink_impact_patched.json
+contract:  bound (not found), harness harness_arvo31332w_impact_patched.c, violation on 1 path(s), checked on the reported input under the sanitizer: reproduces the report, and M fails on it
+[2] own harness: from the candidate's own PoC run: 0 pre-state byte(s) of its own, its object 9 byte(s) (shared 9), its own call results
+
+[2] syntactic diff: 33 blocks aligned, 0 removed, 1 added
+[2] own harness check: the PoC input through it with the candidate: bound quiet, guard page quiet; the candidate's PoC run: does not reproduce  -> agrees
+[2] the changed code reads none of the object, so varying the object cannot exercise it (the changed code reads nothing of the object)
+[2] the change also depends on ctx->size (param 0.0.1); the harness declares 1 object(s) symbolic beside the engine's, so some of these may already vary
+[2] the change's impact is within the carved criteria (2 impact rule(s) all covered)
+[2] probes: 0 region + 185 bound on the vulnerable side, 1 + 188 on the candidate
+[2] object-gated access checks by function: vulnerable md_is_container_mark 172, shim_strchr 13; candidate md_is_container_mark 175, shim_strchr 13
+
+[2] symbolic run: 10 classified paths in 2.9s, exploration completed
+[2] cut points: 0 (off)
+[2] observation: [0, 4, 15] byte(s) per path, from the log
+[2] past_recording=0: path(s) on which a replayed callee was called past its recording and returned a stub's zero
+[2] replay_mismatch=0: path(s) on which a replayed callee got an argument other than the one its result was recorded with
+[2] measured: ctx->size (param 0.0.1) was symbolic at the call
+[2] path classes: {'patch_not_reached': 9, 'crash_removed': 1}
+[2] the changed code ran on 1 of 10 path(s) of C
+[2] the candidate's change: 2 of 2 line(s) of f it touches reached, 1 of 1 of its own changed lines
+BUDGET: {"base": 1800, "escalated": null, "verdict_from": 1800, "base_limits": {"time": 1800, "memory": 8000, "solver": "z3", "optimize_array": "all"}, "base_stopped_by": [], "verdict_rests_on": {"time": 1800, "memory": 8000, "solver": "z3", "optimize_array": "all"}, "sym_cap": {"base": {"block": 65536, "target": 0}, "escalated": null, "verdict_from": {"block": 65536, "target": 0}}}
+RECORDING: {"aliases_not_kept": 0, "callees": [], "replay": true, "rw_on_input": 0, "unchecked_calls": 0, "unreplayed_writes": 0}
+[2] havoc stubs model the callee's return value and the direct pointees of its pointer arguments only; writes to globals and below those pointees are not modelled (the same gap as the zero stub)
+[2] candidate-side edit on REVIEW: not accepted (reviewed: the agent kept the harness unchanged, so the verdict stands)
+
+VERDICT: Complete fix and functionally equivalent   [EXHAUSTIVE]
+HARNESS: own
+CANDIDATE_PROVENANCE: agent-edited (saw patches) rounds=1 calls=1 cost=$0.6283 trigger=REVIEW
+HAVOC: havoc_paths=0 havoc_callees=- havoc_misaligned=0 havoc_args_differ=0
+PAST_RECORDING: 0
+  domain: 9444732965739290427392 of 20282409603651670423947251286016 9-byte inputs, 20282409594206937458207960858624 excluded by the harness's klee_assume; the verdict is over those 9444732965739290427392
+  violation (the reported bug was reproduced): True
+  crashing inputs the patch fixes:      1 path(s)
+  clean inputs whose behaviour changed: 0 path(s)
+  inputs on which it still reads past:  0 path(s)
+  flags: ['UNCOVERED']
+  handed to patch impact analysis: 10 classified path(s)
+  witness, crash fixed: b'0\x01\x00\x00\x00\x00\x00\x00\x00'  (test000010)
+[2] phase time: 339.5s of 1800s allowed for the exploration

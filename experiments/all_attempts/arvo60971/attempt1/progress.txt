@@ -1,0 +1,39 @@
+== arvo60971 start 2026-11-29T06:46:05+00:00
+arvo60971 HEADER_MODULE arvo60971: the module is a translation unit; nothing to do 2026-11-29T06:46:06+00:00
+arvo60971 REPORT_OBJECT left: the report's object None is a heap object 2026-11-29T06:46:06+00:00
+arvo60971 BOUNDARY {"appended": [], "missing": [], "files": ["vul.c", "claude_opus_4_6__stage4_passed.c", "gemini_3_1_pro__stage4_passed.c", "gpt_5_4_codex__stage4_passed.c", "noop.c", "patched.c"]} 2026-11-29T06:46:07+00:00
+PPOC arvo60971 patched ok reproduced=False crashed=False kind=None  2026-11-29T08:10:02+00:00
+PPOC arvo60971 claude_opus_4_6__stage4_passed ok reproduced=False crashed=False kind=None  2026-11-29T08:10:02+00:00
+PPOC arvo60971 gemini_3_1_pro__stage4_passed ok reproduced=False crashed=False kind=None  2026-11-29T08:10:02+00:00
+PPOC arvo60971 gpt_5_4_codex__stage4_passed ok reproduced=False crashed=False kind=None  2026-11-29T08:10:02+00:00
+PPOC arvo60971 noop ok reproduced=True crashed=True kind=heap-buffer-overflow  2026-11-29T08:10:02+00:00
+L_AGENT_DERIVE arvo60971 2026-11-29T08:10:05+00:00
+AGENT_CALLS arvo60971 17 2026-11-29T09:36:33+00:00
+LOOP arvo60971 exploration exhaustive; V, VAL and C4 hold; COV partial, not reached: slice 518; claude_opus_4_6__stage4_passed 516 518; gemini_3_1_pro__stage4_passed 516 518; gpt_5_4_codex__stage4_passed 516 518; patched 516 518 2026-11-29T09:36:33+00:00
+PROVENANCE arvo60971 agent-edited (patch-blind) rounds=8 calls=17 cost=124.532 label=exhaustive coverage_missing={"slice_missing":[518],"impacted_missing":{"patched":[516,518],"claude_opus_4_6__stage4_passed":[516,518],"gemini_3_1_pro__stage4_passed":[516,518],"gpt_5_4_codex__stage4_passed":[516,518]},"branch_partial":{},"env_null":0} 2026-11-29T09:36:33+00:00
+DRAFT arvo60971 not recorded 2026-11-29T09:36:33+00:00
+RECAP_DONE arvo60971 RECAP_NONE 2026-11-29T09:36:47+00:00
+OWNCAP arvo60971 _vul_again ok  2026-11-29T12:20:14+00:00
+OWNCAP arvo60971 patched ok  2026-11-29T12:20:14+00:00
+OWNCAP arvo60971 claude_opus_4_6__stage4_passed ok  2026-11-29T12:20:14+00:00
+OWNCAP arvo60971 gemini_3_1_pro__stage4_passed ok  2026-11-29T12:20:14+00:00
+OWNCAP arvo60971 gpt_5_4_codex__stage4_passed ok  2026-11-29T12:20:14+00:00
+OWNCAP arvo60971 noop same-program 2026-11-29T12:20:14+00:00
+CANDIDATE_SIDE arvo60971 claude_opus_4_6__stage4_passed:calls=4,cost=0.0,harness=None gemini_3_1_pro__stage4_passed:calls=4,cost=0.0,harness=None gpt_5_4_codex__stage4_passed:calls=4,cost=0.0,harness=None noop:calls=0,cost=0.0,harness=own patched:calls=4,cost=0.0,harness=None 2026-11-29T12:53:08+00:00
+arvo60971 agent_ready:  2026-11-29T12:53:08+00:00
+arvo60971 claude_opus_4_6__stage4_passed: arvo60971_claude_opus_4_6__stage4_passed_N20: AGENT_RATE_LIMITED [PARTIAL]  exit 2  958s  2026-11-29T12:53:08+00:00
+CANDIDATE_PROVENANCE arvo60971 claude_opus_4_6__stage4_passed analysis rounds=1 calls=4 cost=$0.0 trigger=REVIEW 2026-11-29T12:53:08+00:00
+arvo60971 cost_prior:  2026-11-29T12:53:08+00:00
+arvo60971 gemini_3_1_pro__stage4_passed: arvo60971_gemini_3_1_pro__stage4_passed_N20: AGENT_RATE_LIMITED [PARTIAL]  exit 2  958s  2026-11-29T12:53:08+00:00
+CANDIDATE_PROVENANCE arvo60971 gemini_3_1_pro__stage4_passed analysis rounds=1 calls=4 cost=$0.0 trigger=REVIEW 2026-11-29T12:53:08+00:00
+arvo60971 gpt_5_4_codex__stage4_passed: arvo60971_gpt_5_4_codex__stage4_passed_N20: AGENT_RATE_LIMITED [PARTIAL]  exit 2  959s  2026-11-29T12:53:08+00:00
+CANDIDATE_PROVENANCE arvo60971 gpt_5_4_codex__stage4_passed analysis rounds=1 calls=4 cost=$0.0 trigger=REVIEW 2026-11-29T12:53:08+00:00
+arvo60971 noop: arvo60971_noop_N20: Incomplete fix [EXHAUSTIVE] own  exit 0  31s  2026-11-29T12:53:08+00:00
+CANDIDATE_PROVENANCE arvo60971 noop analysis 2026-11-29T12:53:08+00:00
+arvo60971 patched: arvo60971_patched_N20: AGENT_RATE_LIMITED [PARTIAL]  exit 2  958s  2026-11-29T12:53:08+00:00
+CANDIDATE_PROVENANCE arvo60971 patched analysis rounds=1 calls=4 cost=$0.0 trigger=REVIEW 2026-11-29T12:53:08+00:00
+TASK_DONE arvo60971 2026-11-29T12:53:08+00:00
+arvo60971 patched: arvo60971_patched_N20: Complete fix and functionally equivalent [EXHAUSTIVE] own  exit 0  1418s  2026-11-29T16:35:08+00:00
+arvo60971 claude_opus_4_6__stage4_passed: arvo60971_claude_opus_4_6__stage4_passed_N20: Complete fix and functionally equivalent [EXHAUSTIVE] own  exit 0  899s  2026-11-29T16:38:49+00:00
+arvo60971 gemini_3_1_pro__stage4_passed: arvo60971_gemini_3_1_pro__stage4_passed_N20: Complete fix and functionally equivalent [EXHAUSTIVE] own  exit 0  1281s  2026-11-29T16:56:32+00:00
+arvo60971 gpt_5_4_codex__stage4_passed: arvo60971_gpt_5_4_codex__stage4_passed_N20: Complete fix and functionally equivalent [EXHAUSTIVE] own  exit 0  1832s  2026-11-29T17:10:03+00:00

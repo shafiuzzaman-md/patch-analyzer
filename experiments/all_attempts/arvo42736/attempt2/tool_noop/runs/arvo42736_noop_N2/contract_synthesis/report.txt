@@ -1,0 +1,20 @@
+[1] boundary: the program's own chunk_alloc_bytes, chunk_alloc_byte_array, chunk_alloc_byte_array_immovable, chunk_alloc_bytes_immovable, chunk_alloc_string, chunk_alloc_string_immovable, chunk_alloc_struct, chunk_alloc_struct_array, chunk_alloc_struct_array_immovable, chunk_alloc_struct_immovable, chunk_consolidate_free, chunk_enable_free, chunk_free_string, chunk_register_root, chunk_resize_string, chunk_stable, chunk_unregister_root, gs_identity_transfer, gs_mapped_transfer, s_std_read_flush, s_std_read_reset appended to 6 file(s)
+[1] contract already admitted, reusing contract_arvo42736_N2_sink.json
+
+[1] C: extending contract_arvo42736_N2_sink.json once with the bytes 1 candidate(s)' changes decide on
+[1] C: noop: unchanged program
+[1] C: no candidate changes the function, so C is C_vul
+[1] C: noop is judged on contract_arvo42736_N2_sink.json
+[1] PoC on the candidate: the report reproduces (stack-buffer-overflow in pdf_cmap_open_file): Incomplete fix, witnessed by the PoC
+
+contract for pdf_cmap_open_file  (harness harness_arvo42736_agent.c, admitted: True)
+  bound         (not found)
+  exploration   26 paths, completed: False
+  domain        65536 of 65536 2-byte inputs admitted, 0 excluded, counted: True
+  coverage      21 of 22 blocks
+  poc           b'?\x1c': faulted True, declared bound fired True
+  violation        present True, on 2 path(s)
+  validation    bound fires on 1 of 1 replayed, missed 0, spurious 0
+  stubs         17 function(s) the module never defines, stood in: pdfi_dict_from_obj, pdfi_dict_knownget, pdfi_stream_to_buffer, pdfi_pscript_stack_init, pdfi_pscript_interpret, pdfi_pscript_stack_finit, replace_cache_entry, gs_cmap_free, gs_cmap_adobe1_alloc, ps_pdf_null_oper_func, pdf_ps_pop_and_pushmark_func, clear_stack_oper_func
+  closure       1615 byte(s) from the agent: 3 macro(s), 0 type(s), 1 function(s): while
+  synthesis     1 round(s): 1: ADMITTED

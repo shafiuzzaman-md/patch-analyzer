@@ -1,0 +1,45 @@
+[2] judging the candidate  (domain pinned to the declared input, for counting)
+target ossfuzz42537168: nest_layer_clip    candidate: gpt_5_4_codex__stage4_passed.c    domain: 2-byte inputs, 257 of 65536 admitted by the harness (65279 excluded by klee_assume)
+contract:  C_vul, contract_ossfuzz42537168_N2_sink.json
+contract:  bound (not found), harness harness_ossfuzz42537168_agent.c, violation on 1 path(s), checked on the reported input under the sanitizer: reproduces the report, and M fails on it
+[2] own harness: the candidate's own PoC run gives the shared pre-state, object and call results, so its own harness is the shared one
+[2] own harness: two runs of the vulnerable program differ on 995 carved byte(s), argument(s) none and 0 recorded result(s): the environment's, kept as the shared harness has them
+
+[2] syntactic diff: 0 blocks aligned, 1 removed, 6 added
+[2] stubs: 3 function(s) the module calls and never defines, stood in by zero-returning stubs on both sides: fputs, fputc, fprintf
+[2] added call h_fz_throw: declared noreturn, it ends the candidate's run as an error exit, and the vulnerable version runs from the same pre-state
+[2] the changed code reads none of the object, so varying the object cannot exercise it (the changed code reads nothing of the object)
+[2] the change also depends on proc (param 1), proc->nest_depth (param 1.0.26), which the harness holds concrete
+[2] the change reaches 1 object(s) the carve does not hold; judging over the carve there is
+[2] probes: 1 region + 16 bound on the vulnerable side, 6 + 19 on the candidate
+[2] object-gated access checks by function: vulnerable fz_default_error_callback 5, fz_default_warning_callback 4, nest_layer_clip 7; candidate fz_default_error_callback 5, fz_default_warning_callback 4, nest_layer_clip 10, vpex__h_fz_throw 0
+
+[2] symbolic run: 257 classified paths in 22.0s, exploration completed
+[2] cut points: 0 (off)
+[2] observation: [0, 8] byte(s) per path, from the log
+[2] past_recording=0: path(s) on which a replayed callee was called past its recording and returned a stub's zero
+[2] replay_mismatch=0: path(s) on which a replayed callee got an argument other than the one its result was recorded with
+[2] measured: proc->nest_depth (param 1.0.26) was symbolic at the call
+[2] not measured: proc (param 1) (the debug info does not settle how to read it, or it is not one plain integer); nothing is claimed about these
+[2] path classes: {'crash_removed': 1, 'effects_agree': 256}
+[2] the changed code ran on 257 of 257 path(s) of C_vul
+[2] the candidate's change: 2 of 2 line(s) of f it touches reached, 2 of 2 of its own changed lines
+BUDGET: {"base": 1800, "escalated": null, "verdict_from": 1800, "base_limits": {"time": 1800, "memory": 8000, "solver": "z3", "optimize_array": "all"}, "base_stopped_by": [], "verdict_rests_on": {"time": 1800, "memory": 8000, "solver": "z3", "optimize_array": "all"}, "sym_cap": {"base": {"block": 65536, "target": 0}, "escalated": null, "verdict_from": {"block": 65536, "target": 0}}}
+RECORDING: {"aliases_not_kept": 0, "callees": [], "replay": false, "rw_on_input": 0, "unchecked_calls": 0, "unreplayed_writes": 0}
+[2] havoc stubs model the callee's return value and the direct pointees of its pointer arguments only; writes to globals and below those pointees are not modelled (the same gap as the zero stub)
+[2] candidate-side edit on REVIEW: not accepted (reviewed: the agent kept the harness unchanged, so the verdict stands)
+
+VERDICT: Complete fix and functionally equivalent   [EXHAUSTIVE]
+HARNESS: own
+PROVENANCE: agent-edited (patch-blind) (agent rounds 1, agent calls 1, cost 1.1508) loop=exhaustive coverage=full
+CANDIDATE_PROVENANCE: agent-edited (saw patches) rounds=1 calls=1 cost=$0.1668 trigger=REVIEW
+HAVOC: havoc_paths=0 havoc_callees=- havoc_misaligned=0 havoc_args_differ=0
+PAST_RECORDING: 0
+  domain: 257 of 65536 2-byte inputs, 65279 excluded by the harness's klee_assume; the verdict is over those 257
+  violation (the reported bug was reproduced): True
+  crashing inputs the patch fixes:      1 path(s)
+  clean inputs whose behaviour changed: 0 path(s)
+  inputs on which it still reads past:  0 path(s)
+  handed to patch impact analysis: 257 classified path(s)
+  witness, crash fixed: b'\x01\x00'  (test000001)
+[2] phase time: 307.9s of 1800s allowed for the exploration

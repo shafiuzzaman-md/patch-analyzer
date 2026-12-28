@@ -1,0 +1,69 @@
+Accepting input from '/tmp/poc'
+Usage for fuzzing: honggfuzz -P [flags] -- /out/snmp_mib_fuzzer
+=================================================================
+==14==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7f69eac65c5f at pc 0x000000500f8e bp 0x7ffd5c92c1d0 sp 0x7ffd5c92c1c8
+READ of size 1 at 0x7f69eac65c5f thread T0
+SCARINESS: 27 (1-byte-read-stack-buffer-overflow)
+    #0 0x500f8d in check_utc /src/net-snmp/snmplib/parse.c:3446:9
+    #1 0x4eb55a in parse_moduleIdentity /src/net-snmp/snmplib/parse.c:3499:5
+    #2 0x4eb55a in parse /src/net-snmp/snmplib/parse.c:4539:19
+    #3 0x4eb55a in read_module_internal /src/net-snmp/snmplib/parse.c:3919:18
+    #4 0x4e90ff in netsnmp_read_module /src/net-snmp/snmplib/parse.c:4018:14
+    #5 0x4f480f in read_mib /src/net-snmp/snmplib/parse.c:5021:12
+    #6 0x4d8b67 in LLVMFuzzerTestOneInput /src/net-snmp/testing/fuzzing/snmp_mib_fuzzer.c:71:5
+    #7 0x4d91fb in main (/out/snmp_mib_fuzzer+0x4d91fb)
+    #8 0x7f69eb8a3082 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x24082)
+    #9 0x4210bd in _start (/out/snmp_mib_fuzzer+0x4210bd)
+
+DEDUP_TOKEN: check_utc--parse_moduleIdentity--parse
+Address 0x7f69eac65c5f is located in stack of thread T0 at offset 5215 in frame
+    #0 0x4e934f in read_module_internal /src/net-snmp/snmplib/parse.c:3882
+
+DEDUP_TOKEN: read_module_internal
+  This frame has 11 object(s):
+    [32, 288) 'modbuf.i236' (line 1733)
+    [352, 480) 'token.i191' (line 3624)
+    [512, 768) 'modbuf.i' (line 3625)
+    [832, 960) 'token.i97' (line 3254)
+    [992, 5088) 'quoted_string_buffer.i98' (line 3255)
+    [5216, 5344) 'token.i72' (line 3482) <== Memory access at offset 5215 underflows this variable
+    [5376, 9472) 'quoted_string_buffer.i73' (line 3483)
+    [9600, 9728) 'token.i53' (line 2285)
+    [9760, 13856) 'quoted_string_buffer.i' (line 2286)
+    [13984, 14112) 'token.i' (line 4314)
+    [14144, 14273) 'name.i' (line 4315)
+HINT: this may be a false positive if your program uses some custom stack unwind mechanism, swapcontext or vfork
+      (longjmp and C++ exceptions *are* supported)
+SUMMARY: AddressSanitizer: stack-buffer-overflow /src/net-snmp/snmplib/parse.c:3446:9 in check_utc
+Shadow bytes around the buggy address:
+  0x0fedbd584b30: f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8
+  0x0fedbd584b40: f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8
+  0x0fedbd584b50: f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8
+  0x0fedbd584b60: f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8
+  0x0fedbd584b70: f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f2 f2 f2 f2
+=>0x0fedbd584b80: f2 f2 f2 f2 f2 f2 f2 f2 f2 f2 f2[f2]00 00 00 00
+  0x0fedbd584b90: 00 00 00 00 00 00 00 00 00 00 00 00 f2 f2 f2 f2
+  0x0fedbd584ba0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x0fedbd584bb0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x0fedbd584bc0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x0fedbd584bd0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==14==ABORTING

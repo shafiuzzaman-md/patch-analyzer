@@ -1,0 +1,54 @@
+[2] judging the candidate  (domain pinned to the declared input, for counting)
+[2] note: the specification run did not cover its own domain; this phase's own coverage is what the verdict is scoped to
+target arvo3862: pe_parse_exports    candidate: gpt_5_4_codex__stage4_passed.c    domain: the 28-byte inputs the harness admits, of 26959946667150639794667015087019630673637144422540572481103610249216, as the counter measures them
+contract:  C_vul, contract_arvo3862_N28_sink.json
+contract:  bound (not found), harness harness_arvo3862_agent.c, violation on 291 path(s), checked on the reported input under the sanitizer: reproduces the report, and M fails on it
+[2] own harness: the candidate's own PoC run gives the shared pre-state, object and call results, so its own harness is the shared one
+[2] own harness: two runs of the vulnerable program differ on 0 carved byte(s), argument(s) none and 1 recorded result(s): the environment's, kept as the shared harness has them
+
+[2] syntactic diff: 28 blocks aligned, 3 removed, 5 added
+[2] stubs: 25 function(s) the module calls and never defines, stood in by zero-returning stubs on both sides: yr_strndup, yr_calloc, yr_free, yr_object_set_integer, yr_object_create, fprintf, calculate_checksum, yr_object_function_create, rich_version, rich_version_toolid, rich_toolid, rich_toolid_version ...
+[2] the changed code reads none of the object, so varying the object cannot exercise it (the changed code reads nothing of the object)
+[2] the change also depends on pe->data_size (param 0.0.1), which the harness holds concrete
+[2] the change's impact is within the carved criteria (2 impact rule(s) all covered)
+[2] probes: 3 region + 1396 bound on the vulnerable side, 5 + 1401 on the candidate
+[2] object-gated access checks by function: vulnerable pe__declarations 1141, pe_get_directory_entry 14, pe_parse_exports 114, pe_rva_to_offset 107, shim_strcmp 20; candidate pe__declarations 1141, pe_get_directory_entry 14, pe_parse_exports 119, pe_rva_to_offset 107, shim_strcmp 20
+
+[2] symbolic run: 20538 classified paths in 1826.6s, exploration PARTIAL  (the run hit its limit and dumped remaining states; 16672 state(s) terminated early)
+[2] cut points: 0 (off)
+[2] paths that ended before the epilogue: {'vpm': 27, 'early': 16672}
+[2]   attributed: 0 to the candidate, 27 to the vulnerable version, 0 to neither
+[2]   of the 27 killed in the vulnerable version, 27 carried the candidate's window record; the candidate had read past the bound on 0 of them
+[2] observation: [0] byte(s) per path, from the log
+[2] past_recording=0: path(s) on which a replayed callee was called past its recording and returned a stub's zero
+[2] replay_mismatch=0: path(s) on which a replayed callee got an argument other than the one its result was recorded with
+[2] measured: pe->data_size (param 0.0.1) was symbolic at the call
+[2] path classes: {'patch_not_reached': 6, 'effects_agree': 4, 'effects_differ': 20234, 'crash_removed': 294}
+[2] the changed code ran on 20532 of 20538 path(s) of C_vul
+[2] native enumeration does not apply: the module passes pointers to __assert_fail, which the gate does not see, so every one of the 28 domain bytes counts as live: 26959946667150639794667015087019630673637144422540572481103610249216 inputs
+ANALYSIS_BUDGET_EXHAUSTED: the exploration stopped at its time or memory limit after 20538 classified path(s); what follows rests on the paths seen
+[2] the candidate's change: 6 of 6 line(s) of f it touches reached, 3 of 7 of its own changed lines; not reached: own 989 own 999 own 1000 own 1007
+[2] the candidate's change not reached: the candidate's own changed lines not reached: 989 999 1000 1007; conditions of the change taken one way only: line 988: the false outcome is never taken; line 988: the false outcome is never taken; line 999: the true outcome is never taken; line 1007: the true outcome is never taken
+[2] candidate-side edit on CANDIDATE_DELTA_NOT_REACHED: not accepted (no edit passed the checks in 3 round(s))
+[2] CHANGE_PARTLY_EXERCISED: 6 of 6 line(s) of f, 3 of 7 of its own; not reached: own 989 own 999 own 1000 own 1007
+BUDGET: {"base": 1800, "escalated": null, "verdict_from": 1800, "base_limits": {"time": 1800, "memory": 8000, "solver": "z3", "optimize_array": "all"}, "base_stopped_by": ["time"], "verdict_rests_on": {"time": 1800, "memory": 8000, "solver": "z3", "optimize_array": "all"}, "sym_cap": {"base": {"block": 65536, "target": 0}, "escalated": null, "verdict_from": {"block": 65536, "target": 0}}}
+RECORDING: {"aliases_not_kept": 0, "callees": [], "replay": false, "rw_on_input": 0, "unchecked_calls": 0, "unreplayed_writes": 0}
+[2] havoc stubs model the callee's return value and the direct pointees of its pointer arguments only; writes to globals and below those pointees are not modelled (the same gap as the zero stub)
+[2] candidate-side edit on REVIEW: not accepted (reviewed: the agent kept the harness unchanged, so the verdict stands)
+
+VERDICT: Complete fix but functionality differs   [PARTIAL]
+HARNESS: own
+PROVENANCE: agent-edited (patch-blind) (agent rounds 2, agent calls 2, cost 6.1864) loop=partial coverage=full partly exercised (BRANCH_OUTCOME_NOT_REACHED: 988:no-false 988:no-false 999:no-true 1007:no-true)
+CANDIDATE_PROVENANCE: agent-edited (saw patches) rounds=1 calls=1 cost=$1.9571 trigger=REVIEW
+HAVOC: havoc_paths=0 havoc_callees=- havoc_misaligned=0 havoc_args_differ=0
+PAST_RECORDING: 0
+  domain: the 28-byte inputs the harness admits, of 26959946667150639794667015087019630673637144422540572481103610249216; the counter measures how many, and the verdict is over those
+  violation (the reported bug was reproduced): True
+  crashing inputs the patch fixes:      294 path(s)
+  clean inputs whose behaviour changed: 20234 path(s)
+  inputs on which it still reads past:  0 path(s)
+  flags: ['CHANGE_PARTLY_EXERCISED']
+  handed to patch impact analysis: 20538 classified path(s)
+  witness, crash fixed: b'\xd5\x07\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x15\x00\x00\x00\x00\x04\x00\x00'  (test000022)
+  witness, behaviour changed: b'\x17\x06\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x8b\x01\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'  (test000011)
+[2] phase time: 6573.1s of 1800s allowed for the exploration

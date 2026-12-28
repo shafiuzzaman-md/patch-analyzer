@@ -1,0 +1,22 @@
+stubval_DERIVE - arvo47101 N=1 2026-12-07T00:01:26+00:00 S=$RUNS_ROOT/tmp/stubval/scratch/derive_arvo47101.1796601686
+specification run for assign_file_to_slot (arvo47101), domain = all 1-byte inputs
+harness: harness_arvo47101_agent.c  exploration budget 300s
+
+[exploration]      26 paths, 162038 solver queries, exploration completed
+[precondition]     all 256 1-byte inputs admitted by the harness (no assume evaluated on any of the 0 witnesses or 0 sampled inputs, so nothing is excluded)
+[write set]        the call writes [4] byte(s), read off the undo log
+[coverage]         the domain reaches 4 of the function's 8 basic blocks (50%)
+[poc]              the reported crashing input b'\x01' (found by the search through the harness): faults under the guard page: yes; the declared bound fires on it: yes; 36 check(s) inside the function
+[reachability]     the crash is reproduced; the symbolic run violates the bound on 25 path(s)
+[sink object]      engine-owned, 816 byte(s): a redzone of 8, 800 byte(s) at offset 8, the input elsewhere, a redzone of 8; declared E at offset 808
+[bounds checks]    67 access check(s) over 2 function(s): assign_file_to_slot 36, hz_memset 31
+[stubs]            1 function(s) the module calls and never defines, stood in by zero-returning stubs: as_bad
+
+[bound validation] the harness declares a span of 800 byte(s) for an object of 1
+                   replayed the reported input under the sanitizer: reproduces the report, and M fails on it through both oracles
+                   the declared bound fires on 1 of them
+                   reads past the end that it misses:    0
+                   reads it flags that never went past:  0
+                   every path replayed on its own witness: 0 path(s), 0 disagreeing with the symbolic run
+
+contract ADMITTED, written to contract_arvo47101_N1_sink.json  (41.4s)

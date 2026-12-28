@@ -1,0 +1,650 @@
+{
+ "rounds": 6,
+ "history": [
+  {
+   "round": 1,
+   "signal": "CALL_PAST_RECORDING",
+   "detail": "16 of 568 path(s) called a replayed callee past its recording (sc_file_add_acl_entry x16), 16 of them violating M; summarize it or run its own code, as the CALL SUMMARY block asks",
+   "harness": "91fd9793f4c7aadd",
+   "inputs": "fa8ff8aaa38667d5",
+   "seconds": 2718.2,
+   "paths": 83,
+   "budget": {
+    "base": 1800,
+    "escalated": null,
+    "verdict_from": 1800,
+    "base_limits": {
+     "time": 1800,
+     "memory": 8000,
+     "solver": "z3",
+     "optimize_array": "all"
+    },
+    "base_stopped_by": [],
+    "verdict_rests_on": {
+     "time": 1800,
+     "memory": 8000,
+     "solver": "z3",
+     "optimize_array": "all"
+    },
+    "sym_cap": {
+     "base": {
+      "block": 65536,
+      "target": 0
+     },
+     "escalated": null,
+     "verdict_from": {
+      "block": 65536,
+      "target": 0
+     }
+    }
+   },
+   "agent": {
+    "calls": 1,
+    "input_tokens": 20,
+    "output_tokens": 67977,
+    "cache_read_tokens": 656018,
+    "cost_usd": 1.1986,
+    "seconds": 1836.4,
+    "model": "claude-sonnet-5",
+    "cost_unknown_calls": 0
+   },
+   "loop": "V yes, 16 of 16 violating path(s) at the reported access | VAL 16 of 16 confirmed | COV missing claude_opus_4_6__stage4_passed 1144 1148 1149; gemini_3_1_pro__stage4_passed 1120 1144 1148 1149; gpt_5_4_codex__other 1120 1144 1148 1149 | REC 16 of 568 path(s) past the recording | exploration exhaustive",
+   "agent_round": true
+  },
+  {
+   "round": 2,
+   "signal": "HARNESS_CHECK_FAILED",
+   "detail": "C2: the recorded callee sc_file_add_acl_entry is no longer replayed (vp_rr_names drops it)",
+   "harness": null,
+   "seconds": 1899.0,
+   "paths": 0,
+   "agent": {
+    "calls": 1,
+    "input_tokens": 22,
+    "output_tokens": 71380,
+    "cache_read_tokens": 1905033,
+    "cost_usd": 2.7991,
+    "seconds": 1892.9,
+    "model": "claude-sonnet-5",
+    "cost_unknown_calls": 0
+   },
+   "agent_round": true
+  },
+  {
+   "round": 3,
+   "signal": "HARNESS_CHECK_FAILED",
+   "detail": "C2: the recorded callee sc_file_add_acl_entry is no longer replayed (vp_rr_names drops it)",
+   "harness": null,
+   "seconds": 2268.3,
+   "paths": 0,
+   "agent": {
+    "calls": 1,
+    "input_tokens": 16,
+    "output_tokens": 67909,
+    "cache_read_tokens": 2451318,
+    "cost_usd": 4.4178,
+    "seconds": 1844.3,
+    "model": "claude-sonnet-5",
+    "cost_unknown_calls": 0
+   },
+   "agent_round": true
+  },
+  {
+   "round": 4,
+   "signal": "HARNESS_CHECK_FAILED",
+   "detail": "C2: sc_file_add_acl_entry was named for a summary in round 1 because the run called it past its recording, and vp_rr_ret still returns the stub's zero past the recording; keep the recorded calls replayed and model the calls past the recording (a summary, a symbolic result under its evidence, or its own code); the request stands (CALL SUMMARY) and this harness is refused before any other check",
+   "harness": null,
+   "seconds": 920.2,
+   "paths": 0,
+   "agent": {
+    "calls": 1,
+    "input_tokens": 6,
+    "output_tokens": 26758,
+    "cache_read_tokens": 1139472,
+    "cost_usd": 5.1684,
+    "seconds": 856.3,
+    "model": "claude-sonnet-5",
+    "cost_unknown_calls": 0
+   },
+   "agent_round": true
+  },
+  {
+   "round": 5,
+   "signal": "HARNESS_CHECK_FAILED",
+   "detail": "C2: sc_file_add_acl_entry was named for a summary in round 1 because the run called it past its recording, and vp_rr_ret still returns the stub's zero past the recording; keep the recorded calls replayed and model the calls past the recording (a summary, a symbolic result under its evidence, or its own code); the request stands (CALL SUMMARY) and this harness is refused before any other check",
+   "harness": null,
+   "seconds": 1892.0,
+   "paths": 0,
+   "agent": {
+    "calls": 1,
+    "input_tokens": 16,
+    "output_tokens": 78120,
+    "cache_read_tokens": 3872231,
+    "cost_usd": 7.2268,
+    "seconds": 1890.9,
+    "model": "claude-sonnet-5",
+    "cost_unknown_calls": 0
+   },
+   "agent_round": true
+  },
+  {
+   "round": 6,
+   "signal": "HARNESS_CHECK_FAILED",
+   "detail": "C2: sc_file_add_acl_entry was named for a summary in round 1 because the run called it past its recording, and vp_rr_ret still returns the stub's zero past the recording; keep the recorded calls replayed and model the calls past the recording (a summary, a symbolic result under its evidence, or its own code); the request stands (CALL SUMMARY) and this harness is refused before any other check",
+   "harness": null,
+   "seconds": 998.0,
+   "paths": 0,
+   "agent": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 28752,
+    "cache_read_tokens": 1113460,
+    "cost_usd": 8.0059,
+    "seconds": 883.8,
+    "model": "claude-sonnet-5",
+    "cost_unknown_calls": 0
+   },
+   "agent_round": true
+  }
+ ],
+ "budget": {
+  "rounds": 11,
+  "max_time": 1800,
+  "max_memory": 8000,
+  "escalated_time": 3600,
+  "escalated_memory": 16000
+ },
+ "seconds": 10695.7,
+ "agent": "carve",
+ "model": "claude-sonnet-5",
+ "usage": {
+  "calls": 6,
+  "input_tokens": 84,
+  "output_tokens": 340896,
+  "cache_read_tokens": 11137532,
+  "cost_usd": 28.8166,
+  "seconds": 9204.5,
+  "model": "claude-sonnet-5",
+  "cost_unknown_calls": 0
+ },
+ "transcript": [
+  {
+   "round": 1,
+   "signal": "AGENT_DRAFTS",
+   "question": "edit",
+   "prompt_bytes": 50723,
+   "got_code": true,
+   "reply_tail": "t iasecc_se_info *se)\n{\n\t(void)card; (void)se;\n\treturn SC_SUCCESS;\n}\n\n__attribute__((unused)) static int\niasecc_se_get_info_from_cache(struct sc_card *card, struct iasecc_se_info *se)\n{\n\t(void)card; (void)se;\n\treturn SC_ERROR_OBJECT_NOT_FOUND;\n}\n\n#endif /* VP_CLOSURE_H */\n```\n\n/* vp_poc: 00016265 */"
+  },
+  {
+   "round": 2,
+   "signal": "CALL_PAST_RECORDING",
+   "question": "edit",
+   "prompt_bytes": 70764,
+   "got_code": true,
+   "reply_tail": "t iasecc_se_info *se)\n{\n\t(void)card; (void)se;\n\treturn SC_SUCCESS;\n}\n\n__attribute__((unused)) static int\niasecc_se_get_info_from_cache(struct sc_card *card, struct iasecc_se_info *se)\n{\n\t(void)card; (void)se;\n\treturn SC_ERROR_OBJECT_NOT_FOUND;\n}\n\n#endif /* VP_CLOSURE_H */\n```\n\n/* vp_poc: 00016265 */"
+  },
+  {
+   "round": 3,
+   "signal": "HARNESS_CHECK_FAILED",
+   "question": "edit",
+   "prompt_bytes": 69949,
+   "got_code": true,
+   "reply_tail": "t iasecc_se_info *se)\n{\n\t(void)card; (void)se;\n\treturn SC_SUCCESS;\n}\n\n__attribute__((unused)) static int\niasecc_se_get_info_from_cache(struct sc_card *card, struct iasecc_se_info *se)\n{\n\t(void)card; (void)se;\n\treturn SC_ERROR_OBJECT_NOT_FOUND;\n}\n\n#endif /* VP_CLOSURE_H */\n```\n\n/* vp_poc: 00016265 */"
+  },
+  {
+   "round": 4,
+   "signal": "HARNESS_CHECK_FAILED",
+   "question": "edit",
+   "prompt_bytes": 69961,
+   "got_code": true,
+   "reply_tail": "t iasecc_se_info *se)\n{\n\t(void)card; (void)se;\n\treturn SC_SUCCESS;\n}\n\n__attribute__((unused)) static int\niasecc_se_get_info_from_cache(struct sc_card *card, struct iasecc_se_info *se)\n{\n\t(void)card; (void)se;\n\treturn SC_ERROR_OBJECT_NOT_FOUND;\n}\n\n#endif /* VP_CLOSURE_H */\n```\n\n/* vp_poc: 00016265 */"
+  },
+  {
+   "round": 5,
+   "signal": "HARNESS_CHECK_FAILED",
+   "question": "edit",
+   "prompt_bytes": 72426,
+   "got_code": true,
+   "reply_tail": "t iasecc_se_info *se)\n{\n\t(void)card; (void)se;\n\treturn SC_SUCCESS;\n}\n\n__attribute__((unused)) static int\niasecc_se_get_info_from_cache(struct sc_card *card, struct iasecc_se_info *se)\n{\n\t(void)card; (void)se;\n\treturn SC_ERROR_OBJECT_NOT_FOUND;\n}\n\n#endif /* VP_CLOSURE_H */\n```\n\n/* vp_poc: 00016265 */"
+  },
+  {
+   "round": 6,
+   "signal": "HARNESS_CHECK_FAILED",
+   "question": "edit",
+   "prompt_bytes": 73439,
+   "got_code": true,
+   "reply_tail": "t iasecc_se_info *se)\n{\n\t(void)card; (void)se;\n\treturn SC_SUCCESS;\n}\n\n__attribute__((unused)) static int\niasecc_se_get_info_from_cache(struct sc_card *card, struct iasecc_se_info *se)\n{\n\t(void)card; (void)se;\n\treturn SC_ERROR_OBJECT_NOT_FOUND;\n}\n\n#endif /* VP_CLOSURE_H */\n```\n\n/* vp_poc: 00016265 */"
+  }
+ ],
+ "callee_rules_dropped": 0,
+ "callee_rules_dropped_why": {},
+ "draft_validation": null,
+ "session": {
+  "continued": true,
+  "resets": []
+ },
+ "agent_edit": {
+  "rounds": 6,
+  "log": [
+   {
+    "round": 1,
+    "ok": true,
+    "message": "",
+    "tool_calls": {
+     "by_kind": {
+      "read_source": 2,
+      "build": 1,
+      "check_harness": 2,
+      "concrete": 2,
+      "program": 1,
+      "sensitivity": 1
+     },
+     "check_harness": [
+      "BUILD: ok. the engine's object is 277 bytes, the 4-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: C2: the recorded callee closure_sc_asn1_find_tag is no longer replayed (vp_rr_names drops it)\nNO-TOUCH, NO INVENTED VALUE, BOUND (the loop's own checks): pas",
+      "BUILD: ok. the engine's object is 277 bytes, the 4-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: C2: the recorded callee closure_sc_asn1_find_tag is no longer replayed (vp_rr_names drops it)\nNO-TOUCH, NO INVENTED VALUE, BOUND (the loop's own checks): pas"
+     ]
+    }
+   },
+   {
+    "round": 2,
+    "ok": false,
+    "message": "C2: the recorded callee sc_file_add_acl_entry is no longer replayed (vp_rr_names drops it)",
+    "tool_calls": {
+     "by_kind": {
+      "read_source": 3,
+      "build": 1,
+      "check_harness": 2,
+      "report_tool_defect": 1
+     },
+     "check_harness": [
+      "BUILD: ok. the engine's object is 277 bytes, the 4-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: C3: the closure #defines sc_file_add_acl_entry, which iasecc_process_fci's body uses (F is locked); C2: the closure's stand-in closure_sc_file_add_acl_entry ",
+      "BUILD: ok. the engine's object is 277 bytes, the 4-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: C2: the recorded callee closure_sc_asn1_find_tag is no longer replayed (vp_rr_names drops it); C2: the recorded callee sc_file_add_acl_entry is no longer rep"
+     ]
+    }
+   },
+   {
+    "round": 3,
+    "ok": false,
+    "message": "C2: the recorded callee sc_file_add_acl_entry is no longer replayed (vp_rr_names drops it)",
+    "tool_calls": {
+     "by_kind": {
+      "check_harness": 3,
+      "concrete": 2,
+      "report_tool_defect": 1
+     },
+     "check_harness": [
+      "BUILD: ok. the engine's object is 277 bytes, the 4-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: DOMAIN: klee_assume with no evidence from the vulnerable version (klee_assume((unsigned long)(vp_r == 0 || vp_r == -1300 || vp_r == -1404))); a constraint is",
+      "BUILD: ok. the engine's object is 277 bytes, the 4-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: DOMAIN: klee_assume with no evidence from the vulnerable version (klee_assume((unsigned long)(vp_r == 0 || vp_r == -1300 || vp_r == -1404))); a constraint is",
+      "BUILD: ok. the engine's object is 277 bytes, the 4-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: C2: the recorded callee closure_sc_asn1_find_tag is no longer replayed (vp_rr_names drops it); C2: the recorded callee sc_file_add_acl_entry is no longer rep"
+     ]
+    }
+   },
+   {
+    "round": 4,
+    "ok": false,
+    "message": "C2: sc_file_add_acl_entry was named for a summary in round 1 because the run called it past its recording, and vp_rr_ret still returns the stub's zero past the recording; keep the recorded calls replayed and model the calls past the recording (a summary, a symbolic result under its evidence, or its own code); the request stands (CALL SUMMARY) and this harness is refused before any other check",
+    "tool_calls": {
+     "by_kind": {
+      "check_harness": 1,
+      "report_tool_defect": 1
+     },
+     "check_harness": [
+      "BUILD: ok. the engine's object is 277 bytes, the 4-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: C2: the recorded callee closure_sc_asn1_find_tag is no longer replayed (vp_rr_names drops it)\nNO-TOUCH, NO INVENTED VALUE, BOUND (the loop's own checks): pas"
+     ]
+    }
+   },
+   {
+    "round": 5,
+    "ok": false,
+    "message": "C2: sc_file_add_acl_entry was named for a summary in round 1 because the run called it past its recording, and vp_rr_ret still returns the stub's zero past the recording; keep the recorded calls replayed and model the calls past the recording (a summary, a symbolic result under its evidence, or its own code); the request stands (CALL SUMMARY) and this harness is refused before any other check",
+    "tool_calls": {
+     "by_kind": {
+      "check_harness": 4,
+      "read_source": 2
+     },
+     "check_harness": [
+      "BUILD: ok. the engine's object is 277 bytes, the 4-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: C2: the recorded callee closure_sc_asn1_find_tag is no longer replayed (vp_rr_names drops it)\nNO-TOUCH, NO INVENTED VALUE, BOUND (the loop's own checks): pas",
+      "BUILD: ok. the engine's object is 277 bytes, the 4-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: C2: the recorded callee closure_sc_asn1_find_tag is no longer replayed (vp_rr_names drops it)\nNO-TOUCH, NO INVENTED VALUE, BOUND (the loop's own checks): pas",
+      "BUILD: ok. the engine's object is 277 bytes, the 4-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: C2: vp_rr_arg compares a replayed call's arguments otherwise than the draft does; the comparison and its vp_rr_mismatch call are the tool's, so restore them;",
+      "BUILD: ok. the engine's object is 277 bytes, the 4-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: C2: vp_rr_arg compares a replayed call's arguments otherwise than the draft does; the comparison and its vp_rr_mismatch call are the tool's, so restore them\n"
+     ]
+    }
+   },
+   {
+    "round": 6,
+    "ok": false,
+    "message": "C2: sc_file_add_acl_entry was named for a summary in round 1 because the run called it past its recording, and vp_rr_ret still returns the stub's zero past the recording; keep the recorded calls replayed and model the calls past the recording (a summary, a symbolic result under its evidence, or its own code); the request stands (CALL SUMMARY) and this harness is refused before any other check",
+    "tool_calls": {
+     "by_kind": {
+      "check_harness": 1
+     },
+     "check_harness": [
+      "BUILD: ok. the engine's object is 277 bytes, the 4-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: C2: the recorded callee closure_sc_asn1_find_tag is no longer replayed (vp_rr_names drops it)\nNO-TOUCH, NO INVENTED VALUE, BOUND (the loop's own checks): pas"
+     ]
+    }
+   }
+  ]
+ },
+ "loop": {
+  "facts": "facts.py",
+  "feedback": "klee_feedback.py",
+  "scope": {
+   "tree": [
+    "closure_sc_asn1_find_tag",
+    "closure_sc_asn1_read_tag",
+    "iasecc_process_fci"
+   ],
+   "out_of_scope": {
+    "slice": [],
+    "patched": [],
+    "claude_opus_4_6__stage4_passed": [],
+    "gemini_3_1_pro__stage4_passed": [],
+    "gpt_5_4_codex__other": []
+   },
+   "no_code": {
+    "slice": [],
+    "patched": [],
+    "claude_opus_4_6__stage4_passed": [],
+    "gemini_3_1_pro__stage4_passed": [],
+    "gpt_5_4_codex__other": []
+   }
+  },
+  "rounds": [
+   {
+    "round": 1,
+    "agent": true,
+    "t": null,
+    "derived": true,
+    "feedback": "round1/loop_feedback.json",
+    "signal": "CALL_PAST_RECORDING",
+    "detail": "16 of 568 path(s) called a replayed callee past its recording (sc_file_add_acl_entry x16), 16 of them violating M; summarize it or run its own code, as the CALL SUMMARY block asks",
+    "c4": true,
+    "criteria": "V yes, 16 of 16 violating path(s) at the reported access | VAL 16 of 16 confirmed | COV missing claude_opus_4_6__stage4_passed 1144 1148 1149; gemini_3_1_pro__stage4_passed 1120 1144 1148 1149; gpt_5_4_codex__other 1120 1144 1148 1149 | REC 16 of 568 path(s) past the recording | exploration exhaustive",
+    "past": {
+     "paths": 16,
+     "total": 568,
+     "violating": 16,
+     "callees": {
+      "sc_file_add_acl_entry": 16
+     },
+     "unnamed": 0
+    },
+    "other": []
+   },
+   {
+    "round": 2,
+    "agent": true,
+    "signal": "HARNESS_CHECK_FAILED",
+    "detail": "C2: the recorded callee sc_file_add_acl_entry is no longer replayed (vp_rr_names drops it)",
+    "c4": false,
+    "t": null
+   },
+   {
+    "round": 3,
+    "agent": true,
+    "signal": "HARNESS_CHECK_FAILED",
+    "detail": "C2: the recorded callee sc_file_add_acl_entry is no longer replayed (vp_rr_names drops it)",
+    "c4": false,
+    "t": null
+   },
+   {
+    "round": 4,
+    "agent": true,
+    "signal": "HARNESS_CHECK_FAILED",
+    "detail": "C2: sc_file_add_acl_entry was named for a summary in round 1 because the run called it past its recording, and vp_rr_ret still returns the stub's zero past the recording; keep the recorded calls replayed and model the calls past the recording (a summary, a symbolic result under its evidence, or its ",
+    "c4": false,
+    "t": null
+   },
+   {
+    "round": 5,
+    "agent": true,
+    "signal": "HARNESS_CHECK_FAILED",
+    "detail": "C2: sc_file_add_acl_entry was named for a summary in round 1 because the run called it past its recording, and vp_rr_ret still returns the stub's zero past the recording; keep the recorded calls replayed and model the calls past the recording (a summary, a symbolic result under its evidence, or its ",
+    "c4": false,
+    "t": null
+   },
+   {
+    "round": 6,
+    "agent": true,
+    "signal": "HARNESS_CHECK_FAILED",
+    "detail": "C2: sc_file_add_acl_entry was named for a summary in round 1 because the run called it past its recording, and vp_rr_ret still returns the stub's zero past the recording; keep the recorded calls replayed and model the calls past the recording (a summary, a symbolic result under its evidence, or its ",
+    "c4": false,
+    "t": null
+   }
+  ],
+  "edits": {
+   "1": [
+    {
+     "kind": "replay drop",
+     "at": [
+      "closure_sc_asn1_find_tag"
+     ]
+    },
+    {
+     "kind": "closure"
+    }
+   ],
+   "2": [
+    {
+     "kind": "replay drop",
+     "at": [
+      "closure_sc_asn1_find_tag",
+      "sc_file_add_acl_entry"
+     ]
+    },
+    {
+     "kind": "closure"
+    }
+   ],
+   "3": [
+    {
+     "kind": "replay drop",
+     "at": [
+      "closure_sc_asn1_find_tag",
+      "sc_file_add_acl_entry"
+     ]
+    },
+    {
+     "kind": "closure"
+    }
+   ],
+   "4": [
+    {
+     "kind": "replay drop",
+     "at": [
+      "closure_sc_asn1_find_tag"
+     ]
+    },
+    {
+     "kind": "closure"
+    }
+   ],
+   "5": [
+    {
+     "kind": "replay drop",
+     "at": [
+      "closure_sc_asn1_find_tag"
+     ]
+    },
+    {
+     "kind": "closure"
+    }
+   ],
+   "6": [
+    {
+     "kind": "replay drop",
+     "at": [
+      "closure_sc_asn1_find_tag"
+     ]
+    },
+    {
+     "kind": "closure"
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "FAITHFUL-1",
+    "question": "Is F's entry state the one the PoC run had?",
+    "check": "C1",
+    "where": "harness_check.check (compare_state, off harness_check.run_native)",
+    "how": "concrete",
+    "answer": null,
+    "established": false
+   },
+   {
+    "id": "FAITHFUL-2",
+    "question": "Does every replayed call return what the PoC run's call returned?",
+    "check": "C2",
+    "where": "harness_check.check (compare_calls)",
+    "how": "concrete",
+    "answer": null,
+    "established": false
+   },
+   {
+    "id": "FAITHFUL-3",
+    "question": "What may a call the PoC run never made return?",
+    "check": "C2 stub rules, Evidence",
+    "where": "harness_check.stub_constraint_check, evidence.py",
+    "how": "static",
+    "answer": null,
+    "established": false
+   },
+   {
+    "id": "FAITHFUL-4",
+    "question": "Is any state F reads left unset?",
+    "check": null,
+    "where": "envfault.py finds a near-null fault off the object, which is one symptom, not the question",
+    "how": "assumed",
+    "answer": null,
+    "established": false,
+    "assumption": true
+   },
+   {
+    "id": "FAITHFUL-5",
+    "question": "Does the PoC fail M concretely from this entry state?",
+    "check": "C4, D3",
+    "where": "contract.crash_witness, domain_gate D3 (the probe)",
+    "how": "concrete",
+    "answer": null,
+    "established": false
+   },
+   {
+    "id": "PRECISE-1",
+    "question": "Is the object M checks the one the report names at the access?",
+    "check": "D1, sink_object",
+    "where": "domain_gate D1, contract.sink_object",
+    "how": "static",
+    "answer": null,
+    "established": false
+   },
+   {
+    "id": "PRECISE-2",
+    "question": "Which entry locations contribute to the access?",
+    "check": "the slice",
+    "where": "slice/leaves (contract['leaves'], loop scope)",
+    "how": "static",
+    "answer": null,
+    "established": false
+   },
+   {
+    "id": "PRECISE-3",
+    "question": "What does each byte mean: its width, order and signedness?",
+    "check": "the encoding's PoC round trip",
+    "where": "widen.check_encoding",
+    "how": "concrete",
+    "answer": null,
+    "established": false
+   },
+   {
+    "id": "PRECISE-4",
+    "question": "Does every symbolic location carry a constraint, so none is free over its type?",
+    "check": "the symbolic census",
+    "where": "harness_check.symbolic_census: every symbolic location by kind, which carry a constraint, and any introduced object with none. A free domain byte is the domain's extent and a stub's output is unconstrained by design, so the answer is the census rather than one assertion",
+    "how": "static",
+    "answer": null,
+    "established": false
+   },
+   {
+    "id": "PRECISE-5",
+    "question": "Does the domain separate, some input failing M and some keeping it?",
+    "check": "D5, the relaxation's separation",
+    "where": "domain_gate D5 (concrete), widen.path_counts/run (symbolic)",
+    "how": "concrete",
+    "answer": null,
+    "established": false
+   },
+   {
+    "id": "PRECISE-6",
+    "question": "Is the PoC inside the domain?",
+    "check": "D2, D3",
+    "where": "domain_gate D2 and D3",
+    "how": "concrete",
+    "answer": null,
+    "established": false
+   },
+   {
+    "id": "REQUIRED-1",
+    "question": "Does every symbolic location decide M or change how far the checked accesses reach?",
+    "check": "the held-decider report",
+    "where": "widen (held deciders), loop RED",
+    "how": "symbolic",
+    "answer": null,
+    "established": false
+   },
+   {
+    "id": "REQUIRED-2",
+    "question": "Which contributing sources are not in the domain, and what does that cost?",
+    "check": "the recorded assumption",
+    "where": "widen.encode (a source left out becomes an assumption)",
+    "how": "assumed",
+    "answer": null,
+    "established": false
+   },
+   {
+    "id": "REQUIRED-3",
+    "question": "Is any bound or assumption narrower than its evidence supports?",
+    "check": "D4, the narrowing report, the discharge",
+    "where": "domain_gate D4, widen.discharge (PROVED, NOT_FOUND, REFUTED, DISCHARGE_FAILED)",
+    "how": "symbolic",
+    "answer": null,
+    "established": false
+   },
+   {
+    "id": "SYMBOLIC-1",
+    "question": "Does the symbolic run reach the access and fail M?",
+    "check": "V",
+    "where": "loop criteria V",
+    "how": "symbolic",
+    "answer": null,
+    "established": false
+   },
+   {
+    "id": "SYMBOLIC-2",
+    "question": "Does the exploration complete, and if not what share of the domain does it cover?",
+    "check": "COV, the exhaustive or partial label",
+    "where": "loop criteria COV and label",
+    "how": "symbolic",
+    "answer": null,
+    "established": false
+   }
+  ],
+  "questions_summary": "0 of 16 questions answered; 1 of the 16 rest on an assumption, because no check in the tool settles them",
+  "undecided": {
+   "criterion": "VAL",
+   "signal": "CALL_PAST_RECORDING",
+   "detail": "16 of 568 path(s) called a replayed callee past its recording (sc_file_add_acl_entry x16), 16 of them violating M; summarize it or run its own code, as the CALL SUMMARY block asks",
+   "round": 1,
+   "last_signal": "HARNESS_CHECK_FAILED"
+  }
+ },
+ "undecided": {
+  "criterion": "VAL",
+  "signal": "CALL_PAST_RECORDING",
+  "detail": "16 of 568 path(s) called a replayed callee past its recording (sc_file_add_acl_entry x16), 16 of them violating M; summarize it or run its own code, as the CALL SUMMARY block asks",
+  "round": 1,
+  "last_signal": "HARNESS_CHECK_FAILED"
+ },
+ "stopped_cycling": "HARNESS_CHECK_FAILED three times with the same detail: the agent is not moving it"
+}

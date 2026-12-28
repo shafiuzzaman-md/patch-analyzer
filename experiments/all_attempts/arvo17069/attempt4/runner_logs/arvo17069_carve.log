@@ -1,0 +1,33 @@
+target arvo17069: FLAC__bitreader_read_rice_signed_block  fault_line=867 is_write=False sink_arg=0
+  vul.ll: 178242 bytes (compiled in patch-verifier:symbolic-tools)
+  slice: ok (column 8)
+  capture: 0 rule(s) from F's callees' reads (Step 9), 1 from F's own reads on every path (Step 10); callee_rules_dropped=1 (depth 1)
+  capture: FLAC__bitreader_read_rice_signed_block(FLAC__BitReader * br, int * vals, uint32_t nvals, uint32_t parameter)
+  capture: criteria-directed (5 follow-rule(s)); off-criteria words left as a null frontier
+  capture: the probed project builds
+  capture: the PoC reached FLAC__bitreader_read_rice_signed_block; 1404 call(s) before the fault
+  capture: run 1: 0s, 3 regions, 73815 bytes
+  capture: recorded 33 call result(s) of 4 callee(s) after the carved entry
+  capture: unreplayed_writes=5870 (callees: FLAC__bitreader_read_unary_unsigned; 0 call(s) unchecked)
+
+== arvo17069 carve ==
+regions: 3, total bytes: 73815
+  [0] arg br size=56 alloc=56 own=True ptrs=1 unres=1
+  [1] arg vals size=65567 alloc=65567 own=True ptrs=0 unres=1
+  [2] target br size=8192 alloc=8192 own=True ptrs=0 unres=3
+target_region: 2  object_size(report)=8192
+target region alloc_size matches report object size: True
+fault_addr: 108095736914176 in_region=None
+args:
+  0 br ptr {'to_region': 0, 'to_off': 0}
+  1 vals ptr {'to_region': 1, 'to_off': 12204}
+  2 nvals int {'value': 2}
+  3 parameter int {'value': 27}
+  capture: carved 3 region(s) into <run root>/stage/attempt4/targets_arvo17069/arvo17069/carve.json (target region 2); CarveProposer builds the harness from it
+
+=== CARVE SUMMARY ===
+regions=3 total_bytes=73815 target_region=2 object_size(report)=8192 n_rules=5
+  [0] arg size=56 alloc=56 ptrs=1 unres=1
+  [1] arg size=65567 alloc=65567 ptrs=0 unres=1
+  [2] target size=8192 alloc=8192 ptrs=0 unres=3
+faulting={'fault_addr': '108095736914176', 'in_region': None, 'in_region_off': None} args=[{'index': 0, 'name': 'br', 'kind': 'ptr', 'to_region': 0, 'to_off': 0}, {'index': 1, 'name': 'vals', 'kind': 'ptr', 'to_region': 1, 'to_off': 12204}, {'index': 2, 'name': 'nvals', 'kind': 'int', 'value': 2}, {'index': 3, 'name': 'parameter', 'kind': 'int', 'value': 27}]

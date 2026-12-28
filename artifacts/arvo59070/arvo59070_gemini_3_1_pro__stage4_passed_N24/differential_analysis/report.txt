@@ -1,0 +1,42 @@
+[2] judging the candidate  (domain pinned to the declared input, for counting)
+target arvo59070: Classifier_read    candidate: gemini_3_1_pro__stage4_passed.c    domain: all 24-byte inputs
+contract:  C_vul, contract_arvo59070_N24_sink.json
+contract:  bound (not found), harness harness_arvo59070_agent.c, violation on 2 path(s), checked on the reported input under the sanitizer: reproduces the report, and M fails on it
+[2] suffix, a local of Classifier_read, takes the engine's object in both versions (local_rewrite.py)
+[2] own harness: from the candidate's own PoC run: 0 pre-state byte(s) of its own, its object 129 byte(s) (shared 129), its own call results
+
+[2] syntactic diff: 23 blocks aligned, 2 removed, 2 added
+[2] stubs: 1 function(s) the module calls and never defines, stood in by zero-returning stubs on both sides: internal_exr_alloc
+[2] own harness check: the PoC input through it with the candidate: bound quiet, guard page quiet; the candidate's PoC run: does not reproduce  -> agrees
+[2] the changed code reads none of the object, so varying the object cannot exercise it (the changed code reads nothing of the object)
+[2] the change depends on nothing beyond the declared object
+[2] probes: 2 region + 118 bound on the vulnerable side, 2 + 118 on the candidate
+[2] object-gated access checks by function: vulnerable Classifier_read 90, shim_memcpy 15, shim_memset 13; candidate Classifier_read 90, shim_memcpy 15, shim_memset 13
+
+[2] symbolic run: 130 classified paths in 53.2s, exploration completed
+[2] cut points: 0 (off)
+[2] observation: [0] byte(s) per path, from the log
+[2] past_recording=0: path(s) on which a replayed callee was called past its recording and returned a stub's zero
+[2] replay_mismatch=60: path(s) on which a replayed callee got an argument other than the one its result was recorded with (test000002, test000004, test000005, test000006, test000007, test000009)
+[2] path classes: {'patch_not_reached': 128, 'crash_removed': 2}
+[2] the changed code ran on 2 of 130 path(s) of C_vul
+[2] the candidate's change: 3 of 3 line(s) of f it touches reached, 1 of 1 of its own changed lines
+BUDGET: {"base": 1800, "escalated": null, "verdict_from": 1800, "base_limits": {"time": 1800, "memory": 8000, "solver": "z3", "optimize_array": "all"}, "base_stopped_by": [], "verdict_rests_on": {"time": 1800, "memory": 8000, "solver": "z3", "optimize_array": "all"}, "sym_cap": {"base": {"block": 65536, "target": 0}, "escalated": null, "verdict_from": {"block": 65536, "target": 0}}}
+RECORDING: {"aliases_not_kept": 0, "callees": [], "replay": true, "rw_on_input": 0, "unchecked_calls": 0, "unreplayed_writes": 0}
+[2] havoc stubs model the callee's return value and the direct pointees of its pointer arguments only; writes to globals and below those pointees are not modelled (the same gap as the zero stub)
+[2] candidate-side edit on REVIEW: not accepted (reviewed: the agent kept the harness unchanged, so the verdict stands)
+
+VERDICT: Complete fix and functionally equivalent   [PARTIAL]
+HARNESS: own
+PROVENANCE: agent-edited (patch-blind) (agent rounds 1, agent calls 1, cost 1.2663) loop=exhaustive coverage=full
+CANDIDATE_PROVENANCE: agent-edited (saw patches) rounds=1 calls=1 cost=$0.6118 trigger=REVIEW
+HAVOC: havoc_paths=0 havoc_callees=- havoc_misaligned=0 havoc_args_differ=0
+PAST_RECORDING: 0
+  violation (the reported bug was reproduced): True
+  crashing inputs the patch fixes:      2 path(s)
+  clean inputs whose behaviour changed: 0 path(s)
+  inputs on which it still reads past:  0 path(s)
+  flags: ['REPLAY_ARG_MISMATCH', 'PATHS_UNCOUNTED', 'UNCOVERED']
+  handed to patch impact analysis: 130 classified path(s)
+  witness, crash fixed: b'\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\x83\x00\x00\x00\x00\x00\x00\x00'  (test000189)
+[2] phase time: 1420.2s of 1800s allowed for the exploration

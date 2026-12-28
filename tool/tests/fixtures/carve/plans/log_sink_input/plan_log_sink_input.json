@@ -1,0 +1,27 @@
+{
+ "plan": {
+  "layout": "OWN",
+  "n": 2,
+  "assume": null,
+  "oracle": {
+   "status": "READY",
+   "n": 17,
+   "rule": "the object read past is the input",
+   "reason": "the access is a read through buffer, the object the report sizes at 17, and the index is a loop variable, so the domain must drive the loop's trip count; the bytes it reads past its end are the domain's own"
+  },
+  "decide_region": 0,
+  "decide_off": 15,
+  "decide_len": 2,
+  "reason": "object-is-input: 2 symbolic byte(s) at offset 15 of the carved object (at most 2 before its end)"
+ },
+ "domain": {
+  "status": "READY",
+  "n": 17,
+  "rule": "the object read past is the input",
+  "reason": "the access is a read through buffer, the object the report sizes at 17, and the index is a loop variable, so the domain must drive the loop's trip count; the bytes it reads past its end are the domain's own",
+  "sink_is_input": true,
+  "index": "loop",
+  "object_bytes": 17
+ },
+ "env_status": "READY"
+}

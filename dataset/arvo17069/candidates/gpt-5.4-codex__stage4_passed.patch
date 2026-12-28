@@ -1,0 +1,12 @@
+--- a/flac/src/libFLAC/bitreader.c
++++ b/flac/src/libFLAC/bitreader.c
+@@ -869,7 +869,8 @@
+ 			cwords = br->consumed_words;
+ 			words = br->words;
+ 			ucbits = FLAC__BITS_PER_WORD - br->consumed_bits;
+-			b = br->buffer[cwords] << br->consumed_bits;
++			if(cwords < words)
++				b = br->buffer[cwords] << br->consumed_bits;
+ 		} while(cwords >= words && val < end);
+ 	}
+ 

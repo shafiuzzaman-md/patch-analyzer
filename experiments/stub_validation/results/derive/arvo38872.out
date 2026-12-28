@@ -1,0 +1,26 @@
+stubval_DERIVE fv06 arvo38872v N=8 2026-12-15T23:32:29+00:00 S=$RUNS_ROOT/tmp/vc3/stubval/scratch/derive_fv06_arvo38872v
+harness: harness_arvo38872v_agent.c  exploration budget 300s
+
+  native enumeration does not apply: no PoC of the domain's length (8 byte(s)) to hold the dead bytes at
+[exploration]      181 paths, 29138547 solver queries, exploration PARTIAL  (the run hit its limit and dumped remaining states; 473 state(s) terminated early)
+[precondition]     all 18446744073709551616 8-byte inputs admitted by the harness (no assume evaluated on any of the 0 witnesses or 0 sampled inputs, so nothing is excluded)
+[write set]        the call writes [0, 12] byte(s), read off the undo log
+[coverage]         the domain reaches 37 of the function's 51 basic blocks (72%)
+[poc]              the reported crashing input b'\xea\x04\x07\x01\xcd/\x00\x00' (found by the search through the harness): faults under the guard page: yes; the declared bound fires on it: yes; 156 check(s) inside the function
+[reachability]     NOT reproduced; the symbolic run violates the bound on 166 path(s)
+[sink object]      engine-owned, 455 byte(s): a redzone of 8, 439 byte(s) at offset 8, the input elsewhere, a redzone of 8; declared E at offset 447
+[bounds checks]    386 access check(s) over 9 function(s): ext4_load_attrs_inline 156, ext2fs_dir_open_meta 124, tsk_fs_dir_alloc 36, shim_strncmp 25, shim_memcpy 15, shim_memset 13, shim_strlen 8, tsk_malloc 8, tsk_fs_unix_get_default_attr_type 1
+[stubs]            20 function(s) the module calls and never defines, stood in by zero-returning stubs: vprr__tsk_malloc, tsk_fs_attrlist_alloc, tsk_fs_attrlist_getnew, tsk_fs_attr_set_str, tsk_error_reset, tsk_error_set_errno, strerror, tsk_error_set_errstr, tsk_fprintf, tsk_fs_dir_reset, tsk_fs_di
+
+[bound validation] the harness declares a span of 439 byte(s) for an object of 8
+                   replayed the reported input under the sanitizer: reproduces the report, and M does not fail on it through both oracles
+                   the declared bound fires on 0 of them
+                   reads past the end that it misses:    0
+                   reads it flags that never went past:  0
+                   every path replayed on its own witness: 0 path(s), 0 disagreeing with the symbolic run
+
+contract REJECTED, written to contract_arvo38872v_N8_sink.json  (308.5s)
+
+  refused: ASSERTION_NOT_FAILED  (the sanitizer reproduces the report at ext2fs.c:677 and M does not fail)
+  The sanitizer reproduces the report through the harness, but the assertion M does not fail on the reported input: the checker misses the access, a fault of the tool.
+  a rejected contract means there is nothing to verify against; no candidate may be judged under it.

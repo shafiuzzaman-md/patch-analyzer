@@ -1,0 +1,30 @@
+task=arvo3862 script=sr_split part=noop image=n132/arvo:3862-vul clang=6 fuzzer=pe_fuzzer F=pe_parse_exports file=/src/yara/libyara/modules/pe.c wd=/src/yara labels=dev claude gemini gpt replay_flags=[--allocate-determ-size=2048 --istats-write-interval=1000000s --uncovered-update-interval=1000000s] run_flags=[--allocate-determ-size=2048 --istats-write-interval=1000000s] disk_cap_gb=30 start=2026-12-23T21:51:07Z
+clangdir=/usr/local/bin
+preload= fill=
+cleaned=1
+build_rc=0 build_s=9
+B_BUILT
+{"report": [{"how": "git -p1", "status": "eligible", "label": "dev", "line": 941}, {"status": "N_APPLY_p2+N_APPLY_OVERLAP", "label": "claude"}, {"how": "git -p2", "status": "eligible", "label": "gemini", "line": 941}, {"how": "git -p1", "status": "eligible", "label": "gpt", "line": 941}], "n": 3, "status": "ok", "ids": {"1": "dev", "3": "gpt", "2": "gemini"}, "void": false, "nargs": 1}
+{"ids": {"1": "dev", "3": "gpt", "2": "gemini"}, "report": [{"status": "eligible", "line": 941, "label": "dev", "how": "git -p1"}, {"status": "N_APPLY_p2+N_APPLY_OVERLAP", "label": "claude"}, {"status": "eligible", "line": 941, "label": "gemini", "how": "git -p2"}, {"status": "eligible", "line": 941, "label": "gpt", "how": "git -p1"}], "status": "ok", "n": 3, "nargs": 1, "void": false}
+{"report": [], "void": false, "n": 1, "nargs": 1, "ids": {"1": "noop"}, "status": "ok"}
+build_rc=0 build_s=7
+B_BUILT
+x86_stripped=0
+x86_left=0 defs=517 target_defs=1 copies=2
+B_OK
+== noop
+rc_filter=0 filter_s=436 disk_gb=1 trace_emptied=0
+[meta-data] [state 2] [crashId 0] [patchId 1] [stateType 3] [isCrash false] [actuallyCrashed true] [use true] [exitLoc /src/yara/libyara/pe.c.uk1:1019:15:33737] [exit ptr.err] 
+[meta-data] [state 1] [crashId 0] [patchId 0] [stateType 2] [isCrash true] [actuallyCrashed true] [use true] [exitLoc /src/yara/libyara/modules/pe.c:1019:15:34048] [exit ptr.err] 
+[meta-data] [state 3] [crashId 0] [patchId 0] [stateType 3] [isCrash false] [actuallyCrashed true] [use true] [exitLoc /src/yara/libyara/modules/pe.c:1019:15:34048] [exit ptr.err] 
+rc_snapshot=0 snapshot_s=490 disk_gb=1 trace_emptied=0
+snapshot_ok
+rc_run=0 run_s=149 disk_gb=1 trace_emptied=0
+[meta-data] [default] [correct 1] [all-patches 1] [sym-input 256] [is-correct True] [patches [1]]
+[meta-data] [remove-crash] [correct 1] [all-patches 1] [sym-input 256] [is-correct True] [patches [1]]
+[meta-data] [strict] [correct 1] [all-patches 1] [sym-input 256] [is-correct True] [patches [1]]
+[meta-data] [strict-remove-crash] [correct 1] [all-patches 1] [sym-input 256] [is-correct True] [patches [1]]
+KLEE: done: explored paths = 256
+KLEE: done: completed paths = 770
+noop_status=ok
+stage=DONE end=2026-12-23T22:02:47Z

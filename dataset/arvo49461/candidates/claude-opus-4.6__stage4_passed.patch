@@ -1,0 +1,11 @@
+--- a/lcms/src/cmstypes.c
++++ b/lcms/src/cmstypes.c
+@@ -2076,7 +2076,7 @@ cmsBool Write16bitTables(cmsContext ContextID, cmsIOHANDLER* io, _cmsStageToneCu
+
+     for (i=0; i < Tables ->nCurves; i++) {
+
+-        for (j=0; j < nEntries; j++) {
++        for (j=0; j < Tables->TheCurves[i]->nEntries; j++) {
+
+             val = Tables->TheCurves[i]->Table16[j];
+             if (!_cmsWriteUInt16Number(io, val)) return FALSE;

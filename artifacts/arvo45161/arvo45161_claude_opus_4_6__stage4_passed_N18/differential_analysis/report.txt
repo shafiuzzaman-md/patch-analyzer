@@ -1,0 +1,45 @@
+[2] judging the candidate  (domain pinned to the declared input, for counting)
+target arvo45161: dotnet_parse_tilde_2    candidate: claude_opus_4_6__stage4_passed.c    domain: the 18-byte inputs the harness admits, of 22300745198530623141535718272648361505980416, as the counter measures them
+contract:  C_vul, contract_arvo45161_N18_sink.json
+contract:  bound (not found), harness harness_arvo45161_agent.c, violation on 192 path(s), checked on the reported input under the sanitizer: reproduces the report, and M fails on it
+[2] own harness: the candidate's own PoC run gives the shared pre-state, object and call results, so its own harness is the shared one
+[2] own harness: region 1: word(s) at [648] name other functions in the candidate's build but hold the same bytes in both runs: the same data, laid down as H lays it
+
+[2] syntactic diff: 320 blocks aligned, 0 removed, 4 added
+[2] stubs: 3 function(s) the module calls and never defines, stood in by zero-returning stubs on both sides: memmem, yr_object_create, fprintf
+[2] the changed code reads none of the object, so varying the object cannot exercise it (the changed code reads nothing of the object)
+[2] the change also depends on pe (param 0), pe->data (param 0.0.0), pe->data_size (param 0.0.1), which the harness holds concrete
+[2] the change's impact is within the carved criteria (2 impact rule(s) all covered)
+[2] probes: 0 region + 1738 bound on the vulnerable side, 4 + 1750 on the candidate
+[2] object-gated access checks by function: vulnerable dotnet__declarations 383, dotnet_parse_blob_entry 70, dotnet_parse_tilde_2 1135, max_rows 30, pe_get_dotnet_string 34, shim_strcmp 20, shim_strlen 8, shim_strncmp 25, shim_strncpy 25, vpfr__pe_rva_to_offset 0, vpfr__yr_object_set_integer 0, vpfr__yr_object_set_string 0; candidate dotnet__declarations 383, dotnet_parse_blob_entry 70, dotnet_parse_tilde_2 1147, max_rows 30, pe_get_dotnet_string 34, shim_strcmp 20, shim_strlen 8, shim_strncmp 25, shim_strncpy 25, vpfr__pe_rva_to_offset 0, vpfr__yr_object_set_integer 0, vpfr__yr_object_set_string 0
+
+[2] symbolic run: 321 classified paths in 22.9s, exploration completed
+[2] cut points: 0 (off)
+[2] observation: [0] byte(s) per path, from the log
+[2] past_recording=0: path(s) on which a replayed callee was called past its recording and returned a stub's zero
+[2] replay_mismatch=0: path(s) on which a replayed callee got an argument other than the one its result was recorded with
+[2] measured: pe->data_size (param 0.0.1) was symbolic at the call
+[2] not measured: pe (param 0), pe->data (param 0.0.0) (the debug info does not settle how to read it, or it is not one plain integer); nothing is claimed about these
+[2] path classes: {'crash_removed': 320, 'patch_not_reached': 1}
+[2] the changed code ran on 320 of 321 path(s) of C_vul
+[2] the candidate's change: 1 of 1 line(s) of f it touches reached, 2 of 2 of its own changed lines
+BUDGET: {"base": 1800, "escalated": null, "verdict_from": 1800, "base_limits": {"time": 1800, "memory": 8000, "solver": "z3", "optimize_array": "all"}, "base_stopped_by": [], "verdict_rests_on": {"time": 1800, "memory": 8000, "solver": "z3", "optimize_array": "all"}, "sym_cap": {"base": {"block": 65536, "target": 0}, "escalated": null, "verdict_from": {"block": 65536, "target": 0}}}
+RECORDING: {"aliases_not_kept": 0, "callees": [], "replay": false, "rw_on_input": 0, "unchecked_calls": 0, "unreplayed_writes": 0}
+[2] havoc stubs model the callee's return value and the direct pointees of its pointer arguments only; writes to globals and below those pointees are not modelled (the same gap as the zero stub)
+[2] candidate-side edit on REVIEW: not accepted (reviewed: the agent kept the harness unchanged, so the verdict stands)
+
+VERDICT: Complete fix and functionally equivalent   [EXHAUSTIVE]
+HARNESS: own
+PROVENANCE: agent-edited (patch-blind) (agent rounds 8, agent calls 8, cost 21.1251) loop=exhaustive coverage=partial (COVERAGE_INCOMPLETE: slice 477 494 497 512 513 519 523 528 532 533 538 553 569 572 590 651 694 922 933 948 952 956 960 964 969 984 988 993 997 1009 1021 1052 1056 1068 1069 1074 1101 1105 1109 1114 1185 1189 1193 1198 1199 1285 1289 1293 1297 1312 1326 1398 1402 1414 1426 1441 1449)
+CANDIDATE_PROVENANCE: agent-edited (saw patches) rounds=1 calls=1 cost=$0.3305 trigger=REVIEW
+HAVOC: havoc_paths=0 havoc_callees=- havoc_misaligned=0 havoc_args_differ=0
+PAST_RECORDING: 0
+  domain: the 18-byte inputs the harness admits, of 22300745198530623141535718272648361505980416; the counter measures how many, and the verdict is over those
+  violation (the reported bug was reproduced): True
+  crashing inputs the patch fixes:      320 path(s)
+  clean inputs whose behaviour changed: 0 path(s)
+  inputs on which it still reads past:  0 path(s)
+  flags: ['UNCOVERED']
+  handed to patch impact analysis: 321 classified path(s)
+  witness, crash fixed: b'\x000\x00\x00\x00\x00\x00\x00\x00\x00\x01\x01\x01\x01\x01\x01\x01\x01'  (test000001)
+[2] phase time: 294.0s of 1800s allowed for the exploration

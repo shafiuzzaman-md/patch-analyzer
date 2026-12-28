@@ -1,0 +1,217 @@
+{
+ "ok": true,
+ "additions": [],
+ "evidence": {
+  "range": [],
+  "replay": []
+ },
+ "advice": [],
+ "constrained": {
+  "objects": [],
+  "by_kind": {},
+  "unrecorded": [],
+  "assumes": 1,
+  "domain": {
+   "bytes": 2,
+   "constrained": 0,
+   "free": 2
+  }
+ },
+ "stub_plan": {
+  "entries": {
+   "errprintf": {
+    "influences": "none",
+    "preserves": "bypass",
+    "constraint": "none",
+    "writes": "nothing pdfi_deref_compressed reads before line 560",
+    "how": "debug/error print only, called after the access, never on the slice."
+   },
+   "pdfi_apply_SubFileDecode_filter": {
+    "influences": "none",
+    "preserves": "bypass",
+    "constraint": "none",
+    "writes": "SubFile_stream/Object_stream, used only after line 560",
+    "how": "zero-return stand-in"
+   },
+   "pdfi_close_file": {
+    "influences": "none",
+    "preserves": "bypass",
+    "constraint": "none",
+    "writes": "nothing read before line 560",
+    "how": "cleanup call in `exit:`, past the access."
+   },
+   "pdfi_dict_from_obj": {
+    "influences": "none",
+    "preserves": "bypass",
+    "constraint": "none",
+    "writes": "compressed_sdict, used only after line 560",
+    "how": "zero-return stand-in, called after the access."
+   },
+   "pdfi_dict_get_int": {
+    "influences": "functionality",
+    "preserves": "symbolic",
+    "constraint": "none",
+    "writes": "num_entries (line 612) / Length (line 625), both locals pdfi_deref_compressed reads at lines 616/621/629/630",
+    "how": "custom stub below: its definition's return is \"code\", a value pdfi_dict_get_type/pdfi_dict_get pass through that the source cannot place (callee_effects: open [\"code\"]), so it is left fully free symbolic with no klee_assume"
+   },
+   "pdfi_dict_get_type": {
+    "influences": "none",
+    "preserves": "bypass",
+    "constraint": "none",
+    "writes": "Type, used only after line 560",
+    "how": "zero-return stand-in, called after the access",
+    "pdfi_countdown_impl (pdf_stack.h:50) checks `o !": "NULL` before touching it, so leaving Type NULL is safe."
+   },
+   "pdfi_filter": {
+    "influences": "none",
+    "preserves": "bypass",
+    "constraint": "none",
+    "writes": "compressed_stream, used only after line 560",
+    "how": "zero-return stand-in, called after the access"
+   },
+   "pdfi_name_is": {
+    "influences": "functionality",
+    "preserves": "symbolic",
+    "constraint": "type",
+    "writes": "nothing (it only returns a value, declared `bool pdfi_name_is(...)` in pdf_misc.h:22)",
+    "how": "custom stub below returns a symbolic int constrained to {0,1} (the type's only two values), deciding the branch at line 606 that otherwise always takes the `goto exit` and never reaches line 616."
+   },
+   "pdfi_pop": {
+    "influences": "none",
+    "preserves": "bypass",
+    "constraint": "none",
+    "writes": "nothing read before line 560",
+    "how": "zero-return stand-in, called after the access"
+   },
+   "pdfi_read_bytes": {
+    "influences": "none",
+    "preserves": "bypass",
+    "constraint": "none",
+    "writes": "Buffer contents, used only after line 560",
+    "how": "zero-return stand-in",
+    "its 0 return makes the `for(i": "0",
+    "i++)` loop at pdf_deref.c:654 exit after its first iteration via the `code <": "0` check at pdf_deref.c:656 regardless of offset's value."
+   },
+   "pdfi_read_token": {
+    "influences": "functionality",
+    "preserves": "symbolic",
+    "constraint": "none/type",
+    "writes": "ctx->stack_top[-1] (every place pdfi_deref_compressed reads `temp_obj`/`ctx->stack_top[-1]` after calling it: pdf_deref.c lines 642,648,699,704 (ENVIRONMENT_INCOMPLETE named exactly these two access lines, 643 and 699))",
+    "how": "custom stub below: the return \"code\" is fully free symbolic (its definition returns [0] and values it cannot place, callee_effects), satisfying C2's requirement that an influencing callee not get a forced value",
+    "only when code": "=0 does it push one fresh pdf_num (pdf_types.h:121-128: pdf_obj_common (40 bytes) + union value, matching pdfi_countup_impl/pdfi_countdown_impl's field layout) with type=PDF_INT ('i', pdf_types.h:41, the only value this stub ever produces when writing the location, since the type is otherwise unconstrained data this stub does not have evidence to vary) and a fully free symbolic int64 in its value.i field (the only field pdfi_deref_compressed reads back as `((pdf_num*)temp_obj)->value.i`)",
+    "the push itself writes through the real ctx->stack_top field (ghostpdf.h:459-462, offset 4040 from ctx, confirmed by the carve's own pointer words r0+4120->r0+60952": "= r0+4128->r0+60952, an empty stack at entry, and r0+4136->r0+61208 the array's end) and is bounded by ctx->stack_limit (offset 4048) so it is a no-op once that carved array is full, never writing past it"
+   },
+   "pdfi_seek": {
+    "influences": "none",
+    "preserves": "bypass",
+    "constraint": "none",
+    "writes": "nothing read before line 560",
+    "how": "zero-return stand-in, called after the access (first call is at line 564, after the reported access at 560)."
+   },
+   "pdfi_stream_offset": {
+    "influences": "none",
+    "preserves": "bypass",
+    "constraint": "none",
+    "writes": "nothing read before line 560",
+    "how": "zero-return stand-in, its only call (621) is after the access."
+   }
+  },
+  "checked": [
+   {
+    "callee": "pdfi_dict_get_int",
+    "kind": "stub",
+    "influence": "functionality",
+    "evidence": [
+     "line 613: a branch",
+     "line 616: a branch",
+     "line 626: a branch",
+     "line 630: a branch"
+    ],
+    "plan": {
+     "influences": "functionality",
+     "preserves": "symbolic",
+     "constraint": "none",
+     "writes": "num_entries (line 612) / Length (line 625), both locals pdfi_deref_compressed reads at lines 616/621/629/630",
+     "how": "custom stub below: its definition's return is \"code\", a value pdfi_dict_get_type/pdfi_dict_get pass through that the source cannot place (callee_effects: open [\"code\"]), so it is left fully free symbolic with no klee_assume"
+    },
+    "ok": true,
+    "failures": []
+   },
+   {
+    "callee": "pdfi_name_is",
+    "kind": "stub",
+    "influence": "functionality",
+    "evidence": [
+     "line 606: a branch"
+    ],
+    "plan": {
+     "influences": "functionality",
+     "preserves": "symbolic",
+     "constraint": "type",
+     "writes": "nothing (it only returns a value, declared `bool pdfi_name_is(...)` in pdf_misc.h:22)",
+     "how": "custom stub below returns a symbolic int constrained to {0,1} (the type's only two values), deciding the branch at line 606 that otherwise always takes the `goto exit` and never reaches line 616."
+    },
+    "constraint_evidence": {
+     "stated": "type",
+     "ok": true,
+     "why": "the callee's type",
+     "evidence": {
+      "source": "type"
+     }
+    },
+    "ok": true,
+    "failures": []
+   },
+   {
+    "callee": "pdfi_read_token",
+    "kind": "stub",
+    "influence": "functionality",
+    "evidence": [
+     "line 640: a branch",
+     "line 651: a branch",
+     "line 697: a branch",
+     "line 705: a branch"
+    ],
+    "plan": {
+     "influences": "functionality",
+     "preserves": "symbolic",
+     "constraint": "none/type",
+     "writes": "ctx->stack_top[-1] (every place pdfi_deref_compressed reads `temp_obj`/`ctx->stack_top[-1]` after calling it: pdf_deref.c lines 642,648,699,704 (ENVIRONMENT_INCOMPLETE named exactly these two access lines, 643 and 699))",
+     "how": "custom stub below: the return \"code\" is fully free symbolic (its definition returns [0] and values it cannot place, callee_effects), satisfying C2's requirement that an influencing callee not get a forced value",
+     "only when code": "=0 does it push one fresh pdf_num (pdf_types.h:121-128: pdf_obj_common (40 bytes) + union value, matching pdfi_countup_impl/pdfi_countdown_impl's field layout) with type=PDF_INT ('i', pdf_types.h:41, the only value this stub ever produces when writing the location, since the type is otherwise unconstrained data this stub does not have evidence to vary) and a fully free symbolic int64 in its value.i field (the only field pdfi_deref_compressed reads back as `((pdf_num*)temp_obj)->value.i`)",
+     "the push itself writes through the real ctx->stack_top field (ghostpdf.h:459-462, offset 4040 from ctx, confirmed by the carve's own pointer words r0+4120->r0+60952": "= r0+4128->r0+60952, an empty stack at entry, and r0+4136->r0+61208 the array's end) and is bounded by ctx->stack_limit (offset 4048) so it is a no-op once that carved array is full, never writing past it"
+    },
+    "ok": true,
+    "failures": []
+   }
+  ]
+ },
+ "C3": {
+  "ok": true,
+  "failures": []
+ },
+ "C1": {
+  "ok": true,
+  "failures": [],
+  "additions": [],
+  "stub_state": {}
+ },
+ "C2": {
+  "ok": true,
+  "failures": []
+ },
+ "domain": {
+  "ok": true,
+  "failures": [],
+  "locations_draft": 2,
+  "locations_agent": 2,
+  "widened": 0,
+  "widened_at": [],
+  "agent_at": [
+   "(0, 1016)",
+   "(0, 1017)"
+  ]
+ },
+ "stub_state": {},
+ "message": ""
+}

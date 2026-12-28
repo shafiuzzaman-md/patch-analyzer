@@ -1,0 +1,44 @@
+[2] judging the candidate  (domain pinned to the declared input, for counting)
+target arvo27241: _flb_strptime    candidate: gpt_5_4_codex__stage4_passed.c    domain: all 8-byte inputs
+contract:  C_vul, contract_arvo27241_N8_sink.json
+contract:  bound (not found), harness harness_arvo27241_agent.c, violation on 1 path(s), checked on the reported input under the sanitizer: reproduces the report, and M fails on it
+[2] own harness: the candidate's own PoC run gives the shared pre-state, object and call results, so its own harness is the shared one
+
+[2] syntactic diff: 281 blocks aligned, 0 removed, 2 added
+[2] the changed code reads none of the object, so varying the object cannot exercise it (the changed code reads nothing of the object)
+[2] the change depends on nothing beyond the declared object
+[2] probes: 0 region + 654 bound on the vulnerable side, 2 + 657 on the candidate
+[2] object-gated access checks by function: vulnerable _conv_num 43, _conv_num64 43, _find_string 31, _flb_strptime 457, leaps_thru_end_of 6, mk_mem_free 2, shim_isdigit 3, shim_isspace 4, shim_strlen 8, shim_strncasecmp 32, shim_strncmp 25, vpfr__gmtime_r 0, vpfr__nl_langinfo 0, vpfr__tzset 0; candidate _conv_num 43, _conv_num64 43, _find_string 31, _flb_strptime 460, leaps_thru_end_of 6, mk_mem_free 2, shim_isdigit 3, shim_isspace 4, shim_strlen 8, shim_strncasecmp 32, shim_strncmp 25, vpfr__gmtime_r 0, vpfr__nl_langinfo 0, vpfr__tzset 0
+
+[2] symbolic run: 25625 classified paths in 1809.0s, exploration PARTIAL  (the run hit its limit and dumped remaining states; 12841 state(s) terminated early)
+[2] cut points: 0 (off)
+[2] paths that ended before the epilogue: {'early': 12841}
+[2]   attributed: 0 to the candidate, 0 to the vulnerable version, 0 to neither
+[2] observation: [12, 16] byte(s) per path, from the log
+[2] past_recording=0: path(s) on which a replayed callee was called past its recording and returned a stub's zero
+[2] returned pointers the pairing did not cover, by their pointees: 0 the same, 0 differing, 5950 NULL beside a known block, 0 into memory the run does not know
+[2] replay_mismatch=0: path(s) on which a replayed callee got an argument other than the one its result was recorded with
+[2] path classes: {'effects_agree': 19516, 'effects_differ': 5950, 'crash_removed': 1, 'patch_not_reached': 158}
+[2] the changed code ran on 25467 of 25625 path(s) of C_vul
+[2] native enumeration does not apply: 8 live domain byte(s), 18446744073709551616 inputs, more than 65536
+ANALYSIS_BUDGET_EXHAUSTED: the exploration stopped at its time or memory limit after 25625 classified path(s); what follows rests on the paths seen
+[2] the candidate's change: 1 of 1 line(s) of f it touches reached, 2 of 2 of its own changed lines
+BUDGET: {"base": 1800, "escalated": null, "verdict_from": 1800, "base_limits": {"time": 1800, "memory": 8000, "solver": "z3", "optimize_array": "all"}, "base_stopped_by": ["time"], "verdict_rests_on": {"time": 1800, "memory": 8000, "solver": "z3", "optimize_array": "all"}, "sym_cap": {"base": {"block": 65536, "target": 0}, "escalated": null, "verdict_from": {"block": 65536, "target": 0}}}
+RECORDING: {"aliases_not_kept": 0, "callees": [], "replay": false, "rw_on_input": 0, "unchecked_calls": 0, "unreplayed_writes": 0}
+[2] havoc stubs model the callee's return value and the direct pointees of its pointer arguments only; writes to globals and below those pointees are not modelled (the same gap as the zero stub)
+[2] candidate-side edit on REVIEW: not accepted (reviewed: the agent kept the harness unchanged, so the verdict stands)
+
+VERDICT: Complete fix but functionality differs   [PARTIAL]
+HARNESS: own
+PROVENANCE: agent-edited (patch-blind) (agent rounds 8, agent calls 8, cost 34.3071) loop=exhaustive coverage=partial (COVERAGE_INCOMPLETE: slice 201 202 237 238 243 244 253 267 278 292 360 364 373 374 375 395 397 487 490)
+CANDIDATE_PROVENANCE: agent-edited (saw patches) rounds=1 calls=1 cost=$1.3067 trigger=REVIEW
+HAVOC: havoc_paths=0 havoc_callees=- havoc_misaligned=0 havoc_args_differ=0
+PAST_RECORDING: 0
+  violation (the reported bug was reproduced): True
+  crashing inputs the patch fixes:      1 path(s)
+  clean inputs whose behaviour changed: 5950 path(s)
+  inputs on which it still reads past:  0 path(s)
+  handed to patch impact analysis: 25625 classified path(s)
+  witness, crash fixed: b'00000002'  (test003133)
+  witness, behaviour changed: b'\x00\xff\x00\x00\x00\x00\x002'  (test000002)
+[2] phase time: 2515.3s of 1800s allowed for the exploration

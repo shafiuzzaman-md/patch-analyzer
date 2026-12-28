@@ -1,0 +1,66 @@
+{
+ "ok": true,
+ "additions": [],
+ "evidence": {
+  "range": [],
+  "replay": []
+ },
+ "advice": [],
+ "constrained": {
+  "objects": [],
+  "by_kind": {},
+  "unrecorded": [],
+  "assumes": 1,
+  "domain": {
+   "bytes": 12,
+   "constrained": 0,
+   "free": 12
+  }
+ },
+ "stub_plan": {
+  "entries": {
+   "sc_format_apdu": {
+    "influences": "functionality",
+    "preserves": "bypass",
+    "constraint": "recorded",
+    "writes": "apdu.cla/.ins (offsets 0,5), both overwritten by sc_hsm_list_files at line 912 or else unused since sc_transmit_apdu below is modeled symbolically",
+    "how": "kept at its single recorded call (vp_rr_arg/vp_rr_out match the PoC run's args and writes exactly)"
+   },
+   "sc_transmit_apdu": {
+    "influences": "vulnerability",
+    "preserves": "symbolic",
+    "constraint": "type",
+    "writes": "apdu (the recorded status bytes at offsets 48,64 on the first call",
+    "how": "its return is input bytes 8-11, free over int (no bound: its definition's returns are open, per callee_effects)"
+   }
+  },
+  "checked": []
+ },
+ "C3": {
+  "ok": true,
+  "failures": []
+ },
+ "C1": {
+  "ok": true,
+  "failures": [],
+  "additions": [],
+  "stub_state": {}
+ },
+ "C2": {
+  "ok": true,
+  "failures": []
+ },
+ "domain": {
+  "ok": true,
+  "failures": [],
+  "locations_draft": 1,
+  "locations_agent": 1,
+  "widened": 0,
+  "widened_at": [],
+  "agent_at": [
+   "('arg', 2)"
+  ]
+ },
+ "stub_state": {},
+ "message": ""
+}

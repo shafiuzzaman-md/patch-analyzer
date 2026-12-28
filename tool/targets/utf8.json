@@ -1,0 +1,30 @@
+{
+  "name": "utf8",
+  "function": "utf8_decode",
+  "ret": "int",
+  "params": [
+    [
+      "const unsigned char *",
+      "a_p"
+    ],
+    [
+      "size_t",
+      "a_n"
+    ]
+  ],
+  "sink_arg": 0,
+  "dir": "utf8",
+  "vulnerable": "vul.c",
+  "replay_call": "{ vp_obs = utf8_decode_vul(VPBUF, VPLEN); }",
+  "truth_call": "{ vp_obs = FN(buf, n); }",
+  "expect": {
+    "patched": "PATCH_VERIFIED",
+    "overbroad": "FIXES_BUT_CHANGES",
+    "halffix": "STILL_CRASHES",
+    "noop": "STILL_CRASHES"
+  },
+  "poc": {
+    "2": "e000",
+    "3": "f00000"
+  }
+}

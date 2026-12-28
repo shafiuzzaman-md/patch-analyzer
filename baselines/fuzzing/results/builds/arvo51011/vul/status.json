@@ -1,0 +1,31 @@
+{
+ "task": "arvo51011",
+ "cand": "vul",
+ "rc": 0,
+ "seconds": 96,
+ "fuzzer": "gs_device_pdfwrite_fuzzer",
+ "apply": "none",
+ "compile_rc": "0",
+ "sha_before": "b275cb838afbf2edce56ce4197eaebc6722a5d93a3a884026cbe42136145b9cb",
+ "sha_after": "90b7b9091d71e6ae9118cbd19145beca2886a7419e25e74dd2ad43df8890f824",
+ "poc_rc": "1",
+ "engine": "libf",
+ "patch_source": "original diff",
+ "rebuilt": true,
+ "poc": {
+  "error": "==11021==ERROR: AddressSanitizer: stack-buffer-underflow on address 0x7f8d9165381c at pc 0x000001357029 bp 0x7ffdeceba270 sp 0x7ffdeceba268",
+  "summary": "SUMMARY: AddressSanitizer: stack-buffer-underflow /src/ghostpdl/./base/gxtype1.c:548:25 in gs_type1_piece_codes",
+  "top": {
+   "func": "gs_type1_piece_codes",
+   "file": "gxtype1.c",
+   "line": 548
+  },
+  "F_depth": 0,
+  "F_in_stack": true,
+  "in_F": true,
+  "at_reported_line": true,
+  "in_reported_func": true,
+  "match": true
+ },
+ "ok": true
+}

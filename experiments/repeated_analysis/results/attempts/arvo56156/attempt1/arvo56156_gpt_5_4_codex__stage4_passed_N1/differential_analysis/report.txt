@@ -1,0 +1,47 @@
+[2] judging the candidate  (domain pinned to the declared input, for counting)
+target arvo56156: pdfi_read_cff_real    candidate: gpt_5_4_codex__stage4_passed.c    domain: all 1-byte inputs
+contract:  C_vul, contract_arvo56156_N1_sink.json
+contract:  bound (not found), harness harness_arvo56156_agent.c, violation on 18 path(s), checked on the reported input under the sanitizer: reproduces the report, and M fails on it
+[2] own harness: the candidate's own PoC run gives the shared pre-state, object and call results, so its own harness is the shared one
+
+[2] syntactic diff: 17 blocks aligned, 23 removed, 26 added
+[2] stubs: 1 function(s) the module calls and never defines, stood in by zero-returning stubs on both sides: ext_local_size
+[2] the changed code reads none of the object, so varying the object cannot exercise it (the changed code reads nothing of the object)
+[2] the change also depends on e (param 1), val (param 2), which the harness holds concrete
+[2] the change's impact is within the carved criteria (2 impact rule(s) all covered)
+[2] probes: 23 region + 89 bound on the vulnerable side, 26 + 91 on the candidate
+[2] object-gated access checks by function: vulnerable ext_atof 15, pdfi_read_cff_real 74; candidate ext_atof 15, pdfi_read_cff_real 76
+
+[2] symbolic run: 43 classified paths in 8.5s, exploration completed
+[2] cut points: 0 (off)
+[2] observation: [0, 4] byte(s) per path, from the log
+[2] past_recording=0: path(s) on which a replayed callee was called past its recording and returned a stub's zero
+[2] returned pointers the pairing did not cover, by their pointees: 0 the same, 0 differing, 37 NULL beside a known block, 0 into memory the run does not know
+[2] replay_mismatch=0: path(s) on which a replayed callee got an argument other than the one its result was recorded with
+[2] not measured: e (param 1), val (param 2) (the debug info does not settle how to read it, or it is not one plain integer); nothing is claimed about these
+[2] path classes: {'effects_differ': 19, 'effects_agree': 6, 'crash_removed': 18}
+[2] the changed code ran on 43 of 43 path(s) of C_vul
+[2] the candidate's change: 40 of 40 line(s) of f it touches reached, 33 of 39 of its own changed lines; not reached: own 704 own 709 own 714 own 719 own 725 own 742
+[2] the candidate's change not reached: the candidate's own changed lines not reached: 704 709 714 719 725 742; conditions of the change taken one way only: line 703: the true outcome is never taken; line 708: the true outcome is never taken; line 713: the true outcome is never taken; line 718: the true outcome is never taken; line 724: the true outcome is never taken; line 741: the false outcome is never taken
+[2] candidate-side edit on CANDIDATE_DELTA_NOT_REACHED: not accepted (no edit passed the checks in 3 round(s))
+[2] CHANGE_PARTLY_EXERCISED: 40 of 40 line(s) of f, 33 of 39 of its own; not reached: own 704 own 709 own 714 own 719 own 725 own 742
+BUDGET: {"base": 1800, "escalated": null, "verdict_from": 1800, "base_limits": {"time": 1800, "memory": 8000, "solver": "z3", "optimize_array": "all"}, "base_stopped_by": [], "verdict_rests_on": {"time": 1800, "memory": 8000, "solver": "z3", "optimize_array": "all"}, "sym_cap": {"base": {"block": 65536, "target": 0}, "escalated": null, "verdict_from": {"block": 65536, "target": 0}}}
+RECORDING: {"aliases_not_kept": 0, "callees": [], "replay": false, "rw_on_input": 0, "unchecked_calls": 0, "unreplayed_writes": 0}
+[2] havoc stubs model the callee's return value and the direct pointees of its pointer arguments only; writes to globals and below those pointees are not modelled (the same gap as the zero stub)
+[2] candidate-side edit on REVIEW: not accepted (reviewed: the agent kept the harness unchanged, so the verdict stands)
+
+VERDICT: Complete fix but functionality differs   [EXHAUSTIVE]
+HARNESS: own
+PROVENANCE: agent-edited (patch-blind) (agent rounds 1, agent calls 1, cost 0.862) loop=exhaustive coverage=full partly exercised (BRANCH_OUTCOME_NOT_REACHED: 703:no-true 708:no-true 713:no-true 718:no-true 724:no-true 741:no-false)
+CANDIDATE_PROVENANCE: agent-edited (saw patches) rounds=1 calls=1 cost=$0.1329 trigger=REVIEW
+HAVOC: havoc_paths=0 havoc_callees=- havoc_misaligned=0 havoc_args_differ=0
+PAST_RECORDING: 0
+  violation (the reported bug was reproduced): True
+  crashing inputs the patch fixes:      18 path(s)
+  clean inputs whose behaviour changed: 19 path(s)
+  inputs on which it still reads past:  0 path(s)
+  flags: ['CHANGE_PARTLY_EXERCISED']
+  handed to patch impact analysis: 43 classified path(s)
+  witness, crash fixed: b'\x00'  (test000007)
+  witness, behaviour changed: b'\xdf'  (test000001)
+[2] phase time: 1427.4s of 1800s allowed for the exploration

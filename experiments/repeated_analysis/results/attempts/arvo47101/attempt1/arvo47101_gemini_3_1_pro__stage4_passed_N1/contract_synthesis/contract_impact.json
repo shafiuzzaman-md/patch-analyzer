@@ -1,0 +1,2528 @@
+{
+  "function": "assign_file_to_slot",
+  "specification": {
+    "stand_ins_on_slice": [],
+    "status": "READY",
+    "function": "assign_file_to_slot",
+    "bound": {
+      "object": {
+        "kind": "field",
+        "of": {
+          "kind": "global",
+          "name": "files"
+        }
+      },
+      "size": 800,
+      "predicate": "0 <= off && off + 137438954272 <= 800",
+      "reads": "the bound is on a field of files, 800 bytes, as the report has it"
+    },
+    "access": {
+      "class": "heap-buffer-overflow",
+      "line": 690
+    },
+    "domain": {
+      "input_bytes": 800,
+      "rule": null,
+      "reason": "the object is 800 bytes and the index is derived from values inside the function, but nothing the slice found drives the index to its end, so the domain cannot be derived from the program"
+    }
+  },
+  "bound_expression": "(not found)",
+  "harness": {
+    "name": "harness_arvo47101_agent.c",
+    "digest": "187566294da1b650"
+  },
+  "leaves": {
+    "parts": [
+      {
+        "kind": "region",
+        "region": 2,
+        "off": 0
+      }
+    ],
+    "leaves": [],
+    "unresolved": [],
+    "rule": "domain agent (gate D1-D3, D5)"
+  },
+  "sources": {
+    "shim.h": "303c4e22169bb25d",
+    "closure.h": "6c57269cbc960fa9",
+    "vul.c": "ff0b4ceb909e45ef"
+  },
+  "tool": {
+    "fingerprint": "f1510cf5871ac268"
+  },
+  "knobs": {
+    "VP_RZ": 8
+  },
+  "spec": {
+    "name": "arvo47101.json",
+    "digest": "b2c4867b82b6afa8"
+  },
+  "domain": {
+    "input_bytes": 1,
+    "paths": 26,
+    "exploration_completed": true,
+    "queries": 162038,
+    "reasons": [],
+    "space": 256,
+    "inputs": 256,
+    "excluded": 0,
+    "excluded_listed": 0,
+    "excluded_file": "",
+    "assumes": false,
+    "counted": true,
+    "admission": "every one of the 256 inputs run through the harness",
+    "exclusion_reasons": [],
+    "flags": [],
+    "by": "enumeration",
+    "dynamic": false,
+    "excluded_paths": 0,
+    "pinned": null,
+    "not_called": 0
+  },
+  "observation": {
+    "bytes": [
+      4
+    ],
+    "source": "undo log write set"
+  },
+  "coverage": {
+    "blocks": 8,
+    "reached": 4,
+    "fraction": 0.5
+  },
+  "poc": {
+    "bytes": [
+      0
+    ],
+    "in_domain": true,
+    "faulted": true,
+    "declared": true,
+    "checks_in_function": 36,
+    "excluded_by_assume": false,
+    "excluded_unvalued": false,
+    "at_obj": true,
+    "fault_line": 690,
+    "first_off": 800,
+    "reproduced": true
+  },
+  "violation": {
+    "present": true,
+    "paths": 25,
+    "witness": [
+      0
+    ],
+    "raw_paths": 25
+  },
+  "bound_validation": {
+    "checked": true,
+    "by": "sanitizer",
+    "sanitizer": {
+      "checked": true,
+      "reproduced": true,
+      "assertion_failed": true,
+      "want": {
+        "kind": "heap-buffer-overflow",
+        "function": "assign_file_to_slot",
+        "file": "dwarf2dbg.c",
+        "line": 690
+      },
+      "got": {
+        "kind": "use-after-poison",
+        "function": "assign_file_to_slot",
+        "file": "dwarf2dbg.c",
+        "line": 690
+      },
+      "exit": 1,
+      "report": "=================================================================\n==5715==ERROR: AddressSanitizer: use-after-poison on address 0x6180000003a8 at pc 0x0000004db709 bp 0x7ffc024e2db0 sp 0x7ffc024e2da8\nWRITE of size 8 at 0x6180000003a8 thread T0\n    #0 0x4db708 in hz_memset /opt/vp/targets_ext/arvo47101/closure.h:31:29\n    #1 0x4da701 in assign_file_to_slot_vul /opt/vp/src-vul/binutils-gdb/gas/dwarf2dbg.c:690:7\n    #2 0x4ed992 in assign_file_to_slot /opt/vp/work/synth_arvo47101_N1/round8/asan/replay.c:132:95\n    #3 0x4df22a in vp_harness_call /opt/vp/work/synth_arvo47101_N1/agent/harness_agent.c:214:28\n    #4 0x4f0318 in vp_run /opt/vp/work/synth_arvo47101_N1/round8/asan/replay.c:481:9\n    #5 0x4eea6f in main /opt/vp/work/synth_arvo47101_N1/round8/asan/replay.c:525:5\n    #6 0x7f2c1c206d8f  (/lib/x86_64-linux-gnu/libc.so.6+0x29d8f) (BuildId: 6a6cb5a80fd5e5bb5bf3aeaa111add98e88843a5)\n    #7 0x7f2c1c206e3f in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x29e3f) (BuildId: 6a6cb5a80fd5e5bb5bf3aeaa111add98e88843a5)\n    #8 0x41c324 in _start (/opt/vp/work/synth_arvo47101_N1/round8/asan/replay+0x41c324) (BuildId: 4b4656b3cbd656db95aebd119255eda97d905e18)\n\n0x6180000003a8 is located 808 bytes inside of 816-byte region [0x618000000080,0x6180000003b0)\nallocated by thread T0 here:\n    #0 0x49f16e in __interceptor_malloc (/opt/vp/work/synth_arvo47101_N1/round8/asan/replay+0x49f16e) (BuildId: 4b4656b3cbd656db95aebd119255eda97d905e18)\n    #1 0x4eeeb6 in vp_place /opt/vp/work/synth_arvo47101_N1/round8/asan/replay.c:271:30\n    #2 0x4dfce3 in vp_sink_object /opt/vp/runtime/vp_probes.c:300:48\n    #3 0x4dd2dc in vp_harness_setup /opt/vp/work/synth_arvo47101_N1/agent/harness_agent.c:167:46\n    #4 0x4f0060 in vp_run /opt/vp/work/synth_arvo47101_N1/round8/asan/replay.c:456:5\n    #5 0x4eea6f in main /opt/vp/work/synth_arvo47101_N1/round8/asan/replay.c:525:5\n    #6 0x7f2c1c206d8f  (/lib/x86_64-linux-gnu/libc.so.6+0x29d8f) (BuildId: 6a6cb5a80fd5e5bb5bf3aeaa111add98e88843a5)\n\nSUMMARY: AddressSanitizer: use-after-poison /opt/vp/targets_ext/arvo47101/closure.h:31:29 in hz_memset\nShadow bytes around the buggy address:\n  0x0c307fff8020: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x0c307fff8030: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x0c307fff8040: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x0c307fff8050: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x0c307fff8060: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n=>0x0c307fff8070: 00 00 00 00 00[f7]fa fa fa fa fa fa fa fa fa fa\n  0x0c307fff8080: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa\n  0x0c307fff8090: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa\n  0x0c307fff80a0: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa\n  0x0c307fff80b0: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa\n  0x0c307fff80c0: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa\nShadow byte legend (one shadow byte represents 8 application bytes):\n  Addressable:           00\n  Partially addressable: 01 02 03 04 05 06 07 \n  Heap left redzone:       fa\n  Freed heap region:       fd\n  Stack left redzone:      f1\n  Stack mid redzone:       f2\n  Stack right redzone:     f3\n  Stack after return:      f5\n  Stack use after scope:   f8\n  Global redzone:          f9\n  Global init order:       f6\n  Poisoned by user:        f7\n  Container overflow:      fc\n  Array cookie:            ac\n  Intra object redzone:    bb\n  ASan internal:           fe\n  Left alloca redzone:     ca\n  Right alloca redzone:    cb\n==5715==ABORTING\n",
+      "line_matches": true,
+      "wild": false
+    },
+    "scope": "the reported input under the sanitizer: reproduces the report, and M fails on it",
+    "replayed": 256,
+    "full": true,
+    "fires_on": 1,
+    "missed": 0,
+    "spurious": 0,
+    "first_missed": [],
+    "first_spurious": [],
+    "per_path_mismatch": 0,
+    "witness_replayed": 1,
+    "assumes": 0,
+    "declared_span": 800,
+    "object_bytes": 1,
+    "excluded": 0,
+    "excluded_listed": 0,
+    "excluded_file": "",
+    "sampled": 0
+  },
+  "harness_unsound": false,
+  "harness_unsound_why": {},
+  "admitted": true,
+  "sink_object": {
+    "enabled": true,
+    "rz": 8,
+    "input_bytes": 1,
+    "input_layout": "OWN",
+    "input_layout_why": "declared VP_INPUT_OWN",
+    "allocation_bytes": 816,
+    "base_off": 8,
+    "E_off": 808,
+    "E_is_object_end": true,
+    "decl_err": 0,
+    "decl_reason": "",
+    "other_symbolic": 0,
+    "declared": {
+      "bytes": 0,
+      "objects": 0
+    }
+  },
+  "checks_by_fn": {
+    "assign_file_to_slot": 36,
+    "hz_memset": 31
+  },
+  "escapes_v": [],
+  "stubs": [
+    "as_bad"
+  ],
+  "callbacks": {},
+  "harness_checks_by_fn": {
+    "vp_rr_region": 5,
+    "vp_rr_ret": 12,
+    "vp_rr_left": 5,
+    "vp_rr_out": 8,
+    "vp_harness_setup": 63,
+    "vp_harness_call": 3
+  },
+  "refusal": null,
+  "spec_split": {
+    "complete": true,
+    "excluded": [],
+    "violating": [
+      "(set-logic QF_AUFBV )\n(declare-fun vp_input () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_mfail () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(assert (let ( (?B1 (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (select  vp_input (_ bv8 32) ) ) ) ) ) ) (and  (and  (=  false (bvule  (_ bv25 32) ?B1 ) ) (bvult  (_ bv800 64) (bvadd  (_ bv40 64) (bvmul  (_ bv32 64) ((_ zero_extend 32)  ?B1 ) ) ) ) ) (=  (_ bv1 8) (select  vp_mfail (_ bv0 32) ) ) ) ) )\n(check-sat)\n(exit)\n",
+      "(set-logic QF_AUFBV )\n(declare-fun vp_input () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_mfail () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(assert (let ( (?B1 (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (select  vp_input (_ bv8 32) ) ) ) ) ) ) (let ( (?B2 (bvmul  (_ bv32 64) ((_ zero_extend 32)  ?B1 ) ) ) ) (and  (and  (and  (=  false (bvule  (_ bv25 32) ?B1 ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv40 64) ?B2 ) ) ) ) (bvult  (_ bv800 64) (bvadd  (_ bv72 64) ?B2 ) ) ) (=  (_ bv1 8) (select  vp_mfail (_ bv0 32) ) ) ) ) ) )\n(check-sat)\n(exit)\n",
+      "(set-logic QF_AUFBV )\n(declare-fun vp_input () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_mfail () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(assert (let ( (?B1 (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (select  vp_input (_ bv8 32) ) ) ) ) ) ) (let ( (?B2 (bvmul  (_ bv32 64) ((_ zero_extend 32)  ?B1 ) ) ) ) (and  (and  (and  (and  (=  false (bvule  (_ bv25 32) ?B1 ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv40 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv72 64) ?B2 ) ) ) ) (bvult  (_ bv800 64) (bvadd  (_ bv104 64) ?B2 ) ) ) (=  (_ bv1 8) (select  vp_mfail (_ bv0 32) ) ) ) ) ) )\n(check-sat)\n(exit)\n",
+      "(set-logic QF_AUFBV )\n(declare-fun vp_input () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_mfail () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(assert (let ( (?B1 (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (select  vp_input (_ bv8 32) ) ) ) ) ) ) (let ( (?B2 (bvmul  (_ bv32 64) ((_ zero_extend 32)  ?B1 ) ) ) ) (and  (and  (and  (and  (and  (=  false (bvule  (_ bv25 32) ?B1 ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv40 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv72 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv104 64) ?B2 ) ) ) ) (bvult  (_ bv800 64) (bvadd  (_ bv136 64) ?B2 ) ) ) (=  (_ bv1 8) (select  vp_mfail (_ bv0 32) ) ) ) ) ) )\n(check-sat)\n(exit)\n",
+      "(set-logic QF_AUFBV )\n(declare-fun vp_input () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_mfail () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(assert (let ( (?B1 (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (select  vp_input (_ bv8 32) ) ) ) ) ) ) (let ( (?B2 (bvmul  (_ bv32 64) ((_ zero_extend 32)  ?B1 ) ) ) ) (and  (and  (and  (and  (and  (and  (=  false (bvule  (_ bv25 32) ?B1 ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv40 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv72 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv104 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv136 64) ?B2 ) ) ) ) (bvult  (_ bv800 64) (bvadd  (_ bv168 64) ?B2 ) ) ) (=  (_ bv1 8) (select  vp_mfail (_ bv0 32) ) ) ) ) ) )\n(check-sat)\n(exit)\n",
+      "(set-logic QF_AUFBV )\n(declare-fun vp_input () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_mfail () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(assert (let ( (?B1 (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (select  vp_input (_ bv8 32) ) ) ) ) ) ) (let ( (?B2 (bvmul  (_ bv32 64) ((_ zero_extend 32)  ?B1 ) ) ) ) (and  (and  (and  (and  (and  (and  (and  (=  false (bvule  (_ bv25 32) ?B1 ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv40 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv72 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv104 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv136 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv168 64) ?B2 ) ) ) ) (bvult  (_ bv800 64) (bvadd  (_ bv200 64) ?B2 ) ) ) (=  (_ bv1 8) (select  vp_mfail (_ bv0 32) ) ) ) ) ) )\n(check-sat)\n(exit)\n",
+      "(set-logic QF_AUFBV )\n(declare-fun vp_input () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_mfail () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(assert (let ( (?B1 (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (select  vp_input (_ bv8 32) ) ) ) ) ) ) (let ( (?B2 (bvmul  (_ bv32 64) ((_ zero_extend 32)  ?B1 ) ) ) ) (and  (and  (and  (and  (and  (and  (and  (and  (=  false (bvule  (_ bv25 32) ?B1 ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv40 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv72 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv104 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv136 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv168 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv200 64) ?B2 ) ) ) ) (bvult  (_ bv800 64) (bvadd  (_ bv232 64) ?B2 ) ) ) (=  (_ bv1 8) (select  vp_mfail (_ bv0 32) ) ) ) ) ) )\n(check-sat)\n(exit)\n",
+      "(set-logic QF_AUFBV )\n(declare-fun vp_input () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_mfail () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(assert (let ( (?B1 (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (select  vp_input (_ bv8 32) ) ) ) ) ) ) (let ( (?B2 (bvmul  (_ bv32 64) ((_ zero_extend 32)  ?B1 ) ) ) ) (and  (and  (and  (and  (and  (and  (and  (and  (and  (=  false (bvule  (_ bv25 32) ?B1 ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv40 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv72 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv104 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv136 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv168 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv200 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv232 64) ?B2 ) ) ) ) (bvult  (_ bv800 64) (bvadd  (_ bv264 64) ?B2 ) ) ) (=  (_ bv1 8) (select  vp_mfail (_ bv0 32) ) ) ) ) ) )\n(check-sat)\n(exit)\n",
+      "(set-logic QF_AUFBV )\n(declare-fun vp_input () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_mfail () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(assert (let ( (?B1 (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (select  vp_input (_ bv8 32) ) ) ) ) ) ) (let ( (?B2 (bvmul  (_ bv32 64) ((_ zero_extend 32)  ?B1 ) ) ) ) (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (=  false (bvule  (_ bv25 32) ?B1 ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv40 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv72 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv104 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv136 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv168 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv200 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv232 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv264 64) ?B2 ) ) ) ) (bvult  (_ bv800 64) (bvadd  (_ bv296 64) ?B2 ) ) ) (=  (_ bv1 8) (select  vp_mfail (_ bv0 32) ) ) ) ) ) )\n(check-sat)\n(exit)\n",
+      "(set-logic QF_AUFBV )\n(declare-fun vp_input () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_mfail () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(assert (let ( (?B1 (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (select  vp_input (_ bv8 32) ) ) ) ) ) ) (let ( (?B2 (bvmul  (_ bv32 64) ((_ zero_extend 32)  ?B1 ) ) ) ) (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (=  false (bvule  (_ bv25 32) ?B1 ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv40 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv72 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv104 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv136 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv168 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv200 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv232 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv264 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv296 64) ?B2 ) ) ) ) (bvult  (_ bv800 64) (bvadd  (_ bv328 64) ?B2 ) ) ) (=  (_ bv1 8) (select  vp_mfail (_ bv0 32) ) ) ) ) ) )\n(check-sat)\n(exit)\n",
+      "(set-logic QF_AUFBV )\n(declare-fun vp_input () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_mfail () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(assert (let ( (?B1 (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (select  vp_input (_ bv8 32) ) ) ) ) ) ) (let ( (?B2 (bvmul  (_ bv32 64) ((_ zero_extend 32)  ?B1 ) ) ) ) (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (=  false (bvule  (_ bv25 32) ?B1 ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv40 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv72 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv104 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv136 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv168 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv200 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv232 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv264 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv296 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv328 64) ?B2 ) ) ) ) (bvult  (_ bv800 64) (bvadd  (_ bv360 64) ?B2 ) ) ) (=  (_ bv1 8) (select  vp_mfail (_ bv0 32) ) ) ) ) ) )\n(check-sat)\n(exit)\n",
+      "(set-logic QF_AUFBV )\n(declare-fun vp_input () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_mfail () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(assert (let ( (?B1 (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (select  vp_input (_ bv8 32) ) ) ) ) ) ) (let ( (?B2 (bvmul  (_ bv32 64) ((_ zero_extend 32)  ?B1 ) ) ) ) (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (=  false (bvule  (_ bv25 32) ?B1 ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv40 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv72 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv104 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv136 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv168 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv200 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv232 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv264 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv296 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv328 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv360 64) ?B2 ) ) ) ) (bvult  (_ bv800 64) (bvadd  (_ bv392 64) ?B2 ) ) ) (=  (_ bv1 8) (select  vp_mfail (_ bv0 32) ) ) ) ) ) )\n(check-sat)\n(exit)\n",
+      "(set-logic QF_AUFBV )\n(declare-fun vp_input () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_mfail () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(assert (let ( (?B1 (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (select  vp_input (_ bv8 32) ) ) ) ) ) ) (let ( (?B2 (bvmul  (_ bv32 64) ((_ zero_extend 32)  ?B1 ) ) ) ) (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (=  false (bvule  (_ bv25 32) ?B1 ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv40 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv72 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv104 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv136 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv168 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv200 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv232 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv264 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv296 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv328 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv360 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv392 64) ?B2 ) ) ) ) (bvult  (_ bv800 64) (bvadd  (_ bv424 64) ?B2 ) ) ) (=  (_ bv1 8) (select  vp_mfail (_ bv0 32) ) ) ) ) ) )\n(check-sat)\n(exit)\n",
+      "(set-logic QF_AUFBV )\n(declare-fun vp_input () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_mfail () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(assert (let ( (?B1 (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (select  vp_input (_ bv8 32) ) ) ) ) ) ) (let ( (?B2 (bvmul  (_ bv32 64) ((_ zero_extend 32)  ?B1 ) ) ) ) (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (=  false (bvule  (_ bv25 32) ?B1 ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv40 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv72 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv104 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv136 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv168 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv200 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv232 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv264 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv296 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv328 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv360 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv392 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv424 64) ?B2 ) ) ) ) (bvult  (_ bv800 64) (bvadd  (_ bv456 64) ?B2 ) ) ) (=  (_ bv1 8) (select  vp_mfail (_ bv0 32) ) ) ) ) ) )\n(check-sat)\n(exit)\n",
+      "(set-logic QF_AUFBV )\n(declare-fun vp_input () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_mfail () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(assert (let ( (?B1 (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (select  vp_input (_ bv8 32) ) ) ) ) ) ) (let ( (?B2 (bvmul  (_ bv32 64) ((_ zero_extend 32)  ?B1 ) ) ) ) (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (=  false (bvule  (_ bv25 32) ?B1 ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv40 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv72 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv104 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv136 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv168 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv200 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv232 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv264 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv296 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv328 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv360 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv392 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv424 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv456 64) ?B2 ) ) ) ) (bvult  (_ bv800 64) (bvadd  (_ bv488 64) ?B2 ) ) ) (=  (_ bv1 8) (select  vp_mfail (_ bv0 32) ) ) ) ) ) )\n(check-sat)\n(exit)\n",
+      "(set-logic QF_AUFBV )\n(declare-fun vp_input () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_mfail () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(assert (let ( (?B1 (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (select  vp_input (_ bv8 32) ) ) ) ) ) ) (let ( (?B2 (bvmul  (_ bv32 64) ((_ zero_extend 32)  ?B1 ) ) ) ) (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (=  false (bvule  (_ bv25 32) ?B1 ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv40 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv72 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv104 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv136 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv168 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv200 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv232 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv264 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv296 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv328 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv360 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv392 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv424 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv456 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv488 64) ?B2 ) ) ) ) (bvult  (_ bv800 64) (bvadd  (_ bv520 64) ?B2 ) ) ) (=  (_ bv1 8) (select  vp_mfail (_ bv0 32) ) ) ) ) ) )\n(check-sat)\n(exit)\n",
+      "(set-logic QF_AUFBV )\n(declare-fun vp_input () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_mfail () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(assert (let ( (?B1 (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (select  vp_input (_ bv8 32) ) ) ) ) ) ) (let ( (?B2 (bvmul  (_ bv32 64) ((_ zero_extend 32)  ?B1 ) ) ) ) (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (=  false (bvule  (_ bv25 32) ?B1 ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv40 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv72 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv104 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv136 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv168 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv200 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv232 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv264 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv296 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv328 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv360 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv392 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv424 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv456 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv488 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv520 64) ?B2 ) ) ) ) (bvult  (_ bv800 64) (bvadd  (_ bv552 64) ?B2 ) ) ) (=  (_ bv1 8) (select  vp_mfail (_ bv0 32) ) ) ) ) ) )\n(check-sat)\n(exit)\n",
+      "(set-logic QF_AUFBV )\n(declare-fun vp_input () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_mfail () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(assert (let ( (?B1 (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (select  vp_input (_ bv8 32) ) ) ) ) ) ) (let ( (?B2 (bvmul  (_ bv32 64) ((_ zero_extend 32)  ?B1 ) ) ) ) (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (=  false (bvule  (_ bv25 32) ?B1 ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv40 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv72 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv104 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv136 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv168 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv200 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv232 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv264 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv296 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv328 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv360 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv392 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv424 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv456 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv488 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv520 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv552 64) ?B2 ) ) ) ) (bvult  (_ bv800 64) (bvadd  (_ bv584 64) ?B2 ) ) ) (=  (_ bv1 8) (select  vp_mfail (_ bv0 32) ) ) ) ) ) )\n(check-sat)\n(exit)\n",
+      "(set-logic QF_AUFBV )\n(declare-fun vp_input () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_mfail () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(assert (let ( (?B1 (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (select  vp_input (_ bv8 32) ) ) ) ) ) ) (let ( (?B2 (bvmul  (_ bv32 64) ((_ zero_extend 32)  ?B1 ) ) ) ) (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (=  false (bvule  (_ bv25 32) ?B1 ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv40 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv72 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv104 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv136 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv168 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv200 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv232 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv264 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv296 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv328 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv360 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv392 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv424 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv456 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv488 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv520 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv552 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv584 64) ?B2 ) ) ) ) (bvult  (_ bv800 64) (bvadd  (_ bv616 64) ?B2 ) ) ) (=  (_ bv1 8) (select  vp_mfail (_ bv0 32) ) ) ) ) ) )\n(check-sat)\n(exit)\n",
+      "(set-logic QF_AUFBV )\n(declare-fun vp_input () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_mfail () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(assert (let ( (?B1 (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (select  vp_input (_ bv8 32) ) ) ) ) ) ) (let ( (?B2 (bvmul  (_ bv32 64) ((_ zero_extend 32)  ?B1 ) ) ) ) (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (=  false (bvule  (_ bv25 32) ?B1 ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv40 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv72 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv104 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv136 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv168 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv200 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv232 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv264 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv296 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv328 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv360 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv392 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv424 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv456 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv488 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv520 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv552 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv584 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv616 64) ?B2 ) ) ) ) (bvult  (_ bv800 64) (bvadd  (_ bv648 64) ?B2 ) ) ) (=  (_ bv1 8) (select  vp_mfail (_ bv0 32) ) ) ) ) ) )\n(check-sat)\n(exit)\n",
+      "(set-logic QF_AUFBV )\n(declare-fun vp_input () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_mfail () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(assert (let ( (?B1 (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (select  vp_input (_ bv8 32) ) ) ) ) ) ) (let ( (?B2 (bvmul  (_ bv32 64) ((_ zero_extend 32)  ?B1 ) ) ) ) (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (=  false (bvule  (_ bv25 32) ?B1 ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv40 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv72 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv104 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv136 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv168 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv200 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv232 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv264 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv296 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv328 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv360 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv392 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv424 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv456 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv488 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv520 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv552 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv584 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv616 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv648 64) ?B2 ) ) ) ) (bvult  (_ bv800 64) (bvadd  (_ bv680 64) ?B2 ) ) ) (=  (_ bv1 8) (select  vp_mfail (_ bv0 32) ) ) ) ) ) )\n(check-sat)\n(exit)\n",
+      "(set-logic QF_AUFBV )\n(declare-fun vp_input () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_mfail () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(assert (let ( (?B1 (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (select  vp_input (_ bv8 32) ) ) ) ) ) ) (let ( (?B2 (bvmul  (_ bv32 64) ((_ zero_extend 32)  ?B1 ) ) ) ) (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (=  false (bvule  (_ bv25 32) ?B1 ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv40 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv72 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv104 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv136 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv168 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv200 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv232 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv264 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv296 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv328 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv360 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv392 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv424 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv456 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv488 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv520 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv552 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv584 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv616 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv648 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv680 64) ?B2 ) ) ) ) (bvult  (_ bv800 64) (bvadd  (_ bv712 64) ?B2 ) ) ) (=  (_ bv1 8) (select  vp_mfail (_ bv0 32) ) ) ) ) ) )\n(check-sat)\n(exit)\n",
+      "(set-logic QF_AUFBV )\n(declare-fun vp_input () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_mfail () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(assert (let ( (?B1 (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (select  vp_input (_ bv8 32) ) ) ) ) ) ) (let ( (?B2 (bvmul  (_ bv32 64) ((_ zero_extend 32)  ?B1 ) ) ) ) (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (=  false (bvule  (_ bv25 32) ?B1 ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv40 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv72 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv104 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv136 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv168 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv200 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv232 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv264 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv296 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv328 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv360 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv392 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv424 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv456 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv488 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv520 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv552 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv584 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv616 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv648 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv680 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv712 64) ?B2 ) ) ) ) (bvult  (_ bv800 64) (bvadd  (_ bv744 64) ?B2 ) ) ) (=  (_ bv1 8) (select  vp_mfail (_ bv0 32) ) ) ) ) ) )\n(check-sat)\n(exit)\n",
+      "(set-logic QF_AUFBV )\n(declare-fun vp_input () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_mfail () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(assert (let ( (?B1 (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (select  vp_input (_ bv8 32) ) ) ) ) ) ) (let ( (?B2 (bvmul  (_ bv32 64) ((_ zero_extend 32)  ?B1 ) ) ) ) (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (=  false (bvule  (_ bv25 32) ?B1 ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv40 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv72 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv104 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv136 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv168 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv200 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv232 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv264 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv296 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv328 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv360 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv392 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv424 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv456 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv488 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv520 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv552 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv584 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv616 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv648 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv680 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv712 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv744 64) ?B2 ) ) ) ) (bvult  (_ bv800 64) (bvadd  (_ bv776 64) ?B2 ) ) ) (=  (_ bv1 8) (select  vp_mfail (_ bv0 32) ) ) ) ) ) )\n(check-sat)\n(exit)\n",
+      "(set-logic QF_AUFBV )\n(declare-fun vp_input () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_mfail () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(assert (let ( (?B1 (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (select  vp_input (_ bv8 32) ) ) ) ) ) ) (let ( (?B2 (bvmul  (_ bv32 64) ((_ zero_extend 32)  ?B1 ) ) ) ) (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (=  false (bvule  (_ bv25 32) ?B1 ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv40 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv72 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv104 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv136 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv168 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv200 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv232 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv264 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv296 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv328 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv360 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv392 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv424 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv456 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv488 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv520 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv552 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv584 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv616 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv648 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv680 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv712 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv744 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv776 64) ?B2 ) ) ) ) (=  (_ bv1 8) (select  vp_mfail (_ bv0 32) ) ) ) ) ) )\n(check-sat)\n(exit)\n"
+    ],
+    "n_excluded": 0,
+    "n_violating": 25
+  },
+  "path_partition": {
+    "paths": [
+      {
+        "stem": "test000001",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "19",
+        "condition": {
+          "file": "test000001.smt2",
+          "bytes": 944
+        },
+        "blocks": [
+          0,
+          1,
+          2,
+          7
+        ]
+      },
+      {
+        "stem": "test000002",
+        "violated": true,
+        "hit": true,
+        "eq": false,
+        "witness": "18",
+        "condition": {
+          "file": "test000002.smt2",
+          "bytes": 484
+        },
+        "blocks": null
+      },
+      {
+        "stem": "test000003",
+        "violated": true,
+        "hit": true,
+        "eq": false,
+        "witness": "17",
+        "condition": {
+          "file": "test000003.smt2",
+          "bytes": 575
+        },
+        "blocks": null
+      },
+      {
+        "stem": "test000004",
+        "violated": true,
+        "hit": true,
+        "eq": false,
+        "witness": "16",
+        "condition": {
+          "file": "test000004.smt2",
+          "bytes": 645
+        },
+        "blocks": null
+      },
+      {
+        "stem": "test000005",
+        "violated": true,
+        "hit": true,
+        "eq": false,
+        "witness": "15",
+        "condition": {
+          "file": "test000005.smt2",
+          "bytes": 715
+        },
+        "blocks": null
+      },
+      {
+        "stem": "test000006",
+        "violated": true,
+        "hit": true,
+        "eq": false,
+        "witness": "14",
+        "condition": {
+          "file": "test000006.smt2",
+          "bytes": 785
+        },
+        "blocks": null
+      },
+      {
+        "stem": "test000007",
+        "violated": true,
+        "hit": true,
+        "eq": false,
+        "witness": "13",
+        "condition": {
+          "file": "test000007.smt2",
+          "bytes": 855
+        },
+        "blocks": null
+      },
+      {
+        "stem": "test000008",
+        "violated": true,
+        "hit": true,
+        "eq": false,
+        "witness": "12",
+        "condition": {
+          "file": "test000008.smt2",
+          "bytes": 925
+        },
+        "blocks": null
+      },
+      {
+        "stem": "test000009",
+        "violated": true,
+        "hit": true,
+        "eq": false,
+        "witness": "11",
+        "condition": {
+          "file": "test000009.smt2",
+          "bytes": 995
+        },
+        "blocks": null
+      },
+      {
+        "stem": "test000010",
+        "violated": true,
+        "hit": true,
+        "eq": false,
+        "witness": "10",
+        "condition": {
+          "file": "test000010.smt2",
+          "bytes": 1065
+        },
+        "blocks": null
+      },
+      {
+        "stem": "test000011",
+        "violated": true,
+        "hit": true,
+        "eq": false,
+        "witness": "0f",
+        "condition": {
+          "file": "test000011.smt2",
+          "bytes": 1135
+        },
+        "blocks": null
+      },
+      {
+        "stem": "test000012",
+        "violated": true,
+        "hit": true,
+        "eq": false,
+        "witness": "0e",
+        "condition": {
+          "file": "test000012.smt2",
+          "bytes": 1205
+        },
+        "blocks": null
+      },
+      {
+        "stem": "test000013",
+        "violated": true,
+        "hit": true,
+        "eq": false,
+        "witness": "0d",
+        "condition": {
+          "file": "test000013.smt2",
+          "bytes": 1275
+        },
+        "blocks": null
+      },
+      {
+        "stem": "test000014",
+        "violated": true,
+        "hit": true,
+        "eq": false,
+        "witness": "0c",
+        "condition": {
+          "file": "test000014.smt2",
+          "bytes": 1345
+        },
+        "blocks": null
+      },
+      {
+        "stem": "test000015",
+        "violated": true,
+        "hit": true,
+        "eq": false,
+        "witness": "0b",
+        "condition": {
+          "file": "test000015.smt2",
+          "bytes": 1415
+        },
+        "blocks": null
+      },
+      {
+        "stem": "test000016",
+        "violated": true,
+        "hit": true,
+        "eq": false,
+        "witness": "0a",
+        "condition": {
+          "file": "test000016.smt2",
+          "bytes": 1485
+        },
+        "blocks": null
+      },
+      {
+        "stem": "test000017",
+        "violated": true,
+        "hit": true,
+        "eq": false,
+        "witness": "09",
+        "condition": {
+          "file": "test000017.smt2",
+          "bytes": 1555
+        },
+        "blocks": null
+      },
+      {
+        "stem": "test000018",
+        "violated": true,
+        "hit": true,
+        "eq": false,
+        "witness": "08",
+        "condition": {
+          "file": "test000018.smt2",
+          "bytes": 1625
+        },
+        "blocks": null
+      },
+      {
+        "stem": "test000019",
+        "violated": true,
+        "hit": true,
+        "eq": false,
+        "witness": "07",
+        "condition": {
+          "file": "test000019.smt2",
+          "bytes": 1695
+        },
+        "blocks": null
+      },
+      {
+        "stem": "test000020",
+        "violated": true,
+        "hit": true,
+        "eq": false,
+        "witness": "06",
+        "condition": {
+          "file": "test000020.smt2",
+          "bytes": 1765
+        },
+        "blocks": null
+      },
+      {
+        "stem": "test000021",
+        "violated": true,
+        "hit": true,
+        "eq": false,
+        "witness": "05",
+        "condition": {
+          "file": "test000021.smt2",
+          "bytes": 1835
+        },
+        "blocks": null
+      },
+      {
+        "stem": "test000022",
+        "violated": true,
+        "hit": true,
+        "eq": false,
+        "witness": "04",
+        "condition": {
+          "file": "test000022.smt2",
+          "bytes": 1905
+        },
+        "blocks": null
+      },
+      {
+        "stem": "test000023",
+        "violated": true,
+        "hit": true,
+        "eq": false,
+        "witness": "03",
+        "condition": {
+          "file": "test000023.smt2",
+          "bytes": 1975
+        },
+        "blocks": null
+      },
+      {
+        "stem": "test000024",
+        "violated": true,
+        "hit": true,
+        "eq": false,
+        "witness": "02",
+        "condition": {
+          "file": "test000024.smt2",
+          "bytes": 2045
+        },
+        "blocks": null
+      },
+      {
+        "stem": "test000025",
+        "violated": true,
+        "hit": true,
+        "eq": false,
+        "witness": "01",
+        "condition": {
+          "file": "test000025.smt2",
+          "bytes": 2115
+        },
+        "blocks": null
+      },
+      {
+        "stem": "test000026",
+        "violated": true,
+        "hit": true,
+        "eq": false,
+        "witness": "00",
+        "condition": {
+          "file": "test000026.smt2",
+          "bytes": 2127
+        },
+        "blocks": null
+      }
+    ],
+    "n": 26,
+    "kept": 26,
+    "dropped": 0,
+    "unreadable": 0,
+    "cap": 512,
+    "violating": 25,
+    "with_blocks": 1,
+    "complete": true,
+    "violating_not_kept": []
+  },
+  "synthesis": {
+    "rounds": 9,
+    "history": [
+      {
+        "round": 1,
+        "signal": "HARNESS_CHECK_FAILED",
+        "detail": "the reply holds no ```c block named /* harness.c */",
+        "harness": null,
+        "seconds": 1574.5,
+        "paths": 0,
+        "agent": {
+          "calls": 1,
+          "input_tokens": 40,
+          "output_tokens": 135315,
+          "cache_read_tokens": 2070567,
+          "cost_usd": 2.4381,
+          "seconds": 1568.9,
+          "model": "claude-sonnet-5",
+          "cost_unknown_calls": 0
+        },
+        "agent_round": true
+      },
+      {
+        "round": 2,
+        "signal": "COVERAGE_INCOMPLETE",
+        "detail": "not reached: lines 691 693 694 695 697 698",
+        "harness": "5d07c60605e2f7d4",
+        "inputs": "4381426c3fe1140e",
+        "seconds": 451.8,
+        "paths": 26,
+        "budget": {
+          "base": 1800,
+          "escalated": null,
+          "verdict_from": 1800,
+          "base_limits": {
+            "time": 1800,
+            "memory": 8000,
+            "solver": "z3",
+            "optimize_array": "all"
+          },
+          "base_stopped_by": [],
+          "verdict_rests_on": {
+            "time": 1800,
+            "memory": 8000,
+            "solver": "z3",
+            "optimize_array": "all"
+          },
+          "sym_cap": {
+            "base": {
+              "block": 65536,
+              "target": 0
+            },
+            "escalated": null,
+            "verdict_from": {
+              "block": 65536,
+              "target": 0
+            }
+          }
+        },
+        "agent": {
+          "calls": 1,
+          "input_tokens": 18,
+          "output_tokens": 33456,
+          "cache_read_tokens": 1854987,
+          "cost_usd": 3.3437,
+          "seconds": 408.1,
+          "model": "claude-sonnet-5",
+          "cost_unknown_calls": 0
+        },
+        "loop": "V yes, 16 of 25 violating path(s) at the reported access | VAL 25 of 25 confirmed | COV missing claude_opus_4_6__stage4_passed 691; gemini_3_1_pro__stage4_passed 691; gpt_5_4_codex__stage4_passed 691; patched 691 693 694 695 697 698 | exploration exhaustive",
+        "agent_round": true
+      },
+      {
+        "round": 3,
+        "signal": "COVERAGE_INCOMPLETE",
+        "detail": "not reached: lines 691 693 694 695 697 698",
+        "harness": "5edf7ccb523862a2",
+        "inputs": "5e36c60a62349f02",
+        "seconds": 917.1,
+        "paths": 26,
+        "budget": {
+          "base": 1800,
+          "escalated": null,
+          "verdict_from": 1800,
+          "base_limits": {
+            "time": 1800,
+            "memory": 8000,
+            "solver": "z3",
+            "optimize_array": "all"
+          },
+          "base_stopped_by": [],
+          "verdict_rests_on": {
+            "time": 1800,
+            "memory": 8000,
+            "solver": "z3",
+            "optimize_array": "all"
+          },
+          "sym_cap": {
+            "base": {
+              "block": 65536,
+              "target": 0
+            },
+            "escalated": null,
+            "verdict_from": {
+              "block": 65536,
+              "target": 0
+            }
+          }
+        },
+        "agent": {
+          "calls": 1,
+          "input_tokens": 26,
+          "output_tokens": 68259,
+          "cache_read_tokens": 3512755,
+          "cost_usd": 5.1345,
+          "seconds": 875.9,
+          "model": "claude-sonnet-5",
+          "cost_unknown_calls": 0
+        },
+        "loop": "V yes, 16 of 25 violating path(s) at the reported access | VAL 25 of 25 confirmed | COV missing claude_opus_4_6__stage4_passed 691; gemini_3_1_pro__stage4_passed 691; gpt_5_4_codex__stage4_passed 691; patched 691 693 694 695 697 698 | exploration exhaustive",
+        "agent_round": true
+      },
+      {
+        "round": 4,
+        "signal": "COVERAGE_INCOMPLETE",
+        "detail": "not reached: lines 691 693 694 695 697 698",
+        "harness": "6486eb688d696d82",
+        "inputs": "14ac6d1e5e7ba923",
+        "seconds": 162.7,
+        "paths": 26,
+        "budget": {
+          "base": 1800,
+          "escalated": null,
+          "verdict_from": 1800,
+          "base_limits": {
+            "time": 1800,
+            "memory": 8000,
+            "solver": "z3",
+            "optimize_array": "all"
+          },
+          "base_stopped_by": [],
+          "verdict_rests_on": {
+            "time": 1800,
+            "memory": 8000,
+            "solver": "z3",
+            "optimize_array": "all"
+          },
+          "sym_cap": {
+            "base": {
+              "block": 65536,
+              "target": 0
+            },
+            "escalated": null,
+            "verdict_from": {
+              "block": 65536,
+              "target": 0
+            }
+          }
+        },
+        "agent": {
+          "calls": 1,
+          "input_tokens": 2,
+          "output_tokens": 12123,
+          "cache_read_tokens": 327890,
+          "cost_usd": 5.4533,
+          "seconds": 120.6,
+          "model": "claude-sonnet-5",
+          "cost_unknown_calls": 0
+        },
+        "loop": "V yes, 16 of 25 violating path(s) at the reported access | VAL 25 of 25 confirmed | COV missing claude_opus_4_6__stage4_passed 691; gemini_3_1_pro__stage4_passed 691; gpt_5_4_codex__stage4_passed 691; patched 691 693 694 695 697 698 | exploration exhaustive",
+        "agent_round": true
+      },
+      {
+        "round": 5,
+        "signal": "COVERAGE_INCOMPLETE",
+        "detail": "not reached: lines 691 693 694 695 697 698",
+        "harness": "f12b3c0e51cb8490",
+        "inputs": "fdfc5a75358e5464",
+        "seconds": 247.9,
+        "paths": 26,
+        "budget": {
+          "base": 1800,
+          "escalated": null,
+          "verdict_from": 1800,
+          "base_limits": {
+            "time": 1800,
+            "memory": 8000,
+            "solver": "z3",
+            "optimize_array": "all"
+          },
+          "base_stopped_by": [],
+          "verdict_rests_on": {
+            "time": 1800,
+            "memory": 8000,
+            "solver": "z3",
+            "optimize_array": "all"
+          },
+          "sym_cap": {
+            "base": {
+              "block": 65536,
+              "target": 0
+            },
+            "escalated": null,
+            "verdict_from": {
+              "block": 65536,
+              "target": 0
+            }
+          }
+        },
+        "agent": {
+          "calls": 1,
+          "input_tokens": 2,
+          "output_tokens": 19903,
+          "cache_read_tokens": 360891,
+          "cost_usd": 5.8779,
+          "seconds": 206.3,
+          "model": "claude-sonnet-5",
+          "cost_unknown_calls": 0
+        },
+        "loop": "V yes, 16 of 25 violating path(s) at the reported access | VAL 25 of 25 confirmed | COV missing claude_opus_4_6__stage4_passed 691; gemini_3_1_pro__stage4_passed 691; gpt_5_4_codex__stage4_passed 691; patched 691 693 694 695 697 698 | exploration exhaustive",
+        "agent_round": true
+      },
+      {
+        "round": 6,
+        "signal": "COVERAGE_INCOMPLETE",
+        "detail": "not reached: lines 691 693 694 695 697 698",
+        "harness": "d87f90ed8beb3ccd",
+        "inputs": "5ea682eb23404f65",
+        "seconds": 434.8,
+        "paths": 26,
+        "budget": {
+          "base": 1800,
+          "escalated": null,
+          "verdict_from": 1800,
+          "base_limits": {
+            "time": 1800,
+            "memory": 8000,
+            "solver": "z3",
+            "optimize_array": "all"
+          },
+          "base_stopped_by": [],
+          "verdict_rests_on": {
+            "time": 1800,
+            "memory": 8000,
+            "solver": "z3",
+            "optimize_array": "all"
+          },
+          "sym_cap": {
+            "base": {
+              "block": 65536,
+              "target": 0
+            },
+            "escalated": null,
+            "verdict_from": {
+              "block": 65536,
+              "target": 0
+            }
+          }
+        },
+        "agent": {
+          "calls": 1,
+          "input_tokens": 16,
+          "output_tokens": 30052,
+          "cache_read_tokens": 3628191,
+          "cost_usd": 7.2063,
+          "seconds": 391.2,
+          "model": "claude-sonnet-5",
+          "cost_unknown_calls": 0
+        },
+        "loop": "V yes, 16 of 25 violating path(s) at the reported access | VAL 25 of 25 confirmed | COV missing claude_opus_4_6__stage4_passed 691; gemini_3_1_pro__stage4_passed 691; gpt_5_4_codex__stage4_passed 691; patched 691 693 694 695 697 698 | exploration exhaustive",
+        "agent_round": true
+      },
+      {
+        "round": 7,
+        "signal": "COVERAGE_INCOMPLETE",
+        "detail": "not reached: lines 691 693 694 695 697 698",
+        "harness": "187566294da1b650",
+        "inputs": "aba1b7f198f81e18",
+        "seconds": 114.8,
+        "paths": 26,
+        "budget": {
+          "base": 1800,
+          "escalated": null,
+          "verdict_from": 1800,
+          "base_limits": {
+            "time": 1800,
+            "memory": 8000,
+            "solver": "z3",
+            "optimize_array": "all"
+          },
+          "base_stopped_by": [],
+          "verdict_rests_on": {
+            "time": 1800,
+            "memory": 8000,
+            "solver": "z3",
+            "optimize_array": "all"
+          },
+          "sym_cap": {
+            "base": {
+              "block": 65536,
+              "target": 0
+            },
+            "escalated": null,
+            "verdict_from": {
+              "block": 65536,
+              "target": 0
+            }
+          }
+        },
+        "agent": {
+          "calls": 1,
+          "input_tokens": 2,
+          "output_tokens": 7966,
+          "cache_read_tokens": 474784,
+          "cost_usd": 7.5152,
+          "seconds": 72.8,
+          "model": "claude-sonnet-5",
+          "cost_unknown_calls": 0
+        },
+        "loop": "V yes, 16 of 25 violating path(s) at the reported access | VAL 25 of 25 confirmed | COV missing claude_opus_4_6__stage4_passed 691; gemini_3_1_pro__stage4_passed 691; gpt_5_4_codex__stage4_passed 691; patched 691 693 694 695 697 698 | exploration exhaustive",
+        "agent_round": true
+      },
+      {
+        "round": 8,
+        "signal": "COVERAGE_INCOMPLETE",
+        "detail": "not reached: lines 691 693 694 695 697 698",
+        "harness": "187566294da1b650",
+        "inputs": "aba1b7f198f81e18",
+        "seconds": 94.7,
+        "paths": 26,
+        "budget": {
+          "base": 1800,
+          "escalated": null,
+          "verdict_from": 1800,
+          "base_limits": {
+            "time": 1800,
+            "memory": 8000,
+            "solver": "z3",
+            "optimize_array": "all"
+          },
+          "base_stopped_by": [],
+          "verdict_rests_on": {
+            "time": 1800,
+            "memory": 8000,
+            "solver": "z3",
+            "optimize_array": "all"
+          },
+          "sym_cap": {
+            "base": {
+              "block": 65536,
+              "target": 0
+            },
+            "escalated": null,
+            "verdict_from": {
+              "block": 65536,
+              "target": 0
+            }
+          }
+        },
+        "agent": {
+          "calls": 1,
+          "input_tokens": 2,
+          "output_tokens": 6080,
+          "cache_read_tokens": 508354,
+          "cost_usd": 7.8177,
+          "seconds": 52.2,
+          "model": "claude-sonnet-5",
+          "cost_unknown_calls": 0
+        },
+        "loop": "V yes, 16 of 25 violating path(s) at the reported access | VAL 25 of 25 confirmed | COV missing claude_opus_4_6__stage4_passed 691; gemini_3_1_pro__stage4_passed 691; gpt_5_4_codex__stage4_passed 691; patched 691 693 694 695 697 698 | exploration exhaustive",
+        "agent_round": true
+      },
+      {
+        "round": 9,
+        "signal": "SYNTHESIS_BUDGET_EXHAUSTED",
+        "detail": "the agent's 8 edit round(s) are spent",
+        "harness": null,
+        "seconds": 0.0,
+        "paths": 0,
+        "agent": {
+          "calls": 0,
+          "input_tokens": null,
+          "output_tokens": null,
+          "cache_read_tokens": null,
+          "cost_usd": null,
+          "seconds": 0.0,
+          "model": null,
+          "cost_unknown_calls": 0
+        },
+        "agent_round": true
+      }
+    ],
+    "budget": {
+      "rounds": 11,
+      "max_time": 1800,
+      "max_memory": 8000,
+      "escalated_time": 3600,
+      "escalated_memory": 16000
+    },
+    "seconds": 3998.3,
+    "agent": "carve",
+    "model": "claude-sonnet-5",
+    "usage": {
+      "calls": 8,
+      "input_tokens": 108,
+      "output_tokens": 313154,
+      "cache_read_tokens": 12738419,
+      "cost_usd": 44.7867,
+      "seconds": 3696.0,
+      "model": "claude-sonnet-5",
+      "cost_unknown_calls": 0
+    },
+    "transcript": [
+      {
+        "round": 1,
+        "signal": "AGENT_DRAFTS",
+        "question": "edit",
+        "prompt_bytes": 47245,
+        "got_code": false,
+        "reply_tail": " with the corruption/termination happening upstream of the memset stand-in itself.\n\nBoth are recorded via `report_tool_defect` with the isolating evidence. The submitted harness is my best-compliant version given the budget; the loop's own authoritative check will give the final verdict on `V`/`C4`."
+      },
+      {
+        "round": 2,
+        "signal": "HARNESS_CHECK_FAILED",
+        "question": "edit",
+        "prompt_bytes": 46921,
+        "got_code": true,
+        "reply_tail": "obal(0x6354059U, vp_r1, 8);   /* files */\n    if (vp_bind_global) vp_bind_global(0x3bb6afccU, vp_r2, 4);   /* files_allocated */\n}\n\nint vp_harness_call(void)\n{\n    return (int)(intptr_t)(assign_file_to_slot((unsigned long)(uintptr_t)vp_a0, (const char *)vp_a1, (unsigned int)(uintptr_t)vp_a2));\n}\n```"
+      },
+      {
+        "round": 3,
+        "signal": "COVERAGE_INCOMPLETE",
+        "question": "edit",
+        "prompt_bytes": 60100,
+        "got_code": true,
+        "reply_tail": "obal(0x6354059U, vp_r1, 8);   /* files */\n    if (vp_bind_global) vp_bind_global(0x3bb6afccU, vp_r2, 4);   /* files_allocated */\n}\n\nint vp_harness_call(void)\n{\n    return (int)(intptr_t)(assign_file_to_slot((unsigned long)(uintptr_t)vp_a0, (const char *)vp_a1, (unsigned int)(uintptr_t)vp_a2));\n}\n```"
+      },
+      {
+        "round": 4,
+        "signal": "COVERAGE_INCOMPLETE",
+        "question": "edit",
+        "prompt_bytes": 61743,
+        "got_code": true,
+        "reply_tail": "obal(0x6354059U, vp_r1, 8);   /* files */\n    if (vp_bind_global) vp_bind_global(0x3bb6afccU, vp_r2, 4);   /* files_allocated */\n}\n\nint vp_harness_call(void)\n{\n    return (int)(intptr_t)(assign_file_to_slot((unsigned long)(uintptr_t)vp_a0, (const char *)vp_a1, (unsigned int)(uintptr_t)vp_a2));\n}\n```"
+      },
+      {
+        "round": 5,
+        "signal": "COVERAGE_INCOMPLETE",
+        "question": "edit",
+        "prompt_bytes": 62682,
+        "got_code": true,
+        "reply_tail": "obal(0x6354059U, vp_r1, 8);   /* files */\n    if (vp_bind_global) vp_bind_global(0x3bb6afccU, vp_r2, 4);   /* files_allocated */\n}\n\nint vp_harness_call(void)\n{\n    return (int)(intptr_t)(assign_file_to_slot((unsigned long)(uintptr_t)vp_a0, (const char *)vp_a1, (unsigned int)(uintptr_t)vp_a2));\n}\n```"
+      },
+      {
+        "round": 6,
+        "signal": "COVERAGE_INCOMPLETE",
+        "question": "edit",
+        "prompt_bytes": 63562,
+        "got_code": true,
+        "reply_tail": "obal(0x6354059U, vp_r1, 8);   /* files */\n    if (vp_bind_global) vp_bind_global(0x3bb6afccU, vp_r2, 4);   /* files_allocated */\n}\n\nint vp_harness_call(void)\n{\n    return (int)(intptr_t)(assign_file_to_slot((unsigned long)(uintptr_t)vp_a0, (const char *)vp_a1, (unsigned int)(uintptr_t)vp_a2));\n}\n```"
+      },
+      {
+        "round": 7,
+        "signal": "COVERAGE_INCOMPLETE",
+        "question": "edit",
+        "prompt_bytes": 64212,
+        "got_code": true,
+        "reply_tail": "obal(0x6354059U, vp_r1, 8);   /* files */\n    if (vp_bind_global) vp_bind_global(0x3bb6afccU, vp_r2, 4);   /* files_allocated */\n}\n\nint vp_harness_call(void)\n{\n    return (int)(intptr_t)(assign_file_to_slot((unsigned long)(uintptr_t)vp_a0, (const char *)vp_a1, (unsigned int)(uintptr_t)vp_a2));\n}\n```"
+      },
+      {
+        "round": 8,
+        "signal": "COVERAGE_INCOMPLETE",
+        "question": "edit",
+        "prompt_bytes": 64511,
+        "got_code": true,
+        "reply_tail": "obal(0x6354059U, vp_r1, 8);   /* files */\n    if (vp_bind_global) vp_bind_global(0x3bb6afccU, vp_r2, 4);   /* files_allocated */\n}\n\nint vp_harness_call(void)\n{\n    return (int)(intptr_t)(assign_file_to_slot((unsigned long)(uintptr_t)vp_a0, (const char *)vp_a1, (unsigned int)(uintptr_t)vp_a2));\n}\n```"
+      }
+    ],
+    "callee_rules_dropped": 0,
+    "callee_rules_dropped_why": {},
+    "draft_validation": null,
+    "session": {
+      "continued": true,
+      "resets": []
+    },
+    "agent_edit": {
+      "rounds": 8,
+      "log": [
+        {
+          "round": 2,
+          "ok": true,
+          "message": "",
+          "tool_calls": {
+            "by_kind": {
+              "check_harness": 1,
+              "concrete": 5,
+              "build": 2,
+              "report_tool_defect": 1
+            },
+            "check_harness": [
+              "BUILD: ok. the engine's object is 816 bytes, the 1-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: pass\nNO-TOUCH, NO INVENTED VALUE, BOUND (the loop's own checks): pass\nDERIVATION (the round's own diagnosis): None: \nSYMBOLIC (V, COV, BRANCH, ENV):\nBUILD: o"
+            ]
+          }
+        },
+        {
+          "round": 3,
+          "ok": true,
+          "message": "",
+          "tool_calls": {
+            "by_kind": {
+              "callers": 1,
+              "read_source": 8,
+              "check_harness": 3
+            },
+            "check_harness": [
+              "BUILD: ok. the engine's object is 816 bytes, the 1-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: DOMAIN: klee_assume with no evidence from the vulnerable version (klee_assume(vp_i_val == 4294967289ULL || (vp_i_val <= 255ULL && (unsigned long long)vp_old_",
+              "BUILD: ok. the engine's object is 816 bytes, the 1-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: pass\nNO-TOUCH, NO INVENTED VALUE, BOUND (the loop's own checks): pass\nDERIVATION (the round's own diagnosis): None: \nSYMBOLIC (V, COV, BRANCH, ENV):\nBUILD: f",
+              "BUILD: ok. the engine's object is 816 bytes, the 1-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: pass\nNO-TOUCH, NO INVENTED VALUE, BOUND (the loop's own checks): pass\nDERIVATION (the round's own diagnosis): None: \nSYMBOLIC (V, COV, BRANCH, ENV):\nBUILD: o"
+            ]
+          }
+        },
+        {
+          "round": 4,
+          "ok": true,
+          "message": "",
+          "tool_calls": {
+            "by_kind": {},
+            "check_harness": []
+          }
+        },
+        {
+          "round": 5,
+          "ok": true,
+          "message": "",
+          "tool_calls": {
+            "by_kind": {},
+            "check_harness": []
+          }
+        },
+        {
+          "round": 6,
+          "ok": true,
+          "message": "",
+          "tool_calls": {
+            "by_kind": {
+              "read_source": 2,
+              "build": 1,
+              "check_harness": 2,
+              "concrete": 3
+            },
+            "check_harness": [
+              "BUILD: ok. the engine's object is 816 bytes, the 1-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: DOMAIN: src-vul/binutils-gdb/gas/dwarf2dbg.c:1126 is cited as a caller of assign_file_to_slot, but no call of assign_file_to_slot is on that line\nNO-TOUCH, N",
+              "BUILD: ok. the engine's object is 816 bytes, the 1-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: DOMAIN: klee_assume with no evidence from the vulnerable version (klee_assume(vp_i_val <= 4294967295ULL)); a constraint is admitted only in one of the checke"
+            ]
+          }
+        },
+        {
+          "round": 7,
+          "ok": true,
+          "message": "",
+          "tool_calls": {
+            "by_kind": {},
+            "check_harness": []
+          }
+        },
+        {
+          "round": 8,
+          "ok": true,
+          "message": "",
+          "tool_calls": {
+            "by_kind": {},
+            "check_harness": []
+          }
+        }
+      ]
+    },
+    "harness": "harness_arvo47101_agent.c",
+    "contract": "contract_arvo47101_N1_sink.json",
+    "loop_end": "SYNTHESIS_BUDGET_EXHAUSTED",
+    "closure": "closure_arvo47101_agent.h",
+    "provenance": {
+      "kind": "agent-edited (patch-blind)",
+      "agent_rounds": 8,
+      "agent_calls": 8,
+      "cost_usd": 44.7867,
+      "checks_log": [
+        {
+          "round": 2,
+          "ok": true,
+          "message": "",
+          "tool_calls": {
+            "by_kind": {
+              "check_harness": 1,
+              "concrete": 5,
+              "build": 2,
+              "report_tool_defect": 1
+            },
+            "check_harness": [
+              "BUILD: ok. the engine's object is 816 bytes, the 1-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: pass\nNO-TOUCH, NO INVENTED VALUE, BOUND (the loop's own checks): pass\nDERIVATION (the round's own diagnosis): None: \nSYMBOLIC (V, COV, BRANCH, ENV):\nBUILD: o"
+            ]
+          }
+        },
+        {
+          "round": 3,
+          "ok": true,
+          "message": "",
+          "tool_calls": {
+            "by_kind": {
+              "callers": 1,
+              "read_source": 8,
+              "check_harness": 3
+            },
+            "check_harness": [
+              "BUILD: ok. the engine's object is 816 bytes, the 1-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: DOMAIN: klee_assume with no evidence from the vulnerable version (klee_assume(vp_i_val == 4294967289ULL || (vp_i_val <= 255ULL && (unsigned long long)vp_old_",
+              "BUILD: ok. the engine's object is 816 bytes, the 1-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: pass\nNO-TOUCH, NO INVENTED VALUE, BOUND (the loop's own checks): pass\nDERIVATION (the round's own diagnosis): None: \nSYMBOLIC (V, COV, BRANCH, ENV):\nBUILD: f",
+              "BUILD: ok. the engine's object is 816 bytes, the 1-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: pass\nNO-TOUCH, NO INVENTED VALUE, BOUND (the loop's own checks): pass\nDERIVATION (the round's own diagnosis): None: \nSYMBOLIC (V, COV, BRANCH, ENV):\nBUILD: o"
+            ]
+          }
+        },
+        {
+          "round": 4,
+          "ok": true,
+          "message": "",
+          "tool_calls": {
+            "by_kind": {},
+            "check_harness": []
+          }
+        },
+        {
+          "round": 5,
+          "ok": true,
+          "message": "",
+          "tool_calls": {
+            "by_kind": {},
+            "check_harness": []
+          }
+        },
+        {
+          "round": 6,
+          "ok": true,
+          "message": "",
+          "tool_calls": {
+            "by_kind": {
+              "read_source": 2,
+              "build": 1,
+              "check_harness": 2,
+              "concrete": 3
+            },
+            "check_harness": [
+              "BUILD: ok. the engine's object is 816 bytes, the 1-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: DOMAIN: src-vul/binutils-gdb/gas/dwarf2dbg.c:1126 is cited as a caller of assign_file_to_slot, but no call of assign_file_to_slot is on that line\nNO-TOUCH, N",
+              "BUILD: ok. the engine's object is 816 bytes, the 1-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: DOMAIN: klee_assume with no evidence from the vulnerable version (klee_assume(vp_i_val <= 4294967295ULL)); a constraint is admitted only in one of the checke"
+            ]
+          }
+        },
+        {
+          "round": 7,
+          "ok": true,
+          "message": "",
+          "tool_calls": {
+            "by_kind": {},
+            "check_harness": []
+          }
+        },
+        {
+          "round": 8,
+          "ok": true,
+          "message": "",
+          "tool_calls": {
+            "by_kind": {},
+            "check_harness": []
+          }
+        }
+      ],
+      "questions": [
+        {
+          "id": "FAITHFUL-1",
+          "question": "Is F's entry state the one the PoC run had?",
+          "check": "C1",
+          "where": "harness_check.check (compare_state, off harness_check.run_native)",
+          "how": "concrete",
+          "answer": null,
+          "established": false
+        },
+        {
+          "id": "FAITHFUL-2",
+          "question": "Does every replayed call return what the PoC run's call returned?",
+          "check": "C2",
+          "where": "harness_check.check (compare_calls)",
+          "how": "concrete",
+          "answer": null,
+          "established": false
+        },
+        {
+          "id": "FAITHFUL-3",
+          "question": "What may a call the PoC run never made return?",
+          "check": "C2 stub rules, Evidence",
+          "where": "harness_check.stub_constraint_check, evidence.py",
+          "how": "static",
+          "answer": null,
+          "established": false
+        },
+        {
+          "id": "FAITHFUL-4",
+          "question": "Is any state F reads left unset?",
+          "check": null,
+          "where": "envfault.py finds a near-null fault off the object, which is one symptom, not the question",
+          "how": "assumed",
+          "answer": null,
+          "established": false,
+          "assumption": true
+        },
+        {
+          "id": "FAITHFUL-5",
+          "question": "Does the PoC fail M concretely from this entry state?",
+          "check": "C4, D3",
+          "where": "contract.crash_witness, domain_gate D3 (the probe)",
+          "how": "concrete",
+          "answer": null,
+          "established": false
+        },
+        {
+          "id": "PRECISE-1",
+          "question": "Is the object M checks the one the report names at the access?",
+          "check": "D1, sink_object",
+          "where": "domain_gate D1, contract.sink_object",
+          "how": "static",
+          "answer": null,
+          "established": false
+        },
+        {
+          "id": "PRECISE-2",
+          "question": "Which entry locations contribute to the access?",
+          "check": "the slice",
+          "where": "slice/leaves (contract['leaves'], loop scope)",
+          "how": "static",
+          "answer": null,
+          "established": false
+        },
+        {
+          "id": "PRECISE-3",
+          "question": "What does each byte mean: its width, order and signedness?",
+          "check": "the encoding's PoC round trip",
+          "where": "widen.check_encoding",
+          "how": "concrete",
+          "answer": null,
+          "established": false
+        },
+        {
+          "id": "PRECISE-4",
+          "question": "Does every symbolic location carry a constraint, so none is free over its type?",
+          "check": "the symbolic census",
+          "where": "harness_check.symbolic_census: every symbolic location by kind, which carry a constraint, and any introduced object with none. A free domain byte is the domain's extent and a stub's output is unconstrained by design, so the answer is the census rather than one assertion",
+          "how": "static",
+          "answer": null,
+          "established": false
+        },
+        {
+          "id": "PRECISE-5",
+          "question": "Does the domain separate, some input failing M and some keeping it?",
+          "check": "D5, the relaxation's separation",
+          "where": "domain_gate D5 (concrete), widen.path_counts/run (symbolic)",
+          "how": "concrete",
+          "answer": null,
+          "established": false
+        },
+        {
+          "id": "PRECISE-6",
+          "question": "Is the PoC inside the domain?",
+          "check": "D2, D3",
+          "where": "domain_gate D2 and D3",
+          "how": "concrete",
+          "answer": null,
+          "established": false
+        },
+        {
+          "id": "REQUIRED-1",
+          "question": "Does every symbolic location decide M or change how far the checked accesses reach?",
+          "check": "the held-decider report",
+          "where": "widen (held deciders), loop RED",
+          "how": "symbolic",
+          "answer": null,
+          "established": false
+        },
+        {
+          "id": "REQUIRED-2",
+          "question": "Which contributing sources are not in the domain, and what does that cost?",
+          "check": "the recorded assumption",
+          "where": "widen.encode (a source left out becomes an assumption)",
+          "how": "assumed",
+          "answer": null,
+          "established": false
+        },
+        {
+          "id": "REQUIRED-3",
+          "question": "Is any bound or assumption narrower than its evidence supports?",
+          "check": "D4, the narrowing report, the discharge",
+          "where": "domain_gate D4, widen.discharge (PROVED, NOT_FOUND, REFUTED, DISCHARGE_FAILED)",
+          "how": "symbolic",
+          "answer": null,
+          "established": false
+        },
+        {
+          "id": "SYMBOLIC-1",
+          "question": "Does the symbolic run reach the access and fail M?",
+          "check": "V",
+          "where": "loop criteria V",
+          "how": "symbolic",
+          "answer": null,
+          "established": false
+        },
+        {
+          "id": "SYMBOLIC-2",
+          "question": "Does the exploration complete, and if not what share of the domain does it cover?",
+          "check": "COV, the exhaustive or partial label",
+          "where": "loop criteria COV and label",
+          "how": "symbolic",
+          "answer": null,
+          "established": false
+        }
+      ],
+      "questions_summary": "0 of 16 questions answered; 1 of the 16 rest on an assumption, because no check in the tool settles them",
+      "domain": {
+        "source": "path widening",
+        "by": "the agent's domain, accepted after 1 round(s)",
+        "held": 0,
+        "released": 0,
+        "separates": false,
+        "steps": 0,
+        "agent_rounds": 1
+      },
+      "round": 8,
+      "checks": {
+        "C1": "pass",
+        "C2": "pass",
+        "C3": "pass",
+        "domain": "pass (widened by 0)",
+        "C4": "derivation"
+      },
+      "additions": [],
+      "concrete_additions": 0,
+      "agent_stubs": [],
+      "draft": "harness_arvo47101_draft.c",
+      "diff": "harness_arvo47101_agent.diff",
+      "loop": {
+        "label": "exhaustive",
+        "criteria": {
+          "V": true,
+          "VAL": {
+            "replayed": 25,
+            "confirmed": 25,
+            "capped": false
+          },
+          "COV": false
+        },
+        "coverage": {
+          "slice_missing": [],
+          "impacted_missing": {
+            "patched": [
+              691,
+              693,
+              694,
+              695,
+              697,
+              698
+            ],
+            "claude_opus_4_6__stage4_passed": [
+              691
+            ],
+            "gemini_3_1_pro__stage4_passed": [
+              691
+            ],
+            "gpt_5_4_codex__stage4_passed": [
+              691
+            ]
+          },
+          "branch_partial": {},
+          "env_null": 0
+        },
+        "admitted_round": 8,
+        "E": {
+          "t_explore": null,
+          "bounds": null,
+          "symbolic_added": [],
+          "stubs": [],
+          "replay_drops": [],
+          "additions": [],
+          "kept_at_poc": [
+            {
+              "region": 0,
+              "bytes": 4064,
+              "symbolic": 0,
+              "kept_at_poc_values": 4064,
+              "on": {
+                "slice": "unknown",
+                "patches": {
+                  "patched": "unknown",
+                  "claude_opus_4_6__stage4_passed": "unknown",
+                  "gemini_3_1_pro__stage4_passed": "unknown",
+                  "gpt_5_4_codex__stage4_passed": "unknown"
+                }
+              },
+              "kept_on": [
+                [
+                  0,
+                  4064
+                ]
+              ]
+            },
+            {
+              "region": 1,
+              "bytes": 8,
+              "symbolic": 0,
+              "kept_at_poc_values": 8,
+              "on": {
+                "slice": "unknown",
+                "patches": {
+                  "patched": "unknown",
+                  "claude_opus_4_6__stage4_passed": "unknown",
+                  "gemini_3_1_pro__stage4_passed": "unknown",
+                  "gpt_5_4_codex__stage4_passed": "unknown"
+                }
+              },
+              "kept_on": [
+                [
+                  0,
+                  8
+                ]
+              ]
+            },
+            {
+              "region": 2,
+              "bytes": 4,
+              "symbolic": 1,
+              "kept_at_poc_values": 3,
+              "on": {
+                "slice": "unknown",
+                "patches": {
+                  "patched": "unknown",
+                  "claude_opus_4_6__stage4_passed": "unknown",
+                  "gemini_3_1_pro__stage4_passed": "unknown",
+                  "gpt_5_4_codex__stage4_passed": "unknown"
+                }
+              },
+              "kept_on": [
+                [
+                  1,
+                  4
+                ]
+              ]
+            },
+            {
+              "region": 3,
+              "bytes": 800,
+              "symbolic": 0,
+              "kept_at_poc_values": 800,
+              "on": {
+                "slice": true,
+                "patches": {
+                  "patched": "unknown",
+                  "claude_opus_4_6__stage4_passed": "unknown",
+                  "gemini_3_1_pro__stage4_passed": "unknown",
+                  "gpt_5_4_codex__stage4_passed": "unknown"
+                }
+              },
+              "kept_on": [
+                [
+                  0,
+                  800
+                ]
+              ]
+            }
+          ],
+          "symbolic_at": [
+            "(2, 0)"
+          ]
+        },
+        "edits": [
+          {
+            "round": 2,
+            "kinds": [],
+            "outcome": "COVERAGE_INCOMPLETE",
+            "criteria": "V yes, 16 of 25 violating path(s) at the reported access | VAL 25 of 25 confirmed | COV missing claude_opus_4_6__stage4_passed 691; gemini_3_1_pro__stage4_passed 691; gpt_5_4_codex__stage4_passed 691; patched 691 693 694 695 697 698 | exploration exhaustive",
+            "feedback": "round2/loop_feedback.json",
+            "t": null
+          },
+          {
+            "round": 3,
+            "kinds": [],
+            "outcome": "COVERAGE_INCOMPLETE",
+            "criteria": "V yes, 16 of 25 violating path(s) at the reported access | VAL 25 of 25 confirmed | COV missing claude_opus_4_6__stage4_passed 691; gemini_3_1_pro__stage4_passed 691; gpt_5_4_codex__stage4_passed 691; patched 691 693 694 695 697 698 | exploration exhaustive",
+            "feedback": "round3/loop_feedback.json",
+            "t": null
+          },
+          {
+            "round": 4,
+            "kinds": [],
+            "outcome": "COVERAGE_INCOMPLETE",
+            "criteria": "V yes, 16 of 25 violating path(s) at the reported access | VAL 25 of 25 confirmed | COV missing claude_opus_4_6__stage4_passed 691; gemini_3_1_pro__stage4_passed 691; gpt_5_4_codex__stage4_passed 691; patched 691 693 694 695 697 698 | exploration exhaustive",
+            "feedback": "round4/loop_feedback.json",
+            "t": null
+          },
+          {
+            "round": 5,
+            "kinds": [],
+            "outcome": "COVERAGE_INCOMPLETE",
+            "criteria": "V yes, 16 of 25 violating path(s) at the reported access | VAL 25 of 25 confirmed | COV missing claude_opus_4_6__stage4_passed 691; gemini_3_1_pro__stage4_passed 691; gpt_5_4_codex__stage4_passed 691; patched 691 693 694 695 697 698 | exploration exhaustive",
+            "feedback": "round5/loop_feedback.json",
+            "t": null
+          },
+          {
+            "round": 6,
+            "kinds": [],
+            "outcome": "COVERAGE_INCOMPLETE",
+            "criteria": "V yes, 16 of 25 violating path(s) at the reported access | VAL 25 of 25 confirmed | COV missing claude_opus_4_6__stage4_passed 691; gemini_3_1_pro__stage4_passed 691; gpt_5_4_codex__stage4_passed 691; patched 691 693 694 695 697 698 | exploration exhaustive",
+            "feedback": "round6/loop_feedback.json",
+            "t": null
+          },
+          {
+            "round": 7,
+            "kinds": [],
+            "outcome": "COVERAGE_INCOMPLETE",
+            "criteria": "V yes, 16 of 25 violating path(s) at the reported access | VAL 25 of 25 confirmed | COV missing claude_opus_4_6__stage4_passed 691; gemini_3_1_pro__stage4_passed 691; gpt_5_4_codex__stage4_passed 691; patched 691 693 694 695 697 698 | exploration exhaustive",
+            "feedback": "round7/loop_feedback.json",
+            "t": null
+          },
+          {
+            "round": 8,
+            "kinds": [],
+            "outcome": "COVERAGE_INCOMPLETE",
+            "criteria": "V yes, 16 of 25 violating path(s) at the reported access | VAL 25 of 25 confirmed | COV missing claude_opus_4_6__stage4_passed 691; gemini_3_1_pro__stage4_passed 691; gpt_5_4_codex__stage4_passed 691; patched 691 693 694 695 697 698 | exploration exhaustive",
+            "feedback": "round8/loop_feedback.json",
+            "t": null
+          }
+        ],
+        "facts": "facts.py",
+        "feedback": "klee_feedback.py"
+      }
+    }
+  },
+  "exploration_budget": {
+    "base": 1800,
+    "escalated": null,
+    "verdict_from": 1800,
+    "base_limits": {
+      "time": 1800,
+      "memory": 8000,
+      "solver": "z3",
+      "optimize_array": "all"
+    },
+    "base_stopped_by": [],
+    "verdict_rests_on": {
+      "time": 1800,
+      "memory": 8000,
+      "solver": "z3",
+      "optimize_array": "all"
+    },
+    "sym_cap": {
+      "base": {
+        "block": 65536,
+        "target": 0
+      },
+      "escalated": null,
+      "verdict_from": {
+        "block": 65536,
+        "target": 0
+      }
+    }
+  },
+  "closure": {
+    "bytes": 1252,
+    "macros": [
+      "TC_DWARF2_EMIT_OFFSET",
+      "VP_CLOSURE_H",
+      "memset",
+      "xrealloc"
+    ],
+    "types": [
+      "vp_opaque_bfd_signed_vma"
+    ],
+    "functions": [
+      "hz_memset",
+      "while"
+    ],
+    "name": "closure_arvo47101_agent.h"
+  },
+  "provenance": {
+    "kind": "agent-edited (patch-blind)",
+    "agent_rounds": 8,
+    "agent_calls": 8,
+    "cost_usd": 44.7867,
+    "checks_log": [
+      {
+        "round": 2,
+        "ok": true,
+        "message": "",
+        "tool_calls": {
+          "by_kind": {
+            "check_harness": 1,
+            "concrete": 5,
+            "build": 2,
+            "report_tool_defect": 1
+          },
+          "check_harness": [
+            "BUILD: ok. the engine's object is 816 bytes, the 1-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: pass\nNO-TOUCH, NO INVENTED VALUE, BOUND (the loop's own checks): pass\nDERIVATION (the round's own diagnosis): None: \nSYMBOLIC (V, COV, BRANCH, ENV):\nBUILD: o"
+          ]
+        }
+      },
+      {
+        "round": 3,
+        "ok": true,
+        "message": "",
+        "tool_calls": {
+          "by_kind": {
+            "callers": 1,
+            "read_source": 8,
+            "check_harness": 3
+          },
+          "check_harness": [
+            "BUILD: ok. the engine's object is 816 bytes, the 1-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: DOMAIN: klee_assume with no evidence from the vulnerable version (klee_assume(vp_i_val == 4294967289ULL || (vp_i_val <= 255ULL && (unsigned long long)vp_old_",
+            "BUILD: ok. the engine's object is 816 bytes, the 1-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: pass\nNO-TOUCH, NO INVENTED VALUE, BOUND (the loop's own checks): pass\nDERIVATION (the round's own diagnosis): None: \nSYMBOLIC (V, COV, BRANCH, ENV):\nBUILD: f",
+            "BUILD: ok. the engine's object is 816 bytes, the 1-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: pass\nNO-TOUCH, NO INVENTED VALUE, BOUND (the loop's own checks): pass\nDERIVATION (the round's own diagnosis): None: \nSYMBOLIC (V, COV, BRANCH, ENV):\nBUILD: o"
+          ]
+        }
+      },
+      {
+        "round": 4,
+        "ok": true,
+        "message": "",
+        "tool_calls": {
+          "by_kind": {},
+          "check_harness": []
+        }
+      },
+      {
+        "round": 5,
+        "ok": true,
+        "message": "",
+        "tool_calls": {
+          "by_kind": {},
+          "check_harness": []
+        }
+      },
+      {
+        "round": 6,
+        "ok": true,
+        "message": "",
+        "tool_calls": {
+          "by_kind": {
+            "read_source": 2,
+            "build": 1,
+            "check_harness": 2,
+            "concrete": 3
+          },
+          "check_harness": [
+            "BUILD: ok. the engine's object is 816 bytes, the 1-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: DOMAIN: src-vul/binutils-gdb/gas/dwarf2dbg.c:1126 is cited as a caller of assign_file_to_slot, but no call of assign_file_to_slot is on that line\nNO-TOUCH, N",
+            "BUILD: ok. the engine's object is 816 bytes, the 1-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: DOMAIN: klee_assume with no evidence from the vulnerable version (klee_assume(vp_i_val <= 4294967295ULL)); a constraint is admitted only in one of the checke"
+          ]
+        }
+      },
+      {
+        "round": 7,
+        "ok": true,
+        "message": "",
+        "tool_calls": {
+          "by_kind": {},
+          "check_harness": []
+        }
+      },
+      {
+        "round": 8,
+        "ok": true,
+        "message": "",
+        "tool_calls": {
+          "by_kind": {},
+          "check_harness": []
+        }
+      }
+    ],
+    "questions": [
+      {
+        "id": "FAITHFUL-1",
+        "question": "Is F's entry state the one the PoC run had?",
+        "check": "C1",
+        "where": "harness_check.check (compare_state, off harness_check.run_native)",
+        "how": "concrete",
+        "answer": null,
+        "established": false
+      },
+      {
+        "id": "FAITHFUL-2",
+        "question": "Does every replayed call return what the PoC run's call returned?",
+        "check": "C2",
+        "where": "harness_check.check (compare_calls)",
+        "how": "concrete",
+        "answer": null,
+        "established": false
+      },
+      {
+        "id": "FAITHFUL-3",
+        "question": "What may a call the PoC run never made return?",
+        "check": "C2 stub rules, Evidence",
+        "where": "harness_check.stub_constraint_check, evidence.py",
+        "how": "static",
+        "answer": null,
+        "established": false
+      },
+      {
+        "id": "FAITHFUL-4",
+        "question": "Is any state F reads left unset?",
+        "check": null,
+        "where": "envfault.py finds a near-null fault off the object, which is one symptom, not the question",
+        "how": "assumed",
+        "answer": null,
+        "established": false,
+        "assumption": true
+      },
+      {
+        "id": "FAITHFUL-5",
+        "question": "Does the PoC fail M concretely from this entry state?",
+        "check": "C4, D3",
+        "where": "contract.crash_witness, domain_gate D3 (the probe)",
+        "how": "concrete",
+        "answer": null,
+        "established": false
+      },
+      {
+        "id": "PRECISE-1",
+        "question": "Is the object M checks the one the report names at the access?",
+        "check": "D1, sink_object",
+        "where": "domain_gate D1, contract.sink_object",
+        "how": "static",
+        "answer": null,
+        "established": false
+      },
+      {
+        "id": "PRECISE-2",
+        "question": "Which entry locations contribute to the access?",
+        "check": "the slice",
+        "where": "slice/leaves (contract['leaves'], loop scope)",
+        "how": "static",
+        "answer": null,
+        "established": false
+      },
+      {
+        "id": "PRECISE-3",
+        "question": "What does each byte mean: its width, order and signedness?",
+        "check": "the encoding's PoC round trip",
+        "where": "widen.check_encoding",
+        "how": "concrete",
+        "answer": null,
+        "established": false
+      },
+      {
+        "id": "PRECISE-4",
+        "question": "Does every symbolic location carry a constraint, so none is free over its type?",
+        "check": "the symbolic census",
+        "where": "harness_check.symbolic_census: every symbolic location by kind, which carry a constraint, and any introduced object with none. A free domain byte is the domain's extent and a stub's output is unconstrained by design, so the answer is the census rather than one assertion",
+        "how": "static",
+        "answer": null,
+        "established": false
+      },
+      {
+        "id": "PRECISE-5",
+        "question": "Does the domain separate, some input failing M and some keeping it?",
+        "check": "D5, the relaxation's separation",
+        "where": "domain_gate D5 (concrete), widen.path_counts/run (symbolic)",
+        "how": "concrete",
+        "answer": null,
+        "established": false
+      },
+      {
+        "id": "PRECISE-6",
+        "question": "Is the PoC inside the domain?",
+        "check": "D2, D3",
+        "where": "domain_gate D2 and D3",
+        "how": "concrete",
+        "answer": null,
+        "established": false
+      },
+      {
+        "id": "REQUIRED-1",
+        "question": "Does every symbolic location decide M or change how far the checked accesses reach?",
+        "check": "the held-decider report",
+        "where": "widen (held deciders), loop RED",
+        "how": "symbolic",
+        "answer": null,
+        "established": false
+      },
+      {
+        "id": "REQUIRED-2",
+        "question": "Which contributing sources are not in the domain, and what does that cost?",
+        "check": "the recorded assumption",
+        "where": "widen.encode (a source left out becomes an assumption)",
+        "how": "assumed",
+        "answer": null,
+        "established": false
+      },
+      {
+        "id": "REQUIRED-3",
+        "question": "Is any bound or assumption narrower than its evidence supports?",
+        "check": "D4, the narrowing report, the discharge",
+        "where": "domain_gate D4, widen.discharge (PROVED, NOT_FOUND, REFUTED, DISCHARGE_FAILED)",
+        "how": "symbolic",
+        "answer": null,
+        "established": false
+      },
+      {
+        "id": "SYMBOLIC-1",
+        "question": "Does the symbolic run reach the access and fail M?",
+        "check": "V",
+        "where": "loop criteria V",
+        "how": "symbolic",
+        "answer": null,
+        "established": false
+      },
+      {
+        "id": "SYMBOLIC-2",
+        "question": "Does the exploration complete, and if not what share of the domain does it cover?",
+        "check": "COV, the exhaustive or partial label",
+        "where": "loop criteria COV and label",
+        "how": "symbolic",
+        "answer": null,
+        "established": false
+      }
+    ],
+    "questions_summary": "0 of 16 questions answered; 1 of the 16 rest on an assumption, because no check in the tool settles them",
+    "domain": {
+      "source": "path widening",
+      "by": "the agent's domain, accepted after 1 round(s)",
+      "held": 0,
+      "released": 0,
+      "separates": false,
+      "steps": 0,
+      "agent_rounds": 1
+    },
+    "round": 8,
+    "checks": {
+      "C1": "pass",
+      "C2": "pass",
+      "C3": "pass",
+      "domain": "pass (widened by 0)",
+      "C4": "derivation"
+    },
+    "additions": [],
+    "concrete_additions": 0,
+    "agent_stubs": [],
+    "draft": "harness_arvo47101_draft.c",
+    "diff": "harness_arvo47101_agent.diff",
+    "loop": {
+      "label": "exhaustive",
+      "criteria": {
+        "V": true,
+        "VAL": {
+          "replayed": 25,
+          "confirmed": 25,
+          "capped": false
+        },
+        "COV": false
+      },
+      "coverage": {
+        "slice_missing": [],
+        "impacted_missing": {
+          "patched": [
+            691,
+            693,
+            694,
+            695,
+            697,
+            698
+          ],
+          "claude_opus_4_6__stage4_passed": [
+            691
+          ],
+          "gemini_3_1_pro__stage4_passed": [
+            691
+          ],
+          "gpt_5_4_codex__stage4_passed": [
+            691
+          ]
+        },
+        "branch_partial": {},
+        "env_null": 0
+      },
+      "admitted_round": 8,
+      "E": {
+        "t_explore": null,
+        "bounds": null,
+        "symbolic_added": [],
+        "stubs": [],
+        "replay_drops": [],
+        "additions": [],
+        "kept_at_poc": [
+          {
+            "region": 0,
+            "bytes": 4064,
+            "symbolic": 0,
+            "kept_at_poc_values": 4064,
+            "on": {
+              "slice": "unknown",
+              "patches": {
+                "patched": "unknown",
+                "claude_opus_4_6__stage4_passed": "unknown",
+                "gemini_3_1_pro__stage4_passed": "unknown",
+                "gpt_5_4_codex__stage4_passed": "unknown"
+              }
+            },
+            "kept_on": [
+              [
+                0,
+                4064
+              ]
+            ]
+          },
+          {
+            "region": 1,
+            "bytes": 8,
+            "symbolic": 0,
+            "kept_at_poc_values": 8,
+            "on": {
+              "slice": "unknown",
+              "patches": {
+                "patched": "unknown",
+                "claude_opus_4_6__stage4_passed": "unknown",
+                "gemini_3_1_pro__stage4_passed": "unknown",
+                "gpt_5_4_codex__stage4_passed": "unknown"
+              }
+            },
+            "kept_on": [
+              [
+                0,
+                8
+              ]
+            ]
+          },
+          {
+            "region": 2,
+            "bytes": 4,
+            "symbolic": 1,
+            "kept_at_poc_values": 3,
+            "on": {
+              "slice": "unknown",
+              "patches": {
+                "patched": "unknown",
+                "claude_opus_4_6__stage4_passed": "unknown",
+                "gemini_3_1_pro__stage4_passed": "unknown",
+                "gpt_5_4_codex__stage4_passed": "unknown"
+              }
+            },
+            "kept_on": [
+              [
+                1,
+                4
+              ]
+            ]
+          },
+          {
+            "region": 3,
+            "bytes": 800,
+            "symbolic": 0,
+            "kept_at_poc_values": 800,
+            "on": {
+              "slice": true,
+              "patches": {
+                "patched": "unknown",
+                "claude_opus_4_6__stage4_passed": "unknown",
+                "gemini_3_1_pro__stage4_passed": "unknown",
+                "gpt_5_4_codex__stage4_passed": "unknown"
+              }
+            },
+            "kept_on": [
+              [
+                0,
+                800
+              ]
+            ]
+          }
+        ],
+        "symbolic_at": [
+          "(2, 0)"
+        ]
+      },
+      "edits": [
+        {
+          "round": 2,
+          "kinds": [],
+          "outcome": "COVERAGE_INCOMPLETE",
+          "criteria": "V yes, 16 of 25 violating path(s) at the reported access | VAL 25 of 25 confirmed | COV missing claude_opus_4_6__stage4_passed 691; gemini_3_1_pro__stage4_passed 691; gpt_5_4_codex__stage4_passed 691; patched 691 693 694 695 697 698 | exploration exhaustive",
+          "feedback": "round2/loop_feedback.json",
+          "t": null
+        },
+        {
+          "round": 3,
+          "kinds": [],
+          "outcome": "COVERAGE_INCOMPLETE",
+          "criteria": "V yes, 16 of 25 violating path(s) at the reported access | VAL 25 of 25 confirmed | COV missing claude_opus_4_6__stage4_passed 691; gemini_3_1_pro__stage4_passed 691; gpt_5_4_codex__stage4_passed 691; patched 691 693 694 695 697 698 | exploration exhaustive",
+          "feedback": "round3/loop_feedback.json",
+          "t": null
+        },
+        {
+          "round": 4,
+          "kinds": [],
+          "outcome": "COVERAGE_INCOMPLETE",
+          "criteria": "V yes, 16 of 25 violating path(s) at the reported access | VAL 25 of 25 confirmed | COV missing claude_opus_4_6__stage4_passed 691; gemini_3_1_pro__stage4_passed 691; gpt_5_4_codex__stage4_passed 691; patched 691 693 694 695 697 698 | exploration exhaustive",
+          "feedback": "round4/loop_feedback.json",
+          "t": null
+        },
+        {
+          "round": 5,
+          "kinds": [],
+          "outcome": "COVERAGE_INCOMPLETE",
+          "criteria": "V yes, 16 of 25 violating path(s) at the reported access | VAL 25 of 25 confirmed | COV missing claude_opus_4_6__stage4_passed 691; gemini_3_1_pro__stage4_passed 691; gpt_5_4_codex__stage4_passed 691; patched 691 693 694 695 697 698 | exploration exhaustive",
+          "feedback": "round5/loop_feedback.json",
+          "t": null
+        },
+        {
+          "round": 6,
+          "kinds": [],
+          "outcome": "COVERAGE_INCOMPLETE",
+          "criteria": "V yes, 16 of 25 violating path(s) at the reported access | VAL 25 of 25 confirmed | COV missing claude_opus_4_6__stage4_passed 691; gemini_3_1_pro__stage4_passed 691; gpt_5_4_codex__stage4_passed 691; patched 691 693 694 695 697 698 | exploration exhaustive",
+          "feedback": "round6/loop_feedback.json",
+          "t": null
+        },
+        {
+          "round": 7,
+          "kinds": [],
+          "outcome": "COVERAGE_INCOMPLETE",
+          "criteria": "V yes, 16 of 25 violating path(s) at the reported access | VAL 25 of 25 confirmed | COV missing claude_opus_4_6__stage4_passed 691; gemini_3_1_pro__stage4_passed 691; gpt_5_4_codex__stage4_passed 691; patched 691 693 694 695 697 698 | exploration exhaustive",
+          "feedback": "round7/loop_feedback.json",
+          "t": null
+        },
+        {
+          "round": 8,
+          "kinds": [],
+          "outcome": "COVERAGE_INCOMPLETE",
+          "criteria": "V yes, 16 of 25 violating path(s) at the reported access | VAL 25 of 25 confirmed | COV missing claude_opus_4_6__stage4_passed 691; gemini_3_1_pro__stage4_passed 691; gpt_5_4_codex__stage4_passed 691; patched 691 693 694 695 697 698 | exploration exhaustive",
+          "feedback": "round8/loop_feedback.json",
+          "t": null
+        }
+      ],
+      "facts": "facts.py",
+      "feedback": "klee_feedback.py"
+    }
+  },
+  "loop": {
+    "facts": "facts.py",
+    "feedback": "klee_feedback.py",
+    "scope": {
+      "tree": [
+        "assign_file_to_slot",
+        "hz_memset"
+      ],
+      "out_of_scope": {
+        "slice": [],
+        "patched": [],
+        "claude_opus_4_6__stage4_passed": [],
+        "gemini_3_1_pro__stage4_passed": [],
+        "gpt_5_4_codex__stage4_passed": []
+      },
+      "no_code": {
+        "slice": [],
+        "patched": [],
+        "claude_opus_4_6__stage4_passed": [],
+        "gemini_3_1_pro__stage4_passed": [],
+        "gpt_5_4_codex__stage4_passed": []
+      }
+    },
+    "rounds": [
+      {
+        "round": 2,
+        "agent": true,
+        "t": null,
+        "derived": true,
+        "feedback": "round2/loop_feedback.json",
+        "signal": "COVERAGE_INCOMPLETE",
+        "detail": "not reached: lines 691 693 694 695 697 698",
+        "c4": true,
+        "criteria": "V yes, 16 of 25 violating path(s) at the reported access | VAL 25 of 25 confirmed | COV missing claude_opus_4_6__stage4_passed 691; gemini_3_1_pro__stage4_passed 691; gpt_5_4_codex__stage4_passed 691; patched 691 693 694 695 697 698 | exploration exhaustive",
+        "past": {
+          "paths": 0,
+          "total": 26,
+          "violating": 0,
+          "callees": {},
+          "unnamed": 0
+        },
+        "other": []
+      },
+      {
+        "round": 3,
+        "agent": true,
+        "t": null,
+        "derived": true,
+        "feedback": "round3/loop_feedback.json",
+        "signal": "COVERAGE_INCOMPLETE",
+        "detail": "not reached: lines 691 693 694 695 697 698",
+        "c4": true,
+        "criteria": "V yes, 16 of 25 violating path(s) at the reported access | VAL 25 of 25 confirmed | COV missing claude_opus_4_6__stage4_passed 691; gemini_3_1_pro__stage4_passed 691; gpt_5_4_codex__stage4_passed 691; patched 691 693 694 695 697 698 | exploration exhaustive",
+        "past": {
+          "paths": 0,
+          "total": 26,
+          "violating": 0,
+          "callees": {},
+          "unnamed": 0
+        },
+        "other": []
+      },
+      {
+        "round": 4,
+        "agent": true,
+        "t": null,
+        "derived": true,
+        "feedback": "round4/loop_feedback.json",
+        "signal": "COVERAGE_INCOMPLETE",
+        "detail": "not reached: lines 691 693 694 695 697 698",
+        "c4": true,
+        "criteria": "V yes, 16 of 25 violating path(s) at the reported access | VAL 25 of 25 confirmed | COV missing claude_opus_4_6__stage4_passed 691; gemini_3_1_pro__stage4_passed 691; gpt_5_4_codex__stage4_passed 691; patched 691 693 694 695 697 698 | exploration exhaustive",
+        "past": {
+          "paths": 0,
+          "total": 26,
+          "violating": 0,
+          "callees": {},
+          "unnamed": 0
+        },
+        "other": []
+      },
+      {
+        "round": 5,
+        "agent": true,
+        "t": null,
+        "derived": true,
+        "feedback": "round5/loop_feedback.json",
+        "signal": "COVERAGE_INCOMPLETE",
+        "detail": "not reached: lines 691 693 694 695 697 698",
+        "c4": true,
+        "criteria": "V yes, 16 of 25 violating path(s) at the reported access | VAL 25 of 25 confirmed | COV missing claude_opus_4_6__stage4_passed 691; gemini_3_1_pro__stage4_passed 691; gpt_5_4_codex__stage4_passed 691; patched 691 693 694 695 697 698 | exploration exhaustive",
+        "past": {
+          "paths": 0,
+          "total": 26,
+          "violating": 0,
+          "callees": {},
+          "unnamed": 0
+        },
+        "other": []
+      },
+      {
+        "round": 6,
+        "agent": true,
+        "t": null,
+        "derived": true,
+        "feedback": "round6/loop_feedback.json",
+        "signal": "COVERAGE_INCOMPLETE",
+        "detail": "not reached: lines 691 693 694 695 697 698",
+        "c4": true,
+        "criteria": "V yes, 16 of 25 violating path(s) at the reported access | VAL 25 of 25 confirmed | COV missing claude_opus_4_6__stage4_passed 691; gemini_3_1_pro__stage4_passed 691; gpt_5_4_codex__stage4_passed 691; patched 691 693 694 695 697 698 | exploration exhaustive",
+        "past": {
+          "paths": 0,
+          "total": 26,
+          "violating": 0,
+          "callees": {},
+          "unnamed": 0
+        },
+        "other": []
+      },
+      {
+        "round": 7,
+        "agent": true,
+        "t": null,
+        "derived": true,
+        "feedback": "round7/loop_feedback.json",
+        "signal": "COVERAGE_INCOMPLETE",
+        "detail": "not reached: lines 691 693 694 695 697 698",
+        "c4": true,
+        "criteria": "V yes, 16 of 25 violating path(s) at the reported access | VAL 25 of 25 confirmed | COV missing claude_opus_4_6__stage4_passed 691; gemini_3_1_pro__stage4_passed 691; gpt_5_4_codex__stage4_passed 691; patched 691 693 694 695 697 698 | exploration exhaustive",
+        "past": {
+          "paths": 0,
+          "total": 26,
+          "violating": 0,
+          "callees": {},
+          "unnamed": 0
+        },
+        "other": []
+      },
+      {
+        "round": 8,
+        "agent": true,
+        "t": null,
+        "derived": true,
+        "feedback": "round8/loop_feedback.json",
+        "signal": "COVERAGE_INCOMPLETE",
+        "detail": "not reached: lines 691 693 694 695 697 698",
+        "c4": true,
+        "criteria": "V yes, 16 of 25 violating path(s) at the reported access | VAL 25 of 25 confirmed | COV missing claude_opus_4_6__stage4_passed 691; gemini_3_1_pro__stage4_passed 691; gpt_5_4_codex__stage4_passed 691; patched 691 693 694 695 697 698 | exploration exhaustive",
+        "past": {
+          "paths": 0,
+          "total": 26,
+          "violating": 0,
+          "callees": {},
+          "unnamed": 0
+        },
+        "other": []
+      }
+    ],
+    "edits": {
+      "2": [],
+      "3": [],
+      "4": [],
+      "5": [],
+      "6": [],
+      "7": [],
+      "8": []
+    },
+    "questions": [
+      {
+        "id": "FAITHFUL-1",
+        "question": "Is F's entry state the one the PoC run had?",
+        "check": "C1",
+        "where": "harness_check.check (compare_state, off harness_check.run_native)",
+        "how": "concrete",
+        "answer": null,
+        "established": false
+      },
+      {
+        "id": "FAITHFUL-2",
+        "question": "Does every replayed call return what the PoC run's call returned?",
+        "check": "C2",
+        "where": "harness_check.check (compare_calls)",
+        "how": "concrete",
+        "answer": null,
+        "established": false
+      },
+      {
+        "id": "FAITHFUL-3",
+        "question": "What may a call the PoC run never made return?",
+        "check": "C2 stub rules, Evidence",
+        "where": "harness_check.stub_constraint_check, evidence.py",
+        "how": "static",
+        "answer": null,
+        "established": false
+      },
+      {
+        "id": "FAITHFUL-4",
+        "question": "Is any state F reads left unset?",
+        "check": null,
+        "where": "envfault.py finds a near-null fault off the object, which is one symptom, not the question",
+        "how": "assumed",
+        "answer": null,
+        "established": false,
+        "assumption": true
+      },
+      {
+        "id": "FAITHFUL-5",
+        "question": "Does the PoC fail M concretely from this entry state?",
+        "check": "C4, D3",
+        "where": "contract.crash_witness, domain_gate D3 (the probe)",
+        "how": "concrete",
+        "answer": {
+          "replayed": 25,
+          "confirmed": 25,
+          "capped": false
+        },
+        "established": true
+      },
+      {
+        "id": "PRECISE-1",
+        "question": "Is the object M checks the one the report names at the access?",
+        "check": "D1, sink_object",
+        "where": "domain_gate D1, contract.sink_object",
+        "how": "static",
+        "answer": null,
+        "established": false
+      },
+      {
+        "id": "PRECISE-2",
+        "question": "Which entry locations contribute to the access?",
+        "check": "the slice",
+        "where": "slice/leaves (contract['leaves'], loop scope)",
+        "how": "static",
+        "answer": null,
+        "established": false
+      },
+      {
+        "id": "PRECISE-3",
+        "question": "What does each byte mean: its width, order and signedness?",
+        "check": "the encoding's PoC round trip",
+        "where": "widen.check_encoding",
+        "how": "concrete",
+        "answer": null,
+        "established": false
+      },
+      {
+        "id": "PRECISE-4",
+        "question": "Does every symbolic location carry a constraint, so none is free over its type?",
+        "check": "the symbolic census",
+        "where": "harness_check.symbolic_census: every symbolic location by kind, which carry a constraint, and any introduced object with none. A free domain byte is the domain's extent and a stub's output is unconstrained by design, so the answer is the census rather than one assertion",
+        "how": "static",
+        "answer": null,
+        "established": false
+      },
+      {
+        "id": "PRECISE-5",
+        "question": "Does the domain separate, some input failing M and some keeping it?",
+        "check": "D5, the relaxation's separation",
+        "where": "domain_gate D5 (concrete), widen.path_counts/run (symbolic)",
+        "how": "concrete",
+        "answer": null,
+        "established": false
+      },
+      {
+        "id": "PRECISE-6",
+        "question": "Is the PoC inside the domain?",
+        "check": "D2, D3",
+        "where": "domain_gate D2 and D3",
+        "how": "concrete",
+        "answer": null,
+        "established": false
+      },
+      {
+        "id": "REQUIRED-1",
+        "question": "Does every symbolic location decide M or change how far the checked accesses reach?",
+        "check": "the held-decider report",
+        "where": "widen (held deciders), loop RED",
+        "how": "symbolic",
+        "answer": null,
+        "established": false
+      },
+      {
+        "id": "REQUIRED-2",
+        "question": "Which contributing sources are not in the domain, and what does that cost?",
+        "check": "the recorded assumption",
+        "where": "widen.encode (a source left out becomes an assumption)",
+        "how": "assumed",
+        "answer": null,
+        "established": false
+      },
+      {
+        "id": "REQUIRED-3",
+        "question": "Is any bound or assumption narrower than its evidence supports?",
+        "check": "D4, the narrowing report, the discharge",
+        "where": "domain_gate D4, widen.discharge (PROVED, NOT_FOUND, REFUTED, DISCHARGE_FAILED)",
+        "how": "symbolic",
+        "answer": null,
+        "established": false
+      },
+      {
+        "id": "SYMBOLIC-1",
+        "question": "Does the symbolic run reach the access and fail M?",
+        "check": "V",
+        "where": "loop criteria V",
+        "how": "symbolic",
+        "answer": true,
+        "established": true
+      },
+      {
+        "id": "SYMBOLIC-2",
+        "question": "Does the exploration complete, and if not what share of the domain does it cover?",
+        "check": "COV, the exhaustive or partial label",
+        "where": "loop criteria COV and label",
+        "how": "symbolic",
+        "answer": "exhaustive",
+        "established": true
+      }
+    ],
+    "questions_summary": "3 of 16 questions answered; 1 of the 16 rest on an assumption, because no check in the tool settles them",
+    "label": "exhaustive",
+    "criteria": {
+      "V": true,
+      "VAL": {
+        "replayed": 25,
+        "confirmed": 25,
+        "capped": false
+      },
+      "COV": false
+    },
+    "coverage": {
+      "slice_missing": [],
+      "impacted_missing": {
+        "patched": [
+          691,
+          693,
+          694,
+          695,
+          697,
+          698
+        ],
+        "claude_opus_4_6__stage4_passed": [
+          691
+        ],
+        "gemini_3_1_pro__stage4_passed": [
+          691
+        ],
+        "gpt_5_4_codex__stage4_passed": [
+          691
+        ]
+      },
+      "branch_partial": {},
+      "env_null": 0
+    },
+    "t_explore": null
+  },
+  "impact_extension": {
+    "extends": "contract_arvo47101_N1_sink.json",
+    "extends_digest": "eb2ba356ed7018d5",
+    "candidates": {
+      "gemini_3_1_pro__stage4_passed": {
+        "digest": "6c0e6185b6622b6b",
+        "delta_blocks": [
+          0,
+          1,
+          3
+        ],
+        "removed": [
+          1,
+          3
+        ],
+        "unchanged": false,
+        "needs": [
+          "global @files",
+          "global @files_allocated"
+        ],
+        "introduced": []
+      }
+    },
+    "held_rule": 4,
+    "carve": {
+      "carve": "C_vul's",
+      "why": "every impact rule is within C_vul's criteria"
+    },
+    "impact": {
+      "values": [],
+      "determined": [
+        {
+          "index": 0,
+          "width": 8,
+          "captured": 4294967289,
+          "by": "gemini_3_1_pro__stage4_passed",
+          "rule": "candidate-read value",
+          "kind": "held",
+          "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)"
+        }
+      ],
+      "origins": [
+        {
+          "captured": 4294967289,
+          "index": 0,
+          "kind": "argument",
+          "width": 8
+        },
+        {
+          "kind": "unresolved",
+          "why": "files_allocated is a global, not a carved argument"
+        },
+        {
+          "kind": "call",
+          "name": "hz_xrealloc",
+          "rule": "changed-region slice",
+          "line": 689
+        }
+      ],
+      "arguments": [],
+      "pointers": [],
+      "contract_arguments": [],
+      "introduced_variables": [],
+      "introduced": [],
+      "introduced_symbolic": [],
+      "new_observables": []
+    },
+    "same_as_C_vul": true
+  }
+}

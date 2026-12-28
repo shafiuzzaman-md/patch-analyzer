@@ -1,0 +1,218 @@
+{
+ "verdict": {
+  "verdict": "Incomplete fix",
+  "completeness": "EXHAUSTIVE",
+  "reason": "no crash was seen removed, so the violation stands as it is and is not refined into a behaviour change",
+  "counts": {
+   "candidate_violates_bound": 2,
+   "crash_removed": 0,
+   "effects_differ": 0,
+   "unexplained_difference": 0,
+   "effects_agree": 0,
+   "patch_not_reached": 2,
+   "regression": 0,
+   "vulnerable_not_run": 2
+  },
+  "witness": "test000002",
+  "flags": [
+   "VULNERABLE_NOT_RUN",
+   "VULNERABLE_ON_WITNESS"
+  ]
+ },
+ "budget": {
+  "base": 1800,
+  "escalated": null,
+  "verdict_from": 1800,
+  "base_limits": {
+   "time": 1800,
+   "memory": 8000,
+   "solver": "z3",
+   "optimize_array": "all"
+  },
+  "base_stopped_by": [],
+  "verdict_rests_on": {
+   "time": 1800,
+   "memory": 8000,
+   "solver": "z3",
+   "optimize_array": "all"
+  },
+  "sym_cap": {
+   "base": {
+    "block": 65536,
+    "target": 0
+   },
+   "escalated": null,
+   "verdict_from": {
+    "block": 65536,
+    "target": 0
+   }
+  }
+ },
+ "harness": {
+  "harness": "own",
+  "equal": false,
+  "why": "the candidate's F is the program's own, so its PoC run is the vulnerable one",
+  "product": "/opt/vp/work/work_arvo29769_noop_N16_zs/own/harness_own_product_agent.c",
+  "alone": "/opt/vp/work/work_arvo29769_noop_N16_zs/own/harness_own_alone_agent.c",
+  "extent": 24,
+  "shared_extent": 24,
+  "delta": 0,
+  "replay": "same",
+  "provenance": {
+   "kind": "agent-edited (saw patches)",
+   "trigger": "ENVIRONMENT_INCOMPLETE",
+   "rounds": 1,
+   "calls": 1,
+   "cost_usd": 2.2112,
+   "checks": {
+    "static": "ok",
+    "g": {
+     "C1": {
+      "ok": true,
+      "failures": [],
+      "additions": [],
+      "stub_state": {}
+     },
+     "C2": {
+      "ok": true,
+      "failures": []
+     },
+     "C3": {
+      "ok": true,
+      "failures": []
+     },
+     "domain": {
+      "ok": true,
+      "failures": [],
+      "locations_draft": 5,
+      "locations_agent": 5,
+      "widened": 0
+     },
+     "additions": []
+    },
+    "C4": "agrees",
+    "C3": "ok",
+    "DOMAIN": "ok"
+   },
+   "tool_calls": [
+    {
+     "by_kind": {
+      "symbolic": 2,
+      "static": 1,
+      "build": 4,
+      "reach": 1,
+      "concrete": 1
+     },
+     "check_harness": []
+    }
+   ],
+   "additions": [],
+   "flags": [
+    "REUSED_EDITS"
+   ],
+   "diff": "/opt/vp/work/work_arvo29769_noop_N16_zs/own/harness_own_agent.diff",
+   "draft": "/opt/vp/work/work_arvo29769_noop_N16_zs/own/harness_own_draft.c"
+  },
+  "check": {
+   "replay": {
+    "ran": true,
+    "declared": true,
+    "faulted": true,
+    "excluded": false,
+    "why": null
+   },
+   "ppoc_reproduced": true,
+   "agrees": true
+  }
+ },
+ "recording": {
+  "unreplayed_writes": 0,
+  "callees": [],
+  "unchecked_calls": 0,
+  "rw_on_input": 0,
+  "aliases_not_kept": 0,
+  "replay": true
+ },
+ "domain": null,
+ "space": 340282366920938463463374607431768211456,
+ "region_bytes": {
+  "bytes": 1,
+  "whole": false,
+  "why": "the changed code reads nothing of the object",
+  "declared": 16,
+  "covered": true,
+  "reads_object": false
+ },
+ "change_covered": null,
+ "contract": {
+  "part": "C_vul",
+  "name": "contract_arvo29769_N16_sink.json",
+  "patch_exercised": true
+ },
+ "added_calls": {
+  "defined": [],
+  "exit": [],
+  "exit_local": [],
+  "agent_stub": [],
+  "unmodelled": []
+ },
+ "agent_stub": false,
+ "havoc": {
+  "paths": 0,
+  "keys": [
+   "fk_bn_new"
+  ],
+  "callees": [],
+  "misaligned": 0,
+  "args_differ": 0,
+  "added": [],
+  "rests_on_stubs": false,
+  "confirmed": false
+ },
+ "spec_split": {
+  "complete": true,
+  "excluded": [],
+  "violating": [
+   "(set-logic QF_AUFBV )\n(declare-fun vp_input () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_mfail () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(assert (let ( (?B1 (concat  (select  vp_input (_ bv15 32) ) (concat  (select  vp_input (_ bv14 32) ) (concat  (select  vp_input (_ bv13 32) ) (concat  (select  vp_input (_ bv12 32) ) (concat  (select  vp_input (_ bv11 32) ) (concat  (select  vp_input (_ bv10 32) ) (concat  (select  vp_input (_ bv9 32) ) (select  vp_input (_ bv8 32) ) ) ) ) ) ) ) ) ) ) (and  (and  (and  (bvule  ?B1 (_ bv24 64) ) (=  false (bvult  ?B1 (_ bv5 64) ) ) ) (=  (_ bv0 32) (concat  (select  vp_input (_ bv19 32) ) (concat  (select  vp_input (_ bv18 32) ) (concat  (select  vp_input (_ bv17 32) ) (select  vp_input (_ bv16 32) ) ) ) ) ) ) (=  (_ bv1 8) (select  vp_mfail (_ bv0 32) ) ) ) ) )\n(check-sat)\n(exit)\n",
+   "(set-logic QF_AUFBV )\n(declare-fun vp_input () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_mfail () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(assert (let ( (?B1 (concat  (select  vp_input (_ bv15 32) ) (concat  (select  vp_input (_ bv14 32) ) (concat  (select  vp_input (_ bv13 32) ) (concat  (select  vp_input (_ bv12 32) ) (concat  (select  vp_input (_ bv11 32) ) (concat  (select  vp_input (_ bv10 32) ) (concat  (select  vp_input (_ bv9 32) ) (select  vp_input (_ bv8 32) ) ) ) ) ) ) ) ) ) ) (and  (and  (and  (bvule  ?B1 (_ bv24 64) ) (=  false (bvult  ?B1 (_ bv5 64) ) ) ) (=  (_ bv2 32) (concat  (select  vp_input (_ bv19 32) ) (concat  (select  vp_input (_ bv18 32) ) (concat  (select  vp_input (_ bv17 32) ) (select  vp_input (_ bv16 32) ) ) ) ) ) ) (=  (_ bv1 8) (select  vp_mfail (_ bv0 32) ) ) ) ) )\n(check-sat)\n(exit)\n"
+  ],
+  "n_excluded": 0,
+  "n_violating": 2
+ },
+ "env_paths": [
+  "test000005",
+  "test000006"
+ ],
+ "cand_off_paths": [],
+ "capacity_aside_paths": [],
+ "paths": [
+  {
+   "ktest": "test000001",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000002",
+   "class": "candidate_violates_bound",
+   "regression": false,
+   "v_ran": false,
+   "viol_w": true
+  },
+  {
+   "ktest": "test000003",
+   "class": "candidate_violates_bound",
+   "regression": false,
+   "v_ran": false,
+   "viol_w": true
+  },
+  {
+   "ktest": "test000004",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  }
+ ]
+}

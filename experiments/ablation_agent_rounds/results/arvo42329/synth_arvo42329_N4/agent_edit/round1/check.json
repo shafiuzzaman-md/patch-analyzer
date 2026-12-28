@@ -1,0 +1,99 @@
+{
+ "ok": false,
+ "additions": [],
+ "evidence": {
+  "range": [],
+  "replay": []
+ },
+ "advice": [],
+ "constrained": {
+  "objects": [],
+  "by_kind": {},
+  "unrecorded": [],
+  "assumes": 1,
+  "domain": {
+   "bytes": 4,
+   "constrained": 0,
+   "free": 4
+  }
+ },
+ "stub_plan": {
+  "entries": {
+   "pdfi_annot_check_type": {
+    "influences": "vulnerability",
+    "preserves": "real",
+    "constraint": "definition pdf_annot.c:3805-3823",
+    "writes": "none",
+    "how": "dropped from replay (it is defined in the same translation unit as pdfi_annot_draw), so its own compiled code runs directly over the symbolic subtype->length."
+   },
+   "pdfi_annot_get_NormAP": {
+    "influences": "vulnerability",
+    "preserves": "real",
+    "constraint": "definition pdf_annot.c:1524-1595",
+    "writes": "*NormAP as its own code sets it",
+    "how": "dropped from replay (same translation unit), so its own compiled code runs directly over the symbolic subtype->length."
+   },
+   "pdfi_annot_visible": {
+    "influences": "vulnerability",
+    "preserves": "real",
+    "constraint": "definition pdf_annot.c:3771-3800",
+    "writes": "none",
+    "how": "dropped from replay (same translation unit), so its own compiled code runs directly, including its internal pdfi_name_is(subtype,\"3D\") call which goes through the pdfi_name_is summary below."
+   },
+   "pdfi_gsave": {
+    "influences": "vulnerability",
+    "preserves": "summary",
+    "constraint": "definition pdf_gstate.c:255-267",
+    "writes": "none (int return only, gates the branch at line 3868 and is forwarded at line 3897)",
+    "how": "its own code calls gs_gsave(ctx->pgs), an external auto-stubbed to 0 (never negative) by the harness build, so pdfi_gsave is provably always 0 regardless of the domain"
+   },
+   "pdfi_name_is": {
+    "influences": "functionality",
+    "preserves": "summary",
+    "constraint": "source pdf_misc.c:105-112",
+    "writes": "none (bool return only, gates the branch at line 3872 that decides whether dispatch_ptr ends the loop with a NULL subtype, reaching the vulnerable memcpy)",
+    "how": "replicate pdf_misc.c:105-112 exactly: len=strlen(name_k) for the k-th annot_dispatch subtype (pdf_annot.c:3720-3750, in call order)"
+   }
+  },
+  "checked": []
+ },
+ "C3": {
+  "ok": true,
+  "failures": []
+ },
+ "summary_requests": [
+  {
+   "callee": "pdfi_gsave",
+   "entry": "pdfi_gsave: influences=vulnerability; preserves=summary; constraint=definition pdf_gstate.c:255-267",
+   "text": "CALL SUMMARY (pdfi_gsave): pdfi_annot_draw's call to pdfi_gsave is replayed at its recorded result, but that result decides line 3868: a branch that decides reaching the vulnerable statement, and the call reads the domain (its argument 0 points into region 0, which holds input bytes). A recorded value there stands for every input, so summarize pdfi_gsave for this vulnerability instead of replaying it.\n  its definition, src-vul/ghostpdl/pdf/pdf_gstate.c:255-267:\n    int pdfi_gsave(pdf_context *ctx)\n    {\n        int code;\n    \n        code = gs_gsave(ctx->pgs);\n    \n        if(code < 0)\n            return code;\n        else {\n            pdfi_countup_current_font(ctx);\n            return 0;\n        }\n    }\n  the PoC run's recorded call(s):\n    call 0 at line 3867: args {0=5808050010630000}, returned 00000000\n  answer one of:\n   (a) its own code: the program's definition of pdfi_gsave, copied unchanged into closure.h, runs over the symbolic input (run_callee runs it for you first); or\n   (b) a summary stub: define pdfi_gsave with the entry `VP_STUB_PLAN: pdfi_gsave: influences=vulnerability; preserves=summary; constraint=definition pdf_gstate.c:255-267`. Its return is symbolic over its type (klee_make_symbolic), narrowed only by klee_assume lines whose identifiers and literals the cited lines give; what it writes through a pointer argument comes from what the definition writes there (a copy from a pointer argument the definition copies from is allowed); on the PoC run's recorded arguments it gives the recorded result. Either leave pdfi_gsave out of vp_rr_names, or make its replay case return the summary's value, which the PoC run's check compares with the recording."
+  }
+ ],
+ "C1": {
+  "ok": true,
+  "failures": [],
+  "additions": [],
+  "stub_state": {}
+ },
+ "C2": {
+  "ok": false,
+  "failures": [
+   "C2: pdfi_annot_draw's call to pdfi_gsave is replayed at its recorded result, but that result decides line 3868: a branch that decides reaching the vulnerable statement, and the call reads the domain (its argument 0 points into region 0, which holds input bytes): the recorded value stands for every input, so the vulnerable access no longer follows the input. Run pdfi_gsave's own code, or give it a symbolic return constrained by its evidence (constraint=definition|recorded|observed|type; see callee_effects, recorded_calls and run_callee) in a stub with a VP_STUB_PLAN entry"
+  ]
+ },
+ "domain": {
+  "ok": true,
+  "failures": [],
+  "locations_draft": 4,
+  "locations_agent": 4,
+  "widened": 0,
+  "widened_at": [],
+  "agent_at": [
+   "(0, 29344)",
+   "(0, 29345)",
+   "(0, 29346)",
+   "(0, 29347)"
+  ]
+ },
+ "stub_state": {},
+ "message": "C2: pdfi_annot_draw's call to pdfi_gsave is replayed at its recorded result, but that result decides line 3868: a branch that decides reaching the vulnerable statement, and the call reads the domain (its argument 0 points into region 0, which holds input bytes): the recorded value stands for every input, so the vulnerable access no longer follows the input. Run pdfi_gsave's own code, or give it a symbolic return constrained by its evidence (constraint=definition|recorded|observed|type; see callee_effects, recorded_calls and run_callee) in a stub with a VP_STUB_PLAN entry"
+}

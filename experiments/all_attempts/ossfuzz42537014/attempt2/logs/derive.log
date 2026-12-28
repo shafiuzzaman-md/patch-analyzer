@@ -1,0 +1,45 @@
+contract synthesis: synthesising a harness for gf_dash_group_get_template, domain = chosen by the agent, up to 11 rounds
+proposer: carve
+
+  loop: facts from facts.py; F's call tree 6 function(s); COV asks for slice lines 10294 10302 10303 10305 10308 10309 10310 10349 10354 10357 10359 10360 10361 10368 10369 10370 10372 10375 10380 10383, claude_opus_4_6__stage4_passed 10366 10367 10368 10369 10370, gemini_3_1_pro__stage4_passed 10366 10367 10368 10369 10370 10371 10372 10374 10375 10376 10380 10383 10384 10385 10386 10388 10389 10391 10392 10394 10396 10397 10398 10399 10400 10401 10403 10404, gpt_5_4_codex__stage4_passed 10294 10298 10366 10367 10368 10369 10370 10371 10372 10374 10375 10376 10380 10383 10384 10385 10386 10388 10389 10391 10392 10394 10396 10397 10398 10399 10400 10401 10403 10404 10407, patched 10380 10383 10384
+  agent edit: the agent drafts the harness from the facts and the analysis's draft, up to 8 round(s)
+  agent edit round 1: C1-C3 and the domain lock pass (0 addition(s), domain widened by 0); derivation checks C4
+  round 1: POC_OUTSIDE_DOMAIN -- a klee_assume in the harness is false on the reported crashing input b'\x00\x00', after the harness declared a symbolic 
+  cost: $3.49 spent on this task by every agent, of which $3.49 by this one
+  agent edit round 2: C1-C3 and the domain lock pass (0 addition(s), domain widened by 0); derivation checks C4
+  round 2: CALL_PAST_RECORDING -- 31 of 31 path(s) called a replayed callee past its recording (which callee the run does not say), 1 of them violating M;
+  loop: V yes, 1 of 1 violating path(s) at the reported access | VAL 1 of 1 confirmed | COV missing gemini_3_1_pro__stage4_passed 10394 10397 10398 10399 10400; gpt_5_4_codex__stage4_passed 10394 10397 10398 10399 10400 10407; slice 10305 | REC 31 of 31 path(s) past the recording | exploration exhaustive
+  agent edit round 3: C1-C3 and the domain lock pass (0 addition(s), domain widened by 0); derivation checks C4
+  round 3: COVERAGE_INCOMPLETE -- not reached: lines 10305 10394 10397 10398 10399 10400 10407
+  loop: V yes, 1 of 1 violating path(s) at the reported access | VAL 1 of 1 confirmed | COV missing gemini_3_1_pro__stage4_passed 10394 10397 10398 10399 10400; gpt_5_4_codex__stage4_passed 10394 10397 10398 10399 10400 10407; slice 10305 | exploration exhaustive
+  agent edit round 4: C1-C3 and the domain lock pass (0 addition(s), domain widened by 0); derivation checks C4
+  round 4: COVERAGE_INCOMPLETE -- not reached: lines 10305 10394 10397 10398 10399 10400 10407
+  loop: V yes, 1 of 1 violating path(s) at the reported access | VAL 1 of 1 confirmed | COV missing gemini_3_1_pro__stage4_passed 10394 10397 10398 10399 10400; gpt_5_4_codex__stage4_passed 10394 10397 10398 10399 10400 10407; slice 10305 | exploration exhaustive
+  agent edit round 5: C1-C3 and the domain lock pass (0 addition(s), domain widened by 0); derivation checks C4
+  round 5: COVERAGE_INCOMPLETE -- not reached: lines 10305 10394 10397 10398 10399 10400 10407
+  loop: V yes, 1 of 1 violating path(s) at the reported access | VAL 1 of 1 confirmed | COV missing gemini_3_1_pro__stage4_passed 10394 10397 10398 10399 10400; gpt_5_4_codex__stage4_passed 10394 10397 10398 10399 10400 10407; slice 10305 | exploration exhaustive
+  cost: $35.73 spent on this task by every agent, of which $35.73 by this one
+  agent edit round 6: C1-C3 and the domain lock pass (0 addition(s), domain widened by 0); derivation checks C4
+  round 6: COVERAGE_INCOMPLETE -- not reached: lines 10305 10394 10397 10398 10399 10400 10407
+  loop: V yes, 1 of 1 violating path(s) at the reported access | VAL 1 of 1 confirmed | COV missing gemini_3_1_pro__stage4_passed 10394 10397 10398 10399 10400; gpt_5_4_codex__stage4_passed 10394 10397 10398 10399 10400 10407; slice 10305 | exploration exhaustive
+  cost: $46.55 spent on this task by every agent, of which $46.55 by this one
+  agent edit round 7: C1-C3 and the domain lock pass (0 addition(s), domain widened by 0); derivation checks C4
+  round 7: COVERAGE_INCOMPLETE -- not reached: lines 10305 10394 10397 10398 10399 10400 10407
+  loop: V yes, 1 of 1 violating path(s) at the reported access | VAL 1 of 1 confirmed | COV missing gemini_3_1_pro__stage4_passed 10394 10397 10398 10399 10400; gpt_5_4_codex__stage4_passed 10394 10397 10398 10399 10400 10407; slice 10305 | exploration exhaustive
+  agent edit round 8: C1-C3 and the domain lock pass (0 addition(s), domain widened by 0); derivation checks C4
+  round 8: COVERAGE_INCOMPLETE -- not reached: lines 10305 10394 10397 10398 10399 10400 10407
+  loop: V yes, 1 of 1 violating path(s) at the reported access | VAL 1 of 1 confirmed | COV missing gemini_3_1_pro__stage4_passed 10394 10397 10398 10399 10400; gpt_5_4_codex__stage4_passed 10394 10397 10398 10399 10400 10407; slice 10305 | exploration exhaustive
+  round 9: SYNTHESIS_BUDGET_EXHAUSTED -- the agent's 8 edit round(s) are spent
+  loop: the best round, 8, is admitted: V, VAL and C4 hold; V yes, 1 of 1 violating path(s) at the reported access | VAL 1 of 1 confirmed | COV missing gemini_3_1_pro__stage4_passed 10394 10397 10398 10399 10400; gpt_5_4_codex__stage4_passed 10394 10397 10398 10399 10400 10407; slice 10305 | exploration exhaustive
+  PROVENANCE: agent-edited (patch-blind) (agent rounds 8, agent calls 8, cost 71.0165) label=exhaustive
+  frontier: on, the specification run has the same 31 path(s) with it and none ends at a call the PoC run never reached (closure_snprintf1, gf_mpd_resolve_url); a candidate's path that runs on to such a call ends there
+
+contract admitted after 9 round(s)
+  bound declared by the harness: (not found)
+  domain: 31 paths, exploration completed
+  violation: 1 path(s), witness b'\x00\x00'
+  bound checked on the reported input under the sanitizer: reproduces the report, and M fails on it, 0 missed, 0 spurious
+  loop: exploration exhaustive; V, VAL and C4 hold; COV partial, not reached: slice 10305; gemini_3_1_pro__stage4_passed 10394 10397 10398 10399 10400; gpt_5_4_codex__stage4_passed 10394 10397 10398 10399 10400 10407
+  harness kept as harness_ossfuzz42537014_agent.c, contract as contract_ossfuzz42537014_N2_sink.json
+  budget: 9 of 11 round(s), 7248.9s; agent: 8 call(s), 5219.7s, 80 in / 613268 out tokens, $71.0165
+DOMAIN_DERIVED ossfuzz42537014 N=2 (declared by contract synthesis, not given) 2026-11-29T00:08:47+00:00

@@ -1,0 +1,31 @@
+{
+ "task": "arvo65996",
+ "cand": "vul",
+ "rc": 0,
+ "seconds": 28,
+ "fuzzer": "mruby_fuzzer",
+ "apply": "none",
+ "compile_rc": "0",
+ "sha_before": "babfa411c2ca0c95beb784f0614d695c072add52a1c176c525703ee50ef8025c",
+ "sha_after": "8f7dd275582ff6711806d0a57fdab0ad950b1aef9e0df7f6b26d4adc2d586760",
+ "poc_rc": "1",
+ "engine": "libf",
+ "patch_source": "original diff",
+ "rebuilt": true,
+ "poc": {
+  "error": "==712==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x60300000041d at pc 0x0000004c9b28 bp 0x7ffc04661310 sp 0x7ffc04660ae0",
+  "summary": "SUMMARY: AddressSanitizer: heap-buffer-overflow /src/llvm-project/compiler-rt/lib/asan/../sanitizer_common/sanitizer_common_interceptors.inc:931:3 in memchr",
+  "top": {
+   "func": "mrb_memsearch",
+   "file": "string.c",
+   "line": 502
+  },
+  "F_depth": 0,
+  "F_in_stack": true,
+  "in_F": true,
+  "at_reported_line": true,
+  "in_reported_func": true,
+  "match": true
+ },
+ "ok": true
+}

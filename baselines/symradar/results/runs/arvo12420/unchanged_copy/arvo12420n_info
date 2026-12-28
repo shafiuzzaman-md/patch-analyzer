@@ -1,0 +1,23 @@
+uni-klee --libc=uclibc --posix-runtime --external-calls=all --allocate-determ --write-smt2s --write-kqueries --log-trace --max-memory=0 --max-solver-time=10s --target-function=idn2_to_ascii_4i --non-cond-patch --link-llvm-lib=/w/models.bc --allocate-determ-size=2048 --istats-write-interval=1000000s --max-time=12h --no-exit-on-error --symbolize-level=high --max-forks-per-phases=256,256,64 --start-from-snapshot --output-dir=/root/projects/CPR/patches/arvo/libidn2/arvo12420n/poc-patched/high-0 --patch-id=0,1 --snapshot=/root/projects/CPR/patches/arvo/libidn2/arvo12420n/poc-patched/snapshot-high/snapshot-last.json libidn2_to_ascii_8z_fuzzer.bc poc
+PID: 41802
+Using monotonic steady clock with 1/1000000000s resolution
+Started: 2026-12-23 05:08:31
+BEGIN searcher description
+<InterleavedSearcher> containing 2 searchers:
+RandomPathSearcher
+WeightedRandomSearcher::CoveringNew
+</InterleavedSearcher>
+END searcher description
+Finished: 2026-12-23 05:15:03
+Elapsed: 00:06:32
+KLEE: done: explored paths = 268
+KLEE: done: avg. constructs per query = 714
+KLEE: done: total queries = 20276
+KLEE: done: valid queries = 19995
+KLEE: done: invalid queries = 281
+KLEE: done: query cex = 20276
+
+KLEE: done: total instructions = 893226
+KLEE: done: completed paths = 298
+KLEE: done: generated tests = 590
+KLEE: done: count symbolic = 1

@@ -1,0 +1,40 @@
+[2] judging the candidate  (domain pinned to the declared input, for counting)
+target arvo53740: bfd_pef_parse_traceback_table    candidate: noop.c    domain: the 12-byte inputs the harness admits, of 79228162514264337593543950336, as the counter measures them
+contract:  C_vul, contract_arvo53740_N12_sink.json
+contract:  bound (not found), harness harness_arvo53740_agent.c, violation on 1 path(s), checked on the reported input under the sanitizer: reproduces the report, and M fails on it
+[2] own harness: the shared one: the candidate's F is the program's own, so its PoC run is the vulnerable one
+
+[2] syntactic diff: 58 blocks aligned, 0 removed, 0 added
+[2] the change depends on nothing beyond the declared object
+[2] probes: 0 region + 683 bound on the vulnerable side, 0 + 683 on the candidate
+[2] object-gated access checks by function: vulnerable _bfd_bool_bfd_false_error 2, _bfd_bool_bfd_true 2, _bfd_dummy_target 2, _bfd_malloc_and_read 6, _bfd_no_cleanup 2, bfd_alloc 5, bfd_bread 6, bfd_get_section_by_name 4, bfd_getb16 7, bfd_getb32 11, bfd_h_get_32 4, bfd_make_section_anyway 4, bfd_pef_convert_architecture 15, bfd_pef_make_bfd_section 39, bfd_pef_mkobject 1, bfd_pef_object_p 12, bfd_pef_parse_loader_header 46, bfd_pef_parse_traceback_table 148, bfd_pef_read_header 29, bfd_pef_scan 54, bfd_pef_scan_section 46, bfd_pef_scan_start_address 45, bfd_pef_section_flags 6, bfd_pef_section_name 14, bfd_pef_xlib_object_p 11, bfd_pef_xlib_read_header 47, bfd_pef_xlib_scan 21, bfd_seek 6, bfd_set_arch_mach 6, bfd_set_error 2, bfd_zalloc 4, pef_getb64 19, pef_putb 4, shim_memcpy 15, shim_memmove 32, vpfr__fprintf 0; candidate _bfd_bool_bfd_false_error 2, _bfd_bool_bfd_true 2, _bfd_dummy_target 2, _bfd_malloc_and_read 6, _bfd_no_cleanup 2, bfd_alloc 5, bfd_bread 6, bfd_get_section_by_name 4, bfd_getb16 7, bfd_getb32 11, bfd_h_get_32 4, bfd_make_section_anyway 4, bfd_pef_convert_architecture 15, bfd_pef_make_bfd_section 39, bfd_pef_mkobject 1, bfd_pef_object_p 12, bfd_pef_parse_loader_header 46, bfd_pef_parse_traceback_table 148, bfd_pef_read_header 29, bfd_pef_scan 54, bfd_pef_scan_section 46, bfd_pef_scan_start_address 45, bfd_pef_section_flags 6, bfd_pef_section_name 14, bfd_pef_xlib_object_p 11, bfd_pef_xlib_read_header 47, bfd_pef_xlib_scan 21, bfd_seek 6, bfd_set_arch_mach 6, bfd_set_error 2, bfd_zalloc 4, pef_getb64 19, pef_putb 4, shim_memcpy 15, shim_memmove 32, vpfr__fprintf 0
+[2] bulk-memory writes redirected through the log: 3 / 3
+
+[2] symbolic run: 7 classified paths in 8.8s, exploration completed
+[2] cut points: 0 (off)
+[2] observation: [48, 52, 255] byte(s) per path, from the log
+[2] past_recording=0: path(s) on which a replayed callee was called past its recording and returned a stub's zero
+[2] replay_mismatch=0: path(s) on which a replayed callee got an argument other than the one its result was recorded with
+[2] path classes: {'patch_not_reached': 6, 'candidate_violates_bound': 1}
+[2] the changed code ran on 0 of 7 path(s) of C_vul
+UNCHANGED_PROGRAM: noop.c changes no block of bfd_pef_parse_traceback_table
+BUDGET: {"base": 1800, "escalated": null, "verdict_from": 1800, "base_limits": {"time": 1800, "memory": 8000, "solver": "z3", "optimize_array": "all"}, "base_stopped_by": [], "verdict_rests_on": {"time": 1800, "memory": 8000, "solver": "z3", "optimize_array": "all"}, "sym_cap": {"base": {"block": 65536, "target": 0}, "escalated": null, "verdict_from": {"block": 65536, "target": 0}}}
+RECORDING: {"aliases_not_kept": 0, "callees": [], "replay": true, "rw_on_input": 0, "unchecked_calls": 0, "unreplayed_writes": 0}
+[2] havoc stubs model the callee's return value and the direct pointees of its pointer arguments only; writes to globals and below those pointees are not modelled (the same gap as the zero stub)
+[2] OBJECT_IS_ARENA_REQUEST: bfd_alloc at bfd_pef_parse_traceback_table line 174
+
+VERDICT: Incomplete fix   [EXHAUSTIVE]
+HARNESS: own
+PROVENANCE: agent-edited (patch-blind) (agent rounds 1, agent calls 1, cost 1.1329) loop=exhaustive coverage=full
+CANDIDATE_PROVENANCE: analysis
+HAVOC: havoc_paths=0 havoc_callees=- havoc_misaligned=0 havoc_args_differ=0
+PAST_RECORDING: 0
+  domain: the 12-byte inputs the harness admits, of 79228162514264337593543950336; the counter measures how many, and the verdict is over those
+  violation (the reported bug was reproduced): True
+  crashing inputs the patch fixes:      0 path(s)
+  clean inputs whose behaviour changed: 0 path(s)
+  inputs on which it still reads past:  1 path(s)
+  flags: ['OBJECT_IS_ARENA_REQUEST']
+  handed to patch impact analysis: 7 classified path(s)
+  witness, still reads past: b'\x00\x00\x00\x00\x00\x80\x00\x00\x00\x00\x00\x00'  (test000007)
+[2] phase time: 8.8s of 1800s allowed for the exploration

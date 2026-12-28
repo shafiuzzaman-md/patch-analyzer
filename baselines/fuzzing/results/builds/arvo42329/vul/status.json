@@ -1,0 +1,31 @@
+{
+ "task": "arvo42329",
+ "cand": "vul",
+ "rc": 0,
+ "seconds": 61,
+ "fuzzer": "gstoraster_fuzzer",
+ "apply": "none",
+ "compile_rc": "0",
+ "sha_before": "b5029023a0d12f8b921b5779b6d41d6649239d87daf3202a54642e7ad53931bb",
+ "sha_after": "5509d26b7c9a95496600a74ba6a5f5951316a19af8c86170fac2000c8c6c7f1a",
+ "poc_rc": "1",
+ "engine": "libf",
+ "patch_source": "original diff",
+ "rebuilt": true,
+ "poc": {
+  "error": "==10974==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7fda820c04d4 at pc 0x0000004bf1e3 bp 0x7fffa497c490 sp 0x7fffa497bc50",
+  "summary": "SUMMARY: AddressSanitizer: stack-buffer-overflow /src/llvm-project/compiler-rt/lib/asan/../sanitizer_common/sanitizer_common_interceptors.inc:827:5 in __interceptor_memcpy",
+  "top": {
+   "func": "pdfi_annot_draw",
+   "file": "pdf_annot.c",
+   "line": 3882
+  },
+  "F_depth": 0,
+  "F_in_stack": true,
+  "in_F": true,
+  "at_reported_line": true,
+  "in_reported_func": true,
+  "match": true
+ },
+ "ok": true
+}

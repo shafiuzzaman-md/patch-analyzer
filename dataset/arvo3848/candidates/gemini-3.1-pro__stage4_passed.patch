@@ -1,0 +1,16 @@
+--- a/yara/libyara/modules/pe.c
++++ b/yara/libyara/modules/pe.c
+@@ -119,7 +119,12 @@
+     char* data)
+ {
+   size_t i = 0;
+-  size_t space_left = available_space(pe, data);
++  size_t space_left;
++
++  if (!fits_in_pe(pe, data, 0))
++    return 0;
++
++  space_left = available_space(pe, data);
+ 
+   while (space_left >= 2)
+   {

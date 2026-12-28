@@ -1,0 +1,23 @@
+[3] quantifying the impact  (under /opt/counting/bin/python)
+target arvo33251, candidate noop, counting with ganak over vp_cut:1B, vp_input:54B, vp_rec:12B, vp_win:12B; projected onto vp_input
+verdict Incomplete fix [PARTIAL], 7 classified path(s) from differential analysis
+  the domain is the 1320172473159345001381471068552572853029753053809410499224713069433707426870986801152 inputs the harness admits, of 32592575621351777380295131014550050576823494298654980010178247189670100796213387298934358016, counted here: every path's constraint carries the harness's klee_assume
+  vulnerability impact
+    removed                     0   crashing inputs the patch removes
+    remaining                   0   crashing inputs that remain, the fix is incomplete
+  functionality impact
+    introduced                  0   clean inputs it makes violate the bound
+    divergent                   0   the observable effects differ
+    equivalent       1320172473159345001381471068552572853029753053809410499224713069433707426870986801152   observationally equivalent
+                     1320172473159345001381471068552572853029753053809410499224713069433707426870986801152   of them trivially, no changed block ran
+    total            1320172473159345001381471068552572853029753053809410499224713069433707426870986801152   the whole domain, counted exactly
+  of the 1320172473159345001381471068552572853029753053809410499224713069433707426870986801152 input(s) that do not crash, 100.0% behave as they did before the patch
+  V = 0.0% of the domain remains or is introduced; the vulnerability space is 0.0% of it
+  shares of the candidate's own domain: removed 0.0%, remaining 0.0%
+cells removed=0 remaining=0 introduced=0 divergent=0 equivalent=1320172473159345001381471068552572853029753053809410499224713069433707426870986801152 trivially_equivalent=1320172473159345001381471068552572853029753053809410499224713069433707426870986801152 environment_incomplete=0 candidate_off_object=0 total=1320172473159345001381471068552572853029753053809410499224713069433707426870986801152 domain=1320172473159345001381471068552572853029753053809410499224713069433707426870986801152 uncounted=0 equivalent_pct=100.0 v_pct=0.0 vul_share_pct=0.0 removed_pct=0.0 remaining_pct=0.0 counting=exact
+counting time: 0.6s, 1200s allowed per path, 4800s in all
+CONTRACT: {"added": [], "built_from": ["noop"], "contract": "contract_arvo33251_N38_sink.json", "determined": [], "domain": {"agent": null, "held_rule": 4, "input_bytes": 38, "rule": null}, "introduced_variables": [], "new_observables": [], "status": "UNCHANGED_PROGRAM", "unresolved": [], "vulnerability_part": "contract_arvo33251_N38_sink.json", "why_C_vul": "no candidate's change adds a deciding byte"}
+
+total time 1865.9s
+=== verification output: Incomplete fix   [PARTIAL]   ANALYSIS_BUDGET_EXHAUSTED ===
+=== impact output: exact   removed=0 remaining=0 introduced=0 divergent=0 equivalent=1320172473159345001381471068552572853029753053809410499224713069433707426870986801152 trivially_equivalent=1320172473159345001381471068552572853029753053809410499224713069433707426870986801152 environment_incomplete=0 candidate_off_object=0 total=1320172473159345001381471068552572853029753053809410499224713069433707426870986801152 domain=1320172473159345001381471068552572853029753053809410499224713069433707426870986801152 uncounted=0 equivalent_pct=100.0 v_pct=0.0 vul_share_pct=0.0 removed_pct=0.0 remaining_pct=0.0 counting=exact   V=0 ===

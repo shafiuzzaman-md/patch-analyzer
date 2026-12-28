@@ -1,0 +1,62 @@
+--- a/blosc/frame.c	2026-04-15 02:21:07.338015827 +0000
++++ b/blosc/frame.c	2026-04-15 02:21:07.339870477 +0000
+@@ -1195,7 +1195,7 @@
+     }
+     from_big(&offset, idxp, sizeof(offset));
+     idxp += 4;
+-    if (offset < 0 || offset >= header_len) {
++    if (offset < 0 || (int64_t)offset + 1 + 4 > (int64_t)header_len) {
+       // Offset is less than zero or exceeds header length
+       return BLOSC2_ERROR_DATA;
+     }
+@@ -1207,10 +1207,6 @@
+ 
+     // Read the size of the content
+     int32_t content_len;
+-    header_pos += sizeof(content_len);
+-    if (header_len < header_pos) {
+-      return BLOSC2_ERROR_READ_BUFFER;
+-    }
+     from_big(&content_len, content_marker + 1, sizeof(content_len));
+     if (content_len < 0) {
+       return BLOSC2_ERROR_DATA;
+@@ -1218,8 +1214,7 @@
+     metalayer->content_len = content_len;
+ 
+     // Finally, read the content
+-    header_pos += content_len;
+-    if (header_len < header_pos) {
++    if ((int64_t)offset + 1 + 4 + content_len > (int64_t)header_len) {
+       return BLOSC2_ERROR_READ_BUFFER;
+     }
+     char* content = malloc((size_t)content_len);
+@@ -1359,7 +1354,7 @@
+     }
+     from_big(&offset, idxp, sizeof(offset));
+     idxp += 4;
+-    if (offset < 0 || offset >= trailer_len) {
++    if (offset < 0 || (int64_t)offset + 1 + 4 > (int64_t)trailer_len) {
+       // Offset is less than zero or exceeds trailer length
+       return BLOSC2_ERROR_DATA;
+     }
+@@ -1371,10 +1366,6 @@
+ 
+     // Read the size of the content
+     int32_t content_len;
+-    trailer_pos += sizeof(content_len);
+-    if (trailer_len < trailer_pos) {
+-      return BLOSC2_ERROR_READ_BUFFER;
+-    }
+     from_big(&content_len, content_marker + 1, sizeof(content_len));
+     if (content_len < 0) {
+       return BLOSC2_ERROR_DATA;
+@@ -1382,8 +1373,7 @@
+     metalayer->content_len = content_len;
+ 
+     // Finally, read the content
+-    trailer_pos += content_len;
+-    if (trailer_len < trailer_pos) {
++    if ((int64_t)offset + 1 + 4 + content_len > (int64_t)trailer_len) {
+       return BLOSC2_ERROR_READ_BUFFER;
+     }
+     char* content = malloc((size_t)content_len);

@@ -1,0 +1,60 @@
+{
+  "format": "carve/v1",
+  "target": "terminated_tag_scan",
+  "function": "unescape_tag",
+  "file": "/src/irssi/src/irc/core/irc.c",
+  "image": "n132/arvo:31491-vul",
+  "clang": "12.0.0",
+  "pointer_bytes": 8,
+  "calls_before_fault": 1,
+  "budget": {
+    "max_region_bytes": 65584,
+    "max_total_bytes": 1048576,
+    "max_depth": 6,
+    "max_regions": 256,
+    "total_bytes_carved": 15
+  },
+  "crash": {
+    "kind": "heap-buffer-overflow",
+    "file": "/work/Build/../../src/irssi/src/irc/core/irc.c",
+    "line": 395,
+    "access_bytes": 1,
+    "write": false,
+    "side": "right",
+    "object_size": 15,
+    "past_bytes": 0
+  },
+  "regions": [
+    {
+      "id": 0,
+      "role": "target",
+      "base_addr": "105690555990736",
+      "size": 15,
+      "alloc_size": 15,
+      "alloc_kind": "heap",
+      "ownership": true,
+      "shadow_span": 15,
+      "truncated": false,
+      "global_name": null,
+      "bytes_inline": "5f5f5f5f5f575f547c5c5c5c5c5c00",
+      "bytes_file": "region_0.bin",
+      "pointers": [],
+      "unresolved_pointers": []
+    }
+  ],
+  "args": [
+    {
+      "index": 0,
+      "name": "tag",
+      "kind": "ptr",
+      "to_region": 0,
+      "to_off": 0
+    }
+  ],
+  "target_region": 0,
+  "faulting": {
+    "fault_addr": "105690555990751",
+    "in_region": null,
+    "in_region_off": null
+  }
+}

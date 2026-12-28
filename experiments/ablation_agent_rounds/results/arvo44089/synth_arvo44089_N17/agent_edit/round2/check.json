@@ -1,0 +1,102 @@
+{
+ "ok": true,
+ "additions": [],
+ "evidence": {
+  "range": [],
+  "replay": []
+ },
+ "advice": [],
+ "constrained": {
+  "objects": [],
+  "by_kind": {},
+  "unrecorded": [],
+  "assumes": 2,
+  "domain": {
+   "bytes": 17,
+   "constrained": 0,
+   "free": 17
+  }
+ },
+ "stub_plan": {
+  "entries": {
+   "atof": {
+    "influences": "functionality",
+    "preserves": "bypass",
+    "constraint": "none",
+    "writes": "an argument of plist_new_real (line 456), which is itself bypassed",
+    "how": "left to the link's default zero-returning stand-in, never reached on any path that fails M at line 446 (the digit branch crashes inside strtol before line 455 can run)."
+   },
+   "plist_new_bool": {
+    "influences": "functionality",
+    "preserves": "alloc",
+    "constraint": "type",
+    "writes": "parse_primitive's return value (line 468) only",
+    "how": "closure.h defines it as a fresh, non-null allocation cast to plist_t (void*), matching plist.c:332-339's \"create and return a node\" effect without replicating plist_data_s's fields, since nothing on the slice reads them back."
+   },
+   "plist_new_uint": {
+    "influences": "functionality",
+    "preserves": "alloc",
+    "constraint": "type",
+    "writes": "parse_primitive's return value (line 468) only",
+    "how": "same as plist_new_bool, matching plist.c:341-348."
+   },
+   "plist_new_real": {
+    "influences": "functionality",
+    "preserves": "alloc",
+    "constraint": "type",
+    "writes": "parse_primitive's return value (line 468) only",
+    "how": "same as plist_new_bool, matching plist.c:359-366."
+   },
+   "plist_new_node": {
+    "influences": "functionality",
+    "preserves": "alloc",
+    "constraint": "type",
+    "writes": "parse_primitive's return value (line 468) only",
+    "how": "same as plist_new_bool, matching plist.c:210-212 (wraps data in a node)"
+   },
+   "plist_new_plist_data": {
+    "influences": "functionality",
+    "preserves": "alloc",
+    "constraint": "type",
+    "writes": "the type field parse_primitive itself stores at jplist.c:442, and the data argument plist_new_node receives at jplist.c:443",
+    "how": "closure.h defines it as calloc of a generously sized block (>= sizeof(struct plist_data_s), matching plist.c:222-226's calloc(sizeof(struct plist_data_s),1)) cast to plist_data_t, so the write at line 442 lands inside a real allocation instead of through a null pointer. VP_COVERAGE_NOTE: lines 452-457 (the float-exponent branch) are unreachable from this carve: start is pinned at 0 (the only value keeping str_val inside the 1-byte target object), so str_val[1] -- the byte right after the object -- is memory outside every carved region (not symbolic, not controllable), and it is never '.'. Widening end past 1 (tested at <=5) does not change this -- confirmed empirically -- and additionally opens spurious violations of M at jplist.c:436/438/440 (strncmp reading past the object for 'f'/'t'/'n' prefixes), which is exactly why end stays bounded by jsmn.c:69,98 (token.end <= parser->end, the document length, which equals the 1-byte object's size here)."
+   }
+  },
+  "checked": []
+ },
+ "C3": {
+  "ok": true,
+  "failures": []
+ },
+ "C1": {
+  "ok": true,
+  "failures": [],
+  "additions": [],
+  "stub_state": {}
+ },
+ "C2": {
+  "ok": true,
+  "failures": []
+ },
+ "domain": {
+  "ok": true,
+  "failures": [],
+  "locations_draft": 9,
+  "locations_agent": 9,
+  "widened": 0,
+  "widened_at": [],
+  "agent_at": [
+   "(0, 0)",
+   "(3, 0)",
+   "(3, 1)",
+   "(3, 10)",
+   "(3, 11)",
+   "(3, 2)",
+   "(3, 3)",
+   "(3, 8)",
+   "(3, 9)"
+  ]
+ },
+ "stub_state": {},
+ "message": ""
+}

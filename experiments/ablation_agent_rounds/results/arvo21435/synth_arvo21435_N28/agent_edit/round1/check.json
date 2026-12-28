@@ -1,0 +1,159 @@
+{
+ "ok": true,
+ "additions": [],
+ "evidence": {
+  "range": [],
+  "replay": []
+ },
+ "advice": [],
+ "constrained": {
+  "objects": [],
+  "by_kind": {},
+  "unrecorded": [],
+  "assumes": 3,
+  "domain": {
+   "bytes": 28,
+   "constrained": 0,
+   "free": 28
+  }
+ },
+ "stub_plan": {
+  "entries": {
+   "calloc": {
+    "influences": "vulnerability",
+    "preserves": "alloc",
+    "constraint": "recorded",
+    "writes": "tiffdata (fresh block, symbolic contents, non-null)",
+    "how": "replay returns the PoC run's non-null allocation (vp_rr_block), gating the null check at tiffio.c:605 the same way the PoC run did."
+   },
+   "h_tiff_is_tiled": {
+    "influences": "vulnerability",
+    "preserves": "symbolic",
+    "constraint": "recorded",
+    "writes": "nothing F reads later",
+    "how": "first call's return is the domain's symbolic byte, held to {0,1} (vp_domain_rule) since TIFFIsTiled is used only as a boolean test at tiffio.c:509."
+   },
+   "h_tiff_read_rgba": {
+    "influences": "vulnerability",
+    "preserves": "symbolic",
+    "constraint": "definition",
+    "writes": "tiffdata contents are not read by the access (only gate tiffio.c:611)",
+    "how": "first call's return is the domain's symbolic byte, held to {0,1} per closure.h's own h_tiff_read_rgba, which returns only 0 or 1."
+   },
+   "h_tiff_scanline_size": {
+    "influences": "vulnerability",
+    "preserves": "symbolic",
+    "constraint": "recorded",
+    "writes": "nothing F reads later besides the guard value",
+    "how": "first call's return is the domain's symbolic bytes, feeding tiffio.c:544-545."
+   },
+   "pixCreate": {
+    "influences": "vulnerability",
+    "preserves": "alloc",
+    "constraint": "recorded",
+    "writes": "pix (opaque 64-byte block pixGetData/pixGetWpl are replayed against)",
+    "how": "replay returns the PoC run's non-null pix, gating tiffio.c:551."
+   },
+   "pixGetData": {
+    "influences": "vulnerability",
+    "preserves": "alloc",
+    "constraint": "recorded",
+    "writes": "pixdata/data (the target object, vp_sink_object, sized to the report's 1229792 bytes)",
+    "how": "replay returns the same pointer into the target region on both recorded calls (tiffio.c:554, 621), matching the access's own base pointer."
+   },
+   "pixGetWpl": {
+    "influences": "vulnerability",
+    "preserves": "symbolic",
+    "constraint": "recorded",
+    "writes": "wpl, which drives the write's address at tiffio.c:623,627",
+    "how": "first call's return is the domain's symbolic bytes."
+   },
+   "pixSetInputFormat": {
+    "influences": "none",
+    "preserves": "bypass",
+    "constraint": "recorded",
+    "writes": "nothing F reads later",
+    "how": "replay returns the PoC run's value (0), a side effect the access does not depend on."
+   }
+  },
+  "checked": []
+ },
+ "C3": {
+  "ok": true,
+  "failures": []
+ },
+ "C1": {
+  "ok": true,
+  "failures": [],
+  "additions": [],
+  "stub_state": {
+   "0": {
+    "struct": "vp_opaque_TIFF",
+    "changed": [
+     0,
+     1,
+     2,
+     3,
+     8,
+     12,
+     16,
+     17,
+     18,
+     20,
+     21,
+     24,
+     32,
+     33,
+     34,
+     35
+    ]
+   }
+  }
+ },
+ "C2": {
+  "ok": true,
+  "failures": []
+ },
+ "domain": {
+  "ok": true,
+  "failures": [],
+  "locations_draft": 8,
+  "locations_agent": 8,
+  "widened": 0,
+  "widened_at": [],
+  "agent_at": [
+   "(0, 10)",
+   "(0, 11)",
+   "(0, 12)",
+   "(0, 13)",
+   "(0, 14)",
+   "(0, 15)",
+   "(0, 8)",
+   "(0, 9)"
+  ]
+ },
+ "stub_state": {
+  "0": {
+   "struct": "vp_opaque_TIFF",
+   "changed": [
+    0,
+    1,
+    2,
+    3,
+    8,
+    12,
+    16,
+    17,
+    18,
+    20,
+    21,
+    24,
+    32,
+    33,
+    34,
+    35
+   ]
+  }
+ },
+ "message": ""
+}

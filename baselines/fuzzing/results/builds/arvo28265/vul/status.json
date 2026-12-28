@@ -1,0 +1,31 @@
+{
+ "task": "arvo28265",
+ "cand": "vul",
+ "rc": 0,
+ "seconds": 121,
+ "fuzzer": "flb-it-fuzz-http_fuzzer_OSSFUZZ",
+ "apply": "none",
+ "compile_rc": "0",
+ "sha_before": "1645b97b3722045b741efec2b846edad609d58883419b395dd5c5ba47a29571f",
+ "sha_after": "1645b97b3722045b741efec2b846edad609d58883419b395dd5c5ba47a29571f",
+ "poc_rc": "1",
+ "engine": "libf",
+ "patch_source": "original diff",
+ "rebuilt": false,
+ "poc": {
+  "error": "==10317==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x6030000004bf at pc 0x000000587718 bp 0x7fff26982d70 sp 0x7fff26982d68",
+  "summary": "SUMMARY: AddressSanitizer: heap-buffer-overflow /src/fluent-bit/src/flb_http_client.c:293:9 in process_chunked_data",
+  "top": {
+   "func": "process_chunked_data",
+   "file": "flb_http_client.c",
+   "line": 293
+  },
+  "F_depth": 0,
+  "F_in_stack": true,
+  "in_F": true,
+  "at_reported_line": true,
+  "in_reported_func": true,
+  "match": true
+ },
+ "ok": true
+}

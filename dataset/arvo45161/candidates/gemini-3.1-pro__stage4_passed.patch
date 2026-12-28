@@ -1,0 +1,15 @@
+diff --git a/yara/libyara/modules/dotnet/dotnet.c b/yara/libyara/modules/dotnet/dotnet.c
+index f9474b6..7032927 100644
+--- a/yara/libyara/modules/dotnet/dotnet.c
++++ b/yara/libyara/modules/dotnet/dotnet.c
+@@ -421,6 +421,10 @@ void dotnet_parse_tilde_2(
+     valid_rows += ((yr_le64toh(tilde_header->Valid) >> i) & 0x01);
+ 
+   row_offset = (uint32_t*) (tilde_header + 1);
++
++  if (!fits_in_pe(pe, row_offset, sizeof(uint32_t) * valid_rows))
++    return;
++
+   table_offset = (uint8_t*) row_offset;
+   table_offset += sizeof(uint32_t) * valid_rows;
+ 

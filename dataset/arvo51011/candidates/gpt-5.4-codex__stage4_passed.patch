@@ -1,0 +1,11 @@
+--- a/src/ghostpdl/base/gxtype1.c
++++ b/src/ghostpdl/base/gxtype1.c
+@@ -548,6 +548,8 @@
+             case ce1_seac:
+                 goto do_seac;
+             case ce1_callothersubr:
++                if (!CS_CHECK_CSTACK_BOUNDS(csp, cstack))
++                    return_error(gs_error_invalidfont);
+                 switch (fixed2int_var(*csp)) {
+                 default:
+                     goto out;

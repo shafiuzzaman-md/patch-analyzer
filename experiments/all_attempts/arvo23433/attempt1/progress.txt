@@ -1,0 +1,41 @@
+== arvo23433 start 2026-11-29T00:14:41+00:00
+arvo23433 HEADER_MODULE arvo23433: the module is a translation unit; nothing to do 2026-11-29T00:14:42+00:00
+arvo23433 REPORT_OBJECT left: the report's object None is a heap object 2026-11-29T00:14:42+00:00
+arvo23433 BOUNDARY {"appended": [], "missing": [], "files": ["vul.c", "claude_opus_4_6__stage4_passed.c", "gemini_3_1_pro__stage4_passed.c", "gpt_5_4_codex__stage4_passed.c", "noop.c", "patched.c"]} 2026-11-29T00:14:43+00:00
+PPOC arvo23433 patched ok reproduced=False crashed=False kind=None  2026-11-29T00:30:23+00:00
+PPOC arvo23433 claude_opus_4_6__stage4_passed ok reproduced=False crashed=False kind=None  2026-11-29T00:30:23+00:00
+PPOC arvo23433 gemini_3_1_pro__stage4_passed ok reproduced=False crashed=False kind=None  2026-11-29T00:30:23+00:00
+PPOC arvo23433 gpt_5_4_codex__stage4_passed ok reproduced=False crashed=False kind=None  2026-11-29T00:30:23+00:00
+PPOC arvo23433 noop ok reproduced=True crashed=True kind=heap-buffer-overflow  2026-11-29T00:30:23+00:00
+L_AGENT_DERIVE arvo23433 2026-11-29T00:30:25+00:00
+AGENT_CALLS arvo23433 2 2026-11-29T02:57:56+00:00
+LOOP arvo23433 exploration partial; V, VAL and C4 hold; COV complete 2026-11-29T02:57:56+00:00
+PROVENANCE arvo23433 agent-edited (patch-blind) rounds=2 calls=2 cost=2.6095 label=partial coverage_missing={"slice_missing":[],"impacted_missing":{},"branch_partial":{},"env_null":0} 2026-11-29T02:57:56+00:00
+DRAFT arvo23433 not recorded 2026-11-29T02:57:56+00:00
+RECAP_DONE arvo23433 RECAP {'status': 'ok', 'carve': '<run root>/stage/attempt1/targets_arvo23433/arvo23433/impact_carve/carve.json', 'regions': 7, ' 2026-11-29T03:00:44+00:00
+OWNCAP arvo23433 _vul_again ok  2026-11-29T03:27:37+00:00
+OWNCAP arvo23433 patched ok  2026-11-29T03:27:37+00:00
+OWNCAP arvo23433 claude_opus_4_6__stage4_passed ok  2026-11-29T03:27:37+00:00
+OWNCAP arvo23433 gemini_3_1_pro__stage4_passed ok  2026-11-29T03:27:37+00:00
+OWNCAP arvo23433 gpt_5_4_codex__stage4_passed ok  2026-11-29T03:27:37+00:00
+OWNCAP arvo23433 noop same-program 2026-11-29T03:27:37+00:00
+OWNCAP_IMPACT arvo23433 _vul_again ok  2026-11-29T03:27:37+00:00
+OWNCAP_IMPACT arvo23433 patched ok  2026-11-29T03:27:37+00:00
+OWNCAP_IMPACT arvo23433 claude_opus_4_6__stage4_passed ok  2026-11-29T03:27:37+00:00
+OWNCAP_IMPACT arvo23433 gemini_3_1_pro__stage4_passed ok  2026-11-29T03:27:37+00:00
+OWNCAP_IMPACT arvo23433 gpt_5_4_codex__stage4_passed ok  2026-11-29T03:27:37+00:00
+OWNCAP_IMPACT arvo23433 noop same-program 2026-11-29T03:27:37+00:00
+CANDIDATE_SIDE arvo23433 claude_opus_4_6__stage4_passed:calls=1,cost=0.3149,harness=own gemini_3_1_pro__stage4_passed:calls=1,cost=0.2515,harness=own gpt_5_4_codex__stage4_passed:calls=1,cost=0.2282,harness=own noop:calls=0,cost=0.0,harness=own patched:calls=1,cost=0.424,harness=own 2026-11-29T06:44:18+00:00
+arvo23433 agent_ready:  2026-11-29T06:44:18+00:00
+arvo23433 claude_opus_4_6__stage4_passed: arvo23433_claude_opus_4_6__stage4_passed_N24: Complete fix but functionality differs [PARTIAL] own  exit 0  2415s  2026-11-29T06:44:18+00:00
+CANDIDATE_PROVENANCE arvo23433 claude_opus_4_6__stage4_passed agent-edited (saw patches) rounds=1 calls=1 cost=$0.3149 trigger=REVIEW 2026-11-29T06:44:18+00:00
+arvo23433 cost_prior:  2026-11-29T06:44:18+00:00
+arvo23433 gemini_3_1_pro__stage4_passed: arvo23433_gemini_3_1_pro__stage4_passed_N24: Complete fix but functionality differs [PARTIAL] own  exit 0  2485s  2026-11-29T06:44:18+00:00
+CANDIDATE_PROVENANCE arvo23433 gemini_3_1_pro__stage4_passed agent-edited (saw patches) rounds=1 calls=1 cost=$0.2515 trigger=REVIEW 2026-11-29T06:44:18+00:00
+arvo23433 gpt_5_4_codex__stage4_passed: arvo23433_gpt_5_4_codex__stage4_passed_N24: Complete fix but functionality differs [PARTIAL] own  exit 0  2326s  2026-11-29T06:44:18+00:00
+CANDIDATE_PROVENANCE arvo23433 gpt_5_4_codex__stage4_passed agent-edited (saw patches) rounds=1 calls=1 cost=$0.2282 trigger=REVIEW 2026-11-29T06:44:18+00:00
+arvo23433 noop: arvo23433_noop_N24: Incomplete fix [PARTIAL] own  exit 0  6924s  2026-11-29T06:44:18+00:00
+CANDIDATE_PROVENANCE arvo23433 noop analysis 2026-11-29T06:44:18+00:00
+arvo23433 patched: arvo23433_patched_N24: Complete fix but functionality differs [PARTIAL] own  exit 0  2483s  2026-11-29T06:44:18+00:00
+CANDIDATE_PROVENANCE arvo23433 patched agent-edited (saw patches) rounds=1 calls=1 cost=$0.424 trigger=REVIEW 2026-11-29T06:44:18+00:00
+TASK_DONE arvo23433 2026-11-29T06:44:18+00:00

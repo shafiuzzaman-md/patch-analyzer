@@ -1,0 +1,31 @@
+{
+ "task": "arvo65383",
+ "cand": "vul",
+ "rc": 0,
+ "seconds": 19,
+ "fuzzer": "hts_open_fuzzer",
+ "apply": "none",
+ "compile_rc": "0",
+ "sha_before": "e13814bb3956d549efb83cfbc1d3a81e0b9e1b09630252ca257bb45d8c00283f",
+ "sha_after": "73fcdebf27822bc09f299fe088b19d4e1978ba6aa48e23055b0843ee23c66fd0",
+ "poc_rc": "1",
+ "engine": "afl",
+ "patch_source": "original diff",
+ "rebuilt": true,
+ "poc": {
+  "error": "==1062==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x602000005277 at pc 0x000000673819 bp 0x7ffdc54b9d10 sp 0x7ffdc54b9d08",
+  "summary": "SUMMARY: AddressSanitizer: heap-buffer-overflow /src/htslib/cram/cram_encode.c:3109:42 in cram_encode_aux",
+  "top": {
+   "func": "cram_encode_aux",
+   "file": "cram_encode.c",
+   "line": 3109
+  },
+  "F_depth": 0,
+  "F_in_stack": true,
+  "in_F": true,
+  "at_reported_line": true,
+  "in_reported_func": true,
+  "match": true
+ },
+ "ok": true
+}

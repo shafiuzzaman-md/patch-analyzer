@@ -1,0 +1,32 @@
+target arvo44089v: parse_primitive  fault_line=446 is_write=False sink_arg=0
+  vul.ll: 68743 bytes (compiled in patch-verifier:symbolic-tools)
+  slice: ok (column 29)
+  capture: parse_primitive(const char * js, jsmntok_info_t * ti, int * index)
+  capture: criteria-directed (6 follow-rule(s)); off-criteria words left as a null frontier
+  capture: the probed project builds
+  capture: the PoC reached parse_primitive; 1 call(s) before the fault
+  capture: run 1: 0s, 4 regions, 4117 bytes
+  capture: recorded 0 call result(s) of 6 callee(s) after the carved entry
+
+== arvo44089v carve ==
+regions: 4, total bytes: 4117
+  [0] target js size=1 alloc=1 own=True ptrs=0 unres=0
+  [1] arg ti size=16 alloc=None own=False ptrs=1 unres=0
+  [2] arg index size=4 alloc=None own=False ptrs=0 unres=0
+  [3] path ti size=4096 alloc=4096 own=True ptrs=0 unres=0
+target_region: 0  object_size(report)=1
+target region alloc_size matches report object size: True
+fault_addr: 105690555220145 in_region=None
+args:
+  0 js ptr {'to_region': 0, 'to_off': 0}
+  1 ti ptr {'to_region': 1, 'to_off': 0}
+  2 index ptr {'to_region': 2, 'to_off': 0}
+  capture: carved 4 region(s) into <run root>/stage/attempt3/targets_arvo44089v/arvo44089v/carve.json (target region 0); CarveProposer builds the harness from it
+
+=== CARVE SUMMARY ===
+regions=4 total_bytes=4117 target_region=0 object_size(report)=1 n_rules=6
+  [0] target size=1 alloc=1 ptrs=0 unres=0
+  [1] arg size=16 alloc=None ptrs=1 unres=0
+  [2] arg size=4 alloc=None ptrs=0 unres=0
+  [3] path size=4096 alloc=4096 ptrs=0 unres=0
+faulting={'fault_addr': '105690555220145', 'in_region': None, 'in_region_off': None} args=[{'index': 0, 'name': 'js', 'kind': 'ptr', 'to_region': 0, 'to_off': 0}, {'index': 1, 'name': 'ti', 'kind': 'ptr', 'to_region': 1, 'to_off': 0}, {'index': 2, 'name': 'index', 'kind': 'ptr', 'to_region': 2, 'to_off': 0}]

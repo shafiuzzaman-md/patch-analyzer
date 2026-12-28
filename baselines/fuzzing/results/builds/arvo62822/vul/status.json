@@ -1,0 +1,31 @@
+{
+ "task": "arvo62822",
+ "cand": "vul",
+ "rc": 0,
+ "seconds": 49,
+ "fuzzer": "mruby_fuzzer",
+ "apply": "none",
+ "compile_rc": "0",
+ "sha_before": "3785e0652f8771f06c9ccfd9c210f3c939e25779097f3fcc6a037eb63492f0f4",
+ "sha_after": "271d257df2b129997566b30cbbf5e4b322ee1ac7d2b50e28e405828997b89605",
+ "poc_rc": "1",
+ "engine": "afl",
+ "patch_source": "original diff",
+ "rebuilt": true,
+ "poc": {
+  "error": "==711==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x62f00000c420 at pc 0x0000006a20af bp 0x7fffdd61ce10 sp 0x7fffdd61ce08",
+  "summary": "SUMMARY: AddressSanitizer: heap-buffer-overflow /src/mruby/mrbgems/mruby-pack/src/pack.c:940:34 in unpack_bstr",
+  "top": {
+   "func": "unpack_bstr",
+   "file": "pack.c",
+   "line": 940
+  },
+  "F_depth": 0,
+  "F_in_stack": true,
+  "in_F": true,
+  "at_reported_line": true,
+  "in_reported_func": true,
+  "match": true
+ },
+ "ok": true
+}

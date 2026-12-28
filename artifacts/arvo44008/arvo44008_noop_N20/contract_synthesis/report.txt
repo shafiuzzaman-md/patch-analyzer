@@ -1,0 +1,19 @@
+[1] contract already admitted, reusing contract_arvo44008_N20_sink.json
+
+[1] C: extending contract_arvo44008_N20_sink.json once with the bytes 1 candidate(s)' changes decide on
+[1] C: noop: unchanged program
+[1] C: no candidate changes the function, so C is C_vul
+[1] C: noop is judged on contract_arvo44008_N20_sink.json
+[1] PoC on the candidate: the report reproduces (heap-buffer-overflow in pixCountArbInRect): Incomplete fix, witnessed by the PoC
+
+contract for pixCountArbInRect  (harness harness_arvo44008_agent.c, admitted: True)
+  bound         (not found)
+  exploration   1323 paths, completed: False
+  domain        None of 374144419156711147060143317175368453031918731001856 20-byte inputs admitted, None excluded, counted: True
+  coverage      33 of 54 blocks
+  poc           b'\x01\x00\x00\x00\x01\x00\x00\x00\xf7\x01\x00\x00\x00\x01\x00\x00\x02\x00\x00\x00': faulted True, declared bound fired True
+  violation        present True, on 74 path(s)
+  validation    bound fires on 1 of 1251 replayed, missed 0, spurious 0
+  stubs         1 function(s) the module never defines, stood in: returnErrorInt
+  closure       4892 byte(s) from the agent: 1 macro(s), 3 type(s), 12 function(s): boxGetGeometry, if, pixClone, pixDestroy, pixGetColormap, pixGetData, pixGetDepth, pixGetDimensions
+  synthesis     9 round(s): 1: COVERAGE_INCOMPLETE; 2: COVERAGE_INCOMPLETE; 3: COVERAGE_INCOMPLETE; 4: COVERAGE_INCOMPLETE; 5: COVERAGE_INCOMPLETE; 6: COVERAGE_INCOMPLETE; 7: COVERAGE_INCOMPLETE; 8: COVERAGE_INCOMPLETE; 9: SYNTHESIS_BUDGET_EXHAUSTED

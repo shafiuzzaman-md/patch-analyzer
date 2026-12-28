@@ -1,0 +1,25 @@
+RULES_OUTSIDE_CRITERIA 1 {'patched': 2, 'claude_opus_4_6__stage4_passed': 0, 'gemini_3_1_pro__stage4_passed': 1, 'gpt_5_4_codex__stage4_passed': 2, 'noop': 0}
+  capture: pixCountArbInRect(PIX * pixs, BOX * box, l_int32 val, l_int32 factor, l_int32 * pcount)
+  capture: criteria-directed (6 follow-rule(s)); off-criteria words left as a null frontier
+  capture: the probed project builds
+  capture: the PoC reached pixCountArbInRect; 1 call(s) before the fault
+  capture: run 1: 0s, 5 regions, 16496 bytes
+  capture: 3 pointer word(s) name a function of the program
+
+== arvo44008 carve ==
+regions: 5, total bytes: 16496
+  [0] arg pixs size=64 alloc=64 own=True ptrs=2 unres=0
+  [1] arg box size=20 alloc=20 own=True ptrs=0 unres=0
+  [2] arg pcount size=4 alloc=None own=False ptrs=0 unres=0
+  [3] target pixs size=16384 alloc=16384 own=True ptrs=0 unres=2
+  [4] path pixs size=24 alloc=24 own=True ptrs=0 unres=1
+target_region: 3  object_size(report)=16384
+target region alloc_size matches report object size: True
+fault_addr: 108370615075331 in_region=None
+args:
+  0 pixs ptr {'to_region': 0, 'to_off': 0}
+  1 box ptr {'to_region': 1, 'to_off': 0}
+  4 pcount ptr {'to_region': 2, 'to_off': 0}
+  2 val int {'value': 1}
+  3 factor int {'value': 2}
+RECAP {'status': 'ok', 'carve': '<run root>/stage/attempt4/targets_arvo44008/arvo44008/impact_carve/carve.json', 'regions': 5, 'target_region': 3, 'K': 1}

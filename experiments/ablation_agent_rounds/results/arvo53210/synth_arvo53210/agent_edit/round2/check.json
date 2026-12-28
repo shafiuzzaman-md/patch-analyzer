@@ -1,0 +1,172 @@
+{
+ "ok": true,
+ "additions": [],
+ "evidence": {
+  "range": [],
+  "replay": []
+ },
+ "advice": [],
+ "constrained": {
+  "objects": [],
+  "by_kind": {},
+  "unrecorded": [],
+  "assumes": 0,
+  "domain": {
+   "bytes": 2,
+   "constrained": 0,
+   "free": 2
+  }
+ },
+ "stub_plan": {
+  "entries": {
+   "shim_strchr": {
+    "influences": "vulnerability",
+    "preserves": "real",
+    "constraint": "definition",
+    "writes": "the scan pointer (next_tag/end_tag) into region 2",
+    "how": "dropped from vp_rr_names so the module's own strchr runs over the target buffer, which holds the symbolic bytes at offset 22-23 (gstsubparse.c:741,781)"
+   },
+   "shim_strlen": {
+    "influences": "vulnerability",
+    "preserves": "real",
+    "constraint": "definition",
+    "writes": "the length used for offset (line 758) and for the memmove size at the access (line 789)",
+    "how": "dropped from vp_rr_names, its own strlen runs over the target buffer"
+   },
+   "g_regex_match": {
+    "influences": "vulnerability",
+    "preserves": "real",
+    "constraint": "definition",
+    "writes": "the match_info object (closure.h's struct mm_match) that g_match_info_matches/fetch/fetch_pos read",
+    "how": "dropped from vp_rr_names, closure.h's own implementation scans next_tag (gstsubparse.c:750) for real so a match tracks the symbolic bytes"
+   },
+   "g_match_info_matches": {
+    "influences": "vulnerability",
+    "preserves": "real",
+    "constraint": "definition",
+    "writes": "nothing (reads mi->matched)",
+    "how": "dropped from vp_rr_names, closure.h's own accessor reads the match_info g_regex_match set for real (gstsubparse.c:753)"
+   },
+   "g_match_info_fetch": {
+    "influences": "vulnerability",
+    "preserves": "real",
+    "constraint": "definition",
+    "writes": "a fresh word block whose content/length track the real match",
+    "how": "dropped from vp_rr_names, closure.h's own implementation runs (gstsubparse.c:755)"
+   },
+   "g_match_info_fetch_pos": {
+    "influences": "vulnerability",
+    "preserves": "real",
+    "constraint": "definition",
+    "writes": "start_pos/end_pos read at gstsubparse.c:756-757",
+    "how": "dropped from vp_rr_names, closure.h's own implementation runs"
+   },
+   "g_ascii_strncasecmp": {
+    "influences": "vulnerability",
+    "preserves": "real",
+    "constraint": "definition",
+    "writes": "nothing (its return gates the memmove branch at gstsubparse.c:787)",
+    "how": "dropped from vp_rr_names, closure.h's own implementation compares end_tag-1/last for real"
+   },
+   "g_strv_length": {
+    "influences": "functionality",
+    "preserves": "real",
+    "constraint": "definition",
+    "writes": "the inner loop's bound (gstsubparse.c:746)",
+    "how": "dropped from vp_rr_names so the per-iteration count is never stale"
+   },
+   "g_regex_new": {
+    "influences": "none",
+    "preserves": "real",
+    "constraint": "definition",
+    "writes": "a fresh compiled-tag object g_regex_match reads",
+    "how": "dropped from vp_rr_names: this and the loop-bookkeeping callees below are called inside the per-tag loop, whose iteration count can change once shim_strchr/g_match_info_matches respond to the domain, so a fixed per-occurrence replay table would run CALL_PAST_RECORDING"
+   },
+   "mm_concat_v": {
+    "influences": "none",
+    "preserves": "real",
+    "constraint": "definition",
+    "writes": "the pattern string g_regex_new compiles",
+    "how": "dropped from vp_rr_names, same reason (loop count varies with the domain)"
+   },
+   "g_ascii_strdown": {
+    "influences": "none",
+    "preserves": "real",
+    "constraint": "definition",
+    "writes": "the lower-cased tag name pushed to open_tags",
+    "how": "dropped from vp_rr_names, same reason"
+   },
+   "g_ptr_array_new_with_free_func": {
+    "influences": "none",
+    "preserves": "real",
+    "constraint": "definition",
+    "writes": "the open_tags array",
+    "how": "dropped from vp_rr_names"
+   },
+   "g_ptr_array_add": {
+    "influences": "none",
+    "preserves": "real",
+    "constraint": "definition",
+    "writes": "open_tags' backing store",
+    "how": "dropped from vp_rr_names, its count (how many tags open) tracks num_open_tags which the access's gating condition (gstsubparse.c:787) reads"
+   },
+   "g_ptr_array_remove_index": {
+    "influences": "none",
+    "preserves": "real",
+    "constraint": "definition",
+    "writes": "open_tags' backing store",
+    "how": "dropped from vp_rr_names, same reason"
+   },
+   "g_free": {
+    "influences": "none",
+    "preserves": "real",
+    "constraint": "definition",
+    "writes": "nothing (closure.h's g_free is a no-op, matching its recorded effect)",
+    "how": "dropped from vp_rr_names"
+   },
+   "g_match_info_free": {
+    "influences": "none",
+    "preserves": "real",
+    "constraint": "definition",
+    "writes": "nothing (no-op)",
+    "how": "dropped from vp_rr_names"
+   },
+   "g_regex_unref": {
+    "influences": "none",
+    "preserves": "real",
+    "constraint": "definition",
+    "writes": "nothing (no-op)",
+    "how": "dropped from vp_rr_names"
+   }
+  },
+  "checked": []
+ },
+ "C3": {
+  "ok": true,
+  "failures": []
+ },
+ "C1": {
+  "ok": true,
+  "failures": [],
+  "additions": [],
+  "stub_state": {}
+ },
+ "C2": {
+  "ok": true,
+  "failures": []
+ },
+ "domain": {
+  "ok": true,
+  "failures": [],
+  "locations_draft": 2,
+  "locations_agent": 2,
+  "widened": 0,
+  "widened_at": [],
+  "agent_at": [
+   "(2, 22)",
+   "(2, 23)"
+  ]
+ },
+ "stub_state": {},
+ "message": ""
+}

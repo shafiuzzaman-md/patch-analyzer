@@ -1,0 +1,14 @@
+diff --git a/src/fmt_fp.c b/src/fmt_fp.c
+index bfc0c82a6..cdc7ae93f 100644
+--- a/src/fmt_fp.c
++++ b/src/fmt_fp.c
+@@ -194,6 +194,9 @@ mrb_format_float(mrb_float f, char *buf, size_t buf_size, char fmt, int prec, ch
+         prec += (e - 1);
+       }
+       num_digits = prec;
++      if (num_digits < 0) {
++        num_digits = 0;
++      }
+       if (num_digits || alt_form) {
+         *s++ = '.';
+         while (--e && num_digits) {

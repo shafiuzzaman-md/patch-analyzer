@@ -1,0 +1,34 @@
+contract synthesis: synthesising a harness for read_config, domain = chosen by the agent, up to 11 rounds
+proposer: carve
+
+  loop: facts from facts.py; F's call tree 38 function(s); COV asks for slice lines 753 773 780 796 803 804 806 821 823, claude_opus_4_6__stage4_passed 814 821 823, gemini_3_1_pro__stage4_passed 814 821 823, gpt_5_4_codex__stage4_passed 814 821 823, patched 814 821 823
+  encoding round 1: 1 source(s) translated, 0 admitted; the encoding names source 0, which the analysis did not report
+  encoding round 2: 0 source(s) translated, 0 admitted
+  relaxation: no domain (the dependency analysis of the reported access marks no contributing byte); the analysis's plan stands
+  domain agent round 1: region 2 offset 0, region 2 offset 1 -- D3: the PoC's values 0000 at these locations do not fail M natively (it returned cleanly); the domain must hold the PoC and reproduce the report; D2: 2 location
+  domain agent round 2: region 2 offset 0, region 2 offset 1 -- D3: the PoC's values 0000 at these locations do not fail M natively (it returned cleanly); the domain must hold the PoC and reproduce the report; D2: 2 location
+  domain agent round 3: region 2 offset 0, region 2 offset 1 -- D3: the PoC's values 0000 at these locations do not fail M natively (it returned cleanly); the domain must hold the PoC and reproduce the report; D2: 2 location
+  agent edit: the agent drafts the harness from the facts and the analysis's draft, up to 8 round(s)
+  agent edit round 1: HARNESS_CHECK_FAILED -- DOMAIN: 7 input location(s) of the draft no longer follow the input (pinned), first ('out', 'rcfg_fgets', 0, 2, 17); the domain may be widened, never narrowed. 
+  round 1: HARNESS_CHECK_FAILED -- DOMAIN: 7 input location(s) of the draft no longer follow the input (pinned), first ('out', 'rcfg_fgets', 0, 2, 17); the
+  agent edit round 2: C1-C3 and the domain lock pass (0 addition(s), domain widened by 0); derivation checks C4
+  round 2: POC_OUTSIDE_DOMAIN -- a klee_assume in the harness is false on the reported crashing input b'\x00\x00', after the harness declared a symbolic 
+  cost: $18.32 spent on this task by every agent, of which $18.32 by this one
+  agent edit round 3: C1-C3 and the domain lock pass (0 addition(s), domain widened by 0); derivation checks C4
+  round 3: CALL_PAST_RECORDING -- 12 of 12 path(s) called a replayed callee past its recording (which callee the run does not say), 1 of them violating M;
+  loop: V yes, 1 of 1 violating path(s) at the reported access | VAL 1 of 1 confirmed | COV complete | REC 12 of 12 path(s) past the recording | exploration exhaustive
+  cost: $27.30 spent on this task by every agent, of which $27.30 by this one
+  agent edit round 4: HARNESS_CHECK_FAILED -- C2: rcfg_fgets was named for a summary in round 3 and is replayed at its recorded result again; the request stands (CALL SUMMARY) and this replay is refused bef
+  round 4: HARNESS_CHECK_FAILED -- C2: rcfg_fgets was named for a summary in round 3 and is replayed at its recorded result again; the request stands (CALL
+  agent edit round 5: HARNESS_CHECK_FAILED -- C2: rcfg_fgets was named for a summary in round 3 and is replayed at its recorded result again; the request stands (CALL SUMMARY) and this replay is refused bef
+  round 5: HARNESS_CHECK_FAILED -- C2: rcfg_fgets was named for a summary in round 3 and is replayed at its recorded result again; the request stands (CALL
+  cost: $47.45 spent on this task by every agent, of which $47.45 by this one
+  agent edit round 6: HARNESS_CHECK_FAILED -- C2: rcfg_fgets was named for a summary in round 3 and is replayed at its recorded result again; the request stands (CALL SUMMARY) and this replay is refused bef
+  round 6: HARNESS_CHECK_FAILED -- C2: rcfg_fgets was named for a summary in round 3 and is replayed at its recorded result again; the request stands (CALL
+
+  stopping after round 6: HARNESS_CHECK_FAILED three times with the same detail: the agent is not moving it
+
+
+UNDECIDED: VAL: CALL_PAST_RECORDING: 12 of 12 path(s) called a replayed callee past its recording (which callee the run does not say), 1 of them violating M; summarize it or run its own code, as the CALL SUMMARY block asks (after 6 round(s))
+  agent: 11 call(s), 8763.2s, $58.9738
+DOMAIN_DERIVED arvo36908 none (synthesis declared no input length) 2026-11-29T04:54:42+00:00

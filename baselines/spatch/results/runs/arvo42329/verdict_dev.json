@@ -1,0 +1,42 @@
+{
+ "functions": {
+  "pdf/pdf_annot.c:pdfi_annot_draw": {
+   "state": "split",
+   "n_cus": 1,
+   "n_valid": 1,
+   "compiles": true,
+   "dse_inputs": true,
+   "cmp": {
+    "equal": [
+     "0"
+    ],
+    "restricted": [
+     "pdfi_dict_knownget_type(ctx, annot, \"Rect\", 97, ((pdf_obj **)&Rect))",
+     "pdfi_dict_from_obj(ctx, ((pdf_obj *)AP), &Annot_dict)",
+     "gs_translate(ctx->pgs, -bbox.p.x, -bbox.p.y)",
+     "gs_scale(ctx->pgs, xscale, yscale)",
+     "pdfi_op_q(ctx)",
+     "-20",
+     "pdfi_do_image_or_form(ctx, 0, ctx->page.CurrentPageDict, NormAP)",
+     "pdfi_dict_knownget_type(ctx, Annot_dict, \"Matrix\", 97, ((pdf_obj **)&Matrix))",
+     "pdfi_array_to_gs_matrix(ctx, Matrix, &matrix)",
+     "gs_translate(ctx->pgs, rect.p.x, rect.p.y)",
+     "pdfi_array_to_gs_rect(ctx, Rect, rect)",
+     "pdfi_array_to_gs_rect(ctx, BBox, &bbox)",
+     "pdfi_dict_knownget_type(ctx, Annot_dict, \"BBox\", 97, ((pdf_obj **)&BBox))"
+    ],
+    "changed": [],
+    "lost": [
+     "dispatch_ptr->func(ctx, annot, NormAP, &render_done)"
+    ],
+    "new": [],
+    "z3_error": []
+   },
+   "dse": "behavior_differs"
+  }
+ },
+ "notes": [],
+ "verdict": "not_safe",
+ "reason": "pdfi_annot_draw: DSE path conditions differ",
+ "seconds": 71.5
+}

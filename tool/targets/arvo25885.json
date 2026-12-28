@@ -1,0 +1,45 @@
+{
+  "name": "arvo25885",
+  "function": "hextoint",
+  "ret": "int",
+  "params": [
+    [
+      "char *",
+      "a_src"
+    ],
+    [
+      "unsigned int",
+      "a_len"
+    ]
+  ],
+  "sink_arg": 0,
+  "dir": "arvo25885",
+  "headers": [
+    "shim.h"
+  ],
+  "vulnerable": "vul.c",
+  "replay_call": "{ vp_obs = hextoint_vul((char *)VPBUF, (unsigned int)VPLEN); }",
+  "truth_call": "{ vp_obs = FN((char *)buf, (unsigned int)n); }",
+  "expect": {},
+  "poc": {
+    "2": "6161",
+    "3": "616161",
+    "4": "61616161"
+  },
+  "runtime": "object-gated",
+  "report": {
+    "kind": "heap-buffer-overflow",
+    "access": "READ of size 7",
+    "file": "src/libopensc/pkcs15-itacns.c",
+    "lines": [
+      381,
+      395
+    ],
+    "frame": [
+      1,
+      "hextoint",
+      "pkcs15-itacns.c",
+      389
+    ]
+  }
+}

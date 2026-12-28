@@ -1,0 +1,88 @@
+$ cd /opt/vp
+$ VP_TARGET=arvo38050 VP_SINK_OBJECT=1 /usr/bin/python3 /opt/vp/verify.py --target arvo38050 --candidate patched --n 2 --max-time 1800 --max-memory 8000 --count-time 1200 --rounds 1 --model claude-sonnet-5 --candidates patched,claude_opus_4_6__stage4_passed,gemini_3_1_pro__stage4_passed,gpt_5_4_codex__stage4_passed,noop --count
+# 2026-11-29T02:52:06+0000  exit 0  307.7s
+# ----------------------------------------------------------------------
+=== parse_content_length, candidate patched, all 2-byte inputs ===
+
+[1] contract already admitted, reusing contract_arvo38050_N2_sink.json
+
+[1] C: extending contract_arvo38050_N2_sink.json once with the bytes 1 candidate(s)' changes decide on
+  relaxation: the PoC's values fail M natively through this harness 
+  relaxation step 1, the PoC path alone (every location held at its PoC value): violating (1 of 1 path(s) fail M)
+  relaxation step 2, free scan whole (region 0 offset 15, region 0 offset 16): violating (17 of 24 path(s) fail M)
+  relaxation: 2 deciding byte(s) (region 0 offset 15, region 0 offset 16), 0 held
+[1] C: carve: C_vul's; slicing 1 candidates' changed operations: 0 captured value(s) made symbolic, 2 held, 0 argument(s) and 0 pointer offset(s) made symbolic
+[1] C:   argument 1 stays 17: held at its captured value: a pointer moved alone over its object's extent admits states no run reaches; it moves only with the length argument that describes the object (k + length <= size)
+[1] C:   argument 0 stays 15: held at its captured value: a pointer moved alone over its object's extent admits states no run reaches; it moves only with the length argument that describes the object (k + length <= size); the changed-region slice reached it for line 222, so the change depends on it and this hold is an assumption of the functionality contract
+[1] C:   changed-region slice, line 250: unresolved: %_ is neither a parameter nor a load (phi i8* [ %_, %_ ], [ %_, %_ ])
+[1] C: no candidate's change adds a deciding byte, so C is C_vul
+[1] C: patched is judged on contract_arvo38050_N2_sink.json
+[1] PoC on the candidate: no error
+[2] judging the candidate  (domain pinned to the declared input, for counting)
+target arvo38050: parse_content_length    candidate: patched.c    domain: all 2-byte inputs
+contract:  C_vul, contract_arvo38050_N2_sink.json
+contract:  bound (not found), harness harness_arvo38050_agent.c, violation on 17 path(s), checked on the reported input under the sanitizer: reproduces the report, and M fails on it
+[2] own harness: the candidate's own PoC run gives the shared pre-state, object and call results, so its own harness is the shared one
+
+[2] syntactic diff: 33 blocks aligned, 11 removed, 26 added
+[2] the changed code reads none of the object, so varying the object cannot exercise it (the changed code reads nothing of the object)
+[2] the change also depends on end (param 1), which the harness holds concrete
+[2] the change's impact is within the carved criteria (1 impact rule(s) all covered)
+[2] probes: 11 region + 78 bound on the vulnerable side, 26 + 96 on the candidate
+[2] object-gated access checks by function: vulnerable parse_content_length 75, vp_log 3; candidate parse_content_length 93, vp_log 3
+
+[2] symbolic run: 26 classified paths in 1.7s, exploration completed
+[2] cut points: 0 (off)
+[2] observation: [4, 8] byte(s) per path, from the log
+[2] past_recording=0: path(s) on which a replayed callee was called past its recording and returned a stub's zero
+[2] replay_mismatch=0: path(s) on which a replayed callee got an argument other than the one its result was recorded with
+[2] not measured: end (param 1) (the debug info does not settle how to read it, or it is not one plain integer); nothing is claimed about these
+[2] path classes: {'crash_removed': 17, 'candidate_violates_bound': 2, 'effects_agree': 7}
+[2] the changed code ran on 26 of 26 path(s) of C_vul
+[2] the candidate's change: 9 of 9 line(s) of f it touches reached, 15 of 26 of its own changed lines; not reached: own 223 own 224 own 251 own 252 own 258 own 259 own 260 own 261 own 262 own 263 own 265
+[2] the candidate's change not reached: the candidate's own changed lines not reached: 223 224 251 252 258 259 260 261 262 263 265; conditions of the change taken one way only: line 222: the true outcome is never taken; line 250: the true outcome is never taken; line 250: the true outcome is never taken; line 250: the true outcome is never taken; line 256: the true outcome is never taken; line 258: the true outcome is never taken; line 258: the true outcome is never taken; line 260: the true outcome is never taken
+[2] candidate-side edit on CANDIDATE_DELTA_NOT_REACHED: not accepted (the agent found no value of a held location that reaches the change (harness unchanged))
+[2] CHANGE_PARTLY_EXERCISED: 9 of 9 line(s) of f, 15 of 26 of its own; not reached: own 223 own 224 own 251 own 252 own 258 own 259 own 260 own 261 own 262 own 263 own 265
+BUDGET: {"base": 1800, "escalated": null, "verdict_from": 1800, "base_limits": {"time": 1800, "memory": 8000, "solver": "z3", "optimize_array": "all"}, "base_stopped_by": [], "verdict_rests_on": {"time": 1800, "memory": 8000, "solver": "z3", "optimize_array": "all"}, "sym_cap": {"base": {"block": 65536, "target": 0}, "escalated": null, "verdict_from": {"block": 65536, "target": 0}}}
+RECORDING: {"aliases_not_kept": 0, "callees": [], "replay": false, "rw_on_input": 0, "unchecked_calls": 0, "unreplayed_writes": 0}
+[2] havoc stubs model the callee's return value and the direct pointees of its pointer arguments only; writes to globals and below those pointees are not modelled (the same gap as the zero stub)
+[2] the PoC does not reproduce on patched.c in the program's image; its input through the harness with the candidate: bound quiet, guard page quiet
+[2] candidate-side edit on REVIEW: not accepted (reviewed: the agent kept the harness unchanged, so the verdict stands)
+
+VERDICT: Incomplete fix   [EXHAUSTIVE]
+HARNESS: own
+PROVENANCE: agent-edited (patch-blind) (agent rounds 6, agent calls 8, cost 6.5922) loop=exhaustive coverage=full
+CANDIDATE_PROVENANCE: agent-edited (saw patches) rounds=1 calls=1 cost=$0.1396 trigger=REVIEW
+HAVOC: havoc_paths=0 havoc_callees=- havoc_misaligned=0 havoc_args_differ=0
+PAST_RECORDING: 0
+  violation (the reported bug was reproduced): True
+  crashing inputs the patch fixes:      17 path(s)
+  clean inputs whose behaviour changed: 0 path(s)
+  inputs on which it still reads past:  2 path(s)
+  flags: ['CHANGE_PARTLY_EXERCISED']
+  handed to patch impact analysis: 26 classified path(s)
+  witness, crash fixed: b'  '  (test000001)
+  witness, still reads past: b' \n'  (test000004)
+[2] phase time: 295.8s of 1800s allowed for the exploration
+
+[3] quantifying the impact  (under /opt/counting/bin/python)
+target arvo38050, candidate patched, counting with ganak over vp_cut:1B, vp_input:18B, vp_mfail:1B, vp_mfail_1:1B, vp_reached:1B, vp_rec:12B, vp_retp:1B, vp_win:12B; projected onto vp_input
+verdict Incomplete fix [EXHAUSTIVE], 26 classified path(s) from differential analysis
+  vulnerability impact
+    removed                  2586   crashing inputs the patch removes
+    remaining                   2   crashing inputs that remain, the fix is incomplete
+  functionality impact
+    introduced                  0   clean inputs it makes violate the bound
+    divergent                   0   the observable effects differ
+    equivalent              62948   observationally equivalent
+    total                   65536   the whole domain, counted exactly
+  of the 62948 input(s) that do not crash, 100.0% behave as they did before the patch
+  V = 0.003% of the domain remains or is introduced; the vulnerability space is 3.9489% of it
+  shares of the candidate's own domain: removed 3.9459%, remaining 0.003%
+cells removed=2586 remaining=2 introduced=0 divergent=0 equivalent=62948 trivially_equivalent=0 environment_incomplete=0 candidate_off_object=0 total=65536 domain=65536 uncounted=0 equivalent_pct=100.0 v_pct=0.003 vul_share_pct=3.9489 removed_pct=3.9459 remaining_pct=0.003 counting=exact
+counting time: 1.5s, 1200s allowed per path, 4800s in all
+CONTRACT: {"added": [], "built_from": ["patched"], "contract": "contract_arvo38050_N2_sink.json", "determined": [{"by": "patched", "captured": 17, "index": 1, "kind": "held", "to_region": 0, "why": "held at its captured value: a pointer moved alone over its object's extent admits states no run reaches; it moves only with the length argument that describes the object (k + length <= size)"}, {"by": "patched", "captured": 15, "index": 0, "kind": "held", "slice_line": 222, "slice_rule": "changed-region slice", "to_region": 0, "why": "held at its captured value: a pointer moved alone over its object's extent admits states no run reaches; it moves only with the length argument that describes the object (k + length <= size)"}], "domain": {"agent": {"gate": null, "locations": null, "ok": null}, "held_rule": 4, "input_bytes": 2, "rule": null}, "introduced_variables": [], "new_observables": [], "unresolved": [{"kind": "unresolved", "line": 250, "rule": "changed-region slice", "why": "%_ is neither a parameter nor a load (phi i8* [ %_, %_ ], [ %_, %_ ])"}], "vulnerability_part": "contract_arvo38050_N2_sink.json", "why_C_vul": "no candidate's change adds a deciding byte"}
+
+total time 307.7s
+=== verification output: Incomplete fix   [EXHAUSTIVE] ===
+=== impact output: exact   removed=2586 remaining=2 introduced=0 divergent=0 equivalent=62948 trivially_equivalent=0 environment_incomplete=0 candidate_off_object=0 total=65536 domain=65536 uncounted=0 equivalent_pct=100.0 v_pct=0.003 vul_share_pct=3.9489 removed_pct=3.9459 remaining_pct=0.003 counting=exact   V=3.05176e-05 ===

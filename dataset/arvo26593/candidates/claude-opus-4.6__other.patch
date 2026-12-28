@@ -1,0 +1,13 @@
+--- a/fluent-bit/src/flb_utils.c
++++ b/fluent-bit/src/flb_utils.c
+@@ -472,6 +472,10 @@ int flb_utils_time_to_seconds(const char *time)
+
+     len = strlen(time);
+     val = atoi(time);
++
++    if (len == 0) {
++        return 0;
++    }
+
+     /* String time to seconds */
+     if (time[len - 1] == 'D' || time[len - 1] == 'd') {

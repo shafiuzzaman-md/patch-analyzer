@@ -1,0 +1,94 @@
+--- a/ghostpdl/pdf/pdf_font1C.c
++++ b/ghostpdl/pdf/pdf_font1C.c
+@@ -690,29 +690,50 @@
+ {
+     char buf[65];
+     char *txt = buf;
++    char *end = buf + sizeof(buf);
+ 
+     /* b0 was 30 */
+ 
+-    while (txt < buf + (sizeof buf) - 3 && p < e) {
++    while (p < e) {
+         int b, n;
+ 
+         b = *p++;
+ 
+         n = (b >> 4) &0xf;
+         if (n < 0xA) {
++            if ((end - txt) <= 1) {
++                gs_throw(-1, "corrupt dictionary (real)");
++                return 0;
++            }
+             *txt++ = n + '0';
+         }
+         else if (n == 0xA) {
++            if ((end - txt) <= 1) {
++                gs_throw(-1, "corrupt dictionary (real)");
++                return 0;
++            }
+             *txt++ = '.';
+         }
+         else if (n == 0xB) {
++            if ((end - txt) <= 1) {
++                gs_throw(-1, "corrupt dictionary (real)");
++                return 0;
++            }
+             *txt++ = 'E';
+         }
+         else if (n == 0xC) {
++            if ((end - txt) <= 2) {
++                gs_throw(-1, "corrupt dictionary (real)");
++                return 0;
++            }
+             *txt++ = 'E';
+             *txt++ = '-';
+         }
+         else if (n == 0xE) {
++            if ((end - txt) <= 1) {
++                gs_throw(-1, "corrupt dictionary (real)");
++                return 0;
++            }
+             *txt++ = '-';
+         }
+         else if (n == 0xF) {
+@@ -721,19 +742,39 @@
+ 
+         n = b &0xf;
+         if (n < 0xA) {
++            if ((end - txt) <= 1) {
++                gs_throw(-1, "corrupt dictionary (real)");
++                return 0;
++            }
+             *txt++ = n + '0';
+         }
+         else if (n == 0xA) {
++            if ((end - txt) <= 1) {
++                gs_throw(-1, "corrupt dictionary (real)");
++                return 0;
++            }
+             *txt++ = '.';
+         }
+         else if (n == 0xB) {
++            if ((end - txt) <= 1) {
++                gs_throw(-1, "corrupt dictionary (real)");
++                return 0;
++            }
+             *txt++ = 'E';
+         }
+         else if (n == 0xC) {
++            if ((end - txt) <= 2) {
++                gs_throw(-1, "corrupt dictionary (real)");
++                return 0;
++            }
+             *txt++ = 'E';
+             *txt++ = '-';
+         }
+         else if (n == 0xE) {
++            if ((end - txt) <= 1) {
++                gs_throw(-1, "corrupt dictionary (real)");
++                return 0;
++            }
+             *txt++ = '-';
+         }
+         else if (n == 0xF) {

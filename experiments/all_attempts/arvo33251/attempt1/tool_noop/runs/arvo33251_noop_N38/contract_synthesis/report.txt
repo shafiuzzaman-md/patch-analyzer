@@ -1,0 +1,19 @@
+[1] contract already admitted, reusing contract_arvo33251_N38_sink.json
+
+[1] C: extending contract_arvo33251_N38_sink.json once with the bytes 1 candidate(s)' changes decide on
+[1] C: noop: unchanged program
+[1] C: no candidate changes the function, so C is C_vul
+[1] C: noop is judged on contract_arvo33251_N38_sink.json
+[1] PoC on the candidate: the report reproduces (heap-buffer-overflow in get_meta_from_header): Incomplete fix, witnessed by the PoC
+
+contract for get_meta_from_header  (harness harness_arvo33251_agent.c, admitted: True)
+  bound         (not found)
+  exploration   279 paths, completed: False
+  domain        None of 32592575621351777380295131014550050576823494298654980010178247189670100796213387298934358016 38-byte inputs admitted, None excluded, counted: True
+  coverage      38 of 40 blocks
+  poc           b'\xad\x00\x00\x00\xde\xa3\x00\x00\x00\x00\xc6\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00': faulted True, declared bound fired True
+  violation        present True, on 20 path(s)
+  validation    bound fires on 1 of 280 replayed, missed 0, spurious 0
+  stubs         2 function(s) the module never defines, stood in: getenv, fprintf
+  closure       79 byte(s) from the agent: 0 macro(s), 0 type(s), 0 function(s)
+  synthesis     1 round(s): 1: ADMITTED

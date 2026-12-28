@@ -1,0 +1,87 @@
+$ cd /opt/vp
+$ VP_TARGET=arvo23764 VP_SINK_OBJECT=1 /usr/bin/python3 /opt/vp/verify.py --target arvo23764 --candidate gpt_5_4_codex__stage4_passed --n 11 --max-time 1800 --max-memory 8000 --count-time 1200 --rounds 1 --model claude-sonnet-5 --candidates patched,claude_opus_4_6__stage4_passed,gemini_3_1_pro__stage4_passed,gpt_5_4_codex__stage4_passed,noop --count
+# 2026-12-04T11:34:43+0000  exit 0  97.9s
+# ----------------------------------------------------------------------
+=== is_codefence, candidate gpt_5_4_codex__stage4_passed, all 11-byte inputs ===
+
+[1] contract already admitted, reusing contract_arvo23764_N11_sink.json
+
+[1] C: extending contract_arvo23764_N11_sink.json once with the bytes 1 candidate(s)' changes decide on
+  domain agent: the gated plan of 11 deciding byte(s) from the run at another width does not fit this carve (D7: the plan names 11 location(s); at most 8 keep the exploration and the count tractable); the analysis's plan stands
+  relaxation: the PoC's values fail M natively through this harness 
+  relaxation step 1, the PoC path alone (every location held at its PoC value): violating (1 of 1 path(s) fail M)
+  relaxation step 2, free scan whole (region 0 offset 61, region 0 offset 62, region 0 offset 63): violating (1 of 10 path(s) fail M)
+  relaxation step 3, free argument whole (argument 1 byte 0, argument 1 byte 1, argument 1 byte 2, argument 1 byte 3, argument 1 byte 4, argument 1 byte 5, argument 1 byte 6, argument 1 byte 7): violating (1 of 11 path(s) fail M)
+  relaxation: 11 deciding byte(s) (region 0 offset 61, region 0 offset 62, region 0 offset 63, argument 1 byte 0, argument 1 byte 1, argument 1 byte 2, argument 1 byte 3, argument 1 byte 4, argument 1 byte 5, argument 1 byte 6, argument 1 byte 7), 0 held
+[1] C: carve: C_vul's; slicing 1 candidates' changed operations: 0 captured value(s) made symbolic, 0 held, 0 argument(s) and 0 pointer offset(s) made symbolic
+[1] C:   argument 1: read by the change, an input location of C_vul; it stays as C_vul has it
+[1] C: no candidate's change adds a deciding byte, so C is C_vul
+[1] C: gpt_5_4_codex__stage4_passed is judged on contract_arvo23764_N11_sink.json
+[1] PoC on the candidate: no error
+[2] judging the candidate  (domain pinned to the declared input, for counting)
+target arvo23764: is_codefence    candidate: gpt_5_4_codex__stage4_passed.c    domain: the 11-byte inputs the harness admits, of 309485009821345068724781056, as the counter measures them
+contract:  C_vul, contract_arvo23764_N11_sink.json
+contract:  bound (not found), harness harness_arvo23764_agent.c, violation on 1 path(s), checked on the reported input under the sanitizer: reproduces the report, and M fails on it
+[2] own harness: the candidate's own PoC run gives the shared pre-state, object and call results, so its own harness is the shared one
+
+[2] syntactic diff: 25 blocks aligned, 0 removed, 2 added
+[2] the changed code reads none of the object, so varying the object cannot exercise it (the changed code reads nothing of the object)
+[2] the change also depends on size (param 1), which the harness holds concrete
+[2] the change reaches 1 object(s) the carve does not hold; judging over the carve there is
+[2] probes: 0 region + 51 bound on the vulnerable side, 2 + 54 on the candidate
+[2] object-gated access checks by function: vulnerable is_codefence 51; candidate is_codefence 54
+
+[2] symbolic run: 11 classified paths in 1.8s, exploration completed
+[2] cut points: 0 (off)
+[2] observation: [0] byte(s) per path, from the log
+[2] past_recording=0: path(s) on which a replayed callee was called past its recording and returned a stub's zero
+[2] replay_mismatch=0: path(s) on which a replayed callee got an argument other than the one its result was recorded with
+[2] measured: size (param 1) was symbolic at the call
+[2] path classes: {'patch_not_reached': 1, 'effects_agree': 9, 'crash_removed': 1}
+[2] the changed code ran on 10 of 11 path(s) of C_vul
+[2] the candidate's change: 1 of 1 line(s) of f it touches reached, 2 of 2 of its own changed lines
+BUDGET: {"base": 1800, "escalated": null, "verdict_from": 1800, "base_limits": {"time": 1800, "memory": 8000, "solver": "z3", "optimize_array": "all"}, "base_stopped_by": [], "verdict_rests_on": {"time": 1800, "memory": 8000, "solver": "z3", "optimize_array": "all"}, "sym_cap": {"base": {"block": 65536, "target": 0}, "escalated": null, "verdict_from": {"block": 65536, "target": 0}}}
+RECORDING: {"aliases_not_kept": 0, "callees": [], "replay": false, "rw_on_input": 0, "unchecked_calls": 0, "unreplayed_writes": 0}
+[2] havoc stubs model the callee's return value and the direct pointees of its pointer arguments only; writes to globals and below those pointees are not modelled (the same gap as the zero stub)
+[2] RESTS_ON_CITED_SOURCE: a_size at src-vul/hoextdown/src/document.c:1814, src-vul/hoextdown/src/document.c:2295, src-vul/hoextdown/src/document.c:2407, src-vul/hoextdown/src/document.c:2458
+[2] candidate-side edit on REVIEW: not accepted (reviewed: the agent kept the harness unchanged, so the verdict stands)
+
+VERDICT: Complete fix and functionally equivalent   [EXHAUSTIVE]
+HARNESS: own
+PROVENANCE: agent-edited (patch-blind) (agent rounds 1, agent calls 3, cost 0.9521) loop=exhaustive coverage=full
+CANDIDATE_PROVENANCE: agent-edited (saw patches) rounds=1 calls=1 cost=$0.1391 trigger=REVIEW
+HAVOC: havoc_paths=0 havoc_callees=- havoc_misaligned=0 havoc_args_differ=0
+PAST_RECORDING: 0
+  domain: the 11-byte inputs the harness admits, of 309485009821345068724781056; the counter measures how many, and the verdict is over those
+  violation (the reported bug was reproduced): True
+  crashing inputs the patch fixes:      1 path(s)
+  clean inputs whose behaviour changed: 0 path(s)
+  inputs on which it still reads past:  0 path(s)
+  flags: ['RESTS_ON_CITED_SOURCE']
+  handed to patch impact analysis: 11 classified path(s)
+  witness, crash fixed: b'   \x03\x00\x00\x00\x00\x00\x00\x00'  (test000005)
+[2] phase time: 82.4s of 1800s allowed for the exploration
+
+[3] quantifying the impact  (under /opt/counting/bin/python)
+target arvo23764, candidate gpt_5_4_codex__stage4_passed, counting with ganak over vp_cut:1B, vp_dep:16B, vp_input:27B, vp_mfail:1B, vp_reached:1B, vp_rec:12B, vp_ret:20B, vp_win:12B; projected onto vp_input
+verdict Complete fix and functionally equivalent [EXHAUSTIVE], 11 classified path(s) from differential analysis
+  the domain is the 67108864 inputs the harness admits, of 309485009821345068724781056, counted here: every path's constraint carries the harness's klee_assume
+  vulnerability impact
+    removed                     1   crashing inputs the patch removes
+    remaining                   0   crashing inputs that remain, the fix is incomplete
+  functionality impact
+    introduced                  0   clean inputs it makes violate the bound
+    divergent                   0   the observable effects differ
+    equivalent           67108863   observationally equivalent
+                         50331648   of them trivially, no changed block ran
+    total                67108864   the whole domain, counted exactly
+  of the 67108863 input(s) that do not crash, 100.0% behave as they did before the patch
+  V = 0.0% of the domain remains or is introduced; the vulnerability space is 0.0% of it
+  shares of the candidate's own domain: removed 0.0%, remaining 0.0%
+cells removed=1 remaining=0 introduced=0 divergent=0 equivalent=67108863 trivially_equivalent=50331648 environment_incomplete=0 candidate_off_object=0 capacity_set_aside=0 total=67108864 domain=67108864 uncounted=0 equivalent_pct=100.0 v_pct=0.0 vul_share_pct=0.0 removed_pct=0.0 remaining_pct=0.0 counting=exact
+counting time: 0.9s, 1200s allowed per path, 4800s in all
+CONTRACT: {"added": [], "built_from": ["gpt_5_4_codex__stage4_passed"], "contract": "contract_arvo23764_N11_sink.json", "determined": [], "domain": {"agent": {"gate": null, "locations": null, "ok": null}, "held_rule": 4, "input_bytes": 11, "rule": null}, "introduced_variables": [], "new_observables": [], "unresolved": [], "vulnerability_part": "contract_arvo23764_N11_sink.json", "why_C_vul": "no candidate's change adds a deciding byte"}
+
+total time 97.8s
+=== verification output: Complete fix and functionally equivalent   [EXHAUSTIVE] ===
+=== impact output: exact   removed=1 remaining=0 introduced=0 divergent=0 equivalent=67108863 trivially_equivalent=50331648 environment_incomplete=0 candidate_off_object=0 capacity_set_aside=0 total=67108864 domain=67108864 uncounted=0 equivalent_pct=100.0 v_pct=0.0 vul_share_pct=0.0 removed_pct=0.0 remaining_pct=0.0 counting=exact   V=0 ===

@@ -1,0 +1,19 @@
+[1] contract already admitted, reusing contract_arvo27241_N8_sink.json
+
+[1] C: extending contract_arvo27241_N8_sink.json once with the bytes 1 candidate(s)' changes decide on
+[1] C: noop: unchanged program
+[1] C: no candidate changes the function, so C is C_vul
+[1] C: noop is judged on contract_arvo27241_N8_sink.json
+[1] PoC on the candidate: the report reproduces (heap-buffer-overflow in _flb_strptime): Incomplete fix, witnessed by the PoC
+
+contract for _flb_strptime  (harness harness_arvo27241_agent.c, admitted: True)
+  bound         (not found)
+  exploration   49310 paths, completed: True
+  domain        18446744073709551616 of 18446744073709551616 8-byte inputs admitted, 0 excluded, counted: True
+  coverage      132 of 281 blocks
+  poc           b'22222222': faulted True, declared bound fired True
+  violation        present True, on 1 path(s)
+  validation    bound fires on 1 of 1 replayed, missed 0, spurious 0
+  stubs         3 function(s) the module never defines, stood in: nl_langinfo, gmtime_r, tzset
+  closure       16 byte(s) from the agent: 0 macro(s), 0 type(s), 0 function(s)
+  synthesis     9 round(s): 1: COVERAGE_INCOMPLETE; 2: COVERAGE_INCOMPLETE; 3: COVERAGE_INCOMPLETE; 4: COVERAGE_INCOMPLETE; 5: COVERAGE_INCOMPLETE; 6: COVERAGE_INCOMPLETE; 7: COVERAGE_INCOMPLETE; 8: COVERAGE_INCOMPLETE; 9: SYNTHESIS_BUDGET_EXHAUSTED

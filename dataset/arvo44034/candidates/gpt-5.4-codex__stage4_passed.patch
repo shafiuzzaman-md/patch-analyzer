@@ -1,0 +1,53 @@
+--- a/pdf/pdf_font.c
++++ b/pdf/pdf_font.c
+@@ -225,9 +225,17 @@
+             }
+             else {
+                 if (ctx->args.cidsubstpath.data == NULL) {
++                    if (fsprefixlen >= gp_file_name_sizeof) {
++                        code = gs_note_error(gs_error_invalidfont);
++                        goto exit;
++                    }
+                     memcpy(fontfname, fsprefix, fsprefixlen);
+                 }
+                 else {
++                    if (ctx->args.cidsubstpath.size >= gp_file_name_sizeof) {
++                        code = gs_note_error(gs_error_invalidfont);
++                        goto exit;
++                    }
+                     memcpy(fontfname, ctx->args.cidsubstpath.data, ctx->args.cidsubstpath.size);
+                     fsprefixlen = ctx->args.cidsubstpath.size;
+                 }
+@@ -238,11 +246,19 @@
+                         (void)gp_getenv("CIDSUBSTFONT", (char *)(fontfname + fsprefixlen), &defcidfallacklen);
+                     }
+                     else {
++                        if (fsprefixlen + defcidfallacklen >= gp_file_name_sizeof) {
++                            code = gs_note_error(gs_error_invalidfont);
++                            goto exit;
++                        }
+                         memcpy(fontfname + fsprefixlen, defcidfallack, defcidfallacklen);
+                     }
+                 }
+                 else {
+-                    memcpy(fontfname, ctx->args.cidsubstfont.data, ctx->args.cidsubstfont.size);
++                    if (fsprefixlen + ctx->args.cidsubstfont.size >= gp_file_name_sizeof) {
++                        code = gs_note_error(gs_error_invalidfont);
++                        goto exit;
++                    }
++                    memcpy(fontfname + fsprefixlen, ctx->args.cidsubstfont.data, ctx->args.cidsubstfont.size);
+                     defcidfallacklen = ctx->args.cidsubstfont.size;
+                 }
+                 fontfname[fsprefixlen + defcidfallacklen] = '\0';
+@@ -332,6 +348,11 @@
+         if (cidname == NULL || cidname->type != PDF_NAME)
+             goto exit;
+ 
++        if (fsprefixlen + cidname->length >= gp_file_name_sizeof) {
++            code = gs_note_error(gs_error_invalidfont);
++            goto exit;
++        }
++
+         memcpy(fontfname, fsprefix, fsprefixlen);
+         memcpy(fontfname + fsprefixlen, cidname->data, cidname->length);
+         fontfname[fsprefixlen + cidname->length] = '\0';

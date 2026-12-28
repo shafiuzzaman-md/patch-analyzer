@@ -1,0 +1,41 @@
+== arvo23215 start 2026-11-29T00:08:41+00:00
+arvo23215 HEADER_MODULE arvo23215: the module is a translation unit; nothing to do 2026-11-29T00:08:42+00:00
+arvo23215 REPORT_OBJECT left: the report's object None is a heap object 2026-11-29T00:08:42+00:00
+arvo23215 BOUNDARY {"appended": [], "missing": [], "files": ["vul.c", "claude_opus_4_6__stage4_passed.c", "gemini_3_1_pro__stage4_passed.c", "gpt_5_4_codex__stage4_passed.c", "noop.c", "patched.c"]} 2026-11-29T00:08:43+00:00
+PPOC arvo23215 patched ok reproduced=False crashed=False kind=None  2026-11-29T00:14:43+00:00
+PPOC arvo23215 claude_opus_4_6__stage4_passed ok reproduced=False crashed=False kind=None  2026-11-29T00:14:43+00:00
+PPOC arvo23215 gemini_3_1_pro__stage4_passed ok reproduced=False crashed=False kind=None  2026-11-29T00:14:43+00:00
+PPOC arvo23215 gpt_5_4_codex__stage4_passed ok reproduced=False crashed=False kind=None  2026-11-29T00:14:43+00:00
+PPOC arvo23215 noop ok reproduced=True crashed=True kind=heap-buffer-overflow  2026-11-29T00:14:43+00:00
+L_AGENT_DERIVE arvo23215 2026-11-29T00:14:46+00:00
+AGENT_CALLS arvo23215 8 2026-11-29T02:13:01+00:00
+LOOP arvo23215 exploration exhaustive; V, VAL and C4 hold; COV partial, not reached: gemini_3_1_pro__stage4_passed 1048; gpt_5_4_codex__stage4_passed 1100 2026-11-29T02:13:01+00:00
+PROVENANCE arvo23215 agent-edited (patch-blind) rounds=8 calls=8 cost=47.9415 label=exhaustive coverage_missing={"slice_missing":[],"impacted_missing":{"gemini_3_1_pro__stage4_passed":[1048],"gpt_5_4_codex__stage4_passed":[1100]},"branch_partial":{},"env_null":0} 2026-11-29T02:13:01+00:00
+DRAFT arvo23215 not recorded 2026-11-29T02:13:01+00:00
+RECAP_DONE arvo23215 RECAP {'status': 'ok', 'carve': '<run root>/stage/attempt1/targets_arvo23215/arvo23215/impact_carve/carve.json', 'regions': 3, ' 2026-11-29T02:14:05+00:00
+OWNCAP arvo23215 _vul_again ok  2026-11-29T02:24:14+00:00
+OWNCAP arvo23215 patched ok  2026-11-29T02:24:14+00:00
+OWNCAP arvo23215 claude_opus_4_6__stage4_passed ok  2026-11-29T02:24:14+00:00
+OWNCAP arvo23215 gemini_3_1_pro__stage4_passed ok  2026-11-29T02:24:14+00:00
+OWNCAP arvo23215 gpt_5_4_codex__stage4_passed ok  2026-11-29T02:24:14+00:00
+OWNCAP arvo23215 noop same-program 2026-11-29T02:24:14+00:00
+OWNCAP_IMPACT arvo23215 _vul_again ok  2026-11-29T02:24:14+00:00
+OWNCAP_IMPACT arvo23215 patched ok  2026-11-29T02:24:14+00:00
+OWNCAP_IMPACT arvo23215 claude_opus_4_6__stage4_passed ok  2026-11-29T02:24:14+00:00
+OWNCAP_IMPACT arvo23215 gemini_3_1_pro__stage4_passed ok  2026-11-29T02:24:14+00:00
+OWNCAP_IMPACT arvo23215 gpt_5_4_codex__stage4_passed ok  2026-11-29T02:24:14+00:00
+OWNCAP_IMPACT arvo23215 noop same-program 2026-11-29T02:24:14+00:00
+CANDIDATE_SIDE arvo23215 claude_opus_4_6__stage4_passed:calls=1,cost=0.7934,harness=own gemini_3_1_pro__stage4_passed:calls=1,cost=0.1716,harness=own gpt_5_4_codex__stage4_passed:calls=1,cost=0.2767,harness=own noop:calls=0,cost=0.0,harness=own patched:calls=1,cost=0.3684,harness=own 2026-11-29T02:38:58+00:00
+arvo23215 agent_ready:  2026-11-29T02:38:58+00:00
+arvo23215 claude_opus_4_6__stage4_passed: arvo23215_claude_opus_4_6__stage4_passed_N28: Complete fix and functionally equivalent [EXHAUSTIVE] own  exit 0  446s  2026-11-29T02:38:58+00:00
+CANDIDATE_PROVENANCE arvo23215 claude_opus_4_6__stage4_passed agent-edited (saw patches) rounds=1 calls=1 cost=$0.7934 trigger=REVIEW 2026-11-29T02:38:58+00:00
+arvo23215 cost_prior:  2026-11-29T02:38:58+00:00
+arvo23215 gemini_3_1_pro__stage4_passed: arvo23215_gemini_3_1_pro__stage4_passed_N28: Complete fix and functionally equivalent [EXHAUSTIVE] own  exit 0  79s  2026-11-29T02:38:58+00:00
+CANDIDATE_PROVENANCE arvo23215 gemini_3_1_pro__stage4_passed agent-edited (saw patches) rounds=1 calls=1 cost=$0.1716 trigger=REVIEW 2026-11-29T02:38:58+00:00
+arvo23215 gpt_5_4_codex__stage4_passed: arvo23215_gpt_5_4_codex__stage4_passed_N28: Complete fix and functionally equivalent [EXHAUSTIVE] own  exit 0  648s  2026-11-29T02:38:58+00:00
+CANDIDATE_PROVENANCE arvo23215 gpt_5_4_codex__stage4_passed agent-edited (saw patches) rounds=1 calls=1 cost=$0.2767 trigger=REVIEW 2026-11-29T02:38:58+00:00
+arvo23215 noop: arvo23215_noop_N28: Incomplete fix [EXHAUSTIVE] own  exit 0  11s  2026-11-29T02:38:58+00:00
+CANDIDATE_PROVENANCE arvo23215 noop analysis 2026-11-29T02:38:58+00:00
+arvo23215 patched: arvo23215_patched_N28: Complete fix and functionally equivalent [EXHAUSTIVE] own  exit 0  206s  2026-11-29T02:38:58+00:00
+CANDIDATE_PROVENANCE arvo23215 patched agent-edited (saw patches) rounds=1 calls=1 cost=$0.3684 trigger=REVIEW 2026-11-29T02:38:58+00:00
+TASK_DONE arvo23215 2026-11-29T02:38:58+00:00

@@ -1,0 +1,47 @@
+contract synthesis: synthesising a harness for process_chunked_data, domain = chosen by the agent, up to 11 rounds
+proposer: carve
+
+  loop: facts from facts.py; F's call tree 7 function(s); COV asks for slice lines 250 253 254 259 260 263 271 272 273 284 287 288 293 315 316 320 321 344 351 352, claude_opus_4_6__other 272 273, gemini_3_1_pro__stage4_passed 272 273, gpt_5_4_codex__other 250 260 263 266 267 270 271 272 273 274 275, patched 272 273
+  agent edit: the agent drafts the harness from the facts and the analysis's draft, up to 8 round(s)
+  agent edit round 1: C1-C3 and the domain lock pass (0 addition(s), domain widened by 0); derivation checks C4
+  round 1: COVERAGE_INCOMPLETE -- not reached: lines 274 275 315 316 320 321 344 351 352
+  loop: V yes, 1 of 1 violating path(s) at the reported access | VAL 1 of 1 confirmed | COV missing gpt_5_4_codex__other 274 275; slice 315 316 320 321 344 351 352 | exploration exhaustive
+  agent edit round 2: C1-C3 and the domain lock pass (0 addition(s), domain widened by 1); derivation checks C4
+  round 2: COVERAGE_INCOMPLETE -- not reached: lines 274 275 315 316 320 321 344 351 352
+  loop: V yes, 5 of 5 violating path(s) at the reported access | VAL 5 of 5 confirmed | COV missing gpt_5_4_codex__other 274 275; slice 315 316 320 321 344 351 352 | exploration exhaustive
+  cost: $7.54 spent on this task by every agent, of which $7.54 by this one
+  agent edit round 3: C1-C3 and the domain lock pass (0 addition(s), domain widened by 1); derivation checks C4
+  round 3: COVERAGE_INCOMPLETE -- not reached: lines 274 275 315 316 320 321 344 351 352
+  loop: V yes, 5 of 5 violating path(s) at the reported access | VAL 5 of 5 confirmed | COV missing gpt_5_4_codex__other 274 275; slice 315 316 320 321 344 351 352 | exploration exhaustive
+  cost: $13.59 spent on this task by every agent, of which $13.59 by this one
+  agent edit round 4: C1-C3 and the domain lock pass (0 addition(s), domain widened by 1); derivation checks C4
+  round 4: COVERAGE_INCOMPLETE -- not reached: lines 274 275 315 316 320 321 344 351 352
+  loop: V yes, 5 of 5 violating path(s) at the reported access | VAL 5 of 5 confirmed | COV missing gpt_5_4_codex__other 274 275; slice 315 316 320 321 344 351 352 | exploration exhaustive
+  agent edit round 5: C1-C3 and the domain lock pass (0 addition(s), domain widened by 1); derivation checks C4
+  round 5: COVERAGE_INCOMPLETE -- not reached: lines 274 275 315 316 320 321 344 351 352
+  loop: V yes, 5 of 5 violating path(s) at the reported access | VAL 5 of 5 confirmed | COV missing gpt_5_4_codex__other 274 275; slice 315 316 320 321 344 351 352 | exploration exhaustive
+  agent edit round 6: C1-C3 and the domain lock pass (0 addition(s), domain widened by 1); derivation checks C4
+  round 6: COVERAGE_INCOMPLETE -- not reached: lines 274 275 315 316 320 321 344 351 352
+  loop: V yes, 5 of 5 violating path(s) at the reported access | VAL 5 of 5 confirmed | COV missing gpt_5_4_codex__other 274 275; slice 315 316 320 321 344 351 352 | exploration exhaustive
+  cost: $35.23 spent on this task by every agent, of which $35.23 by this one
+  agent edit round 7: C1-C3 and the domain lock pass (0 addition(s), domain widened by 1); derivation checks C4
+  round 7: COVERAGE_INCOMPLETE -- not reached: lines 274 275 315 316 320 321 344 351 352
+  loop: V yes, 5 of 5 violating path(s) at the reported access | VAL 5 of 5 confirmed | COV missing gpt_5_4_codex__other 274 275; slice 315 316 320 321 344 351 352 | exploration exhaustive
+  agent edit round 8: C1-C3 and the domain lock pass (0 addition(s), domain widened by 1); derivation checks C4
+  round 8: COVERAGE_INCOMPLETE -- not reached: lines 274 275 315 316 320 321 344 351 352
+  loop: V yes, 5 of 5 violating path(s) at the reported access | VAL 5 of 5 confirmed | COV missing gpt_5_4_codex__other 274 275; slice 315 316 320 321 344 351 352 | exploration exhaustive
+  cost: $52.88 spent on this task by every agent, of which $52.88 by this one
+  round 9: SYNTHESIS_BUDGET_EXHAUSTED -- the agent's 8 edit round(s) are spent
+  loop: the best round, 8, is admitted: V, VAL and C4 hold; V yes, 5 of 5 violating path(s) at the reported access | VAL 5 of 5 confirmed | COV missing gpt_5_4_codex__other 274 275; slice 315 316 320 321 344 351 352 | exploration exhaustive
+  PROVENANCE: agent-edited (patch-blind) (agent rounds 8, agent calls 8, cost 52.8761) label=exhaustive
+  frontier: on, the specification run has the same 132 path(s) with it and none ends at a call the PoC run never reached (consume_bytes, flb_errno_print, labs); a candidate's path that runs on to such a call ends there
+
+contract admitted after 9 round(s)
+  bound declared by the harness: (not found)
+  domain: 132 paths, exploration completed
+  violation: 5 path(s), witness b'-A'
+  bound checked on the reported input under the sanitizer: reproduces the report, and M fails on it, 0 missed, 0 spurious
+  loop: exploration exhaustive; V, VAL and C4 hold; COV partial, not reached: slice 315 316 320 321 344 351 352; gpt_5_4_codex__other 274 275
+  harness kept as harness_arvo28265_agent.c, contract as contract_arvo28265_N2_sink.json
+  budget: 9 of 11 round(s), 5047.3s; agent: 8 call(s), 4055.3s, 128 in / 344454 out tokens, $52.8761
+DOMAIN_DERIVED arvo28265 N=2 (declared by contract synthesis, not given) 2026-11-29T02:31:20+00:00

@@ -1,0 +1,11 @@
+--- a/fluent-bit/src/flb_http_client.c
++++ b/fluent-bit/src/flb_http_client.c
+@@ -285,7 +285,7 @@
+     errno = 0;
+     val = strtol(tmp, NULL, 16);
+     if ((errno == ERANGE && (val == LONG_MAX || val == LONG_MIN))
+-        || (errno != 0 && val == 0)) {
++        || (errno != 0 && val == 0) || val < 0) {
+         flb_errno();
+         return FLB_HTTP_ERROR;
+     }

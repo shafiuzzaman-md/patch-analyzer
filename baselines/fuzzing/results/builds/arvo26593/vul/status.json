@@ -1,0 +1,31 @@
+{
+ "task": "arvo26593",
+ "cand": "vul",
+ "rc": 0,
+ "seconds": 108,
+ "fuzzer": "flb-it-fuzz-utils_fuzzer_OSSFUZZ",
+ "apply": "none",
+ "compile_rc": "0",
+ "sha_before": "cec98b69d608d502b69973d047f9885df7d60f3f659ac96e0749c9b57414149c",
+ "sha_after": "cec98b69d608d502b69973d047f9885df7d60f3f659ac96e0749c9b57414149c",
+ "poc_rc": "1",
+ "engine": "libf",
+ "patch_source": "original diff",
+ "rebuilt": false,
+ "poc": {
+  "error": "==9878==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x616000000c7f at pc 0x00000055ccfd bp 0x7ffd9ebc4e80 sp 0x7ffd9ebc4e78",
+  "summary": "SUMMARY: AddressSanitizer: heap-buffer-overflow /src/fluent-bit/src/flb_utils.c:477:9 in flb_utils_time_to_seconds",
+  "top": {
+   "func": "flb_utils_time_to_seconds",
+   "file": "flb_utils.c",
+   "line": 477
+  },
+  "F_depth": 0,
+  "F_in_stack": true,
+  "in_F": true,
+  "at_reported_line": true,
+  "in_reported_func": true,
+  "match": true
+ },
+ "ok": true
+}

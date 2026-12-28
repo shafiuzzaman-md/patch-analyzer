@@ -1,0 +1,3026 @@
+{
+  "function": "ssh_buffer_unpack_va",
+  "specification": {
+    "status": "UNKNOWN",
+    "reason": "no sink object: the access goes through o, which is neither a parameter, a global, a field nor a callee's result, and is not the stack object 'has_sign' the report names",
+    "stand_ins_on_slice": []
+  },
+  "bound_expression": "(not found)",
+  "harness": {
+    "name": "harness_arvo10486_agent.c",
+    "digest": "916b7384e5606994"
+  },
+  "leaves": {
+    "parts": [
+      {
+        "kind": "arg",
+        "index": 2,
+        "byte": 0
+      },
+      {
+        "kind": "arg",
+        "index": 2,
+        "byte": 1
+      },
+      {
+        "kind": "arg",
+        "index": 2,
+        "byte": 2
+      },
+      {
+        "kind": "arg",
+        "index": 2,
+        "byte": 3
+      },
+      {
+        "kind": "region",
+        "region": 1,
+        "off": 8
+      },
+      {
+        "kind": "region",
+        "region": 1,
+        "off": 9
+      },
+      {
+        "kind": "region",
+        "region": 1,
+        "off": 10
+      },
+      {
+        "kind": "region",
+        "region": 1,
+        "off": 11
+      },
+      {
+        "kind": "region",
+        "region": 1,
+        "off": 12
+      },
+      {
+        "kind": "region",
+        "region": 1,
+        "off": 13
+      },
+      {
+        "kind": "region",
+        "region": 1,
+        "off": 14
+      },
+      {
+        "kind": "region",
+        "region": 1,
+        "off": 15
+      }
+    ],
+    "leaves": [],
+    "unresolved": [],
+    "rule": "domain agent (gate D1-D3, D5)"
+  },
+  "sources": {
+    "shim.h": "a31de9c4f2e86cb1",
+    "closure.h": "20c035d5f1e1a370",
+    "vul.c": "89809aee0bfbffe8"
+  },
+  "tool": {
+    "fingerprint": "fa52db77fd45dd58"
+  },
+  "knobs": {
+    "VP_RZ": 8
+  },
+  "spec": {
+    "name": "arvo10486.json",
+    "digest": "f754d406d4c8ca50"
+  },
+  "domain": {
+    "input_bytes": 12,
+    "paths": 10,
+    "exploration_completed": false,
+    "queries": 157813,
+    "reasons": [
+      "the harness stopped the run: invalid klee_assume call (provably false) at harness_agent.c:331 in vp_harness_setup",
+      "run.stats reports 1 state(s) under TerminationUserError"
+    ],
+    "space": 79228162514264337593543950336,
+    "inputs": null,
+    "excluded": null,
+    "excluded_listed": 0,
+    "excluded_file": "",
+    "assumes": true,
+    "counted": true,
+    "admission": "the harness evaluates a klee_assume and the domain is too large to run through it in full; its size is what the counter measures over the paths",
+    "exclusion_reasons": [],
+    "flags": [],
+    "by": "counting",
+    "dynamic": false,
+    "excluded_paths": 0,
+    "pinned": null,
+    "not_called": 0
+  },
+  "observation": {
+    "bytes": [
+      4,
+      21
+    ],
+    "source": "undo log write set"
+  },
+  "coverage": {
+    "blocks": 157,
+    "reached": 37,
+    "fraction": 0.236
+  },
+  "poc": {
+    "bytes": [
+      3,
+      0,
+      0,
+      0,
+      33,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "in_domain": true,
+    "faulted": true,
+    "declared": true,
+    "checks_in_function": 354,
+    "excluded_by_assume": false,
+    "excluded_unvalued": false,
+    "at_obj": true,
+    "fault_line": 1274
+  },
+  "violation": {
+    "present": true,
+    "paths": 6,
+    "witness": [
+      3,
+      0,
+      0,
+      0,
+      33,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "raw_paths": 6
+  },
+  "bound_validation": {
+    "checked": true,
+    "by": "sanitizer",
+    "sanitizer": {
+      "checked": true,
+      "reproduced": true,
+      "assertion_failed": true,
+      "want": {
+        "kind": "stack-buffer-overflow",
+        "function": "ssh_buffer_unpack_va",
+        "file": "buffer.c",
+        "line": 1274
+      },
+      "got": {
+        "kind": "use-after-poison",
+        "function": "ssh_buffer_unpack_va",
+        "file": "buffer.c",
+        "line": 1274
+      },
+      "exit": 1,
+      "report": "=================================================================\n==8156==ERROR: AddressSanitizer: use-after-poison on address 0x603000000048 at pc 0x0000004e790b bp 0x7ffcf213d4d0 sp 0x7ffcf213d4c8\nREAD of size 8 at 0x603000000048 thread T0\n    #0 0x4e790a in ssh_buffer_unpack_va_vul /opt/vp/src-vul/libssh/src/buffer.c:1274:17\n    #1 0x5054aa in ssh_buffer_unpack_va /opt/vp/work/synth_arvo10486_N12/round4/asan/replay.c:53:121\n    #2 0x4f60fb in vp_harness_call /opt/vp/work/synth_arvo10486_N12/agent/harness_agent.c:337:28\n    #3 0x507898 in vp_run /opt/vp/work/synth_arvo10486_N12/round4/asan/replay.c:366:9\n    #4 0x506654 in main /opt/vp/work/synth_arvo10486_N12/round4/asan/replay.c:412:5\n    #5 0x7f4471b44d8f  (/lib/x86_64-linux-gnu/libc.so.6+0x29d8f) (BuildId: 6a6cb5a80fd5e5bb5bf3aeaa111add98e88843a5)\n    #6 0x7f4471b44e3f in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x29e3f) (BuildId: 6a6cb5a80fd5e5bb5bf3aeaa111add98e88843a5)\n    #7 0x41c334 in _start (/opt/vp/work/synth_arvo10486_N12/round4/asan/replay+0x41c334) (BuildId: 9ff559f2848ba7dfd19b34f11cdfbd9d143396ac)\n\n0x603000000048 is located 8 bytes inside of 17-byte region [0x603000000040,0x603000000051)\nallocated by thread T0 here:\n    #0 0x49f17e in __interceptor_malloc (/opt/vp/work/synth_arvo10486_N12/round4/asan/replay+0x49f17e) (BuildId: 9ff559f2848ba7dfd19b34f11cdfbd9d143396ac)\n    #1 0x5069e4 in vp_place /opt/vp/work/synth_arvo10486_N12/round4/asan/replay.c:192:30\n    #2 0x4f7d63 in vp_sink_object /opt/vp/runtime/vp_probes.c:273:48\n    #3 0x4efd68 in vp_harness_setup /opt/vp/work/synth_arvo10486_N12/agent/harness_agent.c:218:46\n    #4 0x5075e0 in vp_run /opt/vp/work/synth_arvo10486_N12/round4/asan/replay.c:341:5\n    #5 0x506654 in main /opt/vp/work/synth_arvo10486_N12/round4/asan/replay.c:412:5\n    #6 0x7f4471b44d8f  (/lib/x86_64-linux-gnu/libc.so.6+0x29d8f) (BuildId: 6a6cb5a80fd5e5bb5bf3aeaa111add98e88843a5)\n\nSUMMARY: AddressSanitizer: use-after-poison /opt/vp/src-vul/libssh/src/buffer.c:1274:17 in ssh_buffer_unpack_va_vul\nShadow bytes around the buggy address:\n  0x0c067fff7fb0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x0c067fff7fc0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x0c067fff7fd0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x0c067fff7fe0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x0c067fff7ff0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n=>0x0c067fff8000: fa fa 00 00 00 fa fa fa f7[01]f7 fa fa fa 00 00\n  0x0c067fff8010: 00 fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa\n  0x0c067fff8020: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa\n  0x0c067fff8030: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa\n  0x0c067fff8040: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa\n  0x0c067fff8050: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa\nShadow byte legend (one shadow byte represents 8 application bytes):\n  Addressable:           00\n  Partially addressable: 01 02 03 04 05 06 07 \n  Heap left redzone:       fa\n  Freed heap region:       fd\n  Stack left redzone:      f1\n  Stack mid redzone:       f2\n  Stack right redzone:     f3\n  Stack after return:      f5\n  Stack use after scope:   f8\n  Global redzone:          f9\n  Global init order:       f6\n  Poisoned by user:        f7\n  Container overflow:      fc\n  Array cookie:            ac\n  Intra object redzone:    bb\n  ASan internal:           fe\n  Left alloca redzone:     ca\n  Right alloca redzone:    cb\n==8156==ABORTING\n",
+      "line_matches": true,
+      "wild": false
+    },
+    "scope": "the reported input under the sanitizer: reproduces the report, and M fails on it",
+    "replayed": 5,
+    "full": false,
+    "fires_on": 1,
+    "missed": 0,
+    "spurious": 0,
+    "first_missed": [],
+    "first_spurious": [],
+    "per_path_mismatch": 0,
+    "witness_replayed": 4,
+    "assumes": 12315,
+    "declared_span": 1,
+    "object_bytes": 12,
+    "excluded": 0,
+    "excluded_listed": 0,
+    "excluded_file": "",
+    "sampled": 4096
+  },
+  "harness_unsound": false,
+  "harness_unsound_why": {},
+  "admitted": true,
+  "sink_object": {
+    "enabled": true,
+    "rz": 8,
+    "input_bytes": 12,
+    "input_layout": "OWN",
+    "input_layout_why": "declared VP_INPUT_OWN",
+    "allocation_bytes": 17,
+    "base_off": 8,
+    "E_off": 9,
+    "E_is_object_end": true,
+    "decl_err": 0,
+    "decl_reason": "",
+    "other_symbolic": 0,
+    "declared": {
+      "bytes": 0,
+      "objects": 0
+    }
+  },
+  "checks_by_fn": {
+    "ssh_buffer_get_len": 5,
+    "ssh_buffer_get_data": 21,
+    "ssh_buffer_validate_length": 14,
+    "shim_memcpy": 15,
+    "ssh_buffer_get_u8": 4,
+    "ssh_buffer_get_u32": 4,
+    "ssh_buffer_get_u64": 4,
+    "ssh_buffer_get_ssh_string": 30,
+    "h_ntohl": 5,
+    "h_string_new": 29,
+    "h_string_data": 6,
+    "ssh_buffer_unpack_va": 354,
+    "h_ntohs": 3,
+    "h_explicit_bzero": 12,
+    "h_string_burn": 16,
+    "shim_strlen": 8
+  },
+  "escapes_v": [],
+  "stubs": [
+    "_ssh_log"
+  ],
+  "callbacks": {},
+  "harness_checks_by_fn": {
+    "vp_rr_region": 5,
+    "vp_rr_ret": 19,
+    "vp_rr_block": 13,
+    "vp_rr_left": 5,
+    "vp_rr_out": 19,
+    "vp_rr_fits": 44,
+    "vp_rr_put": 18,
+    "vp_harness_setup": 207,
+    "vp_harness_call": 4,
+    "vp_rr_kept": 51
+  },
+  "refusal": null,
+  "spec_split": {
+    "complete": true,
+    "excluded": [],
+    "violating": [
+      "(set-logic QF_AUFBV )\n(declare-fun vp_input () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_mfail () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(assert (let ( (?B1 (concat  (select  vp_input (_ bv19 32) ) (concat  (select  vp_input (_ bv18 32) ) (concat  (select  vp_input (_ bv17 32) ) (concat  (select  vp_input (_ bv16 32) ) (concat  (select  vp_input (_ bv15 32) ) (concat  (select  vp_input (_ bv14 32) ) (concat  (select  vp_input (_ bv13 32) ) (select  vp_input (_ bv12 32) ) ) ) ) ) ) ) ) ) ) (and  (and  (and  (and  (=  false (bvult  ?B1 (_ bv29 64) ) ) (=  false (bvult  ?B1 (_ bv33 64) ) ) ) (bvult  ?B1 (_ bv37 64) ) ) (=  (_ bv2 32) (concat  (select  vp_input (_ bv11 32) ) (concat  (select  vp_input (_ bv10 32) ) (concat  (select  vp_input (_ bv9 32) ) (select  vp_input (_ bv8 32) ) ) ) ) ) ) (=  (_ bv1 8) (select  vp_mfail (_ bv0 32) ) ) ) ) )\n(check-sat)\n(exit)\n",
+      "(set-logic QF_AUFBV )\n(declare-fun vp_input () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_mfail () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(assert (let ( (?B1 (concat  (select  vp_input (_ bv19 32) ) (concat  (select  vp_input (_ bv18 32) ) (concat  (select  vp_input (_ bv17 32) ) (concat  (select  vp_input (_ bv16 32) ) (concat  (select  vp_input (_ bv15 32) ) (concat  (select  vp_input (_ bv14 32) ) (concat  (select  vp_input (_ bv13 32) ) (select  vp_input (_ bv12 32) ) ) ) ) ) ) ) ) ) (?B2 (concat  (select  vp_input (_ bv11 32) ) (concat  (select  vp_input (_ bv10 32) ) (concat  (select  vp_input (_ bv9 32) ) (select  vp_input (_ bv8 32) ) ) ) ) ) ) (and  (and  (and  (and  (and  (and  (and  (bvsle  (_ bv1 32) ?B2 ) (bvsle  ?B2 (_ bv8 32) ) ) (=  false (bvult  ?B1 (_ bv29 64) ) ) ) (=  false (bvult  ?B1 (_ bv33 64) ) ) ) (=  false (bvslt  ?B2 (_ bv2 32) ) ) ) (bvult  ?B1 (_ bv37 64) ) ) (=  false (=  (_ bv2 32) ?B2 ) ) ) (=  (_ bv1 8) (select  vp_mfail (_ bv0 32) ) ) ) ) )\n(check-sat)\n(exit)\n",
+      "(set-logic QF_AUFBV )\n(declare-fun vp_input () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_mfail () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(assert (let ( (?B1 (concat  (select  vp_input (_ bv19 32) ) (concat  (select  vp_input (_ bv18 32) ) (concat  (select  vp_input (_ bv17 32) ) (concat  (select  vp_input (_ bv16 32) ) (concat  (select  vp_input (_ bv15 32) ) (concat  (select  vp_input (_ bv14 32) ) (concat  (select  vp_input (_ bv13 32) ) (select  vp_input (_ bv12 32) ) ) ) ) ) ) ) ) ) ) (and  (and  (and  (and  (and  (=  false (bvult  ?B1 (_ bv29 64) ) ) (=  false (bvult  ?B1 (_ bv33 64) ) ) ) (=  false (bvult  ?B1 (_ bv37 64) ) ) ) (bvult  ?B1 (_ bv3200171747 64) ) ) (=  (_ bv2 32) (concat  (select  vp_input (_ bv11 32) ) (concat  (select  vp_input (_ bv10 32) ) (concat  (select  vp_input (_ bv9 32) ) (select  vp_input (_ bv8 32) ) ) ) ) ) ) (=  (_ bv1 8) (select  vp_mfail (_ bv0 32) ) ) ) ) )\n(check-sat)\n(exit)\n",
+      "(set-logic QF_AUFBV )\n(declare-fun vp_input () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_mfail () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(assert (let ( (?B1 (concat  (select  vp_input (_ bv19 32) ) (concat  (select  vp_input (_ bv18 32) ) (concat  (select  vp_input (_ bv17 32) ) (concat  (select  vp_input (_ bv16 32) ) (concat  (select  vp_input (_ bv15 32) ) (concat  (select  vp_input (_ bv14 32) ) (concat  (select  vp_input (_ bv13 32) ) (select  vp_input (_ bv12 32) ) ) ) ) ) ) ) ) ) (?B2 (concat  (select  vp_input (_ bv11 32) ) (concat  (select  vp_input (_ bv10 32) ) (concat  (select  vp_input (_ bv9 32) ) (select  vp_input (_ bv8 32) ) ) ) ) ) ) (and  (and  (and  (and  (and  (and  (and  (and  (bvsle  (_ bv1 32) ?B2 ) (bvsle  ?B2 (_ bv8 32) ) ) (=  false (bvult  ?B1 (_ bv29 64) ) ) ) (=  false (bvult  ?B1 (_ bv33 64) ) ) ) (=  false (bvslt  ?B2 (_ bv2 32) ) ) ) (=  false (bvult  ?B1 (_ bv37 64) ) ) ) (bvult  ?B1 (_ bv3200171747 64) ) ) (=  false (=  (_ bv2 32) ?B2 ) ) ) (=  (_ bv1 8) (select  vp_mfail (_ bv0 32) ) ) ) ) )\n(check-sat)\n(exit)\n",
+      "(set-logic QF_AUFBV )\n(declare-fun vp_input () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_mfail () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(assert (let ( (?B1 (concat  (select  vp_input (_ bv19 32) ) (concat  (select  vp_input (_ bv18 32) ) (concat  (select  vp_input (_ bv17 32) ) (concat  (select  vp_input (_ bv16 32) ) (concat  (select  vp_input (_ bv15 32) ) (concat  (select  vp_input (_ bv14 32) ) (concat  (select  vp_input (_ bv13 32) ) (select  vp_input (_ bv12 32) ) ) ) ) ) ) ) ) ) ) (and  (and  (and  (and  (and  (=  false (bvult  ?B1 (_ bv29 64) ) ) (=  false (bvult  ?B1 (_ bv33 64) ) ) ) (=  false (bvult  ?B1 (_ bv37 64) ) ) ) (=  false (bvult  ?B1 (_ bv3200171747 64) ) ) ) (=  (_ bv2 32) (concat  (select  vp_input (_ bv11 32) ) (concat  (select  vp_input (_ bv10 32) ) (concat  (select  vp_input (_ bv9 32) ) (select  vp_input (_ bv8 32) ) ) ) ) ) ) (=  (_ bv1 8) (select  vp_mfail (_ bv0 32) ) ) ) ) )\n(check-sat)\n(exit)\n",
+      "(set-logic QF_AUFBV )\n(declare-fun vp_input () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_mfail () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(assert (let ( (?B1 (concat  (select  vp_input (_ bv19 32) ) (concat  (select  vp_input (_ bv18 32) ) (concat  (select  vp_input (_ bv17 32) ) (concat  (select  vp_input (_ bv16 32) ) (concat  (select  vp_input (_ bv15 32) ) (concat  (select  vp_input (_ bv14 32) ) (concat  (select  vp_input (_ bv13 32) ) (select  vp_input (_ bv12 32) ) ) ) ) ) ) ) ) ) (?B2 (concat  (select  vp_input (_ bv11 32) ) (concat  (select  vp_input (_ bv10 32) ) (concat  (select  vp_input (_ bv9 32) ) (select  vp_input (_ bv8 32) ) ) ) ) ) ) (and  (and  (and  (and  (and  (and  (and  (and  (bvsle  (_ bv1 32) ?B2 ) (bvsle  ?B2 (_ bv8 32) ) ) (=  false (bvult  ?B1 (_ bv29 64) ) ) ) (=  false (bvult  ?B1 (_ bv33 64) ) ) ) (=  false (bvslt  ?B2 (_ bv2 32) ) ) ) (=  false (bvult  ?B1 (_ bv37 64) ) ) ) (=  false (bvult  ?B1 (_ bv3200171747 64) ) ) ) (=  false (=  (_ bv2 32) ?B2 ) ) ) (=  (_ bv1 8) (select  vp_mfail (_ bv0 32) ) ) ) ) )\n(check-sat)\n(exit)\n"
+    ],
+    "n_excluded": 0,
+    "n_violating": 6
+  },
+  "path_partition": {
+    "paths": [
+      {
+        "stem": "test000002",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "010000000000000000000000",
+        "condition": {
+          "file": "test000002.smt2",
+          "bytes": 2450
+        },
+        "blocks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          11,
+          12,
+          13,
+          15,
+          70,
+          71,
+          74,
+          75,
+          76,
+          77,
+          87,
+          88,
+          89,
+          154,
+          155,
+          156
+        ]
+      },
+      {
+        "stem": "test000003",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "010000001d00000000000000",
+        "condition": {
+          "file": "test000003.smt2",
+          "bytes": 2462
+        },
+        "blocks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          11,
+          12,
+          13,
+          15,
+          28,
+          29,
+          31,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          77,
+          87,
+          88,
+          89,
+          90,
+          91,
+          96,
+          152,
+          153,
+          154,
+          155,
+          156
+        ]
+      },
+      {
+        "stem": "test000004",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "080000001d00000000000000",
+        "condition": {
+          "file": "test000004.smt2",
+          "bytes": 2551
+        },
+        "blocks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          11,
+          12,
+          13,
+          15,
+          28,
+          29,
+          31,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          87,
+          88,
+          89,
+          90,
+          91,
+          96,
+          152,
+          153,
+          154,
+          155,
+          156
+        ]
+      },
+      {
+        "stem": "test000005",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "010000003e00000000000000",
+        "condition": {
+          "file": "test000005.smt2",
+          "bytes": 2550
+        },
+        "blocks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          15,
+          28,
+          29,
+          31,
+          70,
+          72,
+          73,
+          156
+        ]
+      },
+      {
+        "stem": "test000006",
+        "violated": true,
+        "hit": true,
+        "eq": false,
+        "witness": "020000002400000000000000",
+        "condition": {
+          "file": "test000006.smt2",
+          "bytes": 885
+        },
+        "blocks": null
+      },
+      {
+        "stem": "test000007",
+        "violated": true,
+        "hit": true,
+        "eq": false,
+        "witness": "080000002400000000000000",
+        "condition": {
+          "file": "test000007.smt2",
+          "bytes": 1019
+        },
+        "blocks": null
+      },
+      {
+        "stem": "test000008",
+        "violated": true,
+        "hit": true,
+        "eq": false,
+        "witness": "020000003e00000000000000",
+        "condition": {
+          "file": "test000008.smt2",
+          "bytes": 939
+        },
+        "blocks": null
+      },
+      {
+        "stem": "test000009",
+        "violated": true,
+        "hit": true,
+        "eq": false,
+        "witness": "080000003e00000000000000",
+        "condition": {
+          "file": "test000009.smt2",
+          "bytes": 1073
+        },
+        "blocks": null
+      },
+      {
+        "stem": "test000010",
+        "violated": true,
+        "hit": true,
+        "eq": false,
+        "witness": "020000007f36981e2b782203",
+        "condition": {
+          "file": "test000010.smt2",
+          "bytes": 951
+        },
+        "blocks": null
+      },
+      {
+        "stem": "test000011",
+        "violated": true,
+        "hit": true,
+        "eq": false,
+        "witness": "080000007f36981e2b782203",
+        "condition": {
+          "file": "test000011.smt2",
+          "bytes": 1085
+        },
+        "blocks": null
+      }
+    ],
+    "n": 10,
+    "kept": 10,
+    "dropped": 0,
+    "unreadable": 0,
+    "cap": 512,
+    "violating": 6,
+    "with_blocks": 4,
+    "complete": true,
+    "violating_not_kept": []
+  },
+  "synthesis": {
+    "rounds": 4,
+    "history": [
+      {
+        "round": 1,
+        "signal": "COVERAGE_INCOMPLETE",
+        "detail": "not reached: lines 1123 1125 1129 1131 1135 1137 1155 1161 1183 1189 1195 1228 1243 1244 1245 1249 1250 1251 1252 1256 1257 1258 1259 1263 1264 1265 1266",
+        "harness": "4e38b58c690974f7",
+        "inputs": "e59b4686a48ec043",
+        "seconds": 5134.4,
+        "paths": 10,
+        "budget": {
+          "base": 1800,
+          "escalated": null,
+          "verdict_from": 1800,
+          "base_limits": {
+            "time": 1800,
+            "memory": 8000,
+            "solver": "z3",
+            "optimize_array": "all"
+          },
+          "base_stopped_by": [],
+          "verdict_rests_on": {
+            "time": 1800,
+            "memory": 8000,
+            "solver": "z3",
+            "optimize_array": "all"
+          },
+          "sym_cap": {
+            "base": {
+              "block": 65536,
+              "target": 0
+            },
+            "escalated": null,
+            "verdict_from": {
+              "block": 65536,
+              "target": 0
+            }
+          }
+        },
+        "agent": {
+          "calls": 1,
+          "input_tokens": 58,
+          "output_tokens": 194426,
+          "cache_read_tokens": 4208070,
+          "cost_usd": 3.8789,
+          "seconds": 1809.2,
+          "model": "claude-sonnet-5",
+          "cost_unknown_calls": 0
+        },
+        "loop": "V yes, 6 of 6 violating path(s) at the reported access | VAL 6 of 6 confirmed | COV missing claude_opus_4_6__stage4_passed 1243 1244 1245 1249 1250 1251 1252 1256 1257 1258 1259 1263 1264 1265 1266; gemini_3_1_pro__stage4_passed 1243 1244 1245 1249 1250 1251 1252 1256 1257 1258 1259 1263 1264 1265 1266; gpt_5_4_codex__stage4_passed 1243 1244 1245 1249 1250 1251 1252 1256 1257 1258 1259 1263 1264 1265 1266; patched 1243 1244 1245 1249 1250 1251 1252 1256 1257 1258 1259 1263 1264 1265 1266; slice 1123 1125 1129 1131 1135 1137 1155 1161 1183 1189 1195 1228 | exploration partial",
+        "agent_round": true
+      },
+      {
+        "round": 2,
+        "signal": "COVERAGE_INCOMPLETE",
+        "detail": "not reached: lines 1123 1125 1129 1131 1135 1137 1155 1161 1183 1189 1195 1228 1243 1244 1245 1249 1250 1251 1252 1256 1257 1258 1259 1263 1264 1265 1266",
+        "harness": "916b7384e5606994",
+        "inputs": "6d21a25c1bff696f",
+        "seconds": 841.7,
+        "paths": 10,
+        "budget": {
+          "base": 1800,
+          "escalated": null,
+          "verdict_from": 1800,
+          "base_limits": {
+            "time": 1800,
+            "memory": 8000,
+            "solver": "z3",
+            "optimize_array": "all"
+          },
+          "base_stopped_by": [],
+          "verdict_rests_on": {
+            "time": 1800,
+            "memory": 8000,
+            "solver": "z3",
+            "optimize_array": "all"
+          },
+          "sym_cap": {
+            "base": {
+              "block": 65536,
+              "target": 0
+            },
+            "escalated": null,
+            "verdict_from": {
+              "block": 65536,
+              "target": 0
+            }
+          }
+        },
+        "agent": {
+          "calls": 1,
+          "input_tokens": 16,
+          "output_tokens": 75436,
+          "cache_read_tokens": 2817126,
+          "cost_usd": 5.7208,
+          "seconds": 730.6,
+          "model": "claude-sonnet-5",
+          "cost_unknown_calls": 0
+        },
+        "loop": "V yes, 6 of 6 violating path(s) at the reported access | VAL 6 of 6 confirmed | COV missing claude_opus_4_6__stage4_passed 1243 1244 1245 1249 1250 1251 1252 1256 1257 1258 1259 1263 1264 1265 1266; gemini_3_1_pro__stage4_passed 1243 1244 1245 1249 1250 1251 1252 1256 1257 1258 1259 1263 1264 1265 1266; gpt_5_4_codex__stage4_passed 1243 1244 1245 1249 1250 1251 1252 1256 1257 1258 1259 1263 1264 1265 1266; patched 1243 1244 1245 1249 1250 1251 1252 1256 1257 1258 1259 1263 1264 1265 1266; slice 1123 1125 1129 1131 1135 1137 1155 1161 1183 1189 1195 1228 | exploration partial",
+        "agent_round": true
+      },
+      {
+        "round": 3,
+        "signal": "COVERAGE_INCOMPLETE",
+        "detail": "not reached: lines 1123 1125 1129 1131 1135 1137 1155 1161 1183 1189 1195 1228 1243 1244 1245 1249 1250 1251 1252 1256 1257 1258 1259 1263 1264 1265 1266",
+        "harness": "916b7384e5606994",
+        "inputs": "849eac87fa4b6c4b",
+        "seconds": 267.0,
+        "paths": 10,
+        "budget": {
+          "base": 1800,
+          "escalated": null,
+          "verdict_from": 1800,
+          "base_limits": {
+            "time": 1800,
+            "memory": 8000,
+            "solver": "z3",
+            "optimize_array": "all"
+          },
+          "base_stopped_by": [],
+          "verdict_rests_on": {
+            "time": 1800,
+            "memory": 8000,
+            "solver": "z3",
+            "optimize_array": "all"
+          },
+          "sym_cap": {
+            "base": {
+              "block": 65536,
+              "target": 0
+            },
+            "escalated": null,
+            "verdict_from": {
+              "block": 65536,
+              "target": 0
+            }
+          }
+        },
+        "agent": {
+          "calls": 1,
+          "input_tokens": 4,
+          "output_tokens": 18096,
+          "cache_read_tokens": 876027,
+          "cost_usd": 6.3277,
+          "seconds": 152.8,
+          "model": "claude-sonnet-5",
+          "cost_unknown_calls": 0
+        },
+        "loop": "V yes, 6 of 6 violating path(s) at the reported access | VAL 6 of 6 confirmed | COV missing claude_opus_4_6__stage4_passed 1243 1244 1245 1249 1250 1251 1252 1256 1257 1258 1259 1263 1264 1265 1266; gemini_3_1_pro__stage4_passed 1243 1244 1245 1249 1250 1251 1252 1256 1257 1258 1259 1263 1264 1265 1266; gpt_5_4_codex__stage4_passed 1243 1244 1245 1249 1250 1251 1252 1256 1257 1258 1259 1263 1264 1265 1266; patched 1243 1244 1245 1249 1250 1251 1252 1256 1257 1258 1259 1263 1264 1265 1266; slice 1123 1125 1129 1131 1135 1137 1155 1161 1183 1189 1195 1228 | exploration partial",
+        "agent_round": true
+      },
+      {
+        "round": 4,
+        "signal": "COVERAGE_INCOMPLETE",
+        "detail": "not reached: lines 1123 1125 1129 1131 1135 1137 1155 1161 1183 1189 1195 1228 1243 1244 1245 1249 1250 1251 1252 1256 1257 1258 1259 1263 1264 1265 1266",
+        "harness": "916b7384e5606994",
+        "inputs": "849eac87fa4b6c4b",
+        "seconds": 77.7,
+        "paths": 10,
+        "budget": {
+          "base": 1800,
+          "escalated": null,
+          "verdict_from": 1800,
+          "base_limits": {
+            "time": 1800,
+            "memory": 8000,
+            "solver": "z3",
+            "optimize_array": "all"
+          },
+          "base_stopped_by": [],
+          "verdict_rests_on": {
+            "time": 1800,
+            "memory": 8000,
+            "solver": "z3",
+            "optimize_array": "all"
+          },
+          "sym_cap": {
+            "base": {
+              "block": 65536,
+              "target": 0
+            },
+            "escalated": null,
+            "verdict_from": {
+              "block": 65536,
+              "target": 0
+            }
+          }
+        },
+        "agent": {
+          "calls": 1,
+          "input_tokens": 2,
+          "output_tokens": 8655,
+          "cache_read_tokens": 475734,
+          "cost_usd": 6.7098,
+          "seconds": 64.2,
+          "model": "claude-sonnet-5",
+          "cost_unknown_calls": 0
+        },
+        "loop": "V yes, 6 of 6 violating path(s) at the reported access | VAL 6 of 6 confirmed | COV missing claude_opus_4_6__stage4_passed 1243 1244 1245 1249 1250 1251 1252 1256 1257 1258 1259 1263 1264 1265 1266; gemini_3_1_pro__stage4_passed 1243 1244 1245 1249 1250 1251 1252 1256 1257 1258 1259 1263 1264 1265 1266; gpt_5_4_codex__stage4_passed 1243 1244 1245 1249 1250 1251 1252 1256 1257 1258 1259 1263 1264 1265 1266; patched 1243 1244 1245 1249 1250 1251 1252 1256 1257 1258 1259 1263 1264 1265 1266; slice 1123 1125 1129 1131 1135 1137 1155 1161 1183 1189 1195 1228 | exploration partial",
+        "agent_round": true
+      }
+    ],
+    "budget": {
+      "rounds": 11,
+      "max_time": 1800,
+      "max_memory": 8000,
+      "escalated_time": 3600,
+      "escalated_memory": 16000
+    },
+    "seconds": 6320.8,
+    "agent": "carve",
+    "model": "claude-sonnet-5",
+    "usage": {
+      "calls": 4,
+      "input_tokens": 80,
+      "output_tokens": 296613,
+      "cache_read_tokens": 8376957,
+      "cost_usd": 22.6373,
+      "seconds": 2756.8,
+      "model": "claude-sonnet-5",
+      "cost_unknown_calls": 0
+    },
+    "transcript": [
+      {
+        "round": 1,
+        "signal": "AGENT_DRAFTS",
+        "question": "edit",
+        "prompt_bytes": 63066,
+        "got_code": true,
+        "reply_tail": "defect (the DOMAIN verifier only recognizes a VP_RANGE_PLAN when it's its own standalone comment block and exactly matches `callers()`'s literal output, contradicting the documented \"no klee_assume\" `values=any` path for a pure pass-through parameter) since I ran out of budget to resolve it further."
+      },
+      {
+        "round": 2,
+        "signal": "COVERAGE_INCOMPLETE",
+        "question": "edit",
+        "prompt_bytes": 86251,
+        "got_code": true,
+        "reply_tail": "and the `secure`-guarded cleanup branches) require either a format string this call site never uses, an `argc` value no real caller produces, or a 13th input byte that `vp_input_size()` (fixed at 12 by the task) cannot provide \u2014 documented in the harness as a `COVERAGE` comment rather than invented."
+      },
+      {
+        "round": 3,
+        "signal": "COVERAGE_INCOMPLETE",
+        "question": "edit",
+        "prompt_bytes": 88700,
+        "got_code": true,
+        "reply_tail": "_v; }\n    klee_assume((int)(intptr_t)vp_a2 >= 1 && (int)(intptr_t)vp_a2 <= 8);\n    vp_a3 = (void *)((char *)vp_r2 + 0);\n}\n\nint vp_harness_call(void)\n{\n    return (int)(intptr_t)(ssh_buffer_unpack_va((struct ssh_buffer_struct *)vp_a0, (const char *)vp_a1, (int)(uintptr_t)vp_a2, (void *)vp_a3));\n}\n```"
+      },
+      {
+        "round": 4,
+        "signal": "COVERAGE_INCOMPLETE",
+        "question": "edit",
+        "prompt_bytes": 89480,
+        "got_code": true,
+        "reply_tail": "_v; }\n    klee_assume((int)(intptr_t)vp_a2 >= 1 && (int)(intptr_t)vp_a2 <= 8);\n    vp_a3 = (void *)((char *)vp_r2 + 0);\n}\n\nint vp_harness_call(void)\n{\n    return (int)(intptr_t)(ssh_buffer_unpack_va((struct ssh_buffer_struct *)vp_a0, (const char *)vp_a1, (int)(uintptr_t)vp_a2, (void *)vp_a3));\n}\n```"
+      }
+    ],
+    "callee_rules_dropped": 1,
+    "callee_rules_dropped_why": {
+      "depth": 1
+    },
+    "draft_validation": null,
+    "session": {
+      "continued": true,
+      "resets": []
+    },
+    "agent_edit": {
+      "rounds": 4,
+      "log": [
+        {
+          "round": 1,
+          "ok": true,
+          "message": "",
+          "tool_calls": {
+            "by_kind": {
+              "check_harness": 14,
+              "static": 3,
+              "callers": 3,
+              "read_source": 2,
+              "report_tool_defect": 1,
+              "program": 1,
+              "concrete": 2
+            },
+            "check_harness": [
+              "BUILD: ok. the engine's object is 17 bytes, the 12-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: DOMAIN: ssh_buffer_unpack_va's integer argument(s) 2 follow the input with no VP_RANGE_PLAN line. List ssh_buffer_unpack_va's callers (callers) and state for",
+              "BUILD: ok. the engine's object is 17 bytes, the 12-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: DOMAIN: klee_assume with no evidence from the vulnerable version (klee_assume(vp_argc >= 1 && vp_argc <= 8)); a constraint is admitted only in one of the che",
+              "BUILD: ok. the engine's object is 17 bytes, the 12-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: DOMAIN: klee_assume with no evidence from the vulnerable version (klee_assume(vp_argc >= 1 && vp_argc <= 8)); a constraint is admitted only in one of the che",
+              "BUILD: ok. the engine's object is 17 bytes, the 12-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: DOMAIN: klee_assume with no evidence from the vulnerable version (klee_assume((int)(intptr_t)vp_a2 >= 1 && (int)(intptr_t)vp_a2 <= 8)); a constraint is admit",
+              "BUILD: ok. the engine's object is 17 bytes, the 12-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: DOMAIN: klee_assume with no evidence from the vulnerable version (klee_assume((int)(intptr_t)vp_a2 >= 1 && (int)(intptr_t)vp_a2 <= 8)); a constraint is admit",
+              "BUILD: ok. the engine's object is 17 bytes, the 12-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: DOMAIN: ssh_buffer_unpack_va's integer argument(s) 2 follow the input with no VP_RANGE_PLAN line. List ssh_buffer_unpack_va's callers (callers) and state for",
+              "BUILD: ok. the engine's object is 17 bytes, the 12-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: DOMAIN: ssh_buffer_unpack_va's integer argument(s) 2 follow the input with no VP_RANGE_PLAN line. List ssh_buffer_unpack_va's callers (callers) and state for",
+              "BUILD: ok. the engine's object is 17 bytes, the 12-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: DOMAIN: klee_assume with no evidence from the vulnerable version (klee_assume((int)(intptr_t)vp_a2 >= 1 && (int)(intptr_t)vp_a2 <= 8)); a constraint is admit",
+              "BUILD: ok. the engine's object is 17 bytes, the 12-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: DOMAIN: ssh_buffer_unpack_va's integer argument(s) 2 follow the input with no VP_RANGE_PLAN line. List ssh_buffer_unpack_va's callers (callers) and state for",
+              "BUILD: ok. the engine's object is 17 bytes, the 12-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: DOMAIN: values=any for argc (argument 2): no cited line shows where what a caller passes (argc) is set; the call that passes it does not. src-vul/libssh/src/",
+              "BUILD: ok. the engine's object is 17 bytes, the 12-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: DOMAIN: values=any for argc (argument 2): no cited line shows where what a caller passes (argc) is set; the call that passes it does not. src-vul/libssh/src/",
+              "BUILD: ok. the engine's object is 17 bytes, the 12-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: DOMAIN: klee_assume with no evidence from the vulnerable version (klee_assume((int)(intptr_t)vp_a2 >= 1 && (int)(intptr_t)vp_a2 <= 8)); a constraint is admit",
+              "BUILD: ok. the engine's object is 17 bytes, the 12-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: pass\nNO-TOUCH, NO INVENTED VALUE, BOUND (the loop's own checks): pass\nDERIVATION (the round's own diagnosis): None: \nSYMBOLIC (V, COV, BRANCH, ENV):\nBUILD: o",
+              "BUILD: ok. the engine's object is 17 bytes, the 12-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: pass\nNO-TOUCH, NO INVENTED VALUE, BOUND (the loop's own checks): pass\nDERIVATION (the round's own diagnosis): None: \nSYMBOLIC (V, COV, BRANCH, ENV):\nBUILD: o"
+            ]
+          }
+        },
+        {
+          "round": 2,
+          "ok": true,
+          "message": "",
+          "tool_calls": {
+            "by_kind": {
+              "read_source": 2,
+              "check_harness": 4
+            },
+            "check_harness": [
+              "BUILD: ok. the engine's object is 17 bytes, the 12-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: pass\nNO-TOUCH, NO INVENTED VALUE, BOUND (the loop's own checks): pass\nDERIVATION (the round's own diagnosis): None: \nSYMBOLIC (V, COV, BRANCH, ENV):\nBUILD: o",
+              "BUILD: ok. the engine's object is 17 bytes, the 12-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: DOMAIN: klee_assume with no evidence from the vulnerable version (klee_assume(((unsigned char *)vp_r1)[0] == 0 || ((unsigned char *)vp_r1)[0] == 1)); a const",
+              "BUILD: ok. the engine's object is 17 bytes, the 12-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: DOMAIN: klee_assume with no evidence from the vulnerable version (klee_assume((int)(intptr_t)vp_a2 >= 1 && (int)(intptr_t)vp_a2 <= 8)); a constraint is admit",
+              "BUILD: ok. the engine's object is 17 bytes, the 12-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: pass\nNO-TOUCH, NO INVENTED VALUE, BOUND (the loop's own checks): pass\nDERIVATION (the round's own diagnosis): None: \nSYMBOLIC (V, COV, BRANCH, ENV):\nBUILD: o"
+            ]
+          }
+        },
+        {
+          "round": 3,
+          "ok": true,
+          "message": "",
+          "tool_calls": {
+            "by_kind": {
+              "check_harness": 1
+            },
+            "check_harness": [
+              "BUILD: ok. the engine's object is 17 bytes, the 12-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: pass\nNO-TOUCH, NO INVENTED VALUE, BOUND (the loop's own checks): pass\nDERIVATION (the round's own diagnosis): None: \nSYMBOLIC (V, COV, BRANCH, ENV):\nBUILD: o"
+            ]
+          }
+        },
+        {
+          "round": 4,
+          "ok": true,
+          "message": "",
+          "tool_calls": {
+            "by_kind": {},
+            "check_harness": []
+          }
+        }
+      ]
+    },
+    "harness": "harness_arvo10486_agent.c",
+    "contract": "contract_arvo10486_N12_sink.json",
+    "stopped_cycling": "COVERAGE_INCOMPLETE three times with the same detail: the agent is not moving it",
+    "loop_end": "COVERAGE_INCOMPLETE three times with the same detail: the agent is not moving it",
+    "closure": "closure_arvo10486_agent.h",
+    "provenance": {
+      "kind": "agent-edited (patch-blind)",
+      "agent_rounds": 4,
+      "agent_calls": 4,
+      "cost_usd": 22.6373,
+      "checks_log": [
+        {
+          "round": 1,
+          "ok": true,
+          "message": "",
+          "tool_calls": {
+            "by_kind": {
+              "check_harness": 14,
+              "static": 3,
+              "callers": 3,
+              "read_source": 2,
+              "report_tool_defect": 1,
+              "program": 1,
+              "concrete": 2
+            },
+            "check_harness": [
+              "BUILD: ok. the engine's object is 17 bytes, the 12-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: DOMAIN: ssh_buffer_unpack_va's integer argument(s) 2 follow the input with no VP_RANGE_PLAN line. List ssh_buffer_unpack_va's callers (callers) and state for",
+              "BUILD: ok. the engine's object is 17 bytes, the 12-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: DOMAIN: klee_assume with no evidence from the vulnerable version (klee_assume(vp_argc >= 1 && vp_argc <= 8)); a constraint is admitted only in one of the che",
+              "BUILD: ok. the engine's object is 17 bytes, the 12-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: DOMAIN: klee_assume with no evidence from the vulnerable version (klee_assume(vp_argc >= 1 && vp_argc <= 8)); a constraint is admitted only in one of the che",
+              "BUILD: ok. the engine's object is 17 bytes, the 12-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: DOMAIN: klee_assume with no evidence from the vulnerable version (klee_assume((int)(intptr_t)vp_a2 >= 1 && (int)(intptr_t)vp_a2 <= 8)); a constraint is admit",
+              "BUILD: ok. the engine's object is 17 bytes, the 12-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: DOMAIN: klee_assume with no evidence from the vulnerable version (klee_assume((int)(intptr_t)vp_a2 >= 1 && (int)(intptr_t)vp_a2 <= 8)); a constraint is admit",
+              "BUILD: ok. the engine's object is 17 bytes, the 12-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: DOMAIN: ssh_buffer_unpack_va's integer argument(s) 2 follow the input with no VP_RANGE_PLAN line. List ssh_buffer_unpack_va's callers (callers) and state for",
+              "BUILD: ok. the engine's object is 17 bytes, the 12-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: DOMAIN: ssh_buffer_unpack_va's integer argument(s) 2 follow the input with no VP_RANGE_PLAN line. List ssh_buffer_unpack_va's callers (callers) and state for",
+              "BUILD: ok. the engine's object is 17 bytes, the 12-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: DOMAIN: klee_assume with no evidence from the vulnerable version (klee_assume((int)(intptr_t)vp_a2 >= 1 && (int)(intptr_t)vp_a2 <= 8)); a constraint is admit",
+              "BUILD: ok. the engine's object is 17 bytes, the 12-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: DOMAIN: ssh_buffer_unpack_va's integer argument(s) 2 follow the input with no VP_RANGE_PLAN line. List ssh_buffer_unpack_va's callers (callers) and state for",
+              "BUILD: ok. the engine's object is 17 bytes, the 12-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: DOMAIN: values=any for argc (argument 2): no cited line shows where what a caller passes (argc) is set; the call that passes it does not. src-vul/libssh/src/",
+              "BUILD: ok. the engine's object is 17 bytes, the 12-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: DOMAIN: values=any for argc (argument 2): no cited line shows where what a caller passes (argc) is set; the call that passes it does not. src-vul/libssh/src/",
+              "BUILD: ok. the engine's object is 17 bytes, the 12-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: DOMAIN: klee_assume with no evidence from the vulnerable version (klee_assume((int)(intptr_t)vp_a2 >= 1 && (int)(intptr_t)vp_a2 <= 8)); a constraint is admit",
+              "BUILD: ok. the engine's object is 17 bytes, the 12-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: pass\nNO-TOUCH, NO INVENTED VALUE, BOUND (the loop's own checks): pass\nDERIVATION (the round's own diagnosis): None: \nSYMBOLIC (V, COV, BRANCH, ENV):\nBUILD: o",
+              "BUILD: ok. the engine's object is 17 bytes, the 12-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: pass\nNO-TOUCH, NO INVENTED VALUE, BOUND (the loop's own checks): pass\nDERIVATION (the round's own diagnosis): None: \nSYMBOLIC (V, COV, BRANCH, ENV):\nBUILD: o"
+            ]
+          }
+        },
+        {
+          "round": 2,
+          "ok": true,
+          "message": "",
+          "tool_calls": {
+            "by_kind": {
+              "read_source": 2,
+              "check_harness": 4
+            },
+            "check_harness": [
+              "BUILD: ok. the engine's object is 17 bytes, the 12-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: pass\nNO-TOUCH, NO INVENTED VALUE, BOUND (the loop's own checks): pass\nDERIVATION (the round's own diagnosis): None: \nSYMBOLIC (V, COV, BRANCH, ENV):\nBUILD: o",
+              "BUILD: ok. the engine's object is 17 bytes, the 12-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: DOMAIN: klee_assume with no evidence from the vulnerable version (klee_assume(((unsigned char *)vp_r1)[0] == 0 || ((unsigned char *)vp_r1)[0] == 1)); a const",
+              "BUILD: ok. the engine's object is 17 bytes, the 12-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: DOMAIN: klee_assume with no evidence from the vulnerable version (klee_assume((int)(intptr_t)vp_a2 >= 1 && (int)(intptr_t)vp_a2 <= 8)); a constraint is admit",
+              "BUILD: ok. the engine's object is 17 bytes, the 12-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: pass\nNO-TOUCH, NO INVENTED VALUE, BOUND (the loop's own checks): pass\nDERIVATION (the round's own diagnosis): None: \nSYMBOLIC (V, COV, BRANCH, ENV):\nBUILD: o"
+            ]
+          }
+        },
+        {
+          "round": 3,
+          "ok": true,
+          "message": "",
+          "tool_calls": {
+            "by_kind": {
+              "check_harness": 1
+            },
+            "check_harness": [
+              "BUILD: ok. the engine's object is 17 bytes, the 12-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: pass\nNO-TOUCH, NO INVENTED VALUE, BOUND (the loop's own checks): pass\nDERIVATION (the round's own diagnosis): None: \nSYMBOLIC (V, COV, BRANCH, ENV):\nBUILD: o"
+            ]
+          }
+        },
+        {
+          "round": 4,
+          "ok": true,
+          "message": "",
+          "tool_calls": {
+            "by_kind": {},
+            "check_harness": []
+          }
+        }
+      ],
+      "questions": [
+        {
+          "id": "FAITHFUL-1",
+          "question": "Is F's entry state the one the PoC run had?",
+          "check": "C1",
+          "where": "harness_check.check (compare_state, off harness_check.run_native)",
+          "how": "concrete",
+          "answer": null,
+          "established": false
+        },
+        {
+          "id": "FAITHFUL-2",
+          "question": "Does every replayed call return what the PoC run's call returned?",
+          "check": "C2",
+          "where": "harness_check.check (compare_calls)",
+          "how": "concrete",
+          "answer": null,
+          "established": false
+        },
+        {
+          "id": "FAITHFUL-3",
+          "question": "What may a call the PoC run never made return?",
+          "check": "C2 stub rules, Evidence",
+          "where": "harness_check.stub_constraint_check, evidence.py",
+          "how": "static",
+          "answer": null,
+          "established": false
+        },
+        {
+          "id": "FAITHFUL-4",
+          "question": "Is any state F reads left unset?",
+          "check": null,
+          "where": "envfault.py finds a near-null fault off the object, which is one symptom, not the question",
+          "how": "assumed",
+          "answer": null,
+          "established": false,
+          "assumption": true
+        },
+        {
+          "id": "FAITHFUL-5",
+          "question": "Does the PoC fail M concretely from this entry state?",
+          "check": "C4, D3",
+          "where": "contract.crash_witness, domain_gate D3 (the probe)",
+          "how": "concrete",
+          "answer": null,
+          "established": false
+        },
+        {
+          "id": "PRECISE-1",
+          "question": "Is the object M checks the one the report names at the access?",
+          "check": "D1, sink_object",
+          "where": "domain_gate D1, contract.sink_object",
+          "how": "static",
+          "answer": null,
+          "established": false
+        },
+        {
+          "id": "PRECISE-2",
+          "question": "Which entry locations contribute to the access?",
+          "check": "the slice",
+          "where": "slice/leaves (contract['leaves'], loop scope)",
+          "how": "static",
+          "answer": null,
+          "established": false
+        },
+        {
+          "id": "PRECISE-3",
+          "question": "What does each byte mean: its width, order and signedness?",
+          "check": "the encoding's PoC round trip",
+          "where": "widen.check_encoding",
+          "how": "concrete",
+          "answer": null,
+          "established": false
+        },
+        {
+          "id": "PRECISE-4",
+          "question": "Does every symbolic location carry a constraint, so none is free over its type?",
+          "check": "the symbolic census",
+          "where": "harness_check.symbolic_census: every symbolic location by kind, which carry a constraint, and any introduced object with none. A free domain byte is the domain's extent and a stub's output is unconstrained by design, so the answer is the census rather than one assertion",
+          "how": "static",
+          "answer": null,
+          "established": false
+        },
+        {
+          "id": "PRECISE-5",
+          "question": "Does the domain separate, some input failing M and some keeping it?",
+          "check": "D5, the relaxation's separation",
+          "where": "domain_gate D5 (concrete), widen.path_counts/run (symbolic)",
+          "how": "concrete",
+          "answer": null,
+          "established": false
+        },
+        {
+          "id": "PRECISE-6",
+          "question": "Is the PoC inside the domain?",
+          "check": "D2, D3",
+          "where": "domain_gate D2 and D3",
+          "how": "concrete",
+          "answer": null,
+          "established": false
+        },
+        {
+          "id": "REQUIRED-1",
+          "question": "Does every symbolic location decide M or change how far the checked accesses reach?",
+          "check": "the held-decider report",
+          "where": "widen (held deciders), loop RED",
+          "how": "symbolic",
+          "answer": null,
+          "established": false
+        },
+        {
+          "id": "REQUIRED-2",
+          "question": "Which contributing sources are not in the domain, and what does that cost?",
+          "check": "the recorded assumption",
+          "where": "widen.encode (a source left out becomes an assumption)",
+          "how": "assumed",
+          "answer": null,
+          "established": false
+        },
+        {
+          "id": "REQUIRED-3",
+          "question": "Is any bound or assumption narrower than its evidence supports?",
+          "check": "D4, the narrowing report, the discharge",
+          "where": "domain_gate D4, widen.discharge (PROVED, NOT_FOUND, REFUTED, DISCHARGE_FAILED)",
+          "how": "symbolic",
+          "answer": null,
+          "established": false
+        },
+        {
+          "id": "SYMBOLIC-1",
+          "question": "Does the symbolic run reach the access and fail M?",
+          "check": "V",
+          "where": "loop criteria V",
+          "how": "symbolic",
+          "answer": null,
+          "established": false
+        },
+        {
+          "id": "SYMBOLIC-2",
+          "question": "Does the exploration complete, and if not what share of the domain does it cover?",
+          "check": "COV, the exhaustive or partial label",
+          "where": "loop criteria COV and label",
+          "how": "symbolic",
+          "answer": null,
+          "established": false
+        }
+      ],
+      "questions_summary": "0 of 16 questions answered; 1 of the 16 rest on an assumption, because no check in the tool settles them",
+      "domain": {
+        "source": "iterative relaxation from the PoC (widen.py)",
+        "by": "not recorded",
+        "held": 5,
+        "released": 0,
+        "separates": false,
+        "steps": 4,
+        "agent_rounds": 0
+      },
+      "round": 4,
+      "checks": {
+        "C1": "pass",
+        "C2": "pass",
+        "C3": "pass",
+        "domain": "pass (widened by 0)",
+        "C4": "derivation"
+      },
+      "additions": [],
+      "concrete_additions": 0,
+      "agent_stubs": [],
+      "evidence": {
+        "range": [
+          {
+            "argument": 2,
+            "name": "argc",
+            "values": [
+              "set",
+              [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ]
+            ],
+            "sites": [
+              {
+                "site": "src-vul/libssh/src/buffer.c:1329",
+                "argument": "argc",
+                "literal": null,
+                "in": null
+              }
+            ],
+            "ok": true,
+            "cited_only": [
+              "src-vul/libssh/src/buffer.c:1329"
+            ]
+          }
+        ],
+        "replay": []
+      },
+      "draft": "harness_arvo10486_draft.c",
+      "diff": "harness_arvo10486_agent.diff",
+      "loop": {
+        "label": "partial",
+        "criteria": {
+          "V": true,
+          "VAL": {
+            "replayed": 6,
+            "confirmed": 6,
+            "capped": false
+          },
+          "COV": false
+        },
+        "coverage": {
+          "slice_missing": [
+            1123,
+            1125,
+            1129,
+            1131,
+            1135,
+            1137,
+            1155,
+            1161,
+            1183,
+            1189,
+            1195,
+            1228
+          ],
+          "impacted_missing": {
+            "patched": [
+              1243,
+              1244,
+              1245,
+              1249,
+              1250,
+              1251,
+              1252,
+              1256,
+              1257,
+              1258,
+              1259,
+              1263,
+              1264,
+              1265,
+              1266
+            ],
+            "claude_opus_4_6__stage4_passed": [
+              1243,
+              1244,
+              1245,
+              1249,
+              1250,
+              1251,
+              1252,
+              1256,
+              1257,
+              1258,
+              1259,
+              1263,
+              1264,
+              1265,
+              1266
+            ],
+            "gemini_3_1_pro__stage4_passed": [
+              1243,
+              1244,
+              1245,
+              1249,
+              1250,
+              1251,
+              1252,
+              1256,
+              1257,
+              1258,
+              1259,
+              1263,
+              1264,
+              1265,
+              1266
+            ],
+            "gpt_5_4_codex__stage4_passed": [
+              1243,
+              1244,
+              1245,
+              1249,
+              1250,
+              1251,
+              1252,
+              1256,
+              1257,
+              1258,
+              1259,
+              1263,
+              1264,
+              1265,
+              1266
+            ]
+          },
+          "branch_partial": {},
+          "env_null": 0
+        },
+        "admitted_round": 4,
+        "E": {
+          "t_explore": null,
+          "bounds": null,
+          "symbolic_added": [],
+          "stubs": [],
+          "replay_drops": [],
+          "additions": [],
+          "kept_at_poc": [
+            {
+              "region": 0,
+              "bytes": 4,
+              "symbolic": 0,
+              "kept_at_poc_values": 4,
+              "on": {
+                "slice": true,
+                "patches": {
+                  "patched": "unknown",
+                  "claude_opus_4_6__stage4_passed": "unknown",
+                  "gemini_3_1_pro__stage4_passed": "unknown",
+                  "gpt_5_4_codex__stage4_passed": "unknown"
+                }
+              },
+              "kept_on": [
+                [
+                  0,
+                  3
+                ]
+              ]
+            },
+            {
+              "region": 1,
+              "bytes": 40,
+              "symbolic": 8,
+              "kept_at_poc_values": 32,
+              "on": {
+                "slice": true,
+                "patches": {
+                  "patched": true,
+                  "claude_opus_4_6__stage4_passed": true,
+                  "gemini_3_1_pro__stage4_passed": true,
+                  "gpt_5_4_codex__stage4_passed": true
+                }
+              },
+              "kept_on": [
+                [
+                  0,
+                  1
+                ]
+              ]
+            },
+            {
+              "region": 2,
+              "bytes": 24,
+              "symbolic": 0,
+              "kept_at_poc_values": 24,
+              "on": {
+                "slice": true,
+                "patches": {
+                  "patched": "unknown",
+                  "claude_opus_4_6__stage4_passed": "unknown",
+                  "gemini_3_1_pro__stage4_passed": "unknown",
+                  "gpt_5_4_codex__stage4_passed": "unknown"
+                }
+              },
+              "kept_on": [
+                [
+                  0,
+                  4
+                ],
+                [
+                  8,
+                  24
+                ]
+              ]
+            },
+            {
+              "region": 3,
+              "bytes": 64,
+              "symbolic": 0,
+              "kept_at_poc_values": 64,
+              "on": {
+                "slice": "unknown",
+                "patches": {
+                  "patched": "unknown",
+                  "claude_opus_4_6__stage4_passed": "unknown",
+                  "gemini_3_1_pro__stage4_passed": "unknown",
+                  "gpt_5_4_codex__stage4_passed": "unknown"
+                }
+              },
+              "kept_on": [
+                [
+                  0,
+                  64
+                ]
+              ]
+            },
+            {
+              "region": 4,
+              "bytes": 8,
+              "symbolic": 0,
+              "kept_at_poc_values": 8,
+              "on": {
+                "slice": "unknown",
+                "patches": {
+                  "patched": "unknown",
+                  "claude_opus_4_6__stage4_passed": "unknown",
+                  "gemini_3_1_pro__stage4_passed": "unknown",
+                  "gpt_5_4_codex__stage4_passed": "unknown"
+                }
+              },
+              "kept_on": [
+                [
+                  0,
+                  8
+                ]
+              ]
+            },
+            {
+              "region": 5,
+              "bytes": 8,
+              "symbolic": 0,
+              "kept_at_poc_values": 8,
+              "on": {
+                "slice": "unknown",
+                "patches": {
+                  "patched": "unknown",
+                  "claude_opus_4_6__stage4_passed": "unknown",
+                  "gemini_3_1_pro__stage4_passed": "unknown",
+                  "gpt_5_4_codex__stage4_passed": "unknown"
+                }
+              },
+              "kept_on": [
+                [
+                  0,
+                  8
+                ]
+              ]
+            },
+            {
+              "region": 6,
+              "bytes": 8,
+              "symbolic": 0,
+              "kept_at_poc_values": 8,
+              "on": {
+                "slice": "unknown",
+                "patches": {
+                  "patched": "unknown",
+                  "claude_opus_4_6__stage4_passed": "unknown",
+                  "gemini_3_1_pro__stage4_passed": "unknown",
+                  "gpt_5_4_codex__stage4_passed": "unknown"
+                }
+              },
+              "kept_on": [
+                [
+                  0,
+                  8
+                ]
+              ]
+            },
+            {
+              "region": 7,
+              "bytes": 8,
+              "symbolic": 0,
+              "kept_at_poc_values": 8,
+              "on": {
+                "slice": "unknown",
+                "patches": {
+                  "patched": "unknown",
+                  "claude_opus_4_6__stage4_passed": "unknown",
+                  "gemini_3_1_pro__stage4_passed": "unknown",
+                  "gpt_5_4_codex__stage4_passed": "unknown"
+                }
+              },
+              "kept_on": [
+                [
+                  0,
+                  8
+                ]
+              ]
+            },
+            {
+              "region": 8,
+              "bytes": 8,
+              "symbolic": 0,
+              "kept_at_poc_values": 8,
+              "on": {
+                "slice": true,
+                "patches": {
+                  "patched": "unknown",
+                  "claude_opus_4_6__stage4_passed": "unknown",
+                  "gemini_3_1_pro__stage4_passed": "unknown",
+                  "gpt_5_4_codex__stage4_passed": "unknown"
+                }
+              },
+              "kept_on": [
+                [
+                  0,
+                  8
+                ]
+              ]
+            },
+            {
+              "region": 9,
+              "bytes": 176,
+              "symbolic": 0,
+              "kept_at_poc_values": 176,
+              "on": {
+                "slice": "unknown",
+                "patches": {
+                  "patched": "unknown",
+                  "claude_opus_4_6__stage4_passed": "unknown",
+                  "gemini_3_1_pro__stage4_passed": "unknown",
+                  "gpt_5_4_codex__stage4_passed": "unknown"
+                }
+              },
+              "kept_on": [
+                [
+                  0,
+                  176
+                ]
+              ]
+            },
+            {
+              "region": 10,
+              "bytes": 8,
+              "symbolic": 0,
+              "kept_at_poc_values": 8,
+              "on": {
+                "slice": "unknown",
+                "patches": {
+                  "patched": "unknown",
+                  "claude_opus_4_6__stage4_passed": "unknown",
+                  "gemini_3_1_pro__stage4_passed": "unknown",
+                  "gpt_5_4_codex__stage4_passed": "unknown"
+                }
+              },
+              "kept_on": [
+                [
+                  0,
+                  8
+                ]
+              ]
+            },
+            {
+              "region": 11,
+              "bytes": 1,
+              "symbolic": 0,
+              "kept_at_poc_values": 1,
+              "on": {
+                "slice": true,
+                "patches": {
+                  "patched": "unknown",
+                  "claude_opus_4_6__stage4_passed": "unknown",
+                  "gemini_3_1_pro__stage4_passed": "unknown",
+                  "gpt_5_4_codex__stage4_passed": "unknown"
+                }
+              },
+              "kept_on": [
+                [
+                  0,
+                  1
+                ]
+              ]
+            },
+            {
+              "region": 12,
+              "bytes": 8,
+              "symbolic": 0,
+              "kept_at_poc_values": 8,
+              "on": {
+                "slice": true,
+                "patches": {
+                  "patched": "unknown",
+                  "claude_opus_4_6__stage4_passed": "unknown",
+                  "gemini_3_1_pro__stage4_passed": "unknown",
+                  "gpt_5_4_codex__stage4_passed": "unknown"
+                }
+              },
+              "kept_on": [
+                [
+                  0,
+                  8
+                ]
+              ]
+            },
+            {
+              "region": 13,
+              "bytes": 1,
+              "symbolic": 0,
+              "kept_at_poc_values": 1,
+              "on": {
+                "slice": "unknown",
+                "patches": {
+                  "patched": "unknown",
+                  "claude_opus_4_6__stage4_passed": "unknown",
+                  "gemini_3_1_pro__stage4_passed": "unknown",
+                  "gpt_5_4_codex__stage4_passed": "unknown"
+                }
+              },
+              "kept_on": [
+                [
+                  0,
+                  1
+                ]
+              ]
+            },
+            {
+              "region": 14,
+              "bytes": 1,
+              "symbolic": 0,
+              "kept_at_poc_values": 1,
+              "on": {
+                "slice": "unknown",
+                "patches": {
+                  "patched": "unknown",
+                  "claude_opus_4_6__stage4_passed": "unknown",
+                  "gemini_3_1_pro__stage4_passed": "unknown",
+                  "gpt_5_4_codex__stage4_passed": "unknown"
+                }
+              },
+              "kept_on": [
+                [
+                  0,
+                  1
+                ]
+              ]
+            },
+            {
+              "region": 15,
+              "bytes": 8,
+              "symbolic": 0,
+              "kept_at_poc_values": 8,
+              "on": {
+                "slice": "unknown",
+                "patches": {
+                  "patched": "unknown",
+                  "claude_opus_4_6__stage4_passed": "unknown",
+                  "gemini_3_1_pro__stage4_passed": "unknown",
+                  "gpt_5_4_codex__stage4_passed": "unknown"
+                }
+              },
+              "kept_on": [
+                [
+                  0,
+                  8
+                ]
+              ]
+            },
+            {
+              "region": 16,
+              "bytes": 8,
+              "symbolic": 0,
+              "kept_at_poc_values": 8,
+              "on": {
+                "slice": "unknown",
+                "patches": {
+                  "patched": "unknown",
+                  "claude_opus_4_6__stage4_passed": "unknown",
+                  "gemini_3_1_pro__stage4_passed": "unknown",
+                  "gpt_5_4_codex__stage4_passed": "unknown"
+                }
+              },
+              "kept_on": [
+                [
+                  0,
+                  8
+                ]
+              ]
+            },
+            {
+              "region": 17,
+              "bytes": 8,
+              "symbolic": 0,
+              "kept_at_poc_values": 8,
+              "on": {
+                "slice": "unknown",
+                "patches": {
+                  "patched": "unknown",
+                  "claude_opus_4_6__stage4_passed": "unknown",
+                  "gemini_3_1_pro__stage4_passed": "unknown",
+                  "gpt_5_4_codex__stage4_passed": "unknown"
+                }
+              },
+              "kept_on": [
+                [
+                  0,
+                  8
+                ]
+              ]
+            },
+            {
+              "region": 18,
+              "bytes": 64,
+              "symbolic": 0,
+              "kept_at_poc_values": 64,
+              "on": {
+                "slice": "unknown",
+                "patches": {
+                  "patched": "unknown",
+                  "claude_opus_4_6__stage4_passed": "unknown",
+                  "gemini_3_1_pro__stage4_passed": "unknown",
+                  "gpt_5_4_codex__stage4_passed": "unknown"
+                }
+              },
+              "kept_on": [
+                [
+                  0,
+                  64
+                ]
+              ]
+            }
+          ],
+          "symbolic_at": [
+            "('arg', 2)",
+            "(1, 10)",
+            "(1, 11)",
+            "(1, 12)",
+            "(1, 13)",
+            "(1, 14)",
+            "(1, 15)",
+            "(1, 8)",
+            "(1, 9)"
+          ]
+        },
+        "edits": [
+          {
+            "round": 1,
+            "kinds": [],
+            "outcome": "COVERAGE_INCOMPLETE",
+            "criteria": "V yes, 6 of 6 violating path(s) at the reported access | VAL 6 of 6 confirmed | COV missing claude_opus_4_6__stage4_passed 1243 1244 1245 1249 1250 1251 1252 1256 1257 1258 1259 1263 1264 1265 1266; gemini_3_1_pro__stage4_passed 1243 1244 1245 1249 1250 1251 1252 1256 1257 1258 1259 1263 1264 1265 1266; gpt_5_4_codex__stage4_passed 1243 1244 1245 1249 1250 1251 1252 1256 1257 1258 1259 1263 1264 1265 1266; patched 1243 1244 1245 1249 1250 1251 1252 1256 1257 1258 1259 1263 1264 1265 1266; slice 1123 1125 1129 1131 1135 1137 1155 1161 1183 1189 1195 1228 | exploration partial",
+            "feedback": "round1/loop_feedback.json",
+            "t": null
+          },
+          {
+            "round": 2,
+            "kinds": [],
+            "outcome": "COVERAGE_INCOMPLETE",
+            "criteria": "V yes, 6 of 6 violating path(s) at the reported access | VAL 6 of 6 confirmed | COV missing claude_opus_4_6__stage4_passed 1243 1244 1245 1249 1250 1251 1252 1256 1257 1258 1259 1263 1264 1265 1266; gemini_3_1_pro__stage4_passed 1243 1244 1245 1249 1250 1251 1252 1256 1257 1258 1259 1263 1264 1265 1266; gpt_5_4_codex__stage4_passed 1243 1244 1245 1249 1250 1251 1252 1256 1257 1258 1259 1263 1264 1265 1266; patched 1243 1244 1245 1249 1250 1251 1252 1256 1257 1258 1259 1263 1264 1265 1266; slice 1123 1125 1129 1131 1135 1137 1155 1161 1183 1189 1195 1228 | exploration partial",
+            "feedback": "round2/loop_feedback.json",
+            "t": null
+          },
+          {
+            "round": 3,
+            "kinds": [],
+            "outcome": "COVERAGE_INCOMPLETE",
+            "criteria": "V yes, 6 of 6 violating path(s) at the reported access | VAL 6 of 6 confirmed | COV missing claude_opus_4_6__stage4_passed 1243 1244 1245 1249 1250 1251 1252 1256 1257 1258 1259 1263 1264 1265 1266; gemini_3_1_pro__stage4_passed 1243 1244 1245 1249 1250 1251 1252 1256 1257 1258 1259 1263 1264 1265 1266; gpt_5_4_codex__stage4_passed 1243 1244 1245 1249 1250 1251 1252 1256 1257 1258 1259 1263 1264 1265 1266; patched 1243 1244 1245 1249 1250 1251 1252 1256 1257 1258 1259 1263 1264 1265 1266; slice 1123 1125 1129 1131 1135 1137 1155 1161 1183 1189 1195 1228 | exploration partial",
+            "feedback": "round3/loop_feedback.json",
+            "t": null
+          },
+          {
+            "round": 4,
+            "kinds": [],
+            "outcome": "COVERAGE_INCOMPLETE",
+            "criteria": "V yes, 6 of 6 violating path(s) at the reported access | VAL 6 of 6 confirmed | COV missing claude_opus_4_6__stage4_passed 1243 1244 1245 1249 1250 1251 1252 1256 1257 1258 1259 1263 1264 1265 1266; gemini_3_1_pro__stage4_passed 1243 1244 1245 1249 1250 1251 1252 1256 1257 1258 1259 1263 1264 1265 1266; gpt_5_4_codex__stage4_passed 1243 1244 1245 1249 1250 1251 1252 1256 1257 1258 1259 1263 1264 1265 1266; patched 1243 1244 1245 1249 1250 1251 1252 1256 1257 1258 1259 1263 1264 1265 1266; slice 1123 1125 1129 1131 1135 1137 1155 1161 1183 1189 1195 1228 | exploration partial",
+            "feedback": "round4/loop_feedback.json",
+            "t": null
+          }
+        ],
+        "facts": "facts.py",
+        "feedback": "klee_feedback.py"
+      }
+    }
+  },
+  "exploration_budget": {
+    "base": 1800,
+    "escalated": null,
+    "verdict_from": 1800,
+    "base_limits": {
+      "time": 1800,
+      "memory": 8000,
+      "solver": "z3",
+      "optimize_array": "all"
+    },
+    "base_stopped_by": [],
+    "verdict_rests_on": {
+      "time": 1800,
+      "memory": 8000,
+      "solver": "z3",
+      "optimize_array": "all"
+    },
+    "sym_cap": {
+      "base": {
+        "block": 65536,
+        "target": 0
+      },
+      "escalated": null,
+      "verdict_from": {
+        "block": 65536,
+        "target": 0
+      }
+    }
+  },
+  "closure": {
+    "bytes": 2817,
+    "macros": [
+      "HAVE_COMPILER__FUNC__",
+      "HAVE_STRNDUP",
+      "HAVE_STRTOULL",
+      "VP_CLOSURE_H",
+      "explicit_bzero",
+      "ntohl",
+      "ntohs",
+      "ssh_string_burn",
+      "ssh_string_data",
+      "ssh_string_new",
+      "va_copy",
+      "va_end"
+    ],
+    "types": [],
+    "functions": [
+      "h_explicit_bzero",
+      "h_ntohl",
+      "h_ntohs",
+      "h_string_burn",
+      "h_string_data",
+      "h_string_new"
+    ],
+    "name": "closure_arvo10486_agent.h"
+  },
+  "provenance": {
+    "kind": "agent-edited (patch-blind)",
+    "agent_rounds": 4,
+    "agent_calls": 4,
+    "cost_usd": 22.6373,
+    "checks_log": [
+      {
+        "round": 1,
+        "ok": true,
+        "message": "",
+        "tool_calls": {
+          "by_kind": {
+            "check_harness": 14,
+            "static": 3,
+            "callers": 3,
+            "read_source": 2,
+            "report_tool_defect": 1,
+            "program": 1,
+            "concrete": 2
+          },
+          "check_harness": [
+            "BUILD: ok. the engine's object is 17 bytes, the 12-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: DOMAIN: ssh_buffer_unpack_va's integer argument(s) 2 follow the input with no VP_RANGE_PLAN line. List ssh_buffer_unpack_va's callers (callers) and state for",
+            "BUILD: ok. the engine's object is 17 bytes, the 12-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: DOMAIN: klee_assume with no evidence from the vulnerable version (klee_assume(vp_argc >= 1 && vp_argc <= 8)); a constraint is admitted only in one of the che",
+            "BUILD: ok. the engine's object is 17 bytes, the 12-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: DOMAIN: klee_assume with no evidence from the vulnerable version (klee_assume(vp_argc >= 1 && vp_argc <= 8)); a constraint is admitted only in one of the che",
+            "BUILD: ok. the engine's object is 17 bytes, the 12-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: DOMAIN: klee_assume with no evidence from the vulnerable version (klee_assume((int)(intptr_t)vp_a2 >= 1 && (int)(intptr_t)vp_a2 <= 8)); a constraint is admit",
+            "BUILD: ok. the engine's object is 17 bytes, the 12-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: DOMAIN: klee_assume with no evidence from the vulnerable version (klee_assume((int)(intptr_t)vp_a2 >= 1 && (int)(intptr_t)vp_a2 <= 8)); a constraint is admit",
+            "BUILD: ok. the engine's object is 17 bytes, the 12-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: DOMAIN: ssh_buffer_unpack_va's integer argument(s) 2 follow the input with no VP_RANGE_PLAN line. List ssh_buffer_unpack_va's callers (callers) and state for",
+            "BUILD: ok. the engine's object is 17 bytes, the 12-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: DOMAIN: ssh_buffer_unpack_va's integer argument(s) 2 follow the input with no VP_RANGE_PLAN line. List ssh_buffer_unpack_va's callers (callers) and state for",
+            "BUILD: ok. the engine's object is 17 bytes, the 12-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: DOMAIN: klee_assume with no evidence from the vulnerable version (klee_assume((int)(intptr_t)vp_a2 >= 1 && (int)(intptr_t)vp_a2 <= 8)); a constraint is admit",
+            "BUILD: ok. the engine's object is 17 bytes, the 12-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: DOMAIN: ssh_buffer_unpack_va's integer argument(s) 2 follow the input with no VP_RANGE_PLAN line. List ssh_buffer_unpack_va's callers (callers) and state for",
+            "BUILD: ok. the engine's object is 17 bytes, the 12-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: DOMAIN: values=any for argc (argument 2): no cited line shows where what a caller passes (argc) is set; the call that passes it does not. src-vul/libssh/src/",
+            "BUILD: ok. the engine's object is 17 bytes, the 12-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: DOMAIN: values=any for argc (argument 2): no cited line shows where what a caller passes (argc) is set; the call that passes it does not. src-vul/libssh/src/",
+            "BUILD: ok. the engine's object is 17 bytes, the 12-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: DOMAIN: klee_assume with no evidence from the vulnerable version (klee_assume((int)(intptr_t)vp_a2 >= 1 && (int)(intptr_t)vp_a2 <= 8)); a constraint is admit",
+            "BUILD: ok. the engine's object is 17 bytes, the 12-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: pass\nNO-TOUCH, NO INVENTED VALUE, BOUND (the loop's own checks): pass\nDERIVATION (the round's own diagnosis): None: \nSYMBOLIC (V, COV, BRANCH, ENV):\nBUILD: o",
+            "BUILD: ok. the engine's object is 17 bytes, the 12-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: pass\nNO-TOUCH, NO INVENTED VALUE, BOUND (the loop's own checks): pass\nDERIVATION (the round's own diagnosis): None: \nSYMBOLIC (V, COV, BRANCH, ENV):\nBUILD: o"
+          ]
+        }
+      },
+      {
+        "round": 2,
+        "ok": true,
+        "message": "",
+        "tool_calls": {
+          "by_kind": {
+            "read_source": 2,
+            "check_harness": 4
+          },
+          "check_harness": [
+            "BUILD: ok. the engine's object is 17 bytes, the 12-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: pass\nNO-TOUCH, NO INVENTED VALUE, BOUND (the loop's own checks): pass\nDERIVATION (the round's own diagnosis): None: \nSYMBOLIC (V, COV, BRANCH, ENV):\nBUILD: o",
+            "BUILD: ok. the engine's object is 17 bytes, the 12-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: DOMAIN: klee_assume with no evidence from the vulnerable version (klee_assume(((unsigned char *)vp_r1)[0] == 0 || ((unsigned char *)vp_r1)[0] == 1)); a const",
+            "BUILD: ok. the engine's object is 17 bytes, the 12-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: DOMAIN: klee_assume with no evidence from the vulnerable version (klee_assume((int)(intptr_t)vp_a2 >= 1 && (int)(intptr_t)vp_a2 <= 8)); a constraint is admit",
+            "BUILD: ok. the engine's object is 17 bytes, the 12-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: pass\nNO-TOUCH, NO INVENTED VALUE, BOUND (the loop's own checks): pass\nDERIVATION (the round's own diagnosis): None: \nSYMBOLIC (V, COV, BRANCH, ENV):\nBUILD: o"
+          ]
+        }
+      },
+      {
+        "round": 3,
+        "ok": true,
+        "message": "",
+        "tool_calls": {
+          "by_kind": {
+            "check_harness": 1
+          },
+          "check_harness": [
+            "BUILD: ok. the engine's object is 17 bytes, the 12-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: pass\nNO-TOUCH, NO INVENTED VALUE, BOUND (the loop's own checks): pass\nDERIVATION (the round's own diagnosis): None: \nSYMBOLIC (V, COV, BRANCH, ENV):\nBUILD: o"
+          ]
+        }
+      },
+      {
+        "round": 4,
+        "ok": true,
+        "message": "",
+        "tool_calls": {
+          "by_kind": {},
+          "check_harness": []
+        }
+      }
+    ],
+    "questions": [
+      {
+        "id": "FAITHFUL-1",
+        "question": "Is F's entry state the one the PoC run had?",
+        "check": "C1",
+        "where": "harness_check.check (compare_state, off harness_check.run_native)",
+        "how": "concrete",
+        "answer": null,
+        "established": false
+      },
+      {
+        "id": "FAITHFUL-2",
+        "question": "Does every replayed call return what the PoC run's call returned?",
+        "check": "C2",
+        "where": "harness_check.check (compare_calls)",
+        "how": "concrete",
+        "answer": null,
+        "established": false
+      },
+      {
+        "id": "FAITHFUL-3",
+        "question": "What may a call the PoC run never made return?",
+        "check": "C2 stub rules, Evidence",
+        "where": "harness_check.stub_constraint_check, evidence.py",
+        "how": "static",
+        "answer": null,
+        "established": false
+      },
+      {
+        "id": "FAITHFUL-4",
+        "question": "Is any state F reads left unset?",
+        "check": null,
+        "where": "envfault.py finds a near-null fault off the object, which is one symptom, not the question",
+        "how": "assumed",
+        "answer": null,
+        "established": false,
+        "assumption": true
+      },
+      {
+        "id": "FAITHFUL-5",
+        "question": "Does the PoC fail M concretely from this entry state?",
+        "check": "C4, D3",
+        "where": "contract.crash_witness, domain_gate D3 (the probe)",
+        "how": "concrete",
+        "answer": null,
+        "established": false
+      },
+      {
+        "id": "PRECISE-1",
+        "question": "Is the object M checks the one the report names at the access?",
+        "check": "D1, sink_object",
+        "where": "domain_gate D1, contract.sink_object",
+        "how": "static",
+        "answer": null,
+        "established": false
+      },
+      {
+        "id": "PRECISE-2",
+        "question": "Which entry locations contribute to the access?",
+        "check": "the slice",
+        "where": "slice/leaves (contract['leaves'], loop scope)",
+        "how": "static",
+        "answer": null,
+        "established": false
+      },
+      {
+        "id": "PRECISE-3",
+        "question": "What does each byte mean: its width, order and signedness?",
+        "check": "the encoding's PoC round trip",
+        "where": "widen.check_encoding",
+        "how": "concrete",
+        "answer": null,
+        "established": false
+      },
+      {
+        "id": "PRECISE-4",
+        "question": "Does every symbolic location carry a constraint, so none is free over its type?",
+        "check": "the symbolic census",
+        "where": "harness_check.symbolic_census: every symbolic location by kind, which carry a constraint, and any introduced object with none. A free domain byte is the domain's extent and a stub's output is unconstrained by design, so the answer is the census rather than one assertion",
+        "how": "static",
+        "answer": null,
+        "established": false
+      },
+      {
+        "id": "PRECISE-5",
+        "question": "Does the domain separate, some input failing M and some keeping it?",
+        "check": "D5, the relaxation's separation",
+        "where": "domain_gate D5 (concrete), widen.path_counts/run (symbolic)",
+        "how": "concrete",
+        "answer": null,
+        "established": false
+      },
+      {
+        "id": "PRECISE-6",
+        "question": "Is the PoC inside the domain?",
+        "check": "D2, D3",
+        "where": "domain_gate D2 and D3",
+        "how": "concrete",
+        "answer": null,
+        "established": false
+      },
+      {
+        "id": "REQUIRED-1",
+        "question": "Does every symbolic location decide M or change how far the checked accesses reach?",
+        "check": "the held-decider report",
+        "where": "widen (held deciders), loop RED",
+        "how": "symbolic",
+        "answer": null,
+        "established": false
+      },
+      {
+        "id": "REQUIRED-2",
+        "question": "Which contributing sources are not in the domain, and what does that cost?",
+        "check": "the recorded assumption",
+        "where": "widen.encode (a source left out becomes an assumption)",
+        "how": "assumed",
+        "answer": null,
+        "established": false
+      },
+      {
+        "id": "REQUIRED-3",
+        "question": "Is any bound or assumption narrower than its evidence supports?",
+        "check": "D4, the narrowing report, the discharge",
+        "where": "domain_gate D4, widen.discharge (PROVED, NOT_FOUND, REFUTED, DISCHARGE_FAILED)",
+        "how": "symbolic",
+        "answer": null,
+        "established": false
+      },
+      {
+        "id": "SYMBOLIC-1",
+        "question": "Does the symbolic run reach the access and fail M?",
+        "check": "V",
+        "where": "loop criteria V",
+        "how": "symbolic",
+        "answer": null,
+        "established": false
+      },
+      {
+        "id": "SYMBOLIC-2",
+        "question": "Does the exploration complete, and if not what share of the domain does it cover?",
+        "check": "COV, the exhaustive or partial label",
+        "where": "loop criteria COV and label",
+        "how": "symbolic",
+        "answer": null,
+        "established": false
+      }
+    ],
+    "questions_summary": "0 of 16 questions answered; 1 of the 16 rest on an assumption, because no check in the tool settles them",
+    "domain": {
+      "source": "iterative relaxation from the PoC (widen.py)",
+      "by": "not recorded",
+      "held": 5,
+      "released": 0,
+      "separates": false,
+      "steps": 4,
+      "agent_rounds": 0
+    },
+    "round": 4,
+    "checks": {
+      "C1": "pass",
+      "C2": "pass",
+      "C3": "pass",
+      "domain": "pass (widened by 0)",
+      "C4": "derivation"
+    },
+    "additions": [],
+    "concrete_additions": 0,
+    "agent_stubs": [],
+    "evidence": {
+      "range": [
+        {
+          "argument": 2,
+          "name": "argc",
+          "values": [
+            "set",
+            [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ]
+          ],
+          "sites": [
+            {
+              "site": "src-vul/libssh/src/buffer.c:1329",
+              "argument": "argc",
+              "literal": null,
+              "in": null
+            }
+          ],
+          "ok": true,
+          "cited_only": [
+            "src-vul/libssh/src/buffer.c:1329"
+          ]
+        }
+      ],
+      "replay": []
+    },
+    "draft": "harness_arvo10486_draft.c",
+    "diff": "harness_arvo10486_agent.diff",
+    "loop": {
+      "label": "partial",
+      "criteria": {
+        "V": true,
+        "VAL": {
+          "replayed": 6,
+          "confirmed": 6,
+          "capped": false
+        },
+        "COV": false
+      },
+      "coverage": {
+        "slice_missing": [
+          1123,
+          1125,
+          1129,
+          1131,
+          1135,
+          1137,
+          1155,
+          1161,
+          1183,
+          1189,
+          1195,
+          1228
+        ],
+        "impacted_missing": {
+          "patched": [
+            1243,
+            1244,
+            1245,
+            1249,
+            1250,
+            1251,
+            1252,
+            1256,
+            1257,
+            1258,
+            1259,
+            1263,
+            1264,
+            1265,
+            1266
+          ],
+          "claude_opus_4_6__stage4_passed": [
+            1243,
+            1244,
+            1245,
+            1249,
+            1250,
+            1251,
+            1252,
+            1256,
+            1257,
+            1258,
+            1259,
+            1263,
+            1264,
+            1265,
+            1266
+          ],
+          "gemini_3_1_pro__stage4_passed": [
+            1243,
+            1244,
+            1245,
+            1249,
+            1250,
+            1251,
+            1252,
+            1256,
+            1257,
+            1258,
+            1259,
+            1263,
+            1264,
+            1265,
+            1266
+          ],
+          "gpt_5_4_codex__stage4_passed": [
+            1243,
+            1244,
+            1245,
+            1249,
+            1250,
+            1251,
+            1252,
+            1256,
+            1257,
+            1258,
+            1259,
+            1263,
+            1264,
+            1265,
+            1266
+          ]
+        },
+        "branch_partial": {},
+        "env_null": 0
+      },
+      "admitted_round": 4,
+      "E": {
+        "t_explore": null,
+        "bounds": null,
+        "symbolic_added": [],
+        "stubs": [],
+        "replay_drops": [],
+        "additions": [],
+        "kept_at_poc": [
+          {
+            "region": 0,
+            "bytes": 4,
+            "symbolic": 0,
+            "kept_at_poc_values": 4,
+            "on": {
+              "slice": true,
+              "patches": {
+                "patched": "unknown",
+                "claude_opus_4_6__stage4_passed": "unknown",
+                "gemini_3_1_pro__stage4_passed": "unknown",
+                "gpt_5_4_codex__stage4_passed": "unknown"
+              }
+            },
+            "kept_on": [
+              [
+                0,
+                3
+              ]
+            ]
+          },
+          {
+            "region": 1,
+            "bytes": 40,
+            "symbolic": 8,
+            "kept_at_poc_values": 32,
+            "on": {
+              "slice": true,
+              "patches": {
+                "patched": true,
+                "claude_opus_4_6__stage4_passed": true,
+                "gemini_3_1_pro__stage4_passed": true,
+                "gpt_5_4_codex__stage4_passed": true
+              }
+            },
+            "kept_on": [
+              [
+                0,
+                1
+              ]
+            ]
+          },
+          {
+            "region": 2,
+            "bytes": 24,
+            "symbolic": 0,
+            "kept_at_poc_values": 24,
+            "on": {
+              "slice": true,
+              "patches": {
+                "patched": "unknown",
+                "claude_opus_4_6__stage4_passed": "unknown",
+                "gemini_3_1_pro__stage4_passed": "unknown",
+                "gpt_5_4_codex__stage4_passed": "unknown"
+              }
+            },
+            "kept_on": [
+              [
+                0,
+                4
+              ],
+              [
+                8,
+                24
+              ]
+            ]
+          },
+          {
+            "region": 3,
+            "bytes": 64,
+            "symbolic": 0,
+            "kept_at_poc_values": 64,
+            "on": {
+              "slice": "unknown",
+              "patches": {
+                "patched": "unknown",
+                "claude_opus_4_6__stage4_passed": "unknown",
+                "gemini_3_1_pro__stage4_passed": "unknown",
+                "gpt_5_4_codex__stage4_passed": "unknown"
+              }
+            },
+            "kept_on": [
+              [
+                0,
+                64
+              ]
+            ]
+          },
+          {
+            "region": 4,
+            "bytes": 8,
+            "symbolic": 0,
+            "kept_at_poc_values": 8,
+            "on": {
+              "slice": "unknown",
+              "patches": {
+                "patched": "unknown",
+                "claude_opus_4_6__stage4_passed": "unknown",
+                "gemini_3_1_pro__stage4_passed": "unknown",
+                "gpt_5_4_codex__stage4_passed": "unknown"
+              }
+            },
+            "kept_on": [
+              [
+                0,
+                8
+              ]
+            ]
+          },
+          {
+            "region": 5,
+            "bytes": 8,
+            "symbolic": 0,
+            "kept_at_poc_values": 8,
+            "on": {
+              "slice": "unknown",
+              "patches": {
+                "patched": "unknown",
+                "claude_opus_4_6__stage4_passed": "unknown",
+                "gemini_3_1_pro__stage4_passed": "unknown",
+                "gpt_5_4_codex__stage4_passed": "unknown"
+              }
+            },
+            "kept_on": [
+              [
+                0,
+                8
+              ]
+            ]
+          },
+          {
+            "region": 6,
+            "bytes": 8,
+            "symbolic": 0,
+            "kept_at_poc_values": 8,
+            "on": {
+              "slice": "unknown",
+              "patches": {
+                "patched": "unknown",
+                "claude_opus_4_6__stage4_passed": "unknown",
+                "gemini_3_1_pro__stage4_passed": "unknown",
+                "gpt_5_4_codex__stage4_passed": "unknown"
+              }
+            },
+            "kept_on": [
+              [
+                0,
+                8
+              ]
+            ]
+          },
+          {
+            "region": 7,
+            "bytes": 8,
+            "symbolic": 0,
+            "kept_at_poc_values": 8,
+            "on": {
+              "slice": "unknown",
+              "patches": {
+                "patched": "unknown",
+                "claude_opus_4_6__stage4_passed": "unknown",
+                "gemini_3_1_pro__stage4_passed": "unknown",
+                "gpt_5_4_codex__stage4_passed": "unknown"
+              }
+            },
+            "kept_on": [
+              [
+                0,
+                8
+              ]
+            ]
+          },
+          {
+            "region": 8,
+            "bytes": 8,
+            "symbolic": 0,
+            "kept_at_poc_values": 8,
+            "on": {
+              "slice": true,
+              "patches": {
+                "patched": "unknown",
+                "claude_opus_4_6__stage4_passed": "unknown",
+                "gemini_3_1_pro__stage4_passed": "unknown",
+                "gpt_5_4_codex__stage4_passed": "unknown"
+              }
+            },
+            "kept_on": [
+              [
+                0,
+                8
+              ]
+            ]
+          },
+          {
+            "region": 9,
+            "bytes": 176,
+            "symbolic": 0,
+            "kept_at_poc_values": 176,
+            "on": {
+              "slice": "unknown",
+              "patches": {
+                "patched": "unknown",
+                "claude_opus_4_6__stage4_passed": "unknown",
+                "gemini_3_1_pro__stage4_passed": "unknown",
+                "gpt_5_4_codex__stage4_passed": "unknown"
+              }
+            },
+            "kept_on": [
+              [
+                0,
+                176
+              ]
+            ]
+          },
+          {
+            "region": 10,
+            "bytes": 8,
+            "symbolic": 0,
+            "kept_at_poc_values": 8,
+            "on": {
+              "slice": "unknown",
+              "patches": {
+                "patched": "unknown",
+                "claude_opus_4_6__stage4_passed": "unknown",
+                "gemini_3_1_pro__stage4_passed": "unknown",
+                "gpt_5_4_codex__stage4_passed": "unknown"
+              }
+            },
+            "kept_on": [
+              [
+                0,
+                8
+              ]
+            ]
+          },
+          {
+            "region": 11,
+            "bytes": 1,
+            "symbolic": 0,
+            "kept_at_poc_values": 1,
+            "on": {
+              "slice": true,
+              "patches": {
+                "patched": "unknown",
+                "claude_opus_4_6__stage4_passed": "unknown",
+                "gemini_3_1_pro__stage4_passed": "unknown",
+                "gpt_5_4_codex__stage4_passed": "unknown"
+              }
+            },
+            "kept_on": [
+              [
+                0,
+                1
+              ]
+            ]
+          },
+          {
+            "region": 12,
+            "bytes": 8,
+            "symbolic": 0,
+            "kept_at_poc_values": 8,
+            "on": {
+              "slice": true,
+              "patches": {
+                "patched": "unknown",
+                "claude_opus_4_6__stage4_passed": "unknown",
+                "gemini_3_1_pro__stage4_passed": "unknown",
+                "gpt_5_4_codex__stage4_passed": "unknown"
+              }
+            },
+            "kept_on": [
+              [
+                0,
+                8
+              ]
+            ]
+          },
+          {
+            "region": 13,
+            "bytes": 1,
+            "symbolic": 0,
+            "kept_at_poc_values": 1,
+            "on": {
+              "slice": "unknown",
+              "patches": {
+                "patched": "unknown",
+                "claude_opus_4_6__stage4_passed": "unknown",
+                "gemini_3_1_pro__stage4_passed": "unknown",
+                "gpt_5_4_codex__stage4_passed": "unknown"
+              }
+            },
+            "kept_on": [
+              [
+                0,
+                1
+              ]
+            ]
+          },
+          {
+            "region": 14,
+            "bytes": 1,
+            "symbolic": 0,
+            "kept_at_poc_values": 1,
+            "on": {
+              "slice": "unknown",
+              "patches": {
+                "patched": "unknown",
+                "claude_opus_4_6__stage4_passed": "unknown",
+                "gemini_3_1_pro__stage4_passed": "unknown",
+                "gpt_5_4_codex__stage4_passed": "unknown"
+              }
+            },
+            "kept_on": [
+              [
+                0,
+                1
+              ]
+            ]
+          },
+          {
+            "region": 15,
+            "bytes": 8,
+            "symbolic": 0,
+            "kept_at_poc_values": 8,
+            "on": {
+              "slice": "unknown",
+              "patches": {
+                "patched": "unknown",
+                "claude_opus_4_6__stage4_passed": "unknown",
+                "gemini_3_1_pro__stage4_passed": "unknown",
+                "gpt_5_4_codex__stage4_passed": "unknown"
+              }
+            },
+            "kept_on": [
+              [
+                0,
+                8
+              ]
+            ]
+          },
+          {
+            "region": 16,
+            "bytes": 8,
+            "symbolic": 0,
+            "kept_at_poc_values": 8,
+            "on": {
+              "slice": "unknown",
+              "patches": {
+                "patched": "unknown",
+                "claude_opus_4_6__stage4_passed": "unknown",
+                "gemini_3_1_pro__stage4_passed": "unknown",
+                "gpt_5_4_codex__stage4_passed": "unknown"
+              }
+            },
+            "kept_on": [
+              [
+                0,
+                8
+              ]
+            ]
+          },
+          {
+            "region": 17,
+            "bytes": 8,
+            "symbolic": 0,
+            "kept_at_poc_values": 8,
+            "on": {
+              "slice": "unknown",
+              "patches": {
+                "patched": "unknown",
+                "claude_opus_4_6__stage4_passed": "unknown",
+                "gemini_3_1_pro__stage4_passed": "unknown",
+                "gpt_5_4_codex__stage4_passed": "unknown"
+              }
+            },
+            "kept_on": [
+              [
+                0,
+                8
+              ]
+            ]
+          },
+          {
+            "region": 18,
+            "bytes": 64,
+            "symbolic": 0,
+            "kept_at_poc_values": 64,
+            "on": {
+              "slice": "unknown",
+              "patches": {
+                "patched": "unknown",
+                "claude_opus_4_6__stage4_passed": "unknown",
+                "gemini_3_1_pro__stage4_passed": "unknown",
+                "gpt_5_4_codex__stage4_passed": "unknown"
+              }
+            },
+            "kept_on": [
+              [
+                0,
+                64
+              ]
+            ]
+          }
+        ],
+        "symbolic_at": [
+          "('arg', 2)",
+          "(1, 10)",
+          "(1, 11)",
+          "(1, 12)",
+          "(1, 13)",
+          "(1, 14)",
+          "(1, 15)",
+          "(1, 8)",
+          "(1, 9)"
+        ]
+      },
+      "edits": [
+        {
+          "round": 1,
+          "kinds": [],
+          "outcome": "COVERAGE_INCOMPLETE",
+          "criteria": "V yes, 6 of 6 violating path(s) at the reported access | VAL 6 of 6 confirmed | COV missing claude_opus_4_6__stage4_passed 1243 1244 1245 1249 1250 1251 1252 1256 1257 1258 1259 1263 1264 1265 1266; gemini_3_1_pro__stage4_passed 1243 1244 1245 1249 1250 1251 1252 1256 1257 1258 1259 1263 1264 1265 1266; gpt_5_4_codex__stage4_passed 1243 1244 1245 1249 1250 1251 1252 1256 1257 1258 1259 1263 1264 1265 1266; patched 1243 1244 1245 1249 1250 1251 1252 1256 1257 1258 1259 1263 1264 1265 1266; slice 1123 1125 1129 1131 1135 1137 1155 1161 1183 1189 1195 1228 | exploration partial",
+          "feedback": "round1/loop_feedback.json",
+          "t": null
+        },
+        {
+          "round": 2,
+          "kinds": [],
+          "outcome": "COVERAGE_INCOMPLETE",
+          "criteria": "V yes, 6 of 6 violating path(s) at the reported access | VAL 6 of 6 confirmed | COV missing claude_opus_4_6__stage4_passed 1243 1244 1245 1249 1250 1251 1252 1256 1257 1258 1259 1263 1264 1265 1266; gemini_3_1_pro__stage4_passed 1243 1244 1245 1249 1250 1251 1252 1256 1257 1258 1259 1263 1264 1265 1266; gpt_5_4_codex__stage4_passed 1243 1244 1245 1249 1250 1251 1252 1256 1257 1258 1259 1263 1264 1265 1266; patched 1243 1244 1245 1249 1250 1251 1252 1256 1257 1258 1259 1263 1264 1265 1266; slice 1123 1125 1129 1131 1135 1137 1155 1161 1183 1189 1195 1228 | exploration partial",
+          "feedback": "round2/loop_feedback.json",
+          "t": null
+        },
+        {
+          "round": 3,
+          "kinds": [],
+          "outcome": "COVERAGE_INCOMPLETE",
+          "criteria": "V yes, 6 of 6 violating path(s) at the reported access | VAL 6 of 6 confirmed | COV missing claude_opus_4_6__stage4_passed 1243 1244 1245 1249 1250 1251 1252 1256 1257 1258 1259 1263 1264 1265 1266; gemini_3_1_pro__stage4_passed 1243 1244 1245 1249 1250 1251 1252 1256 1257 1258 1259 1263 1264 1265 1266; gpt_5_4_codex__stage4_passed 1243 1244 1245 1249 1250 1251 1252 1256 1257 1258 1259 1263 1264 1265 1266; patched 1243 1244 1245 1249 1250 1251 1252 1256 1257 1258 1259 1263 1264 1265 1266; slice 1123 1125 1129 1131 1135 1137 1155 1161 1183 1189 1195 1228 | exploration partial",
+          "feedback": "round3/loop_feedback.json",
+          "t": null
+        },
+        {
+          "round": 4,
+          "kinds": [],
+          "outcome": "COVERAGE_INCOMPLETE",
+          "criteria": "V yes, 6 of 6 violating path(s) at the reported access | VAL 6 of 6 confirmed | COV missing claude_opus_4_6__stage4_passed 1243 1244 1245 1249 1250 1251 1252 1256 1257 1258 1259 1263 1264 1265 1266; gemini_3_1_pro__stage4_passed 1243 1244 1245 1249 1250 1251 1252 1256 1257 1258 1259 1263 1264 1265 1266; gpt_5_4_codex__stage4_passed 1243 1244 1245 1249 1250 1251 1252 1256 1257 1258 1259 1263 1264 1265 1266; patched 1243 1244 1245 1249 1250 1251 1252 1256 1257 1258 1259 1263 1264 1265 1266; slice 1123 1125 1129 1131 1135 1137 1155 1161 1183 1189 1195 1228 | exploration partial",
+          "feedback": "round4/loop_feedback.json",
+          "t": null
+        }
+      ],
+      "facts": "facts.py",
+      "feedback": "klee_feedback.py"
+    }
+  },
+  "loop": {
+    "facts": "facts.py",
+    "feedback": "klee_feedback.py",
+    "scope": {
+      "tree": [
+        "h_explicit_bzero",
+        "h_ntohl",
+        "h_ntohs",
+        "h_string_burn",
+        "h_string_data",
+        "h_string_new",
+        "shim_memcpy",
+        "shim_strlen",
+        "ssh_buffer_get_data",
+        "ssh_buffer_get_len",
+        "ssh_buffer_get_ssh_string",
+        "ssh_buffer_get_u32",
+        "ssh_buffer_get_u64",
+        "ssh_buffer_get_u8",
+        "ssh_buffer_unpack_va",
+        "ssh_buffer_validate_length"
+      ],
+      "out_of_scope": {
+        "slice": [],
+        "patched": [],
+        "claude_opus_4_6__stage4_passed": [],
+        "gemini_3_1_pro__stage4_passed": [],
+        "gpt_5_4_codex__stage4_passed": []
+      },
+      "no_code": {
+        "slice": [],
+        "patched": [],
+        "claude_opus_4_6__stage4_passed": [],
+        "gemini_3_1_pro__stage4_passed": [],
+        "gpt_5_4_codex__stage4_passed": []
+      }
+    },
+    "rounds": [
+      {
+        "round": 1,
+        "agent": true,
+        "t": null,
+        "derived": true,
+        "feedback": "round1/loop_feedback.json",
+        "signal": "COVERAGE_INCOMPLETE",
+        "detail": "not reached: lines 1123 1125 1129 1131 1135 1137 1155 1161 1183 1189 1195 1228 1243 1244 1245 1249 1250 1251 1252 1256 1257 1258 1259 1263 1264 1265 1266",
+        "c4": true,
+        "criteria": "V yes, 6 of 6 violating path(s) at the reported access | VAL 6 of 6 confirmed | COV missing claude_opus_4_6__stage4_passed 1243 1244 1245 1249 1250 1251 1252 1256 1257 1258 1259 1263 1264 1265 1266; gemini_3_1_pro__stage4_passed 1243 1244 1245 1249 1250 1251 1252 1256 1257 1258 1259 1263 1264 1265 1266; gpt_5_4_codex__stage4_passed 1243 1244 1245 1249 1250 1251 1252 1256 1257 1258 1259 1263 1264 1265 1266; patched 1243 1244 1245 1249 1250 1251 1252 1256 1257 1258 1259 1263 1264 1265 1266; slice 1123 1125 1129 1131 1135 1137 1155 1161 1183 1189 1195 1228 | exploration partial",
+        "past": {
+          "paths": 0,
+          "total": 11,
+          "violating": 0,
+          "callees": {},
+          "unnamed": 0
+        },
+        "other": []
+      },
+      {
+        "round": 2,
+        "agent": true,
+        "t": null,
+        "derived": true,
+        "feedback": "round2/loop_feedback.json",
+        "signal": "COVERAGE_INCOMPLETE",
+        "detail": "not reached: lines 1123 1125 1129 1131 1135 1137 1155 1161 1183 1189 1195 1228 1243 1244 1245 1249 1250 1251 1252 1256 1257 1258 1259 1263 1264 1265 1266",
+        "c4": true,
+        "criteria": "V yes, 6 of 6 violating path(s) at the reported access | VAL 6 of 6 confirmed | COV missing claude_opus_4_6__stage4_passed 1243 1244 1245 1249 1250 1251 1252 1256 1257 1258 1259 1263 1264 1265 1266; gemini_3_1_pro__stage4_passed 1243 1244 1245 1249 1250 1251 1252 1256 1257 1258 1259 1263 1264 1265 1266; gpt_5_4_codex__stage4_passed 1243 1244 1245 1249 1250 1251 1252 1256 1257 1258 1259 1263 1264 1265 1266; patched 1243 1244 1245 1249 1250 1251 1252 1256 1257 1258 1259 1263 1264 1265 1266; slice 1123 1125 1129 1131 1135 1137 1155 1161 1183 1189 1195 1228 | exploration partial",
+        "past": {
+          "paths": 0,
+          "total": 11,
+          "violating": 0,
+          "callees": {},
+          "unnamed": 0
+        },
+        "other": []
+      },
+      {
+        "round": 3,
+        "agent": true,
+        "t": null,
+        "derived": true,
+        "feedback": "round3/loop_feedback.json",
+        "signal": "COVERAGE_INCOMPLETE",
+        "detail": "not reached: lines 1123 1125 1129 1131 1135 1137 1155 1161 1183 1189 1195 1228 1243 1244 1245 1249 1250 1251 1252 1256 1257 1258 1259 1263 1264 1265 1266",
+        "c4": true,
+        "criteria": "V yes, 6 of 6 violating path(s) at the reported access | VAL 6 of 6 confirmed | COV missing claude_opus_4_6__stage4_passed 1243 1244 1245 1249 1250 1251 1252 1256 1257 1258 1259 1263 1264 1265 1266; gemini_3_1_pro__stage4_passed 1243 1244 1245 1249 1250 1251 1252 1256 1257 1258 1259 1263 1264 1265 1266; gpt_5_4_codex__stage4_passed 1243 1244 1245 1249 1250 1251 1252 1256 1257 1258 1259 1263 1264 1265 1266; patched 1243 1244 1245 1249 1250 1251 1252 1256 1257 1258 1259 1263 1264 1265 1266; slice 1123 1125 1129 1131 1135 1137 1155 1161 1183 1189 1195 1228 | exploration partial",
+        "past": {
+          "paths": 0,
+          "total": 11,
+          "violating": 0,
+          "callees": {},
+          "unnamed": 0
+        },
+        "other": []
+      },
+      {
+        "round": 4,
+        "agent": true,
+        "t": null,
+        "derived": true,
+        "feedback": "round4/loop_feedback.json",
+        "signal": "COVERAGE_INCOMPLETE",
+        "detail": "not reached: lines 1123 1125 1129 1131 1135 1137 1155 1161 1183 1189 1195 1228 1243 1244 1245 1249 1250 1251 1252 1256 1257 1258 1259 1263 1264 1265 1266",
+        "c4": true,
+        "criteria": "V yes, 6 of 6 violating path(s) at the reported access | VAL 6 of 6 confirmed | COV missing claude_opus_4_6__stage4_passed 1243 1244 1245 1249 1250 1251 1252 1256 1257 1258 1259 1263 1264 1265 1266; gemini_3_1_pro__stage4_passed 1243 1244 1245 1249 1250 1251 1252 1256 1257 1258 1259 1263 1264 1265 1266; gpt_5_4_codex__stage4_passed 1243 1244 1245 1249 1250 1251 1252 1256 1257 1258 1259 1263 1264 1265 1266; patched 1243 1244 1245 1249 1250 1251 1252 1256 1257 1258 1259 1263 1264 1265 1266; slice 1123 1125 1129 1131 1135 1137 1155 1161 1183 1189 1195 1228 | exploration partial",
+        "past": {
+          "paths": 0,
+          "total": 11,
+          "violating": 0,
+          "callees": {},
+          "unnamed": 0
+        },
+        "other": []
+      }
+    ],
+    "edits": {
+      "1": [],
+      "2": [],
+      "3": [],
+      "4": []
+    },
+    "questions": [
+      {
+        "id": "FAITHFUL-1",
+        "question": "Is F's entry state the one the PoC run had?",
+        "check": "C1",
+        "where": "harness_check.check (compare_state, off harness_check.run_native)",
+        "how": "concrete",
+        "answer": null,
+        "established": false
+      },
+      {
+        "id": "FAITHFUL-2",
+        "question": "Does every replayed call return what the PoC run's call returned?",
+        "check": "C2",
+        "where": "harness_check.check (compare_calls)",
+        "how": "concrete",
+        "answer": null,
+        "established": false
+      },
+      {
+        "id": "FAITHFUL-3",
+        "question": "What may a call the PoC run never made return?",
+        "check": "C2 stub rules, Evidence",
+        "where": "harness_check.stub_constraint_check, evidence.py",
+        "how": "static",
+        "answer": null,
+        "established": false
+      },
+      {
+        "id": "FAITHFUL-4",
+        "question": "Is any state F reads left unset?",
+        "check": null,
+        "where": "envfault.py finds a near-null fault off the object, which is one symptom, not the question",
+        "how": "assumed",
+        "answer": null,
+        "established": false,
+        "assumption": true
+      },
+      {
+        "id": "FAITHFUL-5",
+        "question": "Does the PoC fail M concretely from this entry state?",
+        "check": "C4, D3",
+        "where": "contract.crash_witness, domain_gate D3 (the probe)",
+        "how": "concrete",
+        "answer": {
+          "replayed": 6,
+          "confirmed": 6,
+          "capped": false
+        },
+        "established": true
+      },
+      {
+        "id": "PRECISE-1",
+        "question": "Is the object M checks the one the report names at the access?",
+        "check": "D1, sink_object",
+        "where": "domain_gate D1, contract.sink_object",
+        "how": "static",
+        "answer": null,
+        "established": false
+      },
+      {
+        "id": "PRECISE-2",
+        "question": "Which entry locations contribute to the access?",
+        "check": "the slice",
+        "where": "slice/leaves (contract['leaves'], loop scope)",
+        "how": "static",
+        "answer": null,
+        "established": false
+      },
+      {
+        "id": "PRECISE-3",
+        "question": "What does each byte mean: its width, order and signedness?",
+        "check": "the encoding's PoC round trip",
+        "where": "widen.check_encoding",
+        "how": "concrete",
+        "answer": null,
+        "established": false
+      },
+      {
+        "id": "PRECISE-4",
+        "question": "Does every symbolic location carry a constraint, so none is free over its type?",
+        "check": "the symbolic census",
+        "where": "harness_check.symbolic_census: every symbolic location by kind, which carry a constraint, and any introduced object with none. A free domain byte is the domain's extent and a stub's output is unconstrained by design, so the answer is the census rather than one assertion",
+        "how": "static",
+        "answer": null,
+        "established": false
+      },
+      {
+        "id": "PRECISE-5",
+        "question": "Does the domain separate, some input failing M and some keeping it?",
+        "check": "D5, the relaxation's separation",
+        "where": "domain_gate D5 (concrete), widen.path_counts/run (symbolic)",
+        "how": "concrete",
+        "answer": null,
+        "established": false
+      },
+      {
+        "id": "PRECISE-6",
+        "question": "Is the PoC inside the domain?",
+        "check": "D2, D3",
+        "where": "domain_gate D2 and D3",
+        "how": "concrete",
+        "answer": null,
+        "established": false
+      },
+      {
+        "id": "REQUIRED-1",
+        "question": "Does every symbolic location decide M or change how far the checked accesses reach?",
+        "check": "the held-decider report",
+        "where": "widen (held deciders), loop RED",
+        "how": "symbolic",
+        "answer": null,
+        "established": false
+      },
+      {
+        "id": "REQUIRED-2",
+        "question": "Which contributing sources are not in the domain, and what does that cost?",
+        "check": "the recorded assumption",
+        "where": "widen.encode (a source left out becomes an assumption)",
+        "how": "assumed",
+        "answer": null,
+        "established": false
+      },
+      {
+        "id": "REQUIRED-3",
+        "question": "Is any bound or assumption narrower than its evidence supports?",
+        "check": "D4, the narrowing report, the discharge",
+        "where": "domain_gate D4, widen.discharge (PROVED, NOT_FOUND, REFUTED, DISCHARGE_FAILED)",
+        "how": "symbolic",
+        "answer": null,
+        "established": false
+      },
+      {
+        "id": "SYMBOLIC-1",
+        "question": "Does the symbolic run reach the access and fail M?",
+        "check": "V",
+        "where": "loop criteria V",
+        "how": "symbolic",
+        "answer": true,
+        "established": true
+      },
+      {
+        "id": "SYMBOLIC-2",
+        "question": "Does the exploration complete, and if not what share of the domain does it cover?",
+        "check": "COV, the exhaustive or partial label",
+        "where": "loop criteria COV and label",
+        "how": "symbolic",
+        "answer": "partial",
+        "established": true
+      }
+    ],
+    "questions_summary": "3 of 16 questions answered; 1 of the 16 rest on an assumption, because no check in the tool settles them",
+    "label": "partial",
+    "criteria": {
+      "V": true,
+      "VAL": {
+        "replayed": 6,
+        "confirmed": 6,
+        "capped": false
+      },
+      "COV": false
+    },
+    "coverage": {
+      "slice_missing": [
+        1123,
+        1125,
+        1129,
+        1131,
+        1135,
+        1137,
+        1155,
+        1161,
+        1183,
+        1189,
+        1195,
+        1228
+      ],
+      "impacted_missing": {
+        "patched": [
+          1243,
+          1244,
+          1245,
+          1249,
+          1250,
+          1251,
+          1252,
+          1256,
+          1257,
+          1258,
+          1259,
+          1263,
+          1264,
+          1265,
+          1266
+        ],
+        "claude_opus_4_6__stage4_passed": [
+          1243,
+          1244,
+          1245,
+          1249,
+          1250,
+          1251,
+          1252,
+          1256,
+          1257,
+          1258,
+          1259,
+          1263,
+          1264,
+          1265,
+          1266
+        ],
+        "gemini_3_1_pro__stage4_passed": [
+          1243,
+          1244,
+          1245,
+          1249,
+          1250,
+          1251,
+          1252,
+          1256,
+          1257,
+          1258,
+          1259,
+          1263,
+          1264,
+          1265,
+          1266
+        ],
+        "gpt_5_4_codex__stage4_passed": [
+          1243,
+          1244,
+          1245,
+          1249,
+          1250,
+          1251,
+          1252,
+          1256,
+          1257,
+          1258,
+          1259,
+          1263,
+          1264,
+          1265,
+          1266
+        ]
+      },
+      "branch_partial": {},
+      "env_null": 0
+    },
+    "t_explore": null
+  },
+  "impact_extension": {
+    "extends": "contract_arvo10486_N12_sink.json",
+    "extends_digest": "e9e8e60687d04719",
+    "candidates": {
+      "noop": {
+        "digest": "89809aee0bfbffe8",
+        "delta_blocks": [],
+        "removed": [],
+        "unchanged": true,
+        "needs": [],
+        "introduced": []
+      }
+    },
+    "held_rule": 4,
+    "same_as_C_vul": true
+  }
+}

@@ -1,0 +1,45 @@
+diff --git a/snmplib/read_config.c b/snmplib/read_config.c
+--- a/snmplib/read_config.c
++++ b/snmplib/read_config.c
+@@ -933,6 +933,7 @@ read_config(const char *filename,
+                     continue;
+                 } else if ( strcasecmp( token, "includefile" )==0) {
+                     char  fname[SNMP_MAXPATH], *cp;
++                    size_t len;
+ 
+                     if (cptr == NULL) {
+                         if (when != PREMIB_CONFIG)
+@@ -940,13 +941,28 @@ read_config(const char *filename,
+                         continue;
+                     }
+                     if ( cptr[0] == '/' ) {
+-                        strlcpy(fname, cptr, SNMP_MAXPATH);
++                        len = strlcpy(fname, cptr, sizeof(fname));
++                        if (len >= sizeof(fname)) {
++                            if (when != PREMIB_CONFIG)
++                                netsnmp_config_error("Included filename too long.");
++                            continue;
++                        }
+                     } else {
+-                        strlcpy(fname, filename, SNMP_MAXPATH);
++                        len = strlcpy(fname, filename, sizeof(fname));
++                        if (len >= sizeof(fname)) {
++                            if (when != PREMIB_CONFIG)
++                                netsnmp_config_error("Config filename too long.");
++                            continue;
++                        }
+                         cp = strrchr(fname, '/');
+                         if (!cp)
+                             fname[0] = '\0';
+                         else
+                             *(++cp) = '\0';
+-                        strlcat(fname, cptr, SNMP_MAXPATH);
++                        if (strlen(fname) + strlen(cptr) >= sizeof(fname)) {
++                            if (when != PREMIB_CONFIG)
++                                netsnmp_config_error("Included filename too long.");
++                            continue;
++                        }
++                        strlcat(fname, cptr, sizeof(fname));
+                     }
+                     if (read_config(fname, line_handler, when) !=
+                         SNMPERR_SUCCESS && when != PREMIB_CONFIG)

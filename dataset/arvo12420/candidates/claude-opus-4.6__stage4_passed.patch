@@ -1,0 +1,15 @@
+--- a/libidn2/lib/lookup.c	2026-04-13 14:44:22.177069583 +0000
++++ libidn2/lib/lookup.c	2026-04-13 14:44:26.607065937 +0000
+@@ -617,6 +617,12 @@
+        * char * out  output zero terminated string that must have room for at
+        * least 63 characters plus the terminating zero.
+        */
++      if (strlen ((const char *) output_u8) > IDN2_LABEL_MAX_LENGTH)
++	{
++	  free (output_u8);
++	  return IDN2_TOO_BIG_DOMAIN;
++	}
++
+       if (output)
+ 	strcpy (output, (const char *) output_u8);
+ 

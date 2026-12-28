@@ -1,0 +1,32 @@
+target arvo64315: read_config  fault_line=951 is_write=True sink_arg=0
+  vul.ll: 357509 bytes (compiled in patch-verifier:symbolic-tools)
+  slice: ok (column 25)
+  capture: 0 rule(s) from F's callees' reads (Step 9), 0 from F's own reads on every path (Step 10); callee_rules_dropped=1 (depth 1)
+  capture: read_config(const char * filename, struct config_line * line_handler, int when)
+  capture: criteria-directed (2 follow-rule(s)); off-criteria words left as a null frontier
+  capture: the probed project builds
+  capture: the PoC reached read_config; 1 call(s) before the fault
+  capture: run 1: 0s, 2 regions, 84 bytes
+  capture: 1 pointer word(s) name a function of the program
+  capture: the results' trees bounded to F's reads: 81468 of 116184 recorded byte(s) kept; as recorded: copy_nword, fgets, realloc, skip_white
+  capture: recorded 47 call result(s) of 31 callee(s) after the carved entry
+  capture: aliases_not_kept=43 (copies of one PoC-run block made for different calls: a write through one is not seen through the other)
+
+== arvo64315 carve ==
+regions: 2, total bytes: 84
+  [0] target filename size=28 alloc=28 own=True ptrs=0 unres=0
+  [1] arg line_handler size=56 alloc=56 own=True ptrs=0 unres=3
+target_region: 0  object_size(report)=28
+target region alloc_size matches report object size: True
+fault_addr: 140455491553872 in_region=None
+args:
+  0 filename ptr {'to_region': 0, 'to_off': 0}
+  1 line_handler ptr {'to_region': 1, 'to_off': 0}
+  2 when int {'value': 0}
+  capture: carved 2 region(s) into <run root>/stage/attempt3/targets_arvo64315/arvo64315/carve.json (target region 0); CarveProposer builds the harness from it
+
+=== CARVE SUMMARY ===
+regions=2 total_bytes=84 target_region=0 object_size(report)=28 n_rules=2
+  [0] target size=28 alloc=28 ptrs=0 unres=0
+  [1] arg size=56 alloc=56 ptrs=0 unres=3
+faulting={'fault_addr': '140455491553872', 'in_region': None, 'in_region_off': None} args=[{'index': 0, 'name': 'filename', 'kind': 'ptr', 'to_region': 0, 'to_off': 0}, {'index': 1, 'name': 'line_handler', 'kind': 'ptr', 'to_region': 1, 'to_off': 0}, {'index': 2, 'name': 'when', 'kind': 'int', 'value': 0}]

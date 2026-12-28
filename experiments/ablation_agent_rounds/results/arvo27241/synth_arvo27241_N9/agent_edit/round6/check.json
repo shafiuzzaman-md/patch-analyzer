@@ -1,0 +1,152 @@
+{
+ "ok": true,
+ "additions": [],
+ "evidence": {
+  "range": [],
+  "replay": []
+ },
+ "advice": [],
+ "constrained": {
+  "objects": [],
+  "by_kind": {},
+  "unrecorded": [],
+  "assumes": 0,
+  "domain": {
+   "bytes": 9,
+   "constrained": 0,
+   "free": 9
+  }
+ },
+ "stub_plan": {
+  "entries": {
+   "gmtime_r": {
+    "influences": "vulnerability",
+    "preserves": "symbolic",
+    "constraint": "type",
+    "writes": "*result (struct tm, the tm region) symbolic bytes",
+    "how": "returns the passed-in result pointer unconditionally (glibc's gmtime_r always succeeds for any representable time_t, never NULL) and fills *result (sizeof(struct tm), matching the carved 56-byte tm region) with klee-symbolic bytes, since this access's slice only reads the call's success/failure at line 397 and glibc's gmtime_r never fails for a representable epoch second."
+   },
+   "nl_langinfo": {
+    "influences": "vulnerability",
+    "preserves": "symbolic",
+    "constraint": "type",
+    "writes": "a fresh NUL-terminated buffer of symbolic bytes (16 bytes) it returns a pointer to",
+    "how": "nl_langinfo's contract is to return a pointer to a NUL-terminated, locale-dependent string of unspecified content"
+   },
+   "tzset": {
+    "influences": "none",
+    "preserves": "bypass",
+    "constraint": "none",
+    "writes": "nothing _flb_strptime reads",
+    "how": "a no-op, matching the facts' stub plan (\"tzset: none\") and tzset's void return. VP_COVERAGE_NOTE: fmt's never-read tail (region 1 offsets 4-8) is widened to symbolic so the outer switch (flb_strptime.c:175), selected solely by fmt's bytes, can take other case arms and reach slice lines a concrete fmt could not. The task's input size is fixed at 9 bytes, so vp_in[4..8] now double as these new fmt bytes",
+    "any further literal compare (line 178, \"if (c !": "*bp++)\") or name comparison against a longer locale string (via _ctloc/nl_langinfo, whose real contract returns strings of several bytes, e.g. \"Sunday\") then reads past buf+30 into buf+31 and beyond. This is not an artifact of the gmtime_r/nl_langinfo stubs' choice of content -- it reproduces with any locale string longer than the one byte bp has left, which is exactly what nl_langinfo returns on the real glibc \"C\" locale too (flb_langinfo.h's own fallback table has no 1-byte entries) -- so these states are real, reachable continuations of the same 31-byte object once more of fmt is explored, left in V as the rule allows rather than invented away with a narrower stub."
+   }
+  },
+  "checked": [
+   {
+    "callee": "gmtime_r",
+    "kind": "stub",
+    "influence": "vulnerability",
+    "evidence": [
+     "line 397: a branch that decides reaching the vulnerable statement"
+    ],
+    "plan": {
+     "influences": "vulnerability",
+     "preserves": "symbolic",
+     "constraint": "type",
+     "writes": "*result (struct tm, the tm region) symbolic bytes",
+     "how": "returns the passed-in result pointer unconditionally (glibc's gmtime_r always succeeds for any representable time_t, never NULL) and fills *result (sizeof(struct tm), matching the carved 56-byte tm region) with klee-symbolic bytes, since this access's slice only reads the call's success/failure at line 397 and glibc's gmtime_r never fails for a representable epoch second."
+    },
+    "ok": true,
+    "failures": []
+   },
+   {
+    "callee": "nl_langinfo",
+    "kind": "stub",
+    "influence": "vulnerability",
+    "evidence": [
+     "line 178: a branch that decides reaching the vulnerable statement",
+     "line 202: a branch that decides reaching the vulnerable statement",
+     "line 208: a branch that decides reaching the vulnerable statement",
+     "line 214: a branch that decides reaching the vulnerable statement"
+    ],
+    "plan": {
+     "influences": "vulnerability",
+     "preserves": "symbolic",
+     "constraint": "type",
+     "writes": "a fresh NUL-terminated buffer of symbolic bytes (16 bytes) it returns a pointer to",
+     "how": "nl_langinfo's contract is to return a pointer to a NUL-terminated, locale-dependent string of unspecified content"
+    },
+    "constraint_evidence": {
+     "stated": "type",
+     "ok": true,
+     "why": "the callee's type",
+     "evidence": {
+      "source": "type"
+     }
+    },
+    "ok": true,
+    "failures": []
+   },
+   {
+    "callee": "tzset",
+    "kind": "stub",
+    "influence": "none",
+    "evidence": [
+     "what the tool could not trace in _flb_strptime"
+    ],
+    "plan": {
+     "influences": "none",
+     "preserves": "bypass",
+     "constraint": "none",
+     "writes": "nothing _flb_strptime reads",
+     "how": "a no-op, matching the facts' stub plan (\"tzset: none\") and tzset's void return. VP_COVERAGE_NOTE: fmt's never-read tail (region 1 offsets 4-8) is widened to symbolic so the outer switch (flb_strptime.c:175), selected solely by fmt's bytes, can take other case arms and reach slice lines a concrete fmt could not. The task's input size is fixed at 9 bytes, so vp_in[4..8] now double as these new fmt bytes",
+     "any further literal compare (line 178, \"if (c !": "*bp++)\") or name comparison against a longer locale string (via _ctloc/nl_langinfo, whose real contract returns strings of several bytes, e.g. \"Sunday\") then reads past buf+30 into buf+31 and beyond. This is not an artifact of the gmtime_r/nl_langinfo stubs' choice of content -- it reproduces with any locale string longer than the one byte bp has left, which is exactly what nl_langinfo returns on the real glibc \"C\" locale too (flb_langinfo.h's own fallback table has no 1-byte entries) -- so these states are real, reachable continuations of the same 31-byte object once more of fmt is explored, left in V as the rule allows rather than invented away with a narrower stub."
+    },
+    "ok": true,
+    "failures": []
+   }
+  ]
+ },
+ "C3": {
+  "ok": true,
+  "failures": []
+ },
+ "C1": {
+  "ok": true,
+  "failures": [],
+  "additions": [],
+  "stub_state": {}
+ },
+ "C2": {
+  "ok": true,
+  "failures": []
+ },
+ "domain": {
+  "ok": true,
+  "failures": [],
+  "locations_draft": 4,
+  "locations_agent": 9,
+  "widened": 5,
+  "widened_at": [
+   "(1, 4)",
+   "(1, 5)",
+   "(1, 6)",
+   "(1, 7)",
+   "(1, 8)"
+  ],
+  "agent_at": [
+   "(0, 1)",
+   "(0, 2)",
+   "(0, 3)",
+   "(0, 4)",
+   "(1, 4)",
+   "(1, 5)",
+   "(1, 6)",
+   "(1, 7)",
+   "(1, 8)"
+  ]
+ },
+ "stub_state": {},
+ "message": ""
+}

@@ -1,0 +1,31 @@
+{
+ "task": "arvo33251",
+ "cand": "vul",
+ "rc": 0,
+ "seconds": 58,
+ "fuzzer": "decompress_frame_fuzzer",
+ "apply": "none",
+ "compile_rc": "0",
+ "sha_before": "201243fb64a7c24db6b8696563746a7e17e50dea563e1ef2ef8f36405516c1f0",
+ "sha_after": "201243fb64a7c24db6b8696563746a7e17e50dea563e1ef2ef8f36405516c1f0",
+ "poc_rc": "1",
+ "engine": "libf",
+ "patch_source": "original diff",
+ "rebuilt": false,
+ "poc": {
+  "error": "==1866==ERROR: AddressSanitizer: heap-buffer-overflow on address 0xf2f0383d at pc 0x08170fe4 bp 0xffb260c8 sp 0xffb25ca8",
+  "summary": "SUMMARY: AddressSanitizer: heap-buffer-overflow /src/llvm-project/compiler-rt/lib/asan/asan_interceptors_memintrinsics.cpp:22:3 in __asan_memcpy",
+  "top": {
+   "func": "get_meta_from_header",
+   "file": "frame.c",
+   "line": 1202
+  },
+  "F_depth": 0,
+  "F_in_stack": true,
+  "in_F": true,
+  "at_reported_line": true,
+  "in_reported_func": true,
+  "match": true
+ },
+ "ok": true
+}

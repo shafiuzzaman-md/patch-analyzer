@@ -1,0 +1,19 @@
+#!/bin/bash
+# Sensitivity variant only (SPATCH_JOERN_DEFINES=1: -D macros; =2: -D macros and -I include paths) taken from the
+# file's recorded compile command, so that #ifdef'd code is parsed as built. Unset: plain joern-parse.
+REAL=/sp/tools/joern-v1.1.1298/joern-parse
+if [ -z "$SPATCH_JOERN_DEFINES" ]; then exec $REAL "$@"; fi
+src=""; for a in "$@"; do case "$a" in *.c|*.cc|*.cpp) src="$a";; esac; done
+extra=()
+if [ -n "$src" ] && [ -f /w/makelog ]; then
+  abs=$(realpath -m "$src")
+  line=$(grep -m1 -F " $abs" /w/makelog)
+  cwd=$(echo "$line" | sed -n 's/^cd \([^ ]*\) && .*/\1/p')
+  for t in $line; do
+    case "$t" in
+      -D*) extra+=(--define "${t#-D}");;
+      -I*) [ "$SPATCH_JOERN_DEFINES" = 2 ] && { p=${t#-I}; case "$p" in /*) ;; *) p=$cwd/$p;; esac; extra+=(--include "$p"); };;
+    esac
+  done
+fi
+if [ ${#extra[@]} -gt 0 ]; then exec $REAL "$@" --frontend-args "${extra[@]}"; else exec $REAL "$@"; fi

@@ -1,0 +1,31 @@
+{
+ "task": "arvo48959",
+ "cand": "vul",
+ "rc": 0,
+ "seconds": 28,
+ "fuzzer": "lws_upng_inflate_fuzzer",
+ "apply": "none",
+ "compile_rc": "0",
+ "sha_before": "8cd86a87f9137f3799e24bd034a4c5be1851a31f1920a42118fc9d2bdf6ae505",
+ "sha_after": "8cd86a87f9137f3799e24bd034a4c5be1851a31f1920a42118fc9d2bdf6ae505",
+ "poc_rc": "1",
+ "engine": "libf",
+ "patch_source": "original diff",
+ "rebuilt": false,
+ "poc": {
+  "error": "==3472==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7f12ab65d55c at pc 0x00000056ad0a bp 0x7fff00deacf0 sp 0x7fff00deace8",
+  "summary": "SUMMARY: AddressSanitizer: stack-buffer-overflow /src/libwebsockets/lib/misc/upng-gzip.c:253:24 in huffman_tree_create_lengths",
+  "top": {
+   "func": "huffman_tree_create_lengths",
+   "file": "upng-gzip.c",
+   "line": 253
+  },
+  "F_depth": 0,
+  "F_in_stack": true,
+  "in_F": true,
+  "at_reported_line": true,
+  "in_reported_func": true,
+  "match": true
+ },
+ "ok": true
+}

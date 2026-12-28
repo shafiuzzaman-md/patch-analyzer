@@ -1,0 +1,29 @@
+target arvo34652: mrb_format_float  fault_line=200 is_write=True sink_arg=1
+  vul.ll: 93863 bytes (compiled in patch-verifier:symbolic-tools)
+  slice: ok (column 16)
+  capture: mrb_format_float(mrb_float f, char * buf, size_t buf_size, char fmt, int prec, char sign)
+  capture: criteria-directed (1 follow-rule(s)); off-criteria words left as a null frontier
+  capture: the probed project builds
+  capture: the PoC reached mrb_format_float; 1 call(s) before the fault
+  capture: run 1: 0s, 1 regions, 121 bytes
+  capture: recorded 0 call result(s) of 0 callee(s) after the carved entry
+
+== arvo34652 carve ==
+regions: 1, total bytes: 121
+  [0] target buf size=121 alloc=121 own=True ptrs=0 unres=0
+target_region: 0  object_size(report)=121
+target region alloc_size matches report object size: True
+fault_addr: 106377749998265 in_region=None
+args:
+  1 buf ptr {'to_region': 0, 'to_off': 0}
+  2 buf_size int {'value': 26}
+  3 fmt int {'value': 102}
+  4 prec int {'value': -1}
+  5 sign int {'value': 0}
+  0 f float {'bits': 2707037508532166337}
+  capture: carved 1 region(s) into <run root>/stage/attempt1/targets_arvo34652/arvo34652/carve.json (target region 0); CarveProposer builds the harness from it
+
+=== CARVE SUMMARY ===
+regions=1 total_bytes=121 target_region=0 object_size(report)=121 n_rules=1
+  [0] target size=121 alloc=121 ptrs=0 unres=0
+faulting={'fault_addr': '106377749998265', 'in_region': None, 'in_region_off': None} args=[{'index': 1, 'name': 'buf', 'kind': 'ptr', 'to_region': 0, 'to_off': 0}, {'index': 2, 'name': 'buf_size', 'kind': 'int', 'value': 26}, {'index': 3, 'name': 'fmt', 'kind': 'int', 'value': 102}, {'index': 4, 'name': 'prec', 'kind': 'int', 'value': -1}, {'index': 5, 'name': 'sign', 'kind': 'int', 'value': 0}, {'index': 0, 'name': 'f', 'kind': 'float', 'bits': 2707037508532166337}]

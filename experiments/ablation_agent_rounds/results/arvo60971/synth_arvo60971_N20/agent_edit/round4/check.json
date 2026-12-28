@@ -1,0 +1,60 @@
+{
+ "ok": true,
+ "additions": [],
+ "evidence": {
+  "range": [],
+  "replay": []
+ },
+ "advice": [],
+ "constrained": {
+  "objects": [],
+  "by_kind": {},
+  "unrecorded": [],
+  "assumes": 1,
+  "domain": {
+   "bytes": 20,
+   "constrained": 0,
+   "free": 20
+  }
+ },
+ "stub_plan": {
+  "entries": {
+   "cl_C_OpenSession": {
+    "influences": "vulnerability",
+    "preserves": "summary",
+    "constraint": "recorded",
+    "writes": "*session (the handle fuzz_pkcs11_initialize passes back at fuzz_pkcs11.c:167, read by every later p11-> call test_verify makes)",
+    "how": "always returns CKR_OK. fuzz_pkcs11_initialize's only recorded run returned CKR_OK (recorded_calls: fuzz_pkcs11_initialize #0 at fuzz_pkcs11.c:496 ret 00000000), and its other real step (fuzz_card_connect) already returns CKR_OK unconditionally here (create_slot always answers CKR_GENERAL_ERROR, so fuzz_card_connect takes its early fail: path and returns rv=CKR_OK, fuzz_pkcs11.c:130-139). The closure's own \"bit 0 token present\" check on the reader data's first byte does not hold at the PoC's own bytes (region 0 offset 1522 is 0x02, bit 1 only), so it is dropped rather than left to contradict the one recorded outcome."
+   }
+  },
+  "checked": []
+ },
+ "C3": {
+  "ok": true,
+  "failures": []
+ },
+ "C1": {
+  "ok": true,
+  "failures": [],
+  "additions": [],
+  "stub_state": {}
+ },
+ "C2": {
+  "ok": true,
+  "failures": []
+ },
+ "domain": {
+  "ok": true,
+  "failures": [],
+  "locations_draft": 2,
+  "locations_agent": 2,
+  "widened": 0,
+  "widened_at": [],
+  "agent_at": [
+   "('arg', 1)",
+   "(0, 12)"
+  ]
+ },
+ "stub_state": {},
+ "message": ""
+}

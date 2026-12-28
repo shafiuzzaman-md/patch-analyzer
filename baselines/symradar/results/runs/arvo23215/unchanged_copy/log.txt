@@ -1,0 +1,65 @@
+task=arvo23215 script=sr_task8 image=n132/arvo:23215-vul clang=10 fuzzer=fuzz_pkcs15_reader F=piv_cache_internal_data file=/src/opensc/src/libopensc/card-piv.c wd=/src/opensc labels=dev claude gemini gpt replay_flags=[--allocate-determ-size=2048 --istats-write-interval=1000000s --uncovered-update-interval=1000000s] run_flags=[--allocate-determ-size=2048 --istats-write-interval=1000000s] disk_cap_gb=30 start=2026-12-23T04:30:26Z
+clangdir=/usr/local/bin
+preload= fill=
+cleaned=1
+build_rc=0 build_s=31
+B_BUILT
+x86_stripped=0
+ir8 renamed=- own=- cpuid=0 valgrind=0 fdzero=0 asm_left=0
+x86_left=0 defs=2194 target_defs=1 copies=0
+cxx_mangled=0
+B_OK
+== vul
+rc_filter=0 filter_s=901 disk_gb=1 trace_emptied=0
+[meta-data] [state 0] [crashId 0] [patchId -1] [stateType 0] [isCrash false] [actuallyCrashed false] [use false] [exitLoc /src/opensc/src/libopensc/card-piv.c:1064:17:191172] [exit ptr.err] 
+rc_snapshot=0 snapshot_s=902 disk_gb=1 trace_emptied=0
+snapshot_ok
+{"status": "ok", "report": [{"status": "eligible", "how": "git -p1", "label": "dev", "line": 1030}, {"status": "eligible", "how": "git -p2", "label": "claude", "line": 1030}, {"status": "N1_OUTSIDE_F", "label": "gemini"}, {"status": "eligible", "how": "git -p1", "label": "gpt", "line": 1030}], "void": false, "nargs": 2, "ids": {"1": "dev", "3": "gpt", "2": "claude"}, "n": 3}
+ircheck 
+{"n": 3, "status": "ok", "void": false, "ids": {"1": "dev", "2": "claude", "3": "gpt"}, "nargs": 2, "report": [{"label": "dev", "status": "eligible", "how": "git -p1", "line": 1030}, {"label": "claude", "status": "eligible", "how": "git -p2", "line": 1030}, {"label": "gemini", "status": "N1_OUTSIDE_F"}, {"label": "gpt", "status": "eligible", "how": "git -p1", "line": 1030}]}
+joint incremental build kept old objects
+joint incremental build failed: B_STALE; fresh build container
+build_rc=0 build_s=29
+B_BUILT
+x86_stripped=0
+x86_left=0 defs=2200 target_defs=1 copies=4
+cxx_mangled=0
+B_OK
+== joint
+rc_filter=0 filter_s=4796 disk_gb=2 trace_emptied=0
+[meta-data] [state 3] [crashId 0] [patchId 0] [stateType 3] [isCrash false] [actuallyCrashed true] [use true] [exitLoc /src/opensc/src/libopensc/card-piv.c:1064:17:193601] [exit ptr.err] 
+[meta-data] [state 1] [crashId 0] [patchId 0] [stateType 2] [isCrash true] [actuallyCrashed true] [use true] [exitLoc /src/opensc/src/libopensc/card-piv.c:1064:17:193601] [exit ptr.err] 
+[meta-data] [state 2] [crashId 0] [patchId 1] [stateType 3] [isCrash false] [actuallyCrashed false] [use true] [exitLoc /root/projects/uni-klee/thirdparty/klee-uclibc/libc/stdlib/_atexit.c:336:2:15982] [exit exit] 
+[meta-data] [state 5] [crashId 0] [patchId 3] [stateType 3] [isCrash false] [actuallyCrashed false] [use true] [exitLoc /root/projects/uni-klee/thirdparty/klee-uclibc/libc/stdlib/_atexit.c:336:2:15982] [exit exit] 
+[meta-data] [state 4] [crashId 0] [patchId 2] [stateType 3] [isCrash false] [actuallyCrashed false] [use true] [exitLoc /root/projects/uni-klee/thirdparty/klee-uclibc/libc/stdlib/_atexit.c:336:2:15982] [exit exit] 
+rc_snapshot=0 snapshot_s=900 disk_gb=3 trace_emptied=0
+snapshot_ok
+rc_run=0 run_s=108 disk_gb=3 trace_emptied=0
+[meta-data] [default] [correct 1] [all-patches 3] [sym-input 9] [is-correct True] [patches [1, 2, 3]]
+[meta-data] [remove-crash] [correct 1] [all-patches 3] [sym-input 9] [is-correct True] [patches [1, 2, 3]]
+[meta-data] [strict] [correct 1] [all-patches 3] [sym-input 9] [is-correct True] [patches [1, 2, 3]]
+[meta-data] [strict-remove-crash] [correct 1] [all-patches 3] [sym-input 9] [is-correct True] [patches [1, 2, 3]]
+KLEE: done: explored paths = 3
+KLEE: done: completed paths = 19
+{"status": "ok", "void": false, "ids": {"1": "noop"}, "nargs": 2, "report": [], "n": 1}
+build_rc=0 build_s=11
+B_BUILT
+x86_stripped=0
+x86_left=0 defs=2198 target_defs=1 copies=2
+B_OK
+== noop
+rc_filter=0 filter_s=790 disk_gb=1 trace_emptied=0
+[meta-data] [state 2] [crashId 0] [patchId 1] [stateType 3] [isCrash false] [actuallyCrashed true] [use true] [exitLoc /src/opensc/src/libopensc/card-piv.c.uk1:1064:17:191217] [exit ptr.err] 
+[meta-data] [state 3] [crashId 0] [patchId 0] [stateType 3] [isCrash false] [actuallyCrashed true] [use true] [exitLoc /src/opensc/src/libopensc/card-piv.c:1064:17:191980] [exit ptr.err] 
+[meta-data] [state 1] [crashId 0] [patchId 0] [stateType 2] [isCrash true] [actuallyCrashed true] [use true] [exitLoc /src/opensc/src/libopensc/card-piv.c:1064:17:191980] [exit ptr.err] 
+rc_snapshot=0 snapshot_s=900 disk_gb=1 trace_emptied=0
+snapshot_ok
+rc_run=0 run_s=103 disk_gb=1 trace_emptied=0
+[meta-data] [default] [correct 1] [all-patches 1] [sym-input 3] [is-correct True] [patches [1]]
+[meta-data] [remove-crash] [correct 1] [all-patches 1] [sym-input 3] [is-correct True] [patches [1]]
+[meta-data] [strict] [correct 1] [all-patches 1] [sym-input 3] [is-correct True] [patches [1]]
+[meta-data] [strict-remove-crash] [correct 1] [all-patches 1] [sym-input 3] [is-correct True] [patches [1]]
+KLEE: done: explored paths = 3
+KLEE: done: completed paths = 11
+noop_status=ok
+stage=DONE end=2026-12-23T07:11:51Z

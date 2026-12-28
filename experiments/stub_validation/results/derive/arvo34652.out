@@ -1,0 +1,21 @@
+stubval_DERIVE - arvo34652 N=14 2026-12-06T23:04:39+00:00 S=$RUNS_ROOT/tmp/stubval/scratch/derive_arvo34652
+specification run for mrb_format_float (arvo34652), domain = all 14-byte inputs
+harness: harness_arvo34652_agent.c  exploration budget 300s
+
+[exploration]      5840 paths, 95994426 solver queries, exploration completed
+[precondition]     NOT COUNTED: the harness evaluates a klee_assume and the domain is too large to run through it in full; its size is what the counter measures over the paths
+[write set]        the call writes [0, 1, 2, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70,
+[coverage]         the domain reaches 85 of the function's 152 basic blocks (56%)
+[poc]              the reported crashing input b'\x08\x00\x00\x00\x00\x00\x00\x00f\x00\xff\xff\xff\xff' (found by the search through the harness): faults under the guard page: yes; the declared bound fires on it: yes; 351 check(s) inside the function
+[reachability]     the crash is reproduced; the symbolic run violates the bound on 12 path(s)
+[sink object]      engine-owned, 137 byte(s): a redzone of 8, 121 byte(s) at offset 8, the input elsewhere, a redzone of 8; declared E at offset 129
+[bounds checks]    351 access check(s) over 1 function(s): mrb_format_float 351
+
+[bound validation] the harness declares a span of 121 byte(s) for an object of 14
+                   replayed the reported input under the sanitizer: reproduces the report, and M fails on it through both oracles
+                   the declared bound fires on 1 of them
+                   reads past the end that it misses:    0
+                   reads it flags that never went past:  0
+                   every path replayed on its own witness: 5832 path(s), 0 disagreeing with the symbolic run
+
+contract ADMITTED, written to contract_arvo34652_N14_sink.json  (202.2s)

@@ -1,0 +1,30 @@
+task=arvo43434 script=sr_split part=noop image=n132/arvo:43434-vul clang=14 fuzzer=fuzz_objdump F=evax_bfd_print_dst file=/src/binutils-gdb/bfd/vms-alpha.c wd=/src labels=dev claude gemini gpt replay_flags=[--allocate-determ-size=2048 --istats-write-interval=1000000s --uncovered-update-interval=1000000s] run_flags=[--allocate-determ-size=2048 --istats-write-interval=1000000s] disk_cap_gb=30 start=2026-12-23T17:26:04Z
+clangdir=/w/clang12shim
+preload= fill=
+cleaned=1
+build_rc=0 build_s=255
+B_BUILT
+{"status": "ok", "ids": {"1": "dev", "2": "claude", "3": "gemini", "4": "gpt"}, "n": 4, "void": true, "nargs": 3, "report": [{"label": "dev", "status": "eligible", "how": "placed", "line": 7176}, {"label": "claude", "status": "eligible", "how": "placed", "line": 7176}, {"label": "gemini", "status": "eligible", "how": "placed", "line": 7176}, {"label": "gpt", "status": "eligible", "how": "placed", "line": 7176}]}
+{"status": "ok", "ids": {"1": "dev", "2": "claude", "3": "gemini", "4": "gpt"}, "n": 4, "void": true, "nargs": 3, "report": [{"label": "dev", "status": "eligible", "how": "placed", "line": 7176}, {"label": "claude", "status": "eligible", "how": "placed", "line": 7176}, {"label": "gemini", "status": "eligible", "how": "placed", "line": 7176}, {"label": "gpt", "status": "eligible", "how": "placed", "line": 7176}]}
+{"status": "ok", "ids": {"1": "noop"}, "n": 1, "void": true, "nargs": 3, "report": []}
+noop incremental build failed: B_NOBIN; fresh build container
+build_rc=0 build_s=227
+B_BUILT
+x86_stripped=0
+x86_left=0 defs=15737 target_defs=1 copies=2
+B_OK
+== noop
+rc_filter=0 filter_s=11471 disk_gb=1 trace_emptied=0
+[meta-data] [state 2] [crashId 0] [patchId 1] [stateType 3] [isCrash false] [actuallyCrashed true] [use true] [exitLoc /src/binutils-gdb/bfd/vms-alpha.c.uk1:7260:42:1705166] [exit ptr.err] 
+[meta-data] [state 3] [crashId 0] [patchId 0] [stateType 3] [isCrash false] [actuallyCrashed true] [use true] [exitLoc /src/binutils-gdb/bfd/vms-alpha.c:7260:42:1706332] [exit ptr.err] 
+[meta-data] [state 1] [crashId 0] [patchId 0] [stateType 2] [isCrash true] [actuallyCrashed true] [use true] [exitLoc /src/binutils-gdb/bfd/vms-alpha.c:7260:42:1706332] [exit ptr.err] 
+rc_snapshot=0 snapshot_s=12315 disk_gb=1 trace_emptied=0
+snapshot_ok
+rc_run=0 run_s=43264 disk_gb=1 trace_emptied=0
+run_halted=1
+[meta-data] [default] [correct 1] [all-patches 1] [sym-input 5] [is-correct False] [patches []]
+[meta-data] [remove-crash] [correct 1] [all-patches 1] [sym-input 3] [is-correct True] [patches [1]]
+[meta-data] [strict] [correct 1] [all-patches 1] [sym-input 5] [is-correct False] [patches []]
+[meta-data] [strict-remove-crash] [correct 1] [all-patches 1] [sym-input 3] [is-correct True] [patches [1]]
+noop_status=ok
+stage=DONE end=2026-12-24T12:16:47Z

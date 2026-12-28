@@ -1,0 +1,14 @@
+--- a/kamailio/src/core/parser/parse_content.c
++++ b/kamailio/src/core/parser/parse_content.c
+@@ -248,6 +248,10 @@ char* parse_content_length(char* const buffer, const char* const end,
+ 	*length = number;
+ 	return p;
+ error:
+-	LM_ERR("parse error near char [%d][%c]\n", *p, *p);
++	if (p < end) {
++		LM_ERR("parse error near char [%d][%c]\n", *p, *p);
++	} else {
++		LM_ERR("parse error: unexpected end of header\n");
++	}
+ 	return 0;
+ }

@@ -1,0 +1,26 @@
+[1] contract already admitted, reusing contract_arvo60971_N20_sink.json
+
+[1] C: extending contract_arvo60971_N20_sink.json once with the bytes 1 candidate(s)' changes decide on
+  relaxation: the PoC's values DO NOT fail M natively through this harness (it faulted off the checked object)
+  relaxation: the PoC's values do not fail M natively through this harness (it faulted off the checked object): the environment, not the domain; the marked plan has 22 deciding byte(s), wider than the run's input 20, and synthesis has already run again 0 times, so the width cannot move; the analysis's plan stands
+[1] C: carve: C_vul's; slicing 1 candidates' changed operations: 0 captured value(s) made symbolic, 0 held, 0 argument(s) and 0 pointer offset(s) made symbolic
+[1] C:   argument 1: read by the change, an input location of C_vul; it stays as C_vul has it
+[1] C:   changed-region slice, line 515: the result of get_buffer (a call result: its own value is not made symbolic; the objects its pointer arguments point into are, where it is defined in the module)
+[1] C:   changed-region slice, line 515: the result of fuzz_find_object (a call result: its own value is not made symbolic; the objects its pointer arguments point into are, where it is defined in the module)
+[1] C:   changed-region slice, line 515: the result of fuzz_pkcs11_initialize (a call result: its own value is not made symbolic; the objects its pointer arguments point into are, where it is defined in the module)
+[1] C:   changed-region slice, line 515: the result of set_mechanism (a call result: its own value is not made symbolic; the objects its pointer arguments point into are, where it is defined in the module)
+[1] C: no candidate's change adds a deciding byte, so C is C_vul
+[1] C: patched is judged on contract_arvo60971_N20_sink.json
+[1] PoC on the candidate: no error
+
+contract for test_verify  (harness harness_arvo60971_agent.c, admitted: True)
+  bound         (not found)
+  exploration   12 paths, completed: True
+  domain        None of 1461501637330902918203684832716283019655932542976 20-byte inputs admitted, None excluded, counted: True
+  coverage      20 of 37 blocks
+  poc           b'\xdb\x08\x00\x00\x00\x00\x00\x00\x00\x01\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00': faulted True, declared bound fired True
+  violation        present True, on 1 path(s)
+  validation    bound fires on 1 of 12 replayed, missed 0, spurious 0
+  stubs         11 function(s) the module never defines, stood in: list_clear, list_size, list_get_at, _sc_delete_reader, sc_ctx_get_reader, sc_connect_card, init_slot_info, sc_pkcs15_get_application_by_type, sc_match_atr_block, sc_get_conf_block, sc_pkcs11_card_free
+  closure       6277 byte(s) from the agent: 6 macro(s), 0 type(s), 20 function(s): cl_C_CloseSession, cl_C_Finalize, cl_C_FindObjects, cl_C_FindObjectsFinal, cl_C_FindObjectsInit, cl_C_Initialize, cl_C_Login, cl_C_OpenSession
+  synthesis     9 round(s): 1: HARNESS_CHECK_FAILED; 2: COVERAGE_INCOMPLETE; 3: COVERAGE_INCOMPLETE; 4: COVERAGE_INCOMPLETE; 5: COVERAGE_INCOMPLETE; 6: COVERAGE_INCOMPLETE; 7: COVERAGE_INCOMPLETE; 8: COVERAGE_INCOMPLETE; 9: SYNTHESIS_BUDGET_EXHAUSTED

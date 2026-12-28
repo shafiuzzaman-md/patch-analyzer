@@ -1,0 +1,65 @@
+task=arvo28265 script=sr_task8 image=n132/arvo:28265-vul clang=12 fuzzer=flb-it-fuzz-http_fuzzer_OSSFUZZ F=process_chunked_data file=/src/fluent-bit/src/flb_http_client.c wd=/src labels=dev claude gemini gpt replay_flags=[--allocate-determ-size=2048 --istats-write-interval=1000000s --uncovered-update-interval=1000000s] run_flags=[--allocate-determ-size=2048 --istats-write-interval=1000000s] disk_cap_gb=30 start=2026-12-23T02:40:20Z
+clangdir=/usr/local/bin
+preload= fill=
+cleaned=1
+build_rc=0 build_s=39
+B_BUILT
+x86_stripped=3
+ir8 renamed=send,recv,shutdown,getsockopt,setsockopt own=- cpuid=0 valgrind=0 fdzero=4 asm_left=32
+x86_left=0 defs=4255 target_defs=1 copies=0
+cxx_mangled=0
+B_OK
+== vul
+rc_filter=0 filter_s=95 disk_gb=1 trace_emptied=0
+[meta-data] [state 0] [crashId 0] [patchId -1] [stateType 0] [isCrash false] [actuallyCrashed false] [use false] [exitLoc /src/fluent-bit/src/flb_http_client.c:293:9:127958] [exit ptr.err] 
+rc_snapshot=0 snapshot_s=93 disk_gb=1 trace_emptied=0
+snapshot_ok
+{"status": "ok", "ids": {"1": "dev", "2": "claude", "3": "gemini"}, "n": 3, "void": false, "nargs": 1, "report": [{"label": "dev", "status": "eligible", "how": "git -p1", "line": 243}, {"label": "claude", "status": "eligible", "how": "git -p2", "line": 243}, {"label": "gemini", "status": "eligible", "how": "git -p2", "line": 243}, {"label": "gpt", "status": "N1_OUTSIDE_F"}]}
+ircheck 
+{"status": "ok", "ids": {"1": "dev", "2": "claude", "3": "gemini"}, "n": 3, "void": false, "nargs": 1, "report": [{"label": "dev", "status": "eligible", "how": "git -p1", "line": 243}, {"label": "claude", "status": "eligible", "how": "git -p2", "line": 243}, {"label": "gemini", "status": "eligible", "how": "git -p2", "line": 243}, {"label": "gpt", "status": "N1_OUTSIDE_F"}]}
+joint incremental build kept old objects
+joint incremental build failed: B_STALE; fresh build container
+build_rc=0 build_s=36
+B_BUILT
+x86_stripped=3
+x86_left=0 defs=4261 target_defs=1 copies=4
+cxx_mangled=0
+B_OK
+== joint
+rc_filter=0 filter_s=161 disk_gb=1 trace_emptied=0
+[meta-data] [state 1] [crashId 0] [patchId 0] [stateType 2] [isCrash true] [actuallyCrashed true] [use true] [exitLoc /src/fluent-bit/src/flb_http_client.c:293:9:129133] [exit ptr.err] 
+[meta-data] [state 3] [crashId 0] [patchId 0] [stateType 3] [isCrash false] [actuallyCrashed true] [use true] [exitLoc /src/fluent-bit/src/flb_http_client.c:293:9:129133] [exit ptr.err] 
+[meta-data] [state 2] [crashId 0] [patchId 1] [stateType 3] [isCrash false] [actuallyCrashed false] [use true] [exitLoc /root/projects/uni-klee/thirdparty/klee-uclibc/libc/stdlib/_atexit.c:336:2:13818] [exit exit] 
+[meta-data] [state 4] [crashId 0] [patchId 2] [stateType 3] [isCrash false] [actuallyCrashed false] [use true] [exitLoc /root/projects/uni-klee/thirdparty/klee-uclibc/libc/stdlib/_atexit.c:336:2:13818] [exit exit] 
+[meta-data] [state 5] [crashId 0] [patchId 3] [stateType 3] [isCrash false] [actuallyCrashed false] [use true] [exitLoc /root/projects/uni-klee/thirdparty/klee-uclibc/libc/stdlib/_atexit.c:336:2:13818] [exit exit] 
+rc_snapshot=0 snapshot_s=93 disk_gb=1 trace_emptied=0
+snapshot_ok
+rc_run=0 run_s=92 disk_gb=1 trace_emptied=0
+[meta-data] [default] [correct 1] [all-patches 3] [sym-input 696] [is-correct False] [patches []]
+[meta-data] [remove-crash] [correct 1] [all-patches 3] [sym-input 435] [is-correct True] [patches [1, 2, 3]]
+[meta-data] [strict] [correct 1] [all-patches 3] [sym-input 696] [is-correct False] [patches []]
+[meta-data] [strict-remove-crash] [correct 1] [all-patches 3] [sym-input 435] [is-correct True] [patches [1, 2, 3]]
+KLEE: done: explored paths = 256
+KLEE: done: completed paths = 1188
+{"status": "ok", "ids": {"1": "noop"}, "n": 1, "void": false, "nargs": 1, "report": []}
+build_rc=0 build_s=7
+B_BUILT
+x86_stripped=3
+x86_left=0 defs=4259 target_defs=1 copies=2
+B_OK
+== noop
+rc_filter=0 filter_s=85 disk_gb=1 trace_emptied=0
+[meta-data] [state 2] [crashId 0] [patchId 1] [stateType 3] [isCrash false] [actuallyCrashed true] [use true] [exitLoc /src/fluent-bit/build/src/flb_http_client.c.uk1:293:9:127996] [exit ptr.err] 
+[meta-data] [state 3] [crashId 0] [patchId 0] [stateType 3] [isCrash false] [actuallyCrashed true] [use true] [exitLoc /src/fluent-bit/src/flb_http_client.c:293:9:128358] [exit ptr.err] 
+[meta-data] [state 1] [crashId 0] [patchId 0] [stateType 2] [isCrash true] [actuallyCrashed true] [use true] [exitLoc /src/fluent-bit/src/flb_http_client.c:293:9:128358] [exit ptr.err] 
+rc_snapshot=0 snapshot_s=93 disk_gb=1 trace_emptied=0
+snapshot_ok
+rc_run=0 run_s=73 disk_gb=1 trace_emptied=0
+[meta-data] [default] [correct 1] [all-patches 1] [sym-input 232] [is-correct False] [patches []]
+[meta-data] [remove-crash] [correct 1] [all-patches 1] [sym-input 145] [is-correct True] [patches [1]]
+[meta-data] [strict] [correct 1] [all-patches 1] [sym-input 232] [is-correct False] [patches []]
+[meta-data] [strict-remove-crash] [correct 1] [all-patches 1] [sym-input 145] [is-correct True] [patches [1]]
+KLEE: done: explored paths = 256
+KLEE: done: completed paths = 722
+noop_status=ok
+stage=DONE end=2026-12-23T02:58:35Z

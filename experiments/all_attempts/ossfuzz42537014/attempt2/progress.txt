@@ -1,0 +1,35 @@
+== ossfuzz42537014 start 2026-11-28T22:05:29+00:00
+ossfuzz42537014 HEADER_MODULE ossfuzz42537014: the module is a translation unit; nothing to do 2026-11-28T22:05:31+00:00
+ossfuzz42537014 REPORT_OBJECT left: the report's object None is a heap object 2026-11-28T22:05:31+00:00
+ossfuzz42537014 BOUNDARY {"appended": [], "missing": [], "files": ["vul.c", "claude_opus_4_6__stage4_passed.c", "gemini_3_1_pro__stage4_passed.c", "gpt_5_4_codex__stage4_passed.c", "noop.c", "patched.c"]} 2026-11-28T22:05:32+00:00
+PPOC ossfuzz42537014 patched ok reproduced=False crashed=False kind=None  2026-11-28T22:07:29+00:00
+PPOC ossfuzz42537014 claude_opus_4_6__stage4_passed ok reproduced=False crashed=False kind=None  2026-11-28T22:07:29+00:00
+PPOC ossfuzz42537014 gemini_3_1_pro__stage4_passed ok reproduced=False crashed=False kind=None  2026-11-28T22:07:29+00:00
+PPOC ossfuzz42537014 gpt_5_4_codex__stage4_passed ok reproduced=False crashed=False kind=None  2026-11-28T22:07:29+00:00
+PPOC ossfuzz42537014 noop ok reproduced=True crashed=True kind=heap-buffer-overflow  2026-11-28T22:07:29+00:00
+L_AGENT_DERIVE ossfuzz42537014 2026-11-28T22:07:34+00:00
+AGENT_CALLS ossfuzz42537014 0 2026-11-29T00:08:47+00:00
+LOOP ossfuzz42537014 exploration exhaustive; V, VAL and C4 hold; COV partial, not reached: slice 10305; gemini_3_1_pro__stage4_passed 10394 10397 10398 10399 10400; gpt_5_4_codex__stage4_passed 10394 10397 10398 10399 10400 10407 2026-11-29T00:08:47+00:00
+PROVENANCE ossfuzz42537014 none rounds=0 calls=None cost=None 2026-11-29T00:08:47+00:00
+DRAFT ossfuzz42537014 not recorded 2026-11-29T00:08:47+00:00
+RECAP_DONE ossfuzz42537014 RECAP_NONE 2026-11-29T00:08:52+00:00
+OWNCAP ossfuzz42537014 _vul_again ok  2026-11-29T00:10:53+00:00
+OWNCAP ossfuzz42537014 patched ok  2026-11-29T00:10:53+00:00
+OWNCAP ossfuzz42537014 claude_opus_4_6__stage4_passed ok  2026-11-29T00:10:53+00:00
+OWNCAP ossfuzz42537014 gemini_3_1_pro__stage4_passed ok  2026-11-29T00:10:53+00:00
+OWNCAP ossfuzz42537014 gpt_5_4_codex__stage4_passed ok  2026-11-29T00:10:53+00:00
+OWNCAP ossfuzz42537014 noop same-program 2026-11-29T00:10:53+00:00
+CANDIDATE_SIDE ossfuzz42537014 claude_opus_4_6__stage4_passed:calls=3,cost=8.7373,harness=own gemini_3_1_pro__stage4_passed:calls=1,cost=1.2179,harness=own gpt_5_4_codex__stage4_passed:calls=1,cost=2.9794,harness=own noop:calls=0,cost=0.0,harness=own patched:calls=1,cost=0.6186,harness=own 2026-11-29T01:27:25+00:00
+ossfuzz42537014 agent_ready:  2026-11-29T01:27:25+00:00
+ossfuzz42537014 claude_opus_4_6__stage4_passed: ossfuzz42537014_claude_opus_4_6__stage4_passed_N2: Complete fix but functionality differs [EXHAUSTIVE] own  exit 0  1404s  2026-11-29T01:27:25+00:00
+CANDIDATE_PROVENANCE ossfuzz42537014 claude_opus_4_6__stage4_passed analysis rounds=3 calls=3 cost=$8.7373 trigger=REVIEW 2026-11-29T01:27:25+00:00
+ossfuzz42537014 cost_prior:  2026-11-29T01:27:25+00:00
+ossfuzz42537014 gemini_3_1_pro__stage4_passed: ossfuzz42537014_gemini_3_1_pro__stage4_passed_N2: Complete fix but functionality differs [EXHAUSTIVE] own  exit 0  680s  2026-11-29T01:27:25+00:00
+CANDIDATE_PROVENANCE ossfuzz42537014 gemini_3_1_pro__stage4_passed analysis rounds=1 calls=1 cost=$1.2179 trigger=REVIEW 2026-11-29T01:27:25+00:00
+ossfuzz42537014 gpt_5_4_codex__stage4_passed: ossfuzz42537014_gpt_5_4_codex__stage4_passed_N2: Complete fix but functionality differs [EXHAUSTIVE] own  exit 0  3805s  2026-11-29T01:27:25+00:00
+CANDIDATE_PROVENANCE ossfuzz42537014 gpt_5_4_codex__stage4_passed analysis rounds=1 calls=1 cost=$2.9794 trigger=REVIEW 2026-11-29T01:27:25+00:00
+ossfuzz42537014 noop: ossfuzz42537014_noop_N2: Incomplete fix [EXHAUSTIVE] own  exit 0  126s  2026-11-29T01:27:25+00:00
+CANDIDATE_PROVENANCE ossfuzz42537014 noop analysis 2026-11-29T01:27:25+00:00
+ossfuzz42537014 patched: ossfuzz42537014_patched_N2: Complete fix and functionally equivalent [EXHAUSTIVE] own  exit 0  767s  2026-11-29T01:27:25+00:00
+CANDIDATE_PROVENANCE ossfuzz42537014 patched agent-edited (saw patches) rounds=1 calls=1 cost=$0.6186 trigger=REVIEW 2026-11-29T01:27:25+00:00
+TASK_DONE ossfuzz42537014 2026-11-29T01:27:25+00:00

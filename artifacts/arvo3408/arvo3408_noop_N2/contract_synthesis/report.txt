@@ -1,0 +1,19 @@
+[1] contract already admitted, reusing contract_arvo3408_N2_sink.json
+
+[1] C: extending contract_arvo3408_N2_sink.json once with the bytes 1 candidate(s)' changes decide on
+[1] C: noop: unchanged program
+[1] C: no candidate changes the function, so C is C_vul
+[1] C: noop is judged on contract_arvo3408_N2_sink.json
+[1] PoC on the candidate: the report reproduces (stack-buffer-overflow in zbee_sec_add_key_to_keyring): Incomplete fix, witnessed by the PoC
+
+contract for zbee_sec_add_key_to_keyring  (harness harness_arvo3408_agent.c, admitted: True)
+  bound         (not found)
+  exploration   2 paths, completed: True
+  domain        65536 of 65536 2-byte inputs admitted, 0 excluded, counted: True
+  coverage      10 of 11 blocks
+  poc           b'\x80\x00': faulted True, declared bound fired True
+  violation        present True, on 1 path(s)
+  validation    bound fires on 1 of 65536 replayed, missed 0, spurious 0
+  stubs         13 function(s) the module never defines, stood in: gcry_cipher_open, gcry_cipher_setkey, gcry_cipher_close, gcry_cipher_setctr, gcry_cipher_encrypt, wmem_file_scope, proto_get_id_by_filter_name, p_get_proto_data, g_hash_table_lookup, g_malloc0, g_memdup, g_hash_table_insert
+  closure       1016 byte(s) from the agent: 0 macro(s), 1 type(s), 3 function(s): g_ascii_isprint, g_ascii_isxdigit, g_ascii_xdigit_value
+  synthesis     4 round(s): 1: COVERAGE_INCOMPLETE; 2: COVERAGE_INCOMPLETE; 3: COVERAGE_INCOMPLETE; 4: COVERAGE_INCOMPLETE

@@ -1,0 +1,48 @@
+--- a/src/flb_http_client.c
++++ b/src/flb_http_client.c
+@@ -174,7 +174,7 @@
+         return FLB_HTTP_MORE;
+     }
+ 
+-    if (strncasecmp(header, "chunked", len) == 0) {
++    if (len == 7 && strncasecmp(header, "chunked", 7) == 0) {
+         c->resp.chunked_encoding = FLB_TRUE;
+     }
+ 
+@@ -260,10 +260,19 @@
+     long len;
+     long drop;
+     long val;
++    char *end;
+     char *p;
+     char tmp[32];
+     struct flb_http_response *r = &c->resp;
+ 
++    if (r->chunk_processed_end < r->data ||
++        r->chunk_processed_end > r->data + r->data_len) {
++        return FLB_HTTP_ERROR;
++    }
++    else if (r->chunk_processed_end == r->data + r->data_len) {
++        return FLB_HTTP_MORE;
++    }
++
+  chunk_start:
+     p = strstr(r->chunk_processed_end, "\r\n");
+     if (!p) {
+@@ -283,12 +292,15 @@
+ 
+     /* Convert hexa string to decimal */
+     errno = 0;
+-    val = strtol(tmp, NULL, 16);
++    val = strtol(tmp, &end, 16);
+     if ((errno == ERANGE && (val == LONG_MAX || val == LONG_MIN))
+         || (errno != 0 && val == 0)) {
+         flb_errno();
+         return FLB_HTTP_ERROR;
+     }
++    else if (end == tmp || *end != '\0' || val < 0) {
++        return FLB_HTTP_ERROR;
++    }
+     /*
+      * 'val' contains the expected number of bytes, check current lengths
+      * and do buffer adjustments.

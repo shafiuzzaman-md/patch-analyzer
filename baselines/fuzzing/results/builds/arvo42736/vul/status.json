@@ -1,0 +1,31 @@
+{
+ "task": "arvo42736",
+ "cand": "vul",
+ "rc": 0,
+ "seconds": 61,
+ "fuzzer": "gstoraster_fuzzer",
+ "apply": "none",
+ "compile_rc": "0",
+ "sha_before": "762d9587ed0fe46238499176b61086f1c1d7c6b9e02b8cbb60e7c0d255618111",
+ "sha_after": "fd08d08d3c0a597435e274476de7fbc613f8f1c970aaf6d122c3b5b6dc9ba48d",
+ "poc_rc": "1",
+ "engine": "libf",
+ "patch_source": "original diff",
+ "rebuilt": true,
+ "poc": {
+  "error": "==10974==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7f38c4319840 at pc 0x000000510c14 bp 0x7ffca279b590 sp 0x7ffca279ad20",
+  "summary": "SUMMARY: AddressSanitizer: stack-buffer-overflow /src/llvm-project/compiler-rt/lib/asan/asan_interceptors.cpp:399:5 in strncat",
+  "top": {
+   "func": "pdf_cmap_open_file",
+   "file": "pdf_cmap.c",
+   "line": 642
+  },
+  "F_depth": 0,
+  "F_in_stack": true,
+  "in_F": true,
+  "at_reported_line": true,
+  "in_reported_func": true,
+  "match": true
+ },
+ "ok": true
+}

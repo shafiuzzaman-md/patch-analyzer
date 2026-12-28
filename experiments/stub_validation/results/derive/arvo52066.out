@@ -1,0 +1,22 @@
+stubval_DERIVE - arvo52066 N=4 2026-12-06T23:21:57+00:00 S=$RUNS_ROOT/tmp/stubval/scratch/derive_arvo52066
+specification run for loadProjection (arvo52066), domain = all 4-byte inputs
+harness: harness_arvo52066_agent.c  exploration budget 300s
+
+[exploration]      7 paths, 504543 solver queries, exploration completed
+[precondition]     all 4294967296 4-byte inputs admitted by the harness (no assume evaluated on any of the 0 witnesses or 0 sampled inputs, so nothing is excluded)
+[write set]        the call writes [8, 12, 184, 188] byte(s), read off the undo log
+[coverage]         the domain reaches 12 of the function's 15 basic blocks (80%)
+[poc]              the reported crashing input b'n\x00\x00\x00' (found by the search through the harness): faults under the guard page: yes; the declared bound fires on it: yes; 47 check(s) inside the function
+[reachability]     the crash is reproduced; the symbolic run violates the bound on 4 path(s)
+[sink object]      engine-owned, 176 byte(s): a redzone of 8, 160 byte(s) at offset 8, the input elsewhere, a redzone of 8; declared E at offset 168
+[bounds checks]    338 access check(s) over 11 function(s): msLoadProjectionString 68, loadProjection 47, msLoadProjectionStringEPSGLike 47, msLoadProjectionStringCRSLike 38, shim_strncasecmp 32, shim_atoi 30, shim_strcasecmp 26, shim_strncpy 25, shim_strchr 13, shim_strlen 8, shim_isspace 4
+[stubs]            9 function(s) the module calls and never defines, stood in by zero-returning stubs: msSetError, strstr, msProcessProjection, msStrdup, msFreeProjectionExceptContext, msStringSplit, msSmallMalloc, snprintf, msIsAxisInverted
+
+[bound validation] the harness declares a span of 160 byte(s) for an object of 4
+                   replayed the reported input under the sanitizer: reproduces the report, and M fails on it through both oracles
+                   the declared bound fires on 1 of them
+                   reads past the end that it misses:    0
+                   reads it flags that never went past:  0
+                   every path replayed on its own witness: 0 path(s), 0 disagreeing with the symbolic run
+
+contract ADMITTED, written to contract_arvo52066_N4_sink.json  (15.2s)

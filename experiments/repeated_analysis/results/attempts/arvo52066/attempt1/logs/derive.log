@@ -1,0 +1,71 @@
+contract synthesis: synthesising a harness for loadProjection, domain = chosen by the agent, up to 11 rounds
+proposer: carve
+
+  loop: facts from facts.py; F's call tree 4 function(s); COV asks for slice lines 1168 1175 1198 1200, claude_opus_4_6__stage4_passed 1175, gemini_3_1_pro__stage4_passed 1175 1177 1178 1203 1204 1205, gpt_5_4_codex__stage4_passed 1175, patched 1175
+  encoding round 1: 1 source(s) translated, 1 admitted
+  encoding: 1 contributing source(s) of the reported access are not in the domain (source 0 at line 1198): the domain holds no byte for them, so inputs that decide M through them are outside it
+  relaxation: the PoC's values fail M natively through this harness 
+  relaxation step 1, the PoC path alone (every location held at its PoC value): violating (1 of 1 path(s) fail M)
+  relaxation step 2, the agent's domain: 4 free location(s), 0 constraint(s): the run did not happen: BuildError: clang-14 -O0 -DVP_N=4 -DVP_SINK_OBJECT=1
+/opt/vp/targets_ext/arvo52066/closure.h:1:1: error: redefinition of 'free' as different kind of symbol
+/usr/include/stdlib.h:555:13: note: previous
+  relaxation step 3, the agent's domain: 4 free location(s), 0 constraint(s): the run did not happen: BuildError: clang-14 -O0 -DVP_N=4 -DVP_SINK_OBJECT=1
+/opt/vp/targets_ext/arvo52066/closure.h:1:1: error: redefinition of 'free' as different kind of symbol
+/usr/include/stdlib.h:555:13: note: previous
+  relaxation: no domain submitted (the domain does not fail M: the run did not happen: BuildError: clang-14 -O0 -DVP_N=4 -DVP_SINK_OBJECT=1
+/opt/vp/targets_ext/arvo52066/closure.h:1:1: error: redefinition of 'free' as different kind of); the tool steps instead
+  relaxation step 4, free call whole (the return of msyylex byte 0, the return of msyylex byte 1, the return of msyylex byte 2, the return of msyylex byte 3): the run did not happen: BuildError: clang-14 -O0 -DVP_N=4 -DVP_SINK_OBJECT=1
+/opt/vp/targets_ext/arvo52066/closure.h:1:1: error: redefinition of 'free' as different kind of symbol
+/usr/include/stdlib.h:555:13: note: previous
+  relaxation step 5, bound call by a range (the return of msyylex byte 0, the return of msyylex byte 1, the return of msyylex byte 2, the return of msyylex byte 3): the run did not happen: BuildError: clang-14 -O0 -DVP_N=4 -DVP_SINK_OBJECT=1
+/opt/vp/targets_ext/arvo52066/closure.h:1:1: error: redefinition of 'free' as different kind of symbol
+/usr/include/stdlib.h:555:13: note: previous
+  relaxation step 6, bound call by a range (the return of msyylex byte 0, the return of msyylex byte 1, the return of msyylex byte 2, the return of msyylex byte 3): violating (1 of 3 path(s) fail M)
+  relaxation: 4 deciding byte(s) (the return of msyylex byte 0, the return of msyylex byte 1, the return of msyylex byte 2, the return of msyylex byte 3), 0 held
+  round 1: DOMAIN_WIDTH -- the domain agent's gated plan has 4 deciding byte(s), the run's input 2: synthesis runs again at N=4
+
+DOMAIN_WIDTH: the domain agent's gated plan has 4 deciding byte(s), the run's input 2: synthesis runs again at N=4
+contract synthesis: synthesising a harness for loadProjection, domain = all 4-byte inputs, up to 11 rounds
+proposer: carve
+
+  loop: facts from facts.py; F's call tree 4 function(s); COV asks for slice lines 1168 1175 1198 1200, claude_opus_4_6__stage4_passed 1175, gemini_3_1_pro__stage4_passed 1175 1177 1178 1203 1204 1205, gpt_5_4_codex__stage4_passed 1175, patched 1175
+  domain agent: the gated plan of 4 deciding byte(s) from the run at another width (the return of msyylex byte 0, the return of msyylex byte 1, the return of msyylex byte 2, the return of msyylex byte 3)
+  agent edit: the agent drafts the harness from the facts and the analysis's draft, up to 8 round(s)
+  agent edit round 1: C1-C3 and the domain lock pass (0 addition(s), domain widened by 0); derivation checks C4
+  round 1: CALL_PAST_RECORDING -- 1 of 4 path(s) called a replayed callee past its recording (msyylex x1), 1 of them violating M; summarize it or run its 
+  loop: V yes, 1 of 1 violating path(s) at the reported access | VAL 1 of 1 confirmed | COV complete | REC 1 of 4 path(s) past the recording | exploration partial
+  cost: $5.83 spent on this task by every agent, of which $1.27 by this one
+  agent edit round 2: HARNESS_CHECK_FAILED -- C2: msyylex was named for a summary in round 1 because the run called it past its recording, and vp_rr_ret still returns the stub's zero past the recording; kee
+  round 2: HARNESS_CHECK_FAILED -- C2: msyylex was named for a summary in round 1 because the run called it past its recording, and vp_rr_ret still returns
+  cost: $8.45 spent on this task by every agent, of which $3.88 by this one
+  agent edit round 3: C1-C3 and the domain lock pass (0 addition(s), domain widened by 0); derivation checks C4
+  round 3: REPLAY_NOT_CONFIRMED -- test000004: M fails natively, and KLEE does not place it at the reported access (the report: loadProjection mapfile.c:11
+  loop: V yes, 3 of 4 violating path(s) at the reported access | VAL 3 of 4 confirmed | COV complete | exploration partial
+  cost: $12.51 spent on this task by every agent, of which $7.94 by this one
+  offset bound: no rule from round 3's unconfirmed input(s)
+  agent edit round 4: HARNESS_CHECK_FAILED -- C2: msyylex was named for a summary in round 1 because the run called it past its recording, and its replay case returns the fixed value 0ULL past the recording
+  round 4: HARNESS_CHECK_FAILED -- C2: msyylex was named for a summary in round 1 because the run called it past its recording, and its replay case returns
+  cost: $19.26 spent on this task by every agent, of which $14.70 by this one
+  agent edit round 5: C1-C3 and the domain lock pass (0 addition(s), domain widened by 0); derivation checks C4
+  round 5: POC_OUTSIDE_DOMAIN -- a klee_assume in the harness is false on the reported crashing input b'\xd2\x07\x00\x00', after the harness declared a s
+  cost: $28.39 spent on this task by every agent, of which $23.83 by this one
+  agent edit round 6: C1-C3 and the domain lock pass (0 addition(s), domain widened by 0); derivation checks C4
+  round 6: REPLAY_NOT_CONFIRMED -- test000004: M fails natively, and KLEE does not place it at the reported access (the report: loadProjection mapfile.c:11
+  loop: V yes, 3 of 4 violating path(s) at the reported access | VAL 3 of 4 confirmed | COV complete | exploration partial
+  cost: $38.25 spent on this task by every agent, of which $33.69 by this one
+  offset bound: no rule from round 6's unconfirmed input(s)
+  agent edit round 7: C1-C3 and the domain lock pass (0 addition(s), domain widened by 0); derivation checks C4
+  round 7: REPLAY_NOT_CONFIRMED -- test000004: M fails natively, and KLEE does not place it at the reported access (the report: loadProjection mapfile.c:11
+  loop: V yes, 3 of 4 violating path(s) at the reported access | VAL 3 of 4 confirmed | COV complete | exploration partial
+  cost: $49.09 spent on this task by every agent, of which $44.53 by this one
+  offset bound: no rule from round 7's unconfirmed input(s)
+  agent edit round 8: C1-C3 and the domain lock pass (0 addition(s), domain widened by 0); derivation checks C4
+  round 8: REPLAY_NOT_CONFIRMED -- test000004: M fails natively, and KLEE does not place it at the reported access (the report: loadProjection mapfile.c:11
+  loop: V yes, 3 of 4 violating path(s) at the reported access | VAL 3 of 4 confirmed | COV complete | exploration partial
+
+  stopping after round 8: REPLAY_NOT_CONFIRMED three times with the same detail: the agent is not moving it
+
+
+UNDECIDED: VAL: REPLAY_NOT_CONFIRMED: test000004: M fails natively, and KLEE does not place it at the reported access (the report: loadProjection mapfile.c:1198) (after 8 round(s))
+  agent: 8 call(s), 4182.7s, $55.8354
+DOMAIN_DERIVED arvo52066 N=4 (declared by contract synthesis, not given) 2026-12-04T12:38:13+00:00

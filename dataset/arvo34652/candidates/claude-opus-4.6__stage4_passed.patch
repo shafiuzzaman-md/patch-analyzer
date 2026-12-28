@@ -1,0 +1,12 @@
+--- a/mruby/src/fmt_fp.c
++++ b/mruby/src/fmt_fp.c
+@@ -188,6 +188,9 @@
+       if (prec + e + 1 > buf_remaining) {
+         prec = buf_remaining - e - 1;
+       }
++      if (prec < 0) {
++        prec = 0;
++      }
+
+       if (org_fmt == 'g') {
+         prec += (e - 1);

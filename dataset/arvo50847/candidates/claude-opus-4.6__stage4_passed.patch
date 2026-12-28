@@ -1,0 +1,14 @@
+--- a/ghostpdl/base/ttfmain.c
++++ b/ghostpdl/base/ttfmain.c
+@@ -649,6 +649,11 @@ ttfOutliner__BuildGlyphOutlineAux(ttfOutliner *self, int glyphIndex,
+             if (flags & ARGS_ARE_XY_VALUES) {
+                 e->m.tx = Scale_X( &exec->metrics, e->arg1 ) << 10;
+                 e->m.ty = Scale_Y( &exec->metrics, e->arg2 ) << 10;
++            } else if (e->arg1 < 0 || e->arg2 < 0 ||
++                       e->arg1 >= nPointsStored || e->arg2 >= out.pointCount) {
++                /* anchor point indices are out of range */
++                error = fBadFontData;
++                goto ex;
+             } else {
+                 e->m.tx = (pts->org_x[e->arg1] - pts->org_x[gOutline->pointCount + e->arg2]) << 10;
+                 e->m.ty = (pts->org_y[e->arg1] - pts->org_y[gOutline->pointCount + e->arg2]) << 10;

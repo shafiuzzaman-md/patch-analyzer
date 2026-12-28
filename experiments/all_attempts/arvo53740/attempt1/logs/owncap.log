@@ -1,0 +1,146 @@
+  capture: bfd_pef_parse_traceback_table(bfd * abfd, asection * section, unsigned char * buf, size_t len, size_t pos, asymbol * sym, FILE * file)
+  capture: criteria-directed (5 follow-rule(s)); off-criteria words left as a null frontier
+  capture: the compiler crashed building the probe; building again
+  capture: the compiler crashed building the probe; building again
+  capture: the compiler crashed building the probe; building again
+  capture: the compiler crashed building the probe; building again
+  capture: the compiler crashed building the probe; building again
+  capture: the compiler crashed building the probe; building again
+  capture: the compiler crashed building the probe; building again
+  capture: the probed project builds
+  capture: the PoC reached bfd_pef_parse_traceback_table; 2740 call(s) before the fault
+  capture: run 1: 0s, 4 regions, 47200 bytes
+  capture: the reported object is a block F got from a callee ({'name': 'bfd_alloc', 'seq': 0}), region 4
+  capture: the results' trees bounded to F's reads: 2320 of 2320 recorded byte(s) kept; as recorded: bfd_alloc
+  capture: recorded 4 call result(s) of 6 callee(s) after the carved entry
+
+== arvo53740 carve ==
+regions: 5, total bytes: 49520
+  [0] target buf size=47104 alloc=47104 own=True ptrs=0 unres=18
+  [1] arg abfd size=40 alloc=304 own=True ptrs=0 unres=5 TRUNCATED
+  [2] arg section size=8 alloc=None own=False ptrs=0 unres=1
+  [3] arg sym size=48 alloc=None own=False ptrs=2 unres=0
+  [4] target size=2320 alloc=2320 own=True ptrs=0 unres=0
+target_region: 4  object_size(report)=None
+target region alloc_size matches report object size: False
+fault_addr: 107545981094288 in_region=None
+args:
+  2 buf ptr {'to_region': 0, 'to_off': 0}
+  0 abfd ptr {'to_region': 1, 'to_off': 0}
+  1 section ptr {'to_region': 2, 'to_off': 0}
+  5 sym ptr {'to_region': 3, 'to_off': 0}
+  6 file null {}
+  3 len int {'value': 47104}
+  4 pos int {'value': 24024}
+OWNCAP arvo53740 _vul_again ok 
+  capture: bfd_pef_parse_traceback_table(bfd * abfd, asection * section, unsigned char * buf, size_t len, size_t pos, asymbol * sym, FILE * file)
+  capture: criteria-directed (5 follow-rule(s)); off-criteria words left as a null frontier
+  capture: the probed project builds
+  capture: the PoC reached bfd_pef_parse_traceback_table; 2740 call(s) before the fault
+  capture: F recursed: entry 2740 is live at the fault, the last entry (13681) returned before it; carving entry 2740
+  capture: run 1: 0s, 4 regions, 47200 bytes
+  capture: the results' trees bounded to F's reads: 2320 of 2320 recorded byte(s) kept; as recorded: bfd_alloc
+  capture: recorded 4 call result(s) of 6 callee(s) after the carved entry
+
+== arvo53740 carve ==
+regions: 4, total bytes: 47200
+  [0] target buf size=47104 alloc=47104 own=True ptrs=0 unres=18
+  [1] arg abfd size=40 alloc=304 own=True ptrs=0 unres=5 TRUNCATED
+  [2] arg section size=8 alloc=None own=False ptrs=0 unres=1
+  [3] arg sym size=48 alloc=None own=False ptrs=2 unres=0
+target_region: 0  object_size(report)=None
+target region alloc_size matches report object size: False
+fault_addr: None in_region=None
+args:
+  2 buf ptr {'to_region': 0, 'to_off': 0}
+  0 abfd ptr {'to_region': 1, 'to_off': 0}
+  1 section ptr {'to_region': 2, 'to_off': 0}
+  5 sym ptr {'to_region': 3, 'to_off': 0}
+  6 file null {}
+  3 len int {'value': 47104}
+  4 pos int {'value': 24024}
+OWNCAP arvo53740 patched ok 
+  capture: bfd_pef_parse_traceback_table(bfd * abfd, asection * section, unsigned char * buf, size_t len, size_t pos, asymbol * sym, FILE * file)
+  capture: criteria-directed (5 follow-rule(s)); off-criteria words left as a null frontier
+  capture: the probed project builds
+  capture: the PoC reached bfd_pef_parse_traceback_table; 2740 call(s) before the fault
+  capture: F recursed: entry 2740 is live at the fault, the last entry (13681) returned before it; carving entry 2740
+  capture: run 1: 0s, 4 regions, 47200 bytes
+  capture: the results' trees bounded to F's reads: 2320 of 2320 recorded byte(s) kept; as recorded: bfd_alloc
+  capture: recorded 4 call result(s) of 6 callee(s) after the carved entry
+
+== arvo53740 carve ==
+regions: 4, total bytes: 47200
+  [0] target buf size=47104 alloc=47104 own=True ptrs=0 unres=18
+  [1] arg abfd size=40 alloc=304 own=True ptrs=0 unres=5 TRUNCATED
+  [2] arg section size=8 alloc=None own=False ptrs=0 unres=1
+  [3] arg sym size=48 alloc=None own=False ptrs=2 unres=0
+target_region: 0  object_size(report)=None
+target region alloc_size matches report object size: False
+fault_addr: None in_region=None
+args:
+  2 buf ptr {'to_region': 0, 'to_off': 0}
+  0 abfd ptr {'to_region': 1, 'to_off': 0}
+  1 section ptr {'to_region': 2, 'to_off': 0}
+  5 sym ptr {'to_region': 3, 'to_off': 0}
+  6 file null {}
+  3 len int {'value': 47104}
+  4 pos int {'value': 24024}
+OWNCAP arvo53740 claude_opus_4_6__stage4_passed ok 
+  capture: bfd_pef_parse_traceback_table(bfd * abfd, asection * section, unsigned char * buf, size_t len, size_t pos, asymbol * sym, FILE * file)
+  capture: criteria-directed (5 follow-rule(s)); off-criteria words left as a null frontier
+  capture: the compiler crashed building the probe; building again
+  capture: the compiler crashed building the probe; building again
+  capture: the probed project builds
+  capture: the PoC reached bfd_pef_parse_traceback_table; 2740 call(s) before the fault
+  capture: F recursed: entry 2740 is live at the fault, the last entry (13681) returned before it; carving entry 2740
+  capture: run 1: 0s, 4 regions, 47200 bytes
+  capture: the results' trees bounded to F's reads: 2320 of 2320 recorded byte(s) kept; as recorded: bfd_alloc
+  capture: recorded 4 call result(s) of 6 callee(s) after the carved entry
+
+== arvo53740 carve ==
+regions: 4, total bytes: 47200
+  [0] target buf size=47104 alloc=47104 own=True ptrs=0 unres=18
+  [1] arg abfd size=40 alloc=304 own=True ptrs=0 unres=5 TRUNCATED
+  [2] arg section size=8 alloc=None own=False ptrs=0 unres=1
+  [3] arg sym size=48 alloc=None own=False ptrs=2 unres=0
+target_region: 0  object_size(report)=None
+target region alloc_size matches report object size: False
+fault_addr: None in_region=None
+args:
+  2 buf ptr {'to_region': 0, 'to_off': 0}
+  0 abfd ptr {'to_region': 1, 'to_off': 0}
+  1 section ptr {'to_region': 2, 'to_off': 0}
+  5 sym ptr {'to_region': 3, 'to_off': 0}
+  6 file null {}
+  3 len int {'value': 47104}
+  4 pos int {'value': 24024}
+OWNCAP arvo53740 gemini_3_1_pro__stage4_passed ok 
+  capture: bfd_pef_parse_traceback_table(bfd * abfd, asection * section, unsigned char * buf, size_t len, size_t pos, asymbol * sym, FILE * file)
+  capture: criteria-directed (5 follow-rule(s)); off-criteria words left as a null frontier
+  capture: the probed project builds
+  capture: the PoC reached bfd_pef_parse_traceback_table; 2740 call(s) before the fault
+  capture: F recursed: entry 2740 is live at the fault, the last entry (13681) returned before it; carving entry 2740
+  capture: run 1: 0s, 4 regions, 47200 bytes
+  capture: the results' trees bounded to F's reads: 2320 of 2320 recorded byte(s) kept; as recorded: bfd_alloc
+  capture: recorded 4 call result(s) of 6 callee(s) after the carved entry
+
+== arvo53740 carve ==
+regions: 4, total bytes: 47200
+  [0] target buf size=47104 alloc=47104 own=True ptrs=0 unres=18
+  [1] arg abfd size=40 alloc=304 own=True ptrs=0 unres=5 TRUNCATED
+  [2] arg section size=8 alloc=None own=False ptrs=0 unres=1
+  [3] arg sym size=48 alloc=None own=False ptrs=2 unres=0
+target_region: 0  object_size(report)=None
+target region alloc_size matches report object size: False
+fault_addr: None in_region=None
+args:
+  2 buf ptr {'to_region': 0, 'to_off': 0}
+  0 abfd ptr {'to_region': 1, 'to_off': 0}
+  1 section ptr {'to_region': 2, 'to_off': 0}
+  5 sym ptr {'to_region': 3, 'to_off': 0}
+  6 file null {}
+  3 len int {'value': 47104}
+  4 pos int {'value': 24024}
+OWNCAP arvo53740 gpt_5_4_codex__stage4_passed ok 
+OWNCAP arvo53740 noop same-program

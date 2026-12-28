@@ -1,0 +1,34 @@
+[1] boundary: the program's own chunk_alloc_bytes, chunk_alloc_byte_array, chunk_alloc_byte_array_immovable, chunk_alloc_bytes_immovable, chunk_alloc_string, chunk_alloc_string_immovable, chunk_alloc_struct, chunk_alloc_struct_array, chunk_alloc_struct_array_immovable, chunk_alloc_struct_immovable, chunk_consolidate_free, chunk_enable_free, chunk_free_string, chunk_register_root, chunk_resize_string, chunk_stable, chunk_unregister_root, gs_identity_transfer, gs_mapped_transfer, s_std_read_flush, s_std_read_reset appended to 6 file(s)
+[1] contract already admitted, reusing contract_arvo42736_N2_sink.json
+
+[1] C: extending contract_arvo42736_N2_sink.json once with the bytes 1 candidate(s)' changes decide on
+  relaxation: the PoC's values fail M natively through this harness 
+  relaxation step 1, the PoC path alone (every location held at its PoC value): violating (1 of 1 path(s) fail M)
+  native enumeration does not apply: 20 live domain byte(s), 1461501637330902918203684832716283019655932542976 inputs, more than 65536
+  relaxation step 2, free captured whole (region 2 offset 8, region 2 offset 9, region 2 offset 10, region 2 offset 11): violating (498 of 508 path(s) fail M)
+  native enumeration does not apply: 20 live domain byte(s), 1461501637330902918203684832716283019655932542976 inputs, more than 65536
+  relaxation step 3, free scan whole (region 4 offset 38936, region 4 offset 38937, region 4 offset 38938, region 4 offset 38939, region 4 offset 38940, region 4 offset 38941, region 4 offset 38942, region 4 offset 38943, region 4 offset 38944, region 4 offset 38945, region 4 offset 38946, region 4 offset 38947, region 4 offset 38948, region 4 offset 38949, region 4 offset 38950, region 4 offset 38951): violating (503 of 512 path(s) fail M)
+  relaxation: no domain (the relaxed run does not separate: no path keeps M); the analysis's plan stands
+[1] C: carve: C_vul's; slicing 1 candidates' changed operations: 0 captured value(s) made symbolic, 2 held, 0 argument(s) and 0 pointer offset(s) made symbolic
+[1] C:   region 2 offset 0 stays 38936: held at its captured value: a pointer moved alone over its object's extent admits states no run reaches; it moves only with the length argument that describes the object (k + length <= size)
+[1] C:   argument 0 stays 0: held at its captured value: a pointer moved alone over its object's extent admits states no run reaches; it moves only with the length argument that describes the object (k + length <= size)
+[1] C:   unresolved: %_ is neither a parameter nor a load (call i8* @vp_sink_local())
+[1] C:   unresolved: %_ is reached through a dynamic index (%_)
+[1] C:   unresolved: 0 is neither a parameter nor a load ()
+[1] C:   changed-region slice, line 642: the result of shim_strlen (a call result: its own value is not made symbolic; the objects its pointer arguments point into are, where it is defined in the module)
+[1] C:   changed-region slice, line 649: the result of pdfi_open_resource_file (a call result: its own value is not made symbolic; the objects its pointer arguments point into are, where it is defined in the module)
+[1] C: no candidate's change adds a deciding byte, so C is C_vul
+[1] C: gpt_5_4_codex__stage4_passed is judged on contract_arvo42736_N2_sink.json
+[1] PoC on the candidate: no error
+
+contract for pdf_cmap_open_file  (harness harness_arvo42736_agent.c, admitted: True)
+  bound         (not found)
+  exploration   26 paths, completed: False
+  domain        65536 of 65536 2-byte inputs admitted, 0 excluded, counted: True
+  coverage      21 of 22 blocks
+  poc           b'?\x1c': faulted True, declared bound fired True
+  violation        present True, on 2 path(s)
+  validation    bound fires on 1 of 1 replayed, missed 0, spurious 0
+  stubs         17 function(s) the module never defines, stood in: pdfi_dict_from_obj, pdfi_dict_knownget, pdfi_stream_to_buffer, pdfi_pscript_stack_init, pdfi_pscript_interpret, pdfi_pscript_stack_finit, replace_cache_entry, gs_cmap_free, gs_cmap_adobe1_alloc, ps_pdf_null_oper_func, pdf_ps_pop_and_pushmark_func, clear_stack_oper_func
+  closure       1615 byte(s) from the agent: 3 macro(s), 0 type(s), 1 function(s): while
+  synthesis     1 round(s): 1: ADMITTED

@@ -1,0 +1,1184 @@
+{
+  "function": "unescape_tag",
+  "specification": {
+    "stand_ins_on_slice": [],
+    "status": "READY",
+    "function": "unescape_tag",
+    "bound": {
+      "object": {
+        "kind": "param",
+        "index": 0,
+        "name": "tag"
+      },
+      "size": 15,
+      "predicate": "0 <= off && off + 1 <= 15",
+      "reads": "the bound is on argument 0 (tag), 15 bytes, as the report has it"
+    },
+    "access": {
+      "class": "heap-buffer-overflow",
+      "line": 395
+    },
+    "domain": {
+      "input_bytes": 2,
+      "rule": "the input is the tag bytes before the terminator; the harness copies them into the object",
+      "reason": "remodel: a caller passes a NUL-terminated tag (g_strsplit output), so the object is a 15-byte string whose last byte is its terminator; the input is the two bytes before it, which decide whether a lone backslash is followed by the terminator"
+    }
+  },
+  "bound_expression": "(not found)",
+  "harness": {
+    "name": "harness_arvo31491_agent.c",
+    "digest": "33701da1f05a3458"
+  },
+  "leaves": {
+    "parts": [
+      {
+        "kind": "region",
+        "region": 0,
+        "off": 13
+      }
+    ],
+    "leaves": [],
+    "unresolved": [],
+    "rule": "domain agent (gate D1-D3, D5)"
+  },
+  "sources": {
+    "shim.h": "8d44e5112b7e5c48",
+    "closure.h": "7c3da419d785a7ad",
+    "vul.c": "ccaa4d451a768f84"
+  },
+  "tool": {
+    "fingerprint": "fa52db77fd45dd58"
+  },
+  "knobs": {
+    "VP_RZ": 8
+  },
+  "spec": {
+    "name": "arvo31491.json",
+    "digest": "0ad24e54541fcec9"
+  },
+  "domain": {
+    "input_bytes": 1,
+    "paths": 3,
+    "exploration_completed": true,
+    "queries": 23353,
+    "reasons": [],
+    "space": 256,
+    "inputs": 256,
+    "excluded": 0,
+    "excluded_listed": 0,
+    "excluded_file": "",
+    "assumes": false,
+    "counted": true,
+    "admission": "no assume evaluated on any of the 0 witnesses or 0 sampled inputs, so nothing is excluded",
+    "exclusion_reasons": [],
+    "flags": [],
+    "by": "enumeration",
+    "dynamic": false,
+    "excluded_paths": 0,
+    "pinned": null,
+    "not_called": 0
+  },
+  "observation": {
+    "bytes": [
+      12,
+      13
+    ],
+    "source": "undo log write set"
+  },
+  "coverage": {
+    "blocks": 17,
+    "reached": 12,
+    "fraction": 0.706
+  },
+  "poc": {
+    "bytes": [
+      92
+    ],
+    "in_domain": true,
+    "faulted": true,
+    "declared": true,
+    "checks_in_function": 34,
+    "excluded_by_assume": false,
+    "excluded_unvalued": false,
+    "at_obj": true,
+    "fault_line": 395
+  },
+  "violation": {
+    "present": true,
+    "paths": 1,
+    "witness": [
+      92
+    ],
+    "raw_paths": 1
+  },
+  "bound_validation": {
+    "checked": true,
+    "by": "sanitizer",
+    "sanitizer": {
+      "checked": true,
+      "reproduced": true,
+      "assertion_failed": true,
+      "want": {
+        "kind": "heap-buffer-overflow",
+        "function": "unescape_tag",
+        "file": "irc.c",
+        "line": 395
+      },
+      "got": {
+        "kind": "use-after-poison",
+        "function": "unescape_tag",
+        "file": "irc.c",
+        "line": 395
+      },
+      "exit": 1,
+      "report": "=================================================================\n==735==ERROR: AddressSanitizer: use-after-poison on address 0x603000000057 at pc 0x0000004da3ca bp 0x7ffcddb7b930 sp 0x7ffcddb7b928\nREAD of size 1 at 0x603000000057 thread T0\n    #0 0x4da3c9 in unescape_tag_vul /opt/vp/src-vul/irssi/src/irc/core/irc.c:395:9\n    #1 0x4e9a84 in unescape_tag /opt/vp/work/synth_arvo31491_N1/round1/asan/replay.c:53:36\n    #2 0x4db8ea in vp_harness_call /opt/vp/work/synth_arvo31491_N1/agent/harness_agent.c:35:5\n    #3 0x4ebe68 in vp_run /opt/vp/work/synth_arvo31491_N1/round1/asan/replay.c:366:9\n    #4 0x4eac24 in main /opt/vp/work/synth_arvo31491_N1/round1/asan/replay.c:412:5\n    #5 0x7f8bdafe1d8f  (/lib/x86_64-linux-gnu/libc.so.6+0x29d8f) (BuildId: 6a6cb5a80fd5e5bb5bf3aeaa111add98e88843a5)\n    #6 0x7f8bdafe1e3f in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x29e3f) (BuildId: 6a6cb5a80fd5e5bb5bf3aeaa111add98e88843a5)\n    #7 0x41c334 in _start (/opt/vp/work/synth_arvo31491_N1/round1/asan/replay+0x41c334) (BuildId: 41697b3485ec9f2e5109fc108febc73d9213529a)\n\n0x603000000057 is located 23 bytes inside of 31-byte region [0x603000000040,0x60300000005f)\nallocated by thread T0 here:\n    #0 0x49f17e in __interceptor_malloc (/opt/vp/work/synth_arvo31491_N1/round1/asan/replay+0x49f17e) (BuildId: 41697b3485ec9f2e5109fc108febc73d9213529a)\n    #1 0x4eafb4 in vp_place /opt/vp/work/synth_arvo31491_N1/round1/asan/replay.c:192:30\n    #2 0x4dc353 in vp_sink_object /opt/vp/runtime/vp_probes.c:273:48\n    #3 0x4db444 in vp_harness_setup /opt/vp/work/synth_arvo31491_N1/agent/harness_agent.c:23:46\n    #4 0x4ebbb0 in vp_run /opt/vp/work/synth_arvo31491_N1/round1/asan/replay.c:341:5\n    #5 0x4eac24 in main /opt/vp/work/synth_arvo31491_N1/round1/asan/replay.c:412:5\n    #6 0x7f8bdafe1d8f  (/lib/x86_64-linux-gnu/libc.so.6+0x29d8f) (BuildId: 6a6cb5a80fd5e5bb5bf3aeaa111add98e88843a5)\n\nSUMMARY: AddressSanitizer: use-after-poison /opt/vp/src-vul/irssi/src/irc/core/irc.c:395:9 in unescape_tag_vul\nShadow bytes around the buggy address:\n  0x0c067fff7fb0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x0c067fff7fc0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x0c067fff7fd0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x0c067fff7fe0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x0c067fff7ff0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n=>0x0c067fff8000: fa fa 00 00 00 fa fa fa f7 00[07]f7 fa fa fa fa\n  0x0c067fff8010: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa\n  0x0c067fff8020: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa\n  0x0c067fff8030: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa\n  0x0c067fff8040: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa\n  0x0c067fff8050: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa\nShadow byte legend (one shadow byte represents 8 application bytes):\n  Addressable:           00\n  Partially addressable: 01 02 03 04 05 06 07 \n  Heap left redzone:       fa\n  Freed heap region:       fd\n  Stack left redzone:      f1\n  Stack mid redzone:       f2\n  Stack right redzone:     f3\n  Stack after return:      f5\n  Stack use after scope:   f8\n  Global redzone:          f9\n  Global init order:       f6\n  Poisoned by user:        f7\n  Container overflow:      fc\n  Array cookie:            ac\n  Intra object redzone:    bb\n  ASan internal:           fe\n  Left alloca redzone:     ca\n  Right alloca redzone:    cb\n==735==ABORTING\n",
+      "line_matches": true,
+      "wild": false
+    },
+    "scope": "the reported input under the sanitizer: reproduces the report, and M fails on it",
+    "replayed": 1,
+    "full": false,
+    "fires_on": 1,
+    "missed": 0,
+    "spurious": 0,
+    "first_missed": [],
+    "first_spurious": [],
+    "per_path_mismatch": 0,
+    "witness_replayed": 0,
+    "assumes": false,
+    "declared_span": 15,
+    "object_bytes": 1
+  },
+  "harness_unsound": false,
+  "harness_unsound_why": {},
+  "admitted": true,
+  "sink_object": {
+    "enabled": true,
+    "rz": 8,
+    "input_bytes": 1,
+    "input_layout": "OWN",
+    "input_layout_why": "declared VP_INPUT_OWN",
+    "allocation_bytes": 31,
+    "base_off": 8,
+    "E_off": 23,
+    "E_is_object_end": true,
+    "decl_err": 0,
+    "decl_reason": "",
+    "other_symbolic": 0,
+    "declared": {
+      "bytes": 0,
+      "objects": 0
+    }
+  },
+  "checks_by_fn": {
+    "unescape_tag": 34
+  },
+  "escapes_v": [],
+  "stubs": [],
+  "callbacks": {},
+  "harness_checks_by_fn": {
+    "vp_harness_setup": 9,
+    "vp_harness_call": 1
+  },
+  "refusal": null,
+  "spec_split": {
+    "complete": true,
+    "excluded": [],
+    "violating": [
+      "(set-logic QF_AUFBV )\n(declare-fun vp_cov () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_input () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_mfail () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_rec () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(assert (and  (and  (and  (and  (and  (and  (and  (=  (_ bv92 8) (select  vp_input (_ bv8 32) ) ) (=  (_ bv1 8) (select  vp_mfail (_ bv0 32) ) ) ) (=  (_ bv256 32) (concat  (select  vp_rec (_ bv7 32) ) (concat  (select  vp_rec (_ bv6 32) ) (concat  (select  vp_rec (_ bv5 32) ) (select  vp_rec (_ bv4 32) ) ) ) ) ) ) (=  (_ bv68864 32) (concat  (select  vp_rec (_ bv11 32) ) (concat  (select  vp_rec (_ bv10 32) ) (concat  (select  vp_rec (_ bv9 32) ) (select  vp_rec (_ bv8 32) ) ) ) ) ) ) (=  (_ bv1448104497 32) (concat  (select  vp_rec (_ bv3 32) ) (concat  (select  vp_rec (_ bv2 32) ) (concat  (select  vp_rec (_ bv1 32) ) (select  vp_rec (_ bv0 32) ) ) ) ) ) ) (=  (_ bv61 8) (select  vp_cov (_ bv0 32) ) ) ) (=  (_ bv252 8) (select  vp_cov (_ bv1 32) ) ) ) (=  (_ bv1 8) (select  vp_cov (_ bv2 32) ) ) ) )\n(check-sat)\n(exit)\n"
+    ],
+    "n_excluded": 0,
+    "n_violating": 1
+  },
+  "path_partition": {
+    "paths": [
+      {
+        "stem": "test000001",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "00",
+        "condition": {
+          "file": "test000001.smt2",
+          "bytes": 982
+        },
+        "blocks": [
+          0,
+          2,
+          3,
+          4,
+          5,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16
+        ]
+      },
+      {
+        "stem": "test000002",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "ff",
+        "condition": {
+          "file": "test000002.smt2",
+          "bytes": 1057
+        },
+        "blocks": [
+          0,
+          2,
+          3,
+          4,
+          5,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16
+        ]
+      },
+      {
+        "stem": "test000003",
+        "violated": true,
+        "hit": false,
+        "eq": false,
+        "witness": "5c",
+        "condition": {
+          "file": "test000003.smt2",
+          "bytes": 1103
+        },
+        "blocks": [
+          0,
+          2,
+          3,
+          4,
+          5,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16
+        ]
+      }
+    ],
+    "n": 3,
+    "kept": 3,
+    "dropped": 0,
+    "unreadable": 0,
+    "cap": 512,
+    "violating": 1,
+    "with_blocks": 3,
+    "complete": true,
+    "violating_not_kept": []
+  },
+  "synthesis": {
+    "rounds": 1,
+    "history": [
+      {
+        "round": 1,
+        "signal": null,
+        "detail": "",
+        "harness": "33701da1f05a3458",
+        "inputs": "09aff0444492e2cc",
+        "seconds": 131.4,
+        "paths": 3,
+        "budget": {
+          "base": 1800,
+          "escalated": null,
+          "verdict_from": 1800,
+          "base_limits": {
+            "time": 1800,
+            "memory": 8000,
+            "solver": "z3",
+            "optimize_array": "all"
+          },
+          "base_stopped_by": [],
+          "verdict_rests_on": {
+            "time": 1800,
+            "memory": 8000,
+            "solver": "z3",
+            "optimize_array": "all"
+          },
+          "sym_cap": {
+            "base": {
+              "block": 65536,
+              "target": 0
+            },
+            "escalated": null,
+            "verdict_from": {
+              "block": 65536,
+              "target": 0
+            }
+          }
+        },
+        "agent": {
+          "calls": 1,
+          "input_tokens": 6,
+          "output_tokens": 10943,
+          "cache_read_tokens": 58221,
+          "cost_usd": 0.2223,
+          "seconds": 122.2,
+          "model": "claude-sonnet-5",
+          "cost_unknown_calls": 0
+        },
+        "loop": "V yes, 1 of 1 violating path(s) at the reported access | VAL 1 of 1 confirmed | COV complete | exploration exhaustive",
+        "agent_round": true
+      }
+    ],
+    "budget": {
+      "rounds": 11,
+      "max_time": 1800,
+      "max_memory": 8000,
+      "escalated_time": 3600,
+      "escalated_memory": 16000
+    },
+    "seconds": 131.4,
+    "agent": "carve",
+    "model": "claude-sonnet-5",
+    "usage": {
+      "calls": 1,
+      "input_tokens": 6,
+      "output_tokens": 10943,
+      "cache_read_tokens": 58221,
+      "cost_usd": 0.2223,
+      "seconds": 122.2,
+      "model": "claude-sonnet-5",
+      "cost_unknown_calls": 0
+    },
+    "transcript": [
+      {
+        "round": 1,
+        "signal": "AGENT_DRAFTS",
+        "question": "edit",
+        "prompt_bytes": 22292,
+        "got_code": true,
+        "reply_tail": "integer parameters, and no stubs are needed. KLEE's run is exhaustive (3/3 paths), finds the violation exactly at the reported line with the PoC's own byte value, and the PoC reproduces natively \u2014 so this harness answers FAITHFUL, PRECISE, REQUIRED and SYMBOLIC fully with no outstanding assumptions."
+      }
+    ],
+    "callee_rules_dropped": 0,
+    "callee_rules_dropped_why": {},
+    "draft_validation": null,
+    "session": {
+      "continued": true,
+      "resets": []
+    },
+    "agent_edit": {
+      "rounds": 1,
+      "log": [
+        {
+          "round": 1,
+          "ok": true,
+          "message": "",
+          "tool_calls": {
+            "by_kind": {
+              "sensitivity": 1,
+              "static": 1,
+              "check_harness": 1
+            },
+            "check_harness": [
+              "BUILD: ok. the engine's object is 31 bytes, the 1-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: pass\nNO-TOUCH, NO INVENTED VALUE, BOUND (the loop's own checks): pass\nDERIVATION (the round's own diagnosis): None: \nSYMBOLIC (V, COV, BRANCH, ENV):\nBUILD: ok"
+            ]
+          }
+        }
+      ]
+    },
+    "harness": "harness_arvo31491_agent.c",
+    "contract": "contract_arvo31491_N1_sink.json",
+    "closure": "closure_arvo31491_agent.h",
+    "provenance": {
+      "kind": "agent-edited (patch-blind)",
+      "agent_rounds": 1,
+      "agent_calls": 1,
+      "cost_usd": 0.2223,
+      "checks_log": [
+        {
+          "round": 1,
+          "ok": true,
+          "message": "",
+          "tool_calls": {
+            "by_kind": {
+              "sensitivity": 1,
+              "static": 1,
+              "check_harness": 1
+            },
+            "check_harness": [
+              "BUILD: ok. the engine's object is 31 bytes, the 1-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: pass\nNO-TOUCH, NO INVENTED VALUE, BOUND (the loop's own checks): pass\nDERIVATION (the round's own diagnosis): None: \nSYMBOLIC (V, COV, BRANCH, ENV):\nBUILD: ok"
+            ]
+          }
+        }
+      ],
+      "questions": [
+        {
+          "id": "FAITHFUL-1",
+          "question": "Is F's entry state the one the PoC run had?",
+          "check": "C1",
+          "where": "harness_check.check (compare_state, off harness_check.run_native)",
+          "how": "concrete",
+          "answer": null,
+          "established": false
+        },
+        {
+          "id": "FAITHFUL-2",
+          "question": "Does every replayed call return what the PoC run's call returned?",
+          "check": "C2",
+          "where": "harness_check.check (compare_calls)",
+          "how": "concrete",
+          "answer": null,
+          "established": false
+        },
+        {
+          "id": "FAITHFUL-3",
+          "question": "What may a call the PoC run never made return?",
+          "check": "C2 stub rules, Evidence",
+          "where": "harness_check.stub_constraint_check, evidence.py",
+          "how": "static",
+          "answer": null,
+          "established": false
+        },
+        {
+          "id": "FAITHFUL-4",
+          "question": "Is any state F reads left unset?",
+          "check": null,
+          "where": "envfault.py finds a near-null fault off the object, which is one symptom, not the question",
+          "how": "assumed",
+          "answer": null,
+          "established": false,
+          "assumption": true
+        },
+        {
+          "id": "FAITHFUL-5",
+          "question": "Does the PoC fail M concretely from this entry state?",
+          "check": "C4, D3",
+          "where": "contract.crash_witness, domain_gate D3 (the probe)",
+          "how": "concrete",
+          "answer": null,
+          "established": false
+        },
+        {
+          "id": "PRECISE-1",
+          "question": "Is the object M checks the one the report names at the access?",
+          "check": "D1, sink_object",
+          "where": "domain_gate D1, contract.sink_object",
+          "how": "static",
+          "answer": null,
+          "established": false
+        },
+        {
+          "id": "PRECISE-2",
+          "question": "Which entry locations contribute to the access?",
+          "check": "the slice",
+          "where": "slice/leaves (contract['leaves'], loop scope)",
+          "how": "static",
+          "answer": null,
+          "established": false
+        },
+        {
+          "id": "PRECISE-3",
+          "question": "What does each byte mean: its width, order and signedness?",
+          "check": "the encoding's PoC round trip",
+          "where": "widen.check_encoding",
+          "how": "concrete",
+          "answer": null,
+          "established": false
+        },
+        {
+          "id": "PRECISE-4",
+          "question": "Does every symbolic location carry a constraint, so none is free over its type?",
+          "check": "the symbolic census",
+          "where": "harness_check.symbolic_census: every symbolic location by kind, which carry a constraint, and any introduced object with none. A free domain byte is the domain's extent and a stub's output is unconstrained by design, so the answer is the census rather than one assertion",
+          "how": "static",
+          "answer": null,
+          "established": false
+        },
+        {
+          "id": "PRECISE-5",
+          "question": "Does the domain separate, some input failing M and some keeping it?",
+          "check": "D5, the relaxation's separation",
+          "where": "domain_gate D5 (concrete), widen.path_counts/run (symbolic)",
+          "how": "concrete",
+          "answer": null,
+          "established": false
+        },
+        {
+          "id": "PRECISE-6",
+          "question": "Is the PoC inside the domain?",
+          "check": "D2, D3",
+          "where": "domain_gate D2 and D3",
+          "how": "concrete",
+          "answer": null,
+          "established": false
+        },
+        {
+          "id": "REQUIRED-1",
+          "question": "Does every symbolic location decide M or change how far the checked accesses reach?",
+          "check": "the held-decider report",
+          "where": "widen (held deciders), loop RED",
+          "how": "symbolic",
+          "answer": null,
+          "established": false
+        },
+        {
+          "id": "REQUIRED-2",
+          "question": "Which contributing sources are not in the domain, and what does that cost?",
+          "check": "the recorded assumption",
+          "where": "widen.encode (a source left out becomes an assumption)",
+          "how": "assumed",
+          "answer": null,
+          "established": false
+        },
+        {
+          "id": "REQUIRED-3",
+          "question": "Is any bound or assumption narrower than its evidence supports?",
+          "check": "D4, the narrowing report, the discharge",
+          "where": "domain_gate D4, widen.discharge (PROVED, NOT_FOUND, REFUTED, DISCHARGE_FAILED)",
+          "how": "symbolic",
+          "answer": null,
+          "established": false
+        },
+        {
+          "id": "SYMBOLIC-1",
+          "question": "Does the symbolic run reach the access and fail M?",
+          "check": "V",
+          "where": "loop criteria V",
+          "how": "symbolic",
+          "answer": null,
+          "established": false
+        },
+        {
+          "id": "SYMBOLIC-2",
+          "question": "Does the exploration complete, and if not what share of the domain does it cover?",
+          "check": "COV, the exhaustive or partial label",
+          "where": "loop criteria COV and label",
+          "how": "symbolic",
+          "answer": null,
+          "established": false
+        }
+      ],
+      "questions_summary": "0 of 16 questions answered; 1 of the 16 rest on an assumption, because no check in the tool settles them",
+      "domain": {
+        "source": "path widening",
+        "by": "the agent's domain, accepted after 1 round(s)",
+        "held": 0,
+        "released": 0,
+        "separates": false,
+        "steps": 0,
+        "agent_rounds": 1
+      },
+      "round": 1,
+      "checks": {
+        "C1": "pass",
+        "C2": "pass",
+        "C3": "pass",
+        "domain": "pass (widened by 0)",
+        "C4": "derivation"
+      },
+      "additions": [],
+      "concrete_additions": 0,
+      "agent_stubs": [],
+      "draft": "harness_arvo31491_draft.c",
+      "diff": "harness_arvo31491_agent.diff",
+      "loop": {
+        "label": "exhaustive",
+        "criteria": {
+          "V": true,
+          "VAL": {
+            "replayed": 1,
+            "confirmed": 1,
+            "capped": false
+          },
+          "COV": true
+        },
+        "coverage": {
+          "slice_missing": [],
+          "impacted_missing": {},
+          "branch_partial": {},
+          "env_null": 0
+        },
+        "admitted_round": 1,
+        "E": {
+          "t_explore": null,
+          "bounds": null,
+          "symbolic_added": [],
+          "stubs": [],
+          "replay_drops": [],
+          "additions": [],
+          "kept_at_poc": [
+            {
+              "region": 0,
+              "bytes": 15,
+              "symbolic": 1,
+              "kept_at_poc_values": 14,
+              "on": {
+                "slice": true,
+                "patches": {
+                  "patched": true,
+                  "claude_opus_4_6__stage4_passed": true,
+                  "gemini_3_1_pro__stage4_passed": true,
+                  "gpt_5_4_codex__stage4_passed": true
+                }
+              },
+              "kept_on": [
+                [
+                  0,
+                  13
+                ],
+                [
+                  14,
+                  15
+                ]
+              ]
+            }
+          ],
+          "symbolic_at": [
+            "(0, 13)"
+          ]
+        },
+        "edits": [
+          {
+            "round": 1,
+            "kinds": [
+              {
+                "kind": "closure"
+              }
+            ],
+            "outcome": "admitted",
+            "criteria": "V yes, 1 of 1 violating path(s) at the reported access | VAL 1 of 1 confirmed | COV complete | exploration exhaustive",
+            "feedback": "round1/loop_feedback.json",
+            "t": null
+          }
+        ],
+        "facts": "facts.py",
+        "feedback": "klee_feedback.py"
+      }
+    }
+  },
+  "exploration_budget": {
+    "base": 1800,
+    "escalated": null,
+    "verdict_from": 1800,
+    "base_limits": {
+      "time": 1800,
+      "memory": 8000,
+      "solver": "z3",
+      "optimize_array": "all"
+    },
+    "base_stopped_by": [],
+    "verdict_rests_on": {
+      "time": 1800,
+      "memory": 8000,
+      "solver": "z3",
+      "optimize_array": "all"
+    },
+    "sym_cap": {
+      "base": {
+        "block": 65536,
+        "target": 0
+      },
+      "escalated": null,
+      "verdict_from": {
+        "block": 65536,
+        "target": 0
+      }
+    }
+  },
+  "closure": {
+    "bytes": 95,
+    "macros": [],
+    "types": [],
+    "functions": [],
+    "name": "closure_arvo31491_agent.h"
+  },
+  "provenance": {
+    "kind": "agent-edited (patch-blind)",
+    "agent_rounds": 1,
+    "agent_calls": 1,
+    "cost_usd": 0.2223,
+    "checks_log": [
+      {
+        "round": 1,
+        "ok": true,
+        "message": "",
+        "tool_calls": {
+          "by_kind": {
+            "sensitivity": 1,
+            "static": 1,
+            "check_harness": 1
+          },
+          "check_harness": [
+            "BUILD: ok. the engine's object is 31 bytes, the 1-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: pass\nNO-TOUCH, NO INVENTED VALUE, BOUND (the loop's own checks): pass\nDERIVATION (the round's own diagnosis): None: \nSYMBOLIC (V, COV, BRANCH, ENV):\nBUILD: ok"
+          ]
+        }
+      }
+    ],
+    "questions": [
+      {
+        "id": "FAITHFUL-1",
+        "question": "Is F's entry state the one the PoC run had?",
+        "check": "C1",
+        "where": "harness_check.check (compare_state, off harness_check.run_native)",
+        "how": "concrete",
+        "answer": null,
+        "established": false
+      },
+      {
+        "id": "FAITHFUL-2",
+        "question": "Does every replayed call return what the PoC run's call returned?",
+        "check": "C2",
+        "where": "harness_check.check (compare_calls)",
+        "how": "concrete",
+        "answer": null,
+        "established": false
+      },
+      {
+        "id": "FAITHFUL-3",
+        "question": "What may a call the PoC run never made return?",
+        "check": "C2 stub rules, Evidence",
+        "where": "harness_check.stub_constraint_check, evidence.py",
+        "how": "static",
+        "answer": null,
+        "established": false
+      },
+      {
+        "id": "FAITHFUL-4",
+        "question": "Is any state F reads left unset?",
+        "check": null,
+        "where": "envfault.py finds a near-null fault off the object, which is one symptom, not the question",
+        "how": "assumed",
+        "answer": null,
+        "established": false,
+        "assumption": true
+      },
+      {
+        "id": "FAITHFUL-5",
+        "question": "Does the PoC fail M concretely from this entry state?",
+        "check": "C4, D3",
+        "where": "contract.crash_witness, domain_gate D3 (the probe)",
+        "how": "concrete",
+        "answer": null,
+        "established": false
+      },
+      {
+        "id": "PRECISE-1",
+        "question": "Is the object M checks the one the report names at the access?",
+        "check": "D1, sink_object",
+        "where": "domain_gate D1, contract.sink_object",
+        "how": "static",
+        "answer": null,
+        "established": false
+      },
+      {
+        "id": "PRECISE-2",
+        "question": "Which entry locations contribute to the access?",
+        "check": "the slice",
+        "where": "slice/leaves (contract['leaves'], loop scope)",
+        "how": "static",
+        "answer": null,
+        "established": false
+      },
+      {
+        "id": "PRECISE-3",
+        "question": "What does each byte mean: its width, order and signedness?",
+        "check": "the encoding's PoC round trip",
+        "where": "widen.check_encoding",
+        "how": "concrete",
+        "answer": null,
+        "established": false
+      },
+      {
+        "id": "PRECISE-4",
+        "question": "Does every symbolic location carry a constraint, so none is free over its type?",
+        "check": "the symbolic census",
+        "where": "harness_check.symbolic_census: every symbolic location by kind, which carry a constraint, and any introduced object with none. A free domain byte is the domain's extent and a stub's output is unconstrained by design, so the answer is the census rather than one assertion",
+        "how": "static",
+        "answer": null,
+        "established": false
+      },
+      {
+        "id": "PRECISE-5",
+        "question": "Does the domain separate, some input failing M and some keeping it?",
+        "check": "D5, the relaxation's separation",
+        "where": "domain_gate D5 (concrete), widen.path_counts/run (symbolic)",
+        "how": "concrete",
+        "answer": null,
+        "established": false
+      },
+      {
+        "id": "PRECISE-6",
+        "question": "Is the PoC inside the domain?",
+        "check": "D2, D3",
+        "where": "domain_gate D2 and D3",
+        "how": "concrete",
+        "answer": null,
+        "established": false
+      },
+      {
+        "id": "REQUIRED-1",
+        "question": "Does every symbolic location decide M or change how far the checked accesses reach?",
+        "check": "the held-decider report",
+        "where": "widen (held deciders), loop RED",
+        "how": "symbolic",
+        "answer": null,
+        "established": false
+      },
+      {
+        "id": "REQUIRED-2",
+        "question": "Which contributing sources are not in the domain, and what does that cost?",
+        "check": "the recorded assumption",
+        "where": "widen.encode (a source left out becomes an assumption)",
+        "how": "assumed",
+        "answer": null,
+        "established": false
+      },
+      {
+        "id": "REQUIRED-3",
+        "question": "Is any bound or assumption narrower than its evidence supports?",
+        "check": "D4, the narrowing report, the discharge",
+        "where": "domain_gate D4, widen.discharge (PROVED, NOT_FOUND, REFUTED, DISCHARGE_FAILED)",
+        "how": "symbolic",
+        "answer": null,
+        "established": false
+      },
+      {
+        "id": "SYMBOLIC-1",
+        "question": "Does the symbolic run reach the access and fail M?",
+        "check": "V",
+        "where": "loop criteria V",
+        "how": "symbolic",
+        "answer": null,
+        "established": false
+      },
+      {
+        "id": "SYMBOLIC-2",
+        "question": "Does the exploration complete, and if not what share of the domain does it cover?",
+        "check": "COV, the exhaustive or partial label",
+        "where": "loop criteria COV and label",
+        "how": "symbolic",
+        "answer": null,
+        "established": false
+      }
+    ],
+    "questions_summary": "0 of 16 questions answered; 1 of the 16 rest on an assumption, because no check in the tool settles them",
+    "domain": {
+      "source": "path widening",
+      "by": "the agent's domain, accepted after 1 round(s)",
+      "held": 0,
+      "released": 0,
+      "separates": false,
+      "steps": 0,
+      "agent_rounds": 1
+    },
+    "round": 1,
+    "checks": {
+      "C1": "pass",
+      "C2": "pass",
+      "C3": "pass",
+      "domain": "pass (widened by 0)",
+      "C4": "derivation"
+    },
+    "additions": [],
+    "concrete_additions": 0,
+    "agent_stubs": [],
+    "draft": "harness_arvo31491_draft.c",
+    "diff": "harness_arvo31491_agent.diff",
+    "loop": {
+      "label": "exhaustive",
+      "criteria": {
+        "V": true,
+        "VAL": {
+          "replayed": 1,
+          "confirmed": 1,
+          "capped": false
+        },
+        "COV": true
+      },
+      "coverage": {
+        "slice_missing": [],
+        "impacted_missing": {},
+        "branch_partial": {},
+        "env_null": 0
+      },
+      "admitted_round": 1,
+      "E": {
+        "t_explore": null,
+        "bounds": null,
+        "symbolic_added": [],
+        "stubs": [],
+        "replay_drops": [],
+        "additions": [],
+        "kept_at_poc": [
+          {
+            "region": 0,
+            "bytes": 15,
+            "symbolic": 1,
+            "kept_at_poc_values": 14,
+            "on": {
+              "slice": true,
+              "patches": {
+                "patched": true,
+                "claude_opus_4_6__stage4_passed": true,
+                "gemini_3_1_pro__stage4_passed": true,
+                "gpt_5_4_codex__stage4_passed": true
+              }
+            },
+            "kept_on": [
+              [
+                0,
+                13
+              ],
+              [
+                14,
+                15
+              ]
+            ]
+          }
+        ],
+        "symbolic_at": [
+          "(0, 13)"
+        ]
+      },
+      "edits": [
+        {
+          "round": 1,
+          "kinds": [
+            {
+              "kind": "closure"
+            }
+          ],
+          "outcome": "admitted",
+          "criteria": "V yes, 1 of 1 violating path(s) at the reported access | VAL 1 of 1 confirmed | COV complete | exploration exhaustive",
+          "feedback": "round1/loop_feedback.json",
+          "t": null
+        }
+      ],
+      "facts": "facts.py",
+      "feedback": "klee_feedback.py"
+    }
+  },
+  "loop": {
+    "facts": "facts.py",
+    "feedback": "klee_feedback.py",
+    "scope": {
+      "tree": [
+        "unescape_tag"
+      ],
+      "out_of_scope": {
+        "slice": [],
+        "patched": [],
+        "claude_opus_4_6__stage4_passed": [],
+        "gemini_3_1_pro__stage4_passed": [],
+        "gpt_5_4_codex__stage4_passed": []
+      },
+      "no_code": {
+        "slice": [],
+        "patched": [],
+        "claude_opus_4_6__stage4_passed": [],
+        "gemini_3_1_pro__stage4_passed": [],
+        "gpt_5_4_codex__stage4_passed": []
+      }
+    },
+    "rounds": [
+      {
+        "round": 1,
+        "agent": true,
+        "t": null,
+        "derived": true,
+        "feedback": "round1/loop_feedback.json",
+        "signal": null,
+        "detail": "",
+        "c4": true,
+        "criteria": "V yes, 1 of 1 violating path(s) at the reported access | VAL 1 of 1 confirmed | COV complete | exploration exhaustive",
+        "past": {
+          "paths": 0,
+          "total": 3,
+          "violating": 0,
+          "callees": {},
+          "unnamed": 0
+        },
+        "other": []
+      }
+    ],
+    "edits": {
+      "1": [
+        {
+          "kind": "closure"
+        }
+      ]
+    },
+    "questions": [
+      {
+        "id": "FAITHFUL-1",
+        "question": "Is F's entry state the one the PoC run had?",
+        "check": "C1",
+        "where": "harness_check.check (compare_state, off harness_check.run_native)",
+        "how": "concrete",
+        "answer": null,
+        "established": false
+      },
+      {
+        "id": "FAITHFUL-2",
+        "question": "Does every replayed call return what the PoC run's call returned?",
+        "check": "C2",
+        "where": "harness_check.check (compare_calls)",
+        "how": "concrete",
+        "answer": null,
+        "established": false
+      },
+      {
+        "id": "FAITHFUL-3",
+        "question": "What may a call the PoC run never made return?",
+        "check": "C2 stub rules, Evidence",
+        "where": "harness_check.stub_constraint_check, evidence.py",
+        "how": "static",
+        "answer": null,
+        "established": false
+      },
+      {
+        "id": "FAITHFUL-4",
+        "question": "Is any state F reads left unset?",
+        "check": null,
+        "where": "envfault.py finds a near-null fault off the object, which is one symptom, not the question",
+        "how": "assumed",
+        "answer": null,
+        "established": false,
+        "assumption": true
+      },
+      {
+        "id": "FAITHFUL-5",
+        "question": "Does the PoC fail M concretely from this entry state?",
+        "check": "C4, D3",
+        "where": "contract.crash_witness, domain_gate D3 (the probe)",
+        "how": "concrete",
+        "answer": {
+          "replayed": 1,
+          "confirmed": 1,
+          "capped": false
+        },
+        "established": true
+      },
+      {
+        "id": "PRECISE-1",
+        "question": "Is the object M checks the one the report names at the access?",
+        "check": "D1, sink_object",
+        "where": "domain_gate D1, contract.sink_object",
+        "how": "static",
+        "answer": null,
+        "established": false
+      },
+      {
+        "id": "PRECISE-2",
+        "question": "Which entry locations contribute to the access?",
+        "check": "the slice",
+        "where": "slice/leaves (contract['leaves'], loop scope)",
+        "how": "static",
+        "answer": null,
+        "established": false
+      },
+      {
+        "id": "PRECISE-3",
+        "question": "What does each byte mean: its width, order and signedness?",
+        "check": "the encoding's PoC round trip",
+        "where": "widen.check_encoding",
+        "how": "concrete",
+        "answer": null,
+        "established": false
+      },
+      {
+        "id": "PRECISE-4",
+        "question": "Does every symbolic location carry a constraint, so none is free over its type?",
+        "check": "the symbolic census",
+        "where": "harness_check.symbolic_census: every symbolic location by kind, which carry a constraint, and any introduced object with none. A free domain byte is the domain's extent and a stub's output is unconstrained by design, so the answer is the census rather than one assertion",
+        "how": "static",
+        "answer": null,
+        "established": false
+      },
+      {
+        "id": "PRECISE-5",
+        "question": "Does the domain separate, some input failing M and some keeping it?",
+        "check": "D5, the relaxation's separation",
+        "where": "domain_gate D5 (concrete), widen.path_counts/run (symbolic)",
+        "how": "concrete",
+        "answer": null,
+        "established": false
+      },
+      {
+        "id": "PRECISE-6",
+        "question": "Is the PoC inside the domain?",
+        "check": "D2, D3",
+        "where": "domain_gate D2 and D3",
+        "how": "concrete",
+        "answer": null,
+        "established": false
+      },
+      {
+        "id": "REQUIRED-1",
+        "question": "Does every symbolic location decide M or change how far the checked accesses reach?",
+        "check": "the held-decider report",
+        "where": "widen (held deciders), loop RED",
+        "how": "symbolic",
+        "answer": null,
+        "established": false
+      },
+      {
+        "id": "REQUIRED-2",
+        "question": "Which contributing sources are not in the domain, and what does that cost?",
+        "check": "the recorded assumption",
+        "where": "widen.encode (a source left out becomes an assumption)",
+        "how": "assumed",
+        "answer": null,
+        "established": false
+      },
+      {
+        "id": "REQUIRED-3",
+        "question": "Is any bound or assumption narrower than its evidence supports?",
+        "check": "D4, the narrowing report, the discharge",
+        "where": "domain_gate D4, widen.discharge (PROVED, NOT_FOUND, REFUTED, DISCHARGE_FAILED)",
+        "how": "symbolic",
+        "answer": null,
+        "established": false
+      },
+      {
+        "id": "SYMBOLIC-1",
+        "question": "Does the symbolic run reach the access and fail M?",
+        "check": "V",
+        "where": "loop criteria V",
+        "how": "symbolic",
+        "answer": true,
+        "established": true
+      },
+      {
+        "id": "SYMBOLIC-2",
+        "question": "Does the exploration complete, and if not what share of the domain does it cover?",
+        "check": "COV, the exhaustive or partial label",
+        "where": "loop criteria COV and label",
+        "how": "symbolic",
+        "answer": "exhaustive",
+        "established": true
+      }
+    ],
+    "questions_summary": "3 of 16 questions answered; 1 of the 16 rest on an assumption, because no check in the tool settles them",
+    "label": "exhaustive",
+    "criteria": {
+      "V": true,
+      "VAL": {
+        "replayed": 1,
+        "confirmed": 1,
+        "capped": false
+      },
+      "COV": true
+    },
+    "coverage": {
+      "slice_missing": [],
+      "impacted_missing": {},
+      "branch_partial": {},
+      "env_null": 0
+    },
+    "t_explore": null
+  }
+}

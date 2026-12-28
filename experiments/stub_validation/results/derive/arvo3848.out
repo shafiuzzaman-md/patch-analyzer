@@ -1,0 +1,23 @@
+stubval_DERIVE - arvo3848 N=8 2026-12-06T22:53:21+00:00 S=$RUNS_ROOT/tmp/stubval/scratch/derive_arvo3848
+specification run for wide_string_fits_in_pe (arvo3848), domain = all 8-byte inputs
+harness: harness_arvo3848_agent.c  exploration budget 300s
+
+  native enumeration does not apply: no PoC of the domain's length (8 byte(s)) to hold the dead bytes at
+[exploration]      69 paths, 3284782 solver queries, exploration PARTIAL  (the run hit its limit and dumped remaining states; 40 state(s) terminated early)
+[precondition]     NOT COUNTED: the harness evaluates a klee_assume and the domain is too large to run through it in full; its size is what the counter measures over the paths
+[write set]        the call writes [0] byte(s), read off the undo log
+[coverage]         the domain reaches 7 of the function's 8 basic blocks (88%)
+[poc]              the reported crashing input b'\xa0\x07\x00\x00\x00\x00\x00\x00' (found by the search through the harness): faults under the guard page: yes; the declared bound fires on it: yes; 23 check(s) inside the function
+[reachability]     the crash is reproduced; the symbolic run violates the bound on 13 path(s)
+[sink object]      engine-owned, 1970 byte(s): a redzone of 8, 1954 byte(s) at offset 8, the input elsewhere, a redzone of 8; declared E at offset 1962
+[bounds checks]    1184 access check(s) over 3 function(s): pe__declarations 1141, wide_string_fits_in_pe 23, shim_strcmp 20
+[stubs]            21 function(s) the module calls and never defines, stood in by zero-returning stubs: yr_object_create, fprintf, calculate_checksum, yr_object_function_create, rich_version, rich_version_toolid, rich_toolid, rich_toolid_version, section_index_name, section_index_addr, exports, expo
+
+[bound validation] the harness declares a span of 1954 byte(s) for an object of 8
+                   replayed the reported input under the sanitizer: reproduces the report, and M fails on it through both oracles
+                   the declared bound fires on 1 of them
+                   reads past the end that it misses:    0
+                   reads it flags that never went past:  0
+                   every path replayed on its own witness: 69 path(s), 0 disagreeing with the symbolic run
+
+contract ADMITTED, written to contract_arvo3848_N8_sink.json  (306.0s)

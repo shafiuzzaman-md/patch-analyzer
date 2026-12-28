@@ -1,0 +1,108 @@
+contract synthesis: synthesising a harness for mrb_memsearch, domain = chosen by the agent, up to 11 rounds
+proposer: carve
+
+  loop: facts from facts.py; F's call tree 4 function(s); COV asks for slice lines 481 482 485 488 496 499 502 503 504 507, claude_opus_4_6__stage4_passed 497 498 499 501 502 503 507, gemini_3_1_pro__stage4_passed 470 497 498 499 501 502 503 507, gpt_5_4_codex__stage4_passed 497 498 499 501 502 503 507, patched 497 498 499 501 502 503 507
+  encoding round 1: 5 source(s) translated, 5 admitted
+  encoding: 1 contributing source(s) of the reported access are not in the domain (source 4 at line 502): the domain holds no byte for them, so inputs that decide M through them are outside it
+  relaxation: the PoC's values DO NOT fail M natively through this harness (a klee_assume in the harness excluded the PoC's own values)
+  round 1: DOMAIN_WIDTH -- the marked plan has 22 deciding byte(s), the run's input 2: synthesis runs again at N=22
+
+DOMAIN_WIDTH: the marked plan has 22 deciding byte(s), the run's input 2: synthesis runs again at N=22
+contract synthesis: synthesising a harness for mrb_memsearch, domain = all 22-byte inputs, up to 11 rounds
+proposer: carve
+
+  loop: facts from facts.py; F's call tree 4 function(s); COV asks for slice lines 481 482 485 488 496 499 502 503 504 507, claude_opus_4_6__stage4_passed 497 498 499 501 502 503 507, gemini_3_1_pro__stage4_passed 470 497 498 499 501 502 503 507, gpt_5_4_codex__stage4_passed 497 498 499 501 502 503 507, patched 497 498 499 501 502 503 507
+  encoding round 1: 5 source(s) translated, 5 admitted
+  encoding: 1 contributing source(s) of the reported access are not in the domain (source 4 at line 502): the domain holds no byte for them, so inputs that decide M through them are outside it
+  relaxation: 2 of 50 marked location(s) dropped at the cap VP_WIDEN_MAX_BYTES=48
+  relaxation: the PoC's values DO NOT fail M natively through this harness (a klee_assume in the harness excluded the PoC's own values)
+  round 1: DOMAIN_WIDTH -- the marked plan has 48 deciding byte(s), the run's input 22: synthesis runs again at N=48
+
+DOMAIN_WIDTH: the marked plan has 48 deciding byte(s), the run's input 22: synthesis runs again at N=48
+contract synthesis: synthesising a harness for mrb_memsearch, domain = all 48-byte inputs, up to 11 rounds
+proposer: carve
+
+  loop: facts from facts.py; F's call tree 4 function(s); COV asks for slice lines 481 482 485 488 496 499 502 503 504 507, claude_opus_4_6__stage4_passed 497 498 499 501 502 503 507, gemini_3_1_pro__stage4_passed 470 497 498 499 501 502 503 507, gpt_5_4_codex__stage4_passed 497 498 499 501 502 503 507, patched 497 498 499 501 502 503 507
+  encoding round 1: 4 source(s) translated, 4 admitted
+  encoding: 2 contributing source(s) of the reported access are not in the domain (source 2 at line 502, source 4 at line 502): the domain holds no byte for them, so inputs that decide M through them are outside it
+  relaxation: the PoC's values DO NOT fail M natively through this harness (a klee_assume in the harness excluded the PoC's own values)
+  relaxation: the PoC's values do not fail M natively through this harness (a klee_assume in the harness excluded the PoC's own values): the environment, not the domain; the marked plan has 21 deciding byte(s) and the run's input is 48, and synthesis has already run again 2 times; taking the plan at N=48 rather than ending the run
+  agent edit: the agent drafts the harness from the facts and the analysis's draft, up to 8 round(s)
+  agent edit round 1: C1-C3 and the domain lock pass (0 addition(s), domain widened by 3); derivation checks C4
+  encoding round 1: 4 source(s) translated, 4 admitted
+  encoding: 2 contributing source(s) of the reported access are not in the domain (source 2 at line 502, source 4 at line 502): the domain holds no byte for them, so inputs that decide M through them are outside it
+  relaxation: the PoC's values DO NOT fail M natively through this harness (a klee_assume in the harness excluded the PoC's own values)
+  relaxation on the agent's harness: no domain (the PoC's values do not fail M natively through this harness (a klee_assume in the harness excluded the PoC's own values): the environment, not the domain)
+  round 1: COVERAGE_INCOMPLETE -- not reached: lines 470
+  loop: V yes, 9 of 9 violating path(s) at the reported access | VAL 9 of 9 confirmed | COV missing gemini_3_1_pro__stage4_passed 470 | exploration exhaustive
+  cost: $5.79 spent on this task by every agent, of which $4.87 by this one
+  agent edit round 2: C1-C3 and the domain lock pass (0 addition(s), domain widened by 3); derivation checks C4
+  encoding round 1: 4 source(s) translated, 4 admitted
+  encoding: 2 contributing source(s) of the reported access are not in the domain (source 2 at line 502, source 4 at line 502): the domain holds no byte for them, so inputs that decide M through them are outside it
+  relaxation: the PoC's values DO NOT fail M natively through this harness (a klee_assume in the harness excluded the PoC's own values)
+  relaxation on the agent's harness: no domain (the PoC's values do not fail M natively through this harness (a klee_assume in the harness excluded the PoC's own values): the environment, not the domain)
+  round 2: COVERAGE_INCOMPLETE -- not reached: lines 470
+  loop: V yes, 9 of 9 violating path(s) at the reported access | VAL 9 of 9 confirmed | COV missing gemini_3_1_pro__stage4_passed 470 | exploration exhaustive
+  cost: $11.62 spent on this task by every agent, of which $10.69 by this one
+  agent edit round 3: C1-C3 and the domain lock pass (0 addition(s), domain widened by 3); derivation checks C4
+  encoding round 1: 4 source(s) translated, 4 admitted
+  encoding: 2 contributing source(s) of the reported access are not in the domain (source 2 at line 502, source 4 at line 502): the domain holds no byte for them, so inputs that decide M through them are outside it
+  relaxation: the PoC's values DO NOT fail M natively through this harness (a klee_assume in the harness excluded the PoC's own values)
+  relaxation on the agent's harness: no domain (the PoC's values do not fail M natively through this harness (a klee_assume in the harness excluded the PoC's own values): the environment, not the domain)
+  round 3: COVERAGE_INCOMPLETE -- not reached: lines 470
+  loop: V yes, 9 of 9 violating path(s) at the reported access | VAL 9 of 9 confirmed | COV missing gemini_3_1_pro__stage4_passed 470 | exploration exhaustive
+  cost: $18.76 spent on this task by every agent, of which $17.84 by this one
+  agent edit round 4: C1-C3 and the domain lock pass (0 addition(s), domain widened by 3); derivation checks C4
+  encoding round 1: 4 source(s) translated, 4 admitted
+  encoding: 2 contributing source(s) of the reported access are not in the domain (source 2 at line 502, source 4 at line 502): the domain holds no byte for them, so inputs that decide M through them are outside it
+  relaxation: the PoC's values DO NOT fail M natively through this harness (a klee_assume in the harness excluded the PoC's own values)
+  relaxation on the agent's harness: no domain (the PoC's values do not fail M natively through this harness (a klee_assume in the harness excluded the PoC's own values): the environment, not the domain)
+  round 4: COVERAGE_INCOMPLETE -- not reached: lines 470
+  loop: V yes, 9 of 9 violating path(s) at the reported access | VAL 9 of 9 confirmed | COV missing gemini_3_1_pro__stage4_passed 470 | exploration exhaustive
+  cost: $26.92 spent on this task by every agent, of which $25.99 by this one
+  agent edit round 5: C1-C3 and the domain lock pass (0 addition(s), domain widened by 3); derivation checks C4
+  encoding round 1: 4 source(s) translated, 4 admitted
+  encoding: 2 contributing source(s) of the reported access are not in the domain (source 2 at line 502, source 4 at line 502): the domain holds no byte for them, so inputs that decide M through them are outside it
+  relaxation: the PoC's values DO NOT fail M natively through this harness (a klee_assume in the harness excluded the PoC's own values)
+  relaxation on the agent's harness: no domain (the PoC's values do not fail M natively through this harness (a klee_assume in the harness excluded the PoC's own values): the environment, not the domain)
+  round 5: COVERAGE_INCOMPLETE -- not reached: lines 470
+  loop: V yes, 9 of 9 violating path(s) at the reported access | VAL 9 of 9 confirmed | COV missing gemini_3_1_pro__stage4_passed 470 | exploration exhaustive
+  cost: $36.12 spent on this task by every agent, of which $35.20 by this one
+  agent edit round 6: C1-C3 and the domain lock pass (0 addition(s), domain widened by 3); derivation checks C4
+  encoding round 1: 4 source(s) translated, 4 admitted
+  encoding: 2 contributing source(s) of the reported access are not in the domain (source 2 at line 502, source 4 at line 502): the domain holds no byte for them, so inputs that decide M through them are outside it
+  relaxation: the PoC's values DO NOT fail M natively through this harness (a klee_assume in the harness excluded the PoC's own values)
+  relaxation on the agent's harness: no domain (the PoC's values do not fail M natively through this harness (a klee_assume in the harness excluded the PoC's own values): the environment, not the domain)
+  round 6: COVERAGE_INCOMPLETE -- not reached: lines 470
+  loop: V yes, 9 of 9 violating path(s) at the reported access | VAL 9 of 9 confirmed | COV missing gemini_3_1_pro__stage4_passed 470 | exploration exhaustive
+  cost: $46.43 spent on this task by every agent, of which $45.51 by this one
+  agent edit round 7: C1-C3 and the domain lock pass (0 addition(s), domain widened by 3); derivation checks C4
+  encoding round 1: 4 source(s) translated, 4 admitted
+  encoding: 2 contributing source(s) of the reported access are not in the domain (source 2 at line 502, source 4 at line 502): the domain holds no byte for them, so inputs that decide M through them are outside it
+  relaxation: the PoC's values DO NOT fail M natively through this harness (a klee_assume in the harness excluded the PoC's own values)
+  relaxation on the agent's harness: no domain (the PoC's values do not fail M natively through this harness (a klee_assume in the harness excluded the PoC's own values): the environment, not the domain)
+  round 7: COVERAGE_INCOMPLETE -- not reached: lines 470
+  loop: V yes, 9 of 9 violating path(s) at the reported access | VAL 9 of 9 confirmed | COV missing gemini_3_1_pro__stage4_passed 470 | exploration exhaustive
+  cost: $57.90 spent on this task by every agent, of which $56.98 by this one
+  agent edit round 8: C1-C3 and the domain lock pass (0 addition(s), domain widened by 3); derivation checks C4
+  encoding round 1: 4 source(s) translated, 4 admitted
+  encoding: 2 contributing source(s) of the reported access are not in the domain (source 2 at line 502, source 4 at line 502): the domain holds no byte for them, so inputs that decide M through them are outside it
+  relaxation: the PoC's values DO NOT fail M natively through this harness (a klee_assume in the harness excluded the PoC's own values)
+  relaxation on the agent's harness: no domain (the PoC's values do not fail M natively through this harness (a klee_assume in the harness excluded the PoC's own values): the environment, not the domain)
+  round 8: COVERAGE_INCOMPLETE -- not reached: lines 470
+  loop: V yes, 9 of 9 violating path(s) at the reported access | VAL 9 of 9 confirmed | COV missing gemini_3_1_pro__stage4_passed 470 | exploration exhaustive
+  cost: $70.59 spent on this task by every agent, of which $69.66 by this one
+  round 9: SYNTHESIS_BUDGET_EXHAUSTED -- the agent's 8 edit round(s) are spent
+  loop: the best round, 8, is admitted: V, VAL and C4 hold; V yes, 9 of 9 violating path(s) at the reported access | VAL 9 of 9 confirmed | COV missing gemini_3_1_pro__stage4_passed 470 | exploration exhaustive
+  PROVENANCE: agent-edited (patch-blind) (agent rounds 8, agent calls 17, cost 69.6624) label=exhaustive
+  frontier: on, the specification run has the same 97 path(s) with it and none ends at a call the PoC run never reached (mrb_memsearch_qs); a candidate's path that runs on to such a call ends there
+
+contract admitted after 9 round(s)
+  bound declared by the harness: (not found)
+  domain: 97 paths, exploration completed
+  violation: 9 path(s), witness b' \xdf\xdf\x00\x00\x02\x00\x00\x00\x00\x00\x00\x00\x1c\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'
+  bound checked on the reported input under the sanitizer: reproduces the report, and M fails on it, 0 missed, 0 spurious
+  loop: exploration exhaustive; V, VAL and C4 hold; COV partial, not reached: gemini_3_1_pro__stage4_passed 470
+  harness kept as harness_arvo65996m_agent.c, contract as contract_arvo65996m_N48_sink.json
+  budget: 9 of 11 round(s), 3714.0s; agent: 17 call(s), 2479.9s, 54 in / 211890 out tokens, $69.6624
+DOMAIN_DERIVED arvo65996m N=48 (declared by contract synthesis, not given) 2026-11-29T16:28:46+00:00

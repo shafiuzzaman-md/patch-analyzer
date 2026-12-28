@@ -1,0 +1,21 @@
+stubval_DERIVE - arvo31332w N=9 2026-12-06T23:02:29+00:00 S=$RUNS_ROOT/tmp/stubval/scratch/derive_arvo31332w
+specification run for md_is_container_mark (arvo31332w), domain = all 9-byte inputs
+harness: harness_arvo31332w_agent.c  exploration budget 300s
+
+[exploration]      9 paths, 41360 solver queries, exploration completed
+[precondition]     all 4722366482869645213696 9-byte inputs admitted by the harness (no assume evaluated on any of the 9 witnesses or 4096 sampled inputs, so nothing is excluded)
+[write set]        the call writes [0, 4, 15] byte(s), read off the undo log
+[coverage]         the domain reaches 23 of the function's 33 basic blocks (70%)
+[poc]              the reported crashing input b'00000 000' (found by the search through the harness): faults under the guard page: yes; the declared bound fires on it: yes; 172 check(s) inside the function
+[reachability]     the crash is reproduced; the symbolic run violates the bound on 1 path(s)
+[sink object]      engine-owned, 25 byte(s): a redzone of 8, the 9-byte input at offset 8, a redzone of 8; declared E at offset 17
+[bounds checks]    185 access check(s) over 2 function(s): md_is_container_mark 172, shim_strchr 13
+
+[bound validation] the harness declares a span of 9 byte(s) for an object of 9
+                   replayed the reported input under the sanitizer: reproduces the report, and M fails on it through both oracles
+                   the declared bound fires on 1 of them
+                   reads past the end that it misses:    0
+                   reads it flags that never went past:  0
+                   every path replayed on its own witness: 9 path(s), 0 disagreeing with the symbolic run
+
+contract ADMITTED, written to contract_arvo31332w_N9_sink.json  (4.0s)

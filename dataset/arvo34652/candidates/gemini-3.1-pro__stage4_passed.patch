@@ -1,0 +1,33 @@
+diff --git a/mruby/src/fmt_fp.c b/mruby/src/fmt_fp.c
+index bfc0c82a6..59d85278f 100644
+--- a/mruby/src/fmt_fp.c
++++ b/mruby/src/fmt_fp.c
+@@ -186,17 +186,22 @@ mrb_format_float(mrb_float f, char *buf, size_t buf_size, char fmt, int prec, ch
+       dec = -1;
+       *s++ = first_dig;
+ 
+-      if (prec + e + 1 > buf_remaining) {
+-        prec = buf_remaining - e - 1;
+-      }
+-
+       if (org_fmt == 'g') {
+         prec += (e - 1);
+       }
++
++      if (prec + 2 > buf_remaining) {
++        prec = buf_remaining - 2;
++      }
++
++      if (prec < 0) {
++        prec = 0;
++      }
++
+       num_digits = prec;
+-      if (num_digits || alt_form) {
++      if (num_digits > 0 || alt_form) {
+         *s++ = '.';
+-        while (--e && num_digits) {
++        while (--e && num_digits > 0) {
+           *s++ = '0';
+           num_digits--;
+         }

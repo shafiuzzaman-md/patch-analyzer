@@ -1,0 +1,30 @@
+{
+ "task": "arvo44034",
+ "cand": "gpt",
+ "rc": 0,
+ "seconds": 106,
+ "fuzzer": "gstoraster_fuzzer",
+ "apply": "/src/ghostpdl git p1",
+ "compile_rc": "0",
+ "sha_before": "f3a772173f0409d8bcf86076225511f002cab92651b0233adb1b71e66962c9ee",
+ "sha_after": "a8d2be7b55e46c6a8260ab8ced4ab1dd5f7abedeaaefc90f42cc987f911935ec",
+ "poc_rc": "1",
+ "engine": "libf",
+ "rebuilt": true,
+ "poc": {
+  "error": "==11010==ERROR: AddressSanitizer: global-buffer-overflow on address 0x000002cdccfb at pc 0x0000004bf4fc bp 0x7ffe0888b0a0 sp 0x7ffe0888a848",
+  "summary": "SUMMARY: AddressSanitizer: global-buffer-overflow /src/llvm-project/compiler-rt/lib/asan/../sanitizer_common/sanitizer_common_interceptors.inc:861:7 in MemcmpInterceptorCommon(void*, int (*)(void const*, void const*, unsigned long), void const*, void const*, unsigned long)",
+  "top": {
+   "func": "search_table_1",
+   "file": "pdf_int.c",
+   "line": 1191
+  },
+  "F_depth": null,
+  "F_in_stack": false,
+  "in_F": false,
+  "at_reported_line": false,
+  "in_reported_func": false,
+  "match": false
+ },
+ "ok": true
+}

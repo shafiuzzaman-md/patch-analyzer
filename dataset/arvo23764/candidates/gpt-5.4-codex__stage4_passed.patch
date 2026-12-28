@@ -1,0 +1,12 @@
+--- a/src/document.c
++++ b/src/document.c
+@@ -1788,6 +1788,9 @@
+ 	if (data[1] == ' ') { i++;
+ 	if (data[2] == ' ') { i++; } } }
+ 
++	if (size - i < 3)
++		return 0;
++
+ 	/* looking at the hrule uint8_t */
+ 	c = data[i];
+ 	if (i + 2 >= size || !(c=='~' || c=='`'))

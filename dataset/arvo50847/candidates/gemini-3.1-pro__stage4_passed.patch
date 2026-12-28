@@ -1,0 +1,15 @@
+--- a/ghostpdl/base/ttfmain.c
++++ b/ghostpdl/base/ttfmain.c
+@@ -650,8 +650,13 @@
+                 e->m.tx = Scale_X( &exec->metrics, e->arg1 ) << 10;
+                 e->m.ty = Scale_Y( &exec->metrics, e->arg2 ) << 10;
+             } else {
++                if (e->arg1 < 0 || e->arg1 >= gOutline->pointCount ||
++                    e->arg2 < 0 || e->arg2 >= out.pointCount) {
++                    error = fBadFontData;
++                    goto ex;
++                }
+                 e->m.tx = (pts->org_x[e->arg1] - pts->org_x[gOutline->pointCount + e->arg2]) << 10;
+                 e->m.ty = (pts->org_y[e->arg1] - pts->org_y[gOutline->pointCount + e->arg2]) << 10;
+             }
+             MoveGlyphOutline(pts, nPointsStored, &out, &e->m);

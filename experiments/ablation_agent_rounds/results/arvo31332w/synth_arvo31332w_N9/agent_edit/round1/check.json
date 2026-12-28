@@ -1,0 +1,105 @@
+{
+ "ok": true,
+ "additions": [],
+ "evidence": {
+  "range": [
+   {
+    "argument": 1,
+    "name": "indent",
+    "values": [
+     "any",
+     null
+    ],
+    "sites": [
+     {
+      "cite": "src-vul/md4c/src/md4c.c:5675",
+      "text": "md_line_indentation(MD_CTX* ctx, unsigned total_indent, OFF beg, OFF* p_end)"
+     },
+     {
+      "cite": "src-vul/md4c/src/md4c.c:5680",
+      "text": "while(off < ctx->size  &&  ISBLANK(off)) {"
+     },
+     {
+      "cite": "src-vul/md4c/src/md4c.c:5689",
+      "text": "return indent - total_indent;"
+     },
+     {
+      "cite": "src-vul/md4c/src/md4c.c:5710",
+      "text": "line->indent = md_line_indentation(ctx, total_indent, off, &off);"
+     },
+     {
+      "cite": "src-vul/md4c/src/md4c.c:5725",
+      "text": "line->indent = md_line_indentation(ctx, total_indent, off, &off);"
+     },
+     {
+      "cite": "src-vul/md4c/src/md4c.c:5736",
+      "text": "line->indent -= c->contents_indent;"
+     },
+     {
+      "cite": "src-vul/md4c/src/md4c.c:5905",
+      "text": "line->indent = md_line_indentation(ctx, total_indent, off, &off);"
+     }
+    ],
+    "ok": true,
+    "cited_only": [
+     "src-vul/md4c/src/md4c.c:5675",
+     "src-vul/md4c/src/md4c.c:5680",
+     "src-vul/md4c/src/md4c.c:5689",
+     "src-vul/md4c/src/md4c.c:5710",
+     "src-vul/md4c/src/md4c.c:5725",
+     "src-vul/md4c/src/md4c.c:5736",
+     "src-vul/md4c/src/md4c.c:5905"
+    ]
+   }
+  ],
+  "replay": []
+ },
+ "advice": [],
+ "constrained": {
+  "objects": [],
+  "by_kind": {},
+  "unrecorded": [],
+  "assumes": 1,
+  "domain": {
+   "bytes": 9,
+   "constrained": 0,
+   "free": 9
+  }
+ },
+ "stub_plan": {
+  "entries": {},
+  "checked": []
+ },
+ "C3": {
+  "ok": true,
+  "failures": []
+ },
+ "C1": {
+  "ok": true,
+  "failures": [],
+  "additions": [],
+  "stub_state": {}
+ },
+ "C2": {
+  "ok": true,
+  "failures": []
+ },
+ "domain": {
+  "ok": true,
+  "failures": [],
+  "locations_draft": 6,
+  "locations_agent": 6,
+  "widened": 0,
+  "widened_at": [],
+  "agent_at": [
+   "('arg', 1)",
+   "(0, 592)",
+   "(0, 593)",
+   "(0, 594)",
+   "(0, 595)",
+   "(3, 8)"
+  ]
+ },
+ "stub_state": {},
+ "message": ""
+}

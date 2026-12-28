@@ -1,0 +1,23 @@
+stubval_DERIVE - arvo11945m N=24 2026-12-06T22:53:40+00:00 S=$RUNS_ROOT/tmp/stubval/scratch/derive_arvo11945m
+specification run for dotnet_parse_us (arvo11945m), domain = all 24-byte inputs
+harness: harness_arvo11945m_agent.c  exploration budget 300s
+
+  native enumeration does not apply: no PoC of the domain's length (24 byte(s)) to hold the dead bytes at
+[exploration]      303 paths, 394081 solver queries, exploration PARTIAL  (the run hit its limit and dumped remaining states; 491 state(s) terminated early)
+[precondition]     NOT COUNTED: the harness evaluates a klee_assume and the domain is too large to run through it in full; its size is what the counter measures over the paths
+[write set]        the call writes [0] byte(s), read off the undo log
+[coverage]         the domain reaches 17 of the function's 17 basic blocks (100%)
+[poc]              the reported crashing input b'\x00\x04\x00\x00\x00\x00\x00\x00\x00\x04\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00' (found by the search through the harness): faults under the guard page: yes; the declared bound fires on it: yes; 69 check(s) inside the function
+[reachability]     the crash is reproduced; the symbolic run violates the bound on 1 path(s)
+[sink object]      engine-owned, 1040 byte(s): a redzone of 8, 1024 byte(s) at offset 8, the input elsewhere, a redzone of 8; declared E at offset 1032
+[bounds checks]    516 access check(s) over 4 function(s): dotnet__declarations 360, dotnet_parse_us 69, dotnet_parse_blob_entry 67, shim_strcmp 20
+[stubs]            4 function(s) the module calls and never defines, stood in by zero-returning stubs: yr_object_set_integer, yr_object_set_string, yr_object_create, fprintf
+
+[bound validation] the harness declares a span of 1024 byte(s) for an object of 24
+                   replayed the reported input under the sanitizer: reproduces the report, and M fails on it through both oracles
+                   the declared bound fires on 1 of them
+                   reads past the end that it misses:    0
+                   reads it flags that never went past:  0
+                   every path replayed on its own witness: 303 path(s), 0 disagreeing with the symbolic run
+
+contract ADMITTED, written to contract_arvo11945m_N24_sink.json  (314.5s)

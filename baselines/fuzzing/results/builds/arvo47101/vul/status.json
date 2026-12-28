@@ -1,0 +1,31 @@
+{
+ "task": "arvo47101",
+ "cand": "vul",
+ "rc": 0,
+ "seconds": 608,
+ "fuzzer": "fuzz_as",
+ "apply": "none",
+ "compile_rc": "0",
+ "sha_before": "567f771930efb2bd82d9235e7227a5ec5d92b70aa97cf000031c7fd8ac4219fb",
+ "sha_after": "057ffc205302a68df19dbdcdaa4ec7806e4078a1671b946c1dbdf1e9dfa12974",
+ "poc_rc": "1",
+ "engine": "libf",
+ "patch_source": "original diff",
+ "rebuilt": true,
+ "poc": {
+  "error": "==144773==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x6180000007a0 at pc 0x00000052451c bp 0x7ffff74492b0 sp 0x7ffff7448a78",
+  "summary": "SUMMARY: AddressSanitizer: heap-buffer-overflow /src/llvm-project/compiler-rt/lib/asan/asan_interceptors_memintrinsics.cpp:26:3 in __asan_memset",
+  "top": {
+   "func": "assign_file_to_slot",
+   "file": "dwarf2dbg.c",
+   "line": 690
+  },
+  "F_depth": 0,
+  "F_in_stack": true,
+  "in_F": true,
+  "at_reported_line": true,
+  "in_reported_func": true,
+  "match": true
+ },
+ "ok": true
+}

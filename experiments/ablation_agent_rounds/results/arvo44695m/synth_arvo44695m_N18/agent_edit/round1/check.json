@@ -1,0 +1,75 @@
+{
+ "ok": false,
+ "additions": [],
+ "evidence": {
+  "range": [],
+  "replay": []
+ },
+ "advice": [
+  "ADVICE: the function under test returns a pointer, and plist_new_bool, plist_new_node, plist_new_plist_data, plist_new_real, plist_new_uint build or grow an object and are left to a zero-returning stub, so neither version allocates one and the two returns cannot be compared (RETURN_NOT_OBSERVED). Define the ones whose result the function returns in closure.h, as a static function returning a fresh object of the size the program asks for, and nothing more."
+ ],
+ "constrained": {
+  "objects": [],
+  "by_kind": {},
+  "unrecorded": [],
+  "assumes": 3,
+  "domain": {
+   "bytes": 18,
+   "constrained": 0,
+   "free": 18
+  }
+ },
+ "stub_plan": {
+  "entries": {},
+  "checked": []
+ },
+ "C3": {
+  "ok": true,
+  "failures": []
+ },
+ "summary_requests": [
+  {
+   "callee": "shim_strncmp",
+   "entry": "shim_strncmp: influences=vulnerability; preserves=summary; constraint=definition <file:lines>",
+   "text": "CALL SUMMARY (shim_strncmp): parse_primitive's call to shim_strncmp is replayed at its recorded result, but that result decides line 456: a branch that decides reaching the vulnerable statement, and the call reads the domain (its argument 1 is computed from input bytes at region 3 offset 4). A recorded value there stands for every input, so summarize shim_strncmp for this vulnerability instead of replaying it.\n  its definition is not in the program's tree: summarize it from its type and its recorded calls (constraint=type, or constraint=recorded with the recorded values)\n  the PoC run's recorded call(s):\n    call 0 at line 456: args {0=00345b0000000000, 1=b000000020600000, 2=0200000000000000}, returned 01000000\n    call 1 at line 458: args {0=e0335b0000000000, 1=b000000020600000, 2=0200000000000000}, returned 01000000\n    call 2 at line 460: args {0=20345b0000000000, 1=b000000020600000, 2=0200000000000000}, returned 01000000\n  answer one of:\n   (a) its own code: the program's definition of shim_strncmp, copied unchanged into closure.h, runs over the symbolic input (run_callee runs it for you first); or\n   (b) a summary stub: define shim_strncmp with the entry `VP_STUB_PLAN: shim_strncmp: influences=vulnerability; preserves=summary; constraint=definition <file:lines>`. Its return is symbolic over its type (klee_make_symbolic), narrowed only by klee_assume lines whose identifiers and literals the cited lines give; what it writes through a pointer argument comes from what the definition writes there (a copy from a pointer argument the definition copies from is allowed); on the PoC run's recorded arguments it gives the recorded result. Either leave shim_strncmp out of vp_rr_names, or make its replay case return the summary's value, which the PoC run's check compares with the recording."
+  }
+ ],
+ "C1": {
+  "ok": true,
+  "failures": [],
+  "additions": [],
+  "stub_state": {}
+ },
+ "C2": {
+  "ok": false,
+  "failures": [
+   "C2: parse_primitive's call to shim_strncmp is replayed at its recorded result, but that result decides line 456: a branch that decides reaching the vulnerable statement, and the call reads the domain (its argument 1 is computed from input bytes at region 3 offset 4): the recorded value stands for every input, so the vulnerable access no longer follows the input. Run shim_strncmp's own code, or give it a symbolic return constrained by its evidence (constraint=definition|recorded|observed|type; see callee_effects, recorded_calls and run_callee) in a stub with a VP_STUB_PLAN entry"
+  ]
+ },
+ "domain": {
+  "ok": true,
+  "failures": [],
+  "locations_draft": 14,
+  "locations_agent": 14,
+  "widened": 0,
+  "widened_at": [],
+  "agent_at": [
+   "(0, 0)",
+   "(0, 1)",
+   "(3, 0)",
+   "(3, 1)",
+   "(3, 10)",
+   "(3, 11)",
+   "(3, 2)",
+   "(3, 3)",
+   "(3, 4)",
+   "(3, 5)",
+   "(3, 6)",
+   "(3, 7)",
+   "(3, 8)",
+   "(3, 9)"
+  ]
+ },
+ "stub_state": {},
+ "message": "C2: parse_primitive's call to shim_strncmp is replayed at its recorded result, but that result decides line 456: a branch that decides reaching the vulnerable statement, and the call reads the domain (its argument 1 is computed from input bytes at region 3 offset 4): the recorded value stands for every input, so the vulnerable access no longer follows the input. Run shim_strncmp's own code, or give it a symbolic return constrained by its evidence (constraint=definition|recorded|observed|type; see callee_effects, recorded_calls and run_callee) in a stub with a VP_STUB_PLAN entry"
+}

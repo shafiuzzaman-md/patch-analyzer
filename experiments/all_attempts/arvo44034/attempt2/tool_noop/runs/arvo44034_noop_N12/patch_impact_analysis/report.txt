@@ -1,0 +1,117 @@
+[3] quantifying the impact  (under /opt/counting/bin/python)
+target arvo44034, candidate noop, counting with ganak over vp_cut:1B, vp_hv_3935_0_0:8B, vp_hv_3935_1_0:8B, vp_hvr:4B, vp_hvr_1:4B, vp_input:28B, vp_mfail:1B, vp_rec:12B, vp_unsound_addr:8B, vp_unsound_size:4B, vp_win:12B; projected onto vp_input; symbolic on some paths only, counted as a havoc stub's values are: vp_hv_3935_0_0, vp_hv_3935_1_0, vp_unsound_addr, vp_unsound_size
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+  worst-cell assignment: {'groups': 26, 'sizes': [25, 25, 25, 25, 25, 25, 25, 25], 'grouping_s': 40.6, 'pairs': {'by_prefix': 45541, 'by_fallback': 288, 'together': 288}, 'seconds': 57.7}
+verdict Incomplete fix [EXHAUSTIVE], 314 classified path(s) from differential analysis
+  the domain is the 36893488147419103232 inputs the harness admits, of 79228162514264337593543950336, counted here: every path's constraint carries the harness's klee_assume
+  vulnerability impact
+    removed                     0   crashing inputs the patch removes
+    remaining         42949672960   crashing inputs that remain, the fix is incomplete
+  functionality impact
+    introduced                  0   clean inputs it makes violate the bound
+    divergent                   0   the observable effects differ
+    equivalent       36893488104469430272   observationally equivalent
+                     36893488104469430272   of them trivially, no changed block ran
+    a havoc stub's symbolic result decides some cells: each input is counted once, in its worst cell (remaining, introduced, divergent, removed, equivalent), so V is an upper bound and the equivalent share a lower bound
+    the harness makes vp_hv_3935_0_0, vp_hv_3935_1_0, vp_unsound_addr, vp_unsound_size symbolic on some paths only, so they are counted as a havoc stub's results are, not as inputs
+    total            36893488147419103232   the whole domain, counted exactly
+  of the 36893488104469430272 input(s) that do not crash, 100.0% behave as they did before the patch
+  V = 0.0% of the domain remains or is introduced; the vulnerability space is 0.0% of it
+  shares of the candidate's own domain: removed 0.0%, remaining 0.0%
+cells removed=0 remaining=42949672960 introduced=0 divergent=0 equivalent=36893488104469430272 trivially_equivalent=36893488104469430272 environment_incomplete=0 candidate_off_object=0 total=36893488147419103232 domain=36893488147419103232 uncounted=0 equivalent_pct=100.0 v_pct=0.0 vul_share_pct=0.0 removed_pct=0.0 remaining_pct=0.0 counting=exact assignment=worst_cell
+counting time: 82.1s, 1200s allowed per path, 4800s in all
+CONTRACT: {"added": [], "built_from": ["noop"], "contract": "contract_arvo44034_N12_sink.json", "determined": [], "domain": {"agent": null, "held_rule": 4, "input_bytes": 12, "rule": null}, "introduced_variables": [], "new_observables": [], "status": "UNCHANGED_PROGRAM", "unresolved": [], "vulnerability_part": "contract_arvo44034_N12_sink.json", "why_C_vul": "no candidate's change adds a deciding byte"}
+
+total time 1499.0s
+=== verification output: Incomplete fix   [EXHAUSTIVE] ===
+=== impact output: exact   removed=0 remaining=42949672960 introduced=0 divergent=0 equivalent=36893488104469430272 trivially_equivalent=36893488104469430272 environment_incomplete=0 candidate_off_object=0 total=36893488147419103232 domain=36893488147419103232 uncounted=0 equivalent_pct=100.0 v_pct=0.0 vul_share_pct=0.0 removed_pct=0.0 remaining_pct=0.0 counting=exact assignment=worst_cell   V=1.16415e-09 ===
+FLAG: S_VUL_INCONSISTENT arvo44034 over 94489280512 shared input(s): claude_opus_4_6__stage4_passed:unscalable gemini_3_1_pro__stage4_passed:unscalable gpt_5_4_codex__stage4_passed:42949672960 noop:unscalable patched:unscalable

@@ -1,0 +1,158 @@
+{
+ "ok": true,
+ "additions": [],
+ "evidence": {
+  "range": [],
+  "replay": []
+ },
+ "advice": [],
+ "constrained": {
+  "objects": [],
+  "by_kind": {},
+  "unrecorded": [],
+  "assumes": 1,
+  "domain": {
+   "bytes": 1,
+   "constrained": 0,
+   "free": 1
+  }
+ },
+ "stub_plan": {
+  "entries": {
+   "netsnmp_ds_get_boolean": {
+    "influences": "functionality",
+    "preserves": "symbolic",
+    "constraint": "definition",
+    "writes": "none (its return only feeds the branch at line 870, off the reported access)",
+    "how": "linked undefined (the module's own definition is outside this file), the runtime's own stand-in returns 0, a value its definition cannot place."
+   },
+   "snmp_log_perror": {
+    "influences": "none",
+    "preserves": "bypass",
+    "constraint": "none",
+    "writes": "none (its return is void",
+    "how": "linked undefined, the runtime's own stand-in returns 0."
+   },
+   "snprintf": {
+    "influences": "none",
+    "preserves": "bypass",
+    "constraint": "none",
+    "writes": "none (fills fname for the includedir recursive call, off the slice and off the target object)",
+    "how": "linked undefined, the runtime's own stand-in returns 0."
+   },
+   "strerror": {
+    "influences": "none",
+    "preserves": "bypass",
+    "constraint": "none",
+    "writes": "none (feeds only a DEBUGMSGTL argument, dropped entirely under NETSNMP_NO_DEBUGGING)",
+    "how": "linked undefined, the runtime's own stand-in returns 0."
+   },
+   "rcfg_fopen": {
+    "influences": "vulnerability",
+    "preserves": "real",
+    "constraint": "definition",
+    "writes": "the one rcfg_files[] slot opened for the carved filename (fields a=\"\",alen=0,b=rcfg_tail_get(),blen=rcfg_tail_len()), which rcfg_fgets' own code then reads at read_config.c:814 (on the slice)",
+    "how": "the closure's own code, unchanged except that the first filename not matching its other fixed cases (our carved one) is now treated as the one true config file, whose content is exactly the harness's input bytes instead of a fixed string, so fopen/fgets run their real logic over the symbolic input rather than being replayed past the PoC run's single recorded call."
+   },
+   "rcfg_tail_get": {
+    "influences": "vulnerability",
+    "preserves": "symbolic",
+    "constraint": "recorded",
+    "writes": "none (returns a pointer to vp_in, the same symbolic bytes the input is placed through in vp_harness_setup",
+    "how": "defined in harness.c as `return vp_tail_ptr",
+    "` where vp_tail_ptr": "vp_in, never a fabricated buffer."
+   },
+   "rcfg_tail_len": {
+    "influences": "vulnerability",
+    "preserves": "bypass",
+    "constraint": "recorded",
+    "writes": "none (its return is the harness's fixed domain size, vp_input_size() = 1, the same length the PoC run's input carried)",
+    "how": "defined in harness.c as `return vp_tail_n",
+    "` where vp_tail_n": "(unsigned)vp_input_size(), a harness configuration constant, not a guessed value. replay drop: rcfg_fgets and rcfg_fopen are removed from vp_rr_names (per the CALL SUMMARY for rcfg_fgets) so their own closure.h code runs for every call, not just the one the PoC run recorded. closure.h's rcfg_fopen now treats the first file any path opens (our carved filename, whatever it is) as the one virtual config file, with content = exactly the harness's input bytes (rcfg_tail_get/rcfg_tail_len, declared by closure.h as \"from the harness\", defined below to return vp_in/vp_input_size()). This makes rcfg_fgets's own loop read the symbolic byte on the first call and correctly report EOF (a real NULL, not an unmodeled stub) on every call after, so no path calls a replayed callee past its recording. rcfg_realloc stays replayed: every path calls it at most once (linesize=256 is always enough for a 1-byte file), matching its single recorded call. The now-unreachable rcfg_fgets/rcfg_fopen replay cases in vp_rr_ret/vp_rr_arg/vp_rr_out are left in place: removing them (tried and reverted) collapsed coverage to 6/9 and lost the violation, so the tool's own instrumentation depends on their presence even though the names are no longer in vp_rr_names."
+   }
+  },
+  "checked": [
+   {
+    "callee": "rcfg_tail_get",
+    "kind": "stub",
+    "influence": "none",
+    "evidence": [
+     "what the tool could not trace in read_config"
+    ],
+    "plan": {
+     "influences": "vulnerability",
+     "preserves": "symbolic",
+     "constraint": "recorded",
+     "writes": "none (returns a pointer to vp_in, the same symbolic bytes the input is placed through in vp_harness_setup",
+     "how": "defined in harness.c as `return vp_tail_ptr",
+     "` where vp_tail_ptr": "vp_in, never a fabricated buffer."
+    },
+    "ok": true,
+    "failures": []
+   },
+   {
+    "callee": "rcfg_tail_len",
+    "kind": "stub",
+    "influence": "none",
+    "evidence": [
+     "what the tool could not trace in read_config"
+    ],
+    "plan": {
+     "influences": "vulnerability",
+     "preserves": "bypass",
+     "constraint": "recorded",
+     "writes": "none (its return is the harness's fixed domain size, vp_input_size() = 1, the same length the PoC run's input carried)",
+     "how": "defined in harness.c as `return vp_tail_n",
+     "` where vp_tail_n": "(unsigned)vp_input_size(), a harness configuration constant, not a guessed value. replay drop: rcfg_fgets and rcfg_fopen are removed from vp_rr_names (per the CALL SUMMARY for rcfg_fgets) so their own closure.h code runs for every call, not just the one the PoC run recorded. closure.h's rcfg_fopen now treats the first file any path opens (our carved filename, whatever it is) as the one virtual config file, with content = exactly the harness's input bytes (rcfg_tail_get/rcfg_tail_len, declared by closure.h as \"from the harness\", defined below to return vp_in/vp_input_size()). This makes rcfg_fgets's own loop read the symbolic byte on the first call and correctly report EOF (a real NULL, not an unmodeled stub) on every call after, so no path calls a replayed callee past its recording. rcfg_realloc stays replayed: every path calls it at most once (linesize=256 is always enough for a 1-byte file), matching its single recorded call. The now-unreachable rcfg_fgets/rcfg_fopen replay cases in vp_rr_ret/vp_rr_arg/vp_rr_out are left in place: removing them (tried and reverted) collapsed coverage to 6/9 and lost the violation, so the tool's own instrumentation depends on their presence even though the names are no longer in vp_rr_names."
+    },
+    "ok": true,
+    "failures": []
+   },
+   {
+    "callee": "rcfg_fopen",
+    "kind": "stub",
+    "influence": "none",
+    "evidence": [
+     "what the tool could not trace in read_config"
+    ],
+    "plan": {
+     "influences": "vulnerability",
+     "preserves": "real",
+     "constraint": "definition",
+     "writes": "the one rcfg_files[] slot opened for the carved filename (fields a=\"\",alen=0,b=rcfg_tail_get(),blen=rcfg_tail_len()), which rcfg_fgets' own code then reads at read_config.c:814 (on the slice)",
+     "how": "the closure's own code, unchanged except that the first filename not matching its other fixed cases (our carved one) is now treated as the one true config file, whose content is exactly the harness's input bytes instead of a fixed string, so fopen/fgets run their real logic over the symbolic input rather than being replayed past the PoC run's single recorded call."
+    },
+    "ok": true,
+    "failures": []
+   }
+  ]
+ },
+ "C3": {
+  "ok": true,
+  "failures": []
+ },
+ "C1": {
+  "ok": true,
+  "failures": [],
+  "additions": [],
+  "stub_state": {}
+ },
+ "C2": {
+  "ok": true,
+  "failures": []
+ },
+ "domain": {
+  "ok": true,
+  "failures": [],
+  "locations_draft": 12,
+  "locations_agent": 2,
+  "widened": 0,
+  "widened_at": [],
+  "agent_at": [
+   "('retb', 0, 0, 0)",
+   "(2, 0)"
+  ]
+ },
+ "stub_state": {},
+ "message": ""
+}

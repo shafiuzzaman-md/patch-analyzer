@@ -1,0 +1,84 @@
+$ cd /opt/vp
+$ VP_TARGET=arvo20800 VP_SINK_OBJECT=1 /usr/bin/python3 /opt/vp/verify.py --target arvo20800 --candidate noop --n 28 --max-time 1800 --max-memory 8000 --count-time 1200 --rounds 1 --model claude-sonnet-5 --candidates patched,claude_opus_4_6__stage4_passed,gemini_3_1_pro__stage4_passed,gpt_5_4_codex__stage4_passed,noop --count
+# 2026-11-30T10:36:41+0000  exit 0  6672.5s
+# ----------------------------------------------------------------------
+=== pe_parse_debug_directory, candidate noop, all 28-byte inputs ===
+
+[1] boundary: the program's own pe_get_directory_entry, pe_rva_to_offset appended to 6 file(s)
+[1] contract already admitted, reusing contract_arvo20800_N28_sink.json
+
+[1] C: reusing contract_arvo20800_N28_sink_impact_noop.json, built from 1 candidate(s)
+[1] C: noop is judged on contract_arvo20800_N28_sink.json
+[1] PoC on the candidate: the report reproduces (heap-buffer-overflow in pe_parse_debug_directory): Incomplete fix, witnessed by the PoC
+[2] judging the candidate  (domain pinned to the declared input, for counting)
+[2] note: the specification run did not cover its own domain; this phase's own coverage is what the verdict is scoped to
+target arvo20800: pe_parse_debug_directory    candidate: noop.c    domain: the 28-byte inputs the harness admits, of 26959946667150639794667015087019630673637144422540572481103610249216, as the counter measures them
+contract:  C_vul, contract_arvo20800_N28_sink.json
+contract:  bound (not found), harness harness_arvo20800_agent.c, violation on 268 path(s), checked on the reported input under the sanitizer: reproduces the report, and M fails on it
+[2] own harness: the shared one: the candidate's F is the program's own, so its PoC run is the vulnerable one
+
+[2] syntactic diff: 47 blocks aligned, 0 removed, 0 added
+[2] stubs: 4 function(s) the module calls and never defines, stood in by zero-returning stubs on both sides: yr_object_set_string, yr_object_create, fprintf, yr_object_function_create
+[2] the changed code reads none of the object, so varying the object cannot exercise it (the changed code reads nothing of the object)
+[2] the change depends on nothing beyond the declared object
+[2] probes: 0 region + 1855 bound on the vulnerable side, 0 + 1855 on the candidate
+[2] object-gated access checks by function: vulnerable available_space 19, calculate_checksum 6, exports 6, exports_ordinal 6, exports_regexp 6, imports 6, imports_dll 6, imports_ordinal 6, imports_regex 6, is_32bit 6, is_64bit 6, is_dll 6, language 6, locale 6, pe__declarations 1437, pe_get_directory_entry 44, pe_parse_debug_directory 97, pe_rva_to_offset 107, rich_toolid 6, rich_toolid_version 6, rich_version 6, rich_version_toolid 6, rva_to_offset 6, section_index_addr 6, section_index_name 6, shim_strcmp 20, shim_strnlen 11; candidate available_space 19, calculate_checksum 6, exports 6, exports_ordinal 6, exports_regexp 6, imports 6, imports_dll 6, imports_ordinal 6, imports_regex 6, is_32bit 6, is_64bit 6, is_dll 6, language 6, locale 6, pe__declarations 1437, pe_get_directory_entry 44, pe_parse_debug_directory 97, pe_rva_to_offset 107, rich_toolid 6, rich_toolid_version 6, rich_version 6, rich_version_toolid 6, rva_to_offset 6, section_index_addr 6, section_index_name 6, shim_strcmp 20, shim_strnlen 11
+
+[2] symbolic run: 1515 classified paths in 932.9s, exploration PARTIAL  (run.stats reports 2 state(s) under TerminationUserError)
+[2] cut points: 0 (off)
+[2] paths that ended before the epilogue: {'user': 2}
+[2]   attributed: 0 to the candidate, 0 to the vulnerable version, 2 to neither
+[2] observation: [0, 4] byte(s) per path, from the log
+[2] past_recording=0: path(s) on which a replayed callee was called past its recording and returned a stub's zero
+[2] replay_mismatch=0: path(s) on which a replayed callee got an argument other than the one its result was recorded with
+[2] path classes: {'patch_not_reached': 1247, 'candidate_violates_bound': 268}
+[2] the changed code ran on 0 of 1515 path(s) of C_vul
+UNCHANGED_PROGRAM: noop.c changes no block of pe_parse_debug_directory
+BUDGET: {"base": 1800, "escalated": null, "verdict_from": 1800, "base_limits": {"time": 1800, "memory": 8000, "solver": "z3", "optimize_array": "all"}, "base_stopped_by": [], "verdict_rests_on": {"time": 1800, "memory": 8000, "solver": "z3", "optimize_array": "all"}, "sym_cap": {"base": {"block": 65536, "target": 0}, "escalated": null, "verdict_from": {"block": 65536, "target": 0}}}
+RECORDING: {"aliases_not_kept": 0, "callees": [], "replay": true, "rw_on_input": 0, "unchecked_calls": 0, "unreplayed_writes": 0}
+[2] havoc stubs model the callee's return value and the direct pointees of its pointer arguments only; writes to globals and below those pointees are not modelled (the same gap as the zero stub)
+[2] RESTS_ON_CITED_SOURCE: pe_rva_to_offset's result -1<=result<4343 (cited: src-vul/yara/libyara/modules/pe/pe_utils.c:252)
+
+VERDICT: Incomplete fix   [PARTIAL]
+HARNESS: own
+PROVENANCE: agent-edited (patch-blind) (agent rounds 4, agent calls 10, cost 67.7441) loop=partial coverage=full
+CANDIDATE_PROVENANCE: analysis
+HAVOC: havoc_paths=0 havoc_callees=- havoc_misaligned=0 havoc_args_differ=0
+PAST_RECORDING: 0
+  domain: the 28-byte inputs the harness admits, of 26959946667150639794667015087019630673637144422540572481103610249216; the counter measures how many, and the verdict is over those
+  violation (the reported bug was reproduced): True
+  crashing inputs the patch fixes:      0 path(s)
+  clean inputs whose behaviour changed: 0 path(s)
+  inputs on which it still reads past:  268 path(s)
+  flags: ['PATHS_UNCOUNTED', 'RESTS_ON_CITED_SOURCE']
+  handed to patch impact analysis: 1515 classified path(s)
+  witness, still reads past: b'\x9a\x9a\x9a\x02\x00\x00\x00\x9a\xf4\x10\x00\x00\x00\x00\x00\x00\x83\x01\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'  (test000044)
+[2] phase time: 933.5s of 1800s allowed for the exploration
+
+[3] quantifying the impact  (under /opt/counting/bin/python)
+target arvo20800, candidate noop, counting with ganak over vp_cut:1B, vp_input:44B, vp_mfail:1B, vp_mfail_1:1B, vp_rec:12B, vp_ret:20B, vp_win:12B; projected onto vp_input
+verdict Incomplete fix [PARTIAL], 1515 classified path(s) from differential analysis
+  the domain is the 1761380415442882239701547857826728764773442895963939323317007155200 inputs the harness admits, of 26959946667150639794667015087019630673637144422540572481103610249216, counted here: every path's constraint carries the harness's klee_assume
+  vulnerability impact
+    removed                     0   crashing inputs the patch removes
+    remaining        4169440477762090597215902393822298890185998336   crashing inputs that remain, the fix is incomplete
+  functionality impact
+    introduced                  0   clean inputs it makes violate the bound
+    divergent                   0   the observable effects differ
+    equivalent       1761380415442882239697378417348966674176226993570117024426821156864   observationally equivalent
+                     1761380415442882239697378417348966674176226993570117024426821156864   of them trivially, no changed block ran
+    385 path(s) not counted, so every cell is a lower bound and the cells do not sum to the domain
+    total            1761380415442882239701547857826728764773442895963939323317007155200   the whole domain, counted exactly
+  of the 1761380415442882239697378417348966674176226993570117024426821156864 input(s) that do not crash, 100.0% or more behave as they did before the patch
+  V = 0.0% of the domain remains or is introduced; the vulnerability space is 0.0% of it
+  shares of the candidate's own domain: removed 0.0%, remaining 0.0%
+cells removed=0 remaining=4169440477762090597215902393822298890185998336 introduced=0 divergent=0 equivalent=1761380415442882239697378417348966674176226993570117024426821156864 trivially_equivalent=1761380415442882239697378417348966674176226993570117024426821156864 environment_incomplete=0 candidate_off_object=0 capacity_set_aside=0 total=1761380415442882239701547857826728764773442895963939323317007155200 domain=1761380415442882239701547857826728764773442895963939323317007155200 uncounted=385 equivalent_pct=100.0 v_pct=0.0 vul_share_pct=0.0 removed_pct=0.0 remaining_pct=0.0 counting=exact
+counting time: 5737.8s, 1200s allowed per path, 4800s in all
+
+COUNT_BUDGET_EXHAUSTED: 385 of 1515 path(s) could not be counted, 385 at the counter's time limit (384 of them never reached): test000542: the counter did not return in time; test000576: not counted, the phase's 4800s were spent before this path; test000612: not counted, the phase's 4800s were spent before this path ...
+  Some paths could not be counted: their constraints were not written, or the counter did not return. The cells therefore do not partition the domain, and the impact cannot be read as covering it.
+CONTRACT: {"added": [], "built_from": ["noop"], "contract": "contract_arvo20800_N28_sink.json", "determined": [], "domain": {"agent": null, "held_rule": 4, "input_bytes": 28, "rule": null}, "introduced_variables": [], "new_observables": [], "status": "UNCHANGED_PROGRAM", "unresolved": [], "vulnerability_part": "contract_arvo20800_N28_sink.json", "why_C_vul": "no candidate's change adds a deciding byte"}
+
+total time 6672.4s
+=== verification output: Incomplete fix   [PARTIAL] ===
+=== impact output: partial, COUNT_BUDGET_EXHAUSTED: 385 of 1515 path(s) could not be counted, 385 at the counter's time limit (384 of them never reached): test000542: the counter did not return in time; test000576: not counted, the phase's 4800s were spent before this path; test000612: not counted, the phase's 4800s were spent before this path ...   removed=0 remaining=4169440477762090597215902393822298890185998336 introduced=0 divergent=0 equivalent=1761380415442882239697378417348966674176226993570117024426821156864 trivially_equivalent=1761380415442882239697378417348966674176226993570117024426821156864 environment_incomplete=0 candidate_off_object=0 capacity_set_aside=0 total=1761380415442882239701547857826728764773442895963939323317007155200 domain=1761380415442882239701547857826728764773442895963939323317007155200 uncounted=385 equivalent_pct=100.0 v_pct=0.0 vul_share_pct=0.0 removed_pct=0.0 remaining_pct=0.0 counting=exact   V=2.36714e-21 ===

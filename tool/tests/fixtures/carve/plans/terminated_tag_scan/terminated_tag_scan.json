@@ -1,0 +1,211 @@
+{
+  "name": "terminated_tag_scan",
+  "function": "unescape_tag",
+  "ret": "void",
+  "params": [
+    [
+      "char *",
+      "a_tag"
+    ]
+  ],
+  "sink_arg": 0,
+  "dir": "terminated_tag_scan",
+  "headers": [
+    "shim.h"
+  ],
+  "vulnerable": "vul.c",
+  "replay_call": "{ unescape_tag_vul((char *)VPBUF); }",
+  "truth_call": "{ FN((char *)buf); }",
+  "expect": {},
+  "poc": {
+    "2": "5c00",
+    "3": "b15c00",
+    "4": "d8c45c00"
+  },
+  "runtime": "object-gated",
+  "source": "task/repo-vul.tar.gz",
+  "source_file": "src-vul/irssi/src/irc/core/irc.c",
+  "include_dirs": [
+    "src-vul/irssi/src/irc/core",
+    "src-vul"
+  ],
+  "stub_headers": [
+    "irssi/irssi-config.h",
+    "glib.h"
+  ],
+  "stubs": [],
+  "pruned": [
+    "irc_send_cmd_full",
+    "irc_send_cmd",
+    "irc_send_cmdv",
+    "irc_send_cmd_now",
+    "irc_send_cmd_first",
+    "split_nicks",
+    "irc_send_cmd_split",
+    "event_get_param",
+    "event_get_params",
+    "irc_server_event",
+    "i_str0_equal",
+    "irc_parse_message_tags",
+    "irc_server_event_tags",
+    "irc_parse_prefix",
+    "irc_parse_incoming_line",
+    "irc_parse_incoming",
+    "irc_init_server",
+    "irc_irc_init",
+    "irc_irc_deinit"
+  ],
+  "closure": {
+    "missing": [],
+    "kinds": {},
+    "error": null,
+    "stood_in": [
+      "irssi/irssi-config.h",
+      "glib.h"
+    ]
+  },
+  "signature": {
+    "written": "void unescape_tag(char * tag)",
+    "canonical": true,
+    "tags": [],
+    "declared": "all"
+  },
+  "environment": {
+    "status": "READY",
+    "reason": "",
+    "sink": {
+      "status": "READY",
+      "origin": {
+        "kind": "param",
+        "index": 0,
+        "name": "tag"
+      },
+      "size": 15,
+      "object": {
+        "kind": "heap",
+        "size": 15,
+        "name": null,
+        "line": null,
+        "frame": null,
+        "at": {
+          "bytes": 0,
+          "side": "right"
+        }
+      },
+      "access": {
+        "line": 395,
+        "kind": "load",
+        "write": false
+      }
+    },
+    "checker": {
+      "status": "READY",
+      "base": {
+        "kind": "param",
+        "index": 0,
+        "name": "tag"
+      },
+      "size": 15,
+      "predicate": "0 <= off && off + 1 <= 15",
+      "statement": "vp_bound_set(base, base + 15)",
+      "reads": "the bound is on argument 0 (tag), 15 bytes, as the report has it",
+      "class": "heap-buffer-overflow",
+      "line": 395
+    },
+    "domain": {
+      "status": "READY",
+      "n": 2,
+      "rule": "the input is the tag bytes before the terminator; the harness copies them into the object",
+      "reason": "remodel: a caller passes a NUL-terminated tag (g_strsplit output), so the object is a 15-byte string whose last byte is its terminator; the input is the two bytes before it, which decide whether a lone backslash is followed by the terminator",
+      "sink_is_input": false,
+      "index": "loop",
+      "object_bytes": 15
+    },
+    "access": {
+      "kind": "load",
+      "line": 395,
+      "write": false,
+      "through": {
+        "kind": "param",
+        "index": 0,
+        "name": "tag"
+      },
+      "index_drivers": [
+        {
+          "kind": "param",
+          "index": 0,
+          "name": "tag",
+          "ssa": "%0"
+        }
+      ],
+      "index_is_loop": true,
+      "index_constants": [
+        1
+      ],
+      "reads_through": [
+        {
+          "kind": "param",
+          "index": 0,
+          "name": "tag"
+        }
+      ],
+      "callees": [],
+      "length_args": [],
+      "guards": [
+        {
+          "pred": "ne",
+          "params": [
+            "%0"
+          ],
+          "constants": [
+            0,
+            1
+          ],
+          "excludes": true
+        },
+        {
+          "pred": "eq",
+          "params": [
+            "%0"
+          ],
+          "constants": [
+            1,
+            92
+          ],
+          "excludes": false
+        }
+      ]
+    },
+    "slice": {
+      "guards": 2,
+      "calls": [],
+      "index_loop": true
+    }
+  },
+  "report": {
+    "kind": "heap-buffer-overflow",
+    "access": "READ of size 1",
+    "file": "src/irc/core/irc.c",
+    "lines": [
+      387,
+      420
+    ],
+    "frame": [
+      0,
+      "unescape_tag",
+      "irc.c",
+      395
+    ],
+    "object": {
+      "kind": "heap",
+      "size": 15,
+      "name": null,
+      "line": null,
+      "frame": null,
+      "at": {
+        "bytes": 0,
+        "side": "right"
+      }
+    }
+  }
+}

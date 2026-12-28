@@ -1,0 +1,28 @@
+target arvo3862: pe_parse_exports  fault_line=1019 is_write=False sink_arg=0
+  vul.ll: 441774 bytes (compiled in patch-verifier:symbolic-tools)
+  slice: ok (column 15)
+  capture: 4 rule(s) from F's callees' reads (Step 9), 0 from F's own reads on every path (Step 10)
+  capture: pe_parse_exports(PE * pe)
+  capture: criteria-directed (7 follow-rule(s)); off-criteria words left as a null frontier
+  capture: the probed project builds
+  capture: the PoC reached pe_parse_exports; 1 call(s) before the fault
+  capture: run 1: 0s, 2 regions, 2061 bytes
+  capture: the results' trees bounded to F's reads: 2005 of 2005 recorded byte(s) kept; as recorded: pe_get_directory_entry
+  capture: recorded 5 call result(s) of 6 callee(s) after the carved entry
+
+== arvo3862 carve ==
+regions: 2, total bytes: 2061
+  [0] arg pe size=56 alloc=56 own=True ptrs=2 unres=1
+  [1] target pe size=2005 alloc=2005 own=True ptrs=0 unres=0
+target_region: 1  object_size(report)=2005
+target region alloc_size matches report object size: True
+fault_addr: 107545981096544 in_region=None
+args:
+  0 pe ptr {'to_region': 0, 'to_off': 0}
+  capture: carved 2 region(s) into <run root>/stage/attempt4/targets_arvo3862/arvo3862/carve.json (target region 1); CarveProposer builds the harness from it
+
+=== CARVE SUMMARY ===
+regions=2 total_bytes=2061 target_region=1 object_size(report)=2005 n_rules=7
+  [0] arg size=56 alloc=56 ptrs=2 unres=1
+  [1] target size=2005 alloc=2005 ptrs=0 unres=0
+faulting={'fault_addr': '107545981096544', 'in_region': None, 'in_region_off': None} args=[{'index': 0, 'name': 'pe', 'kind': 'ptr', 'to_region': 0, 'to_off': 0}]

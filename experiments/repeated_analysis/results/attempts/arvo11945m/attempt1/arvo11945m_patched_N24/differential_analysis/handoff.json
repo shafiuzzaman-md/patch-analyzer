@@ -1,0 +1,2341 @@
+{
+ "verdict": {
+  "verdict": "Complete fix and functionally equivalent",
+  "completeness": "PARTIAL",
+  "reason": "",
+  "counts": {
+   "candidate_violates_bound": 0,
+   "crash_removed": 1,
+   "effects_differ": 0,
+   "unexplained_difference": 0,
+   "effects_agree": 312,
+   "patch_not_reached": 0,
+   "regression": 0,
+   "vulnerable_not_run": 0
+  },
+  "witness": "",
+  "flags": [
+   "DOMAIN_BLIND"
+  ]
+ },
+ "budget": {
+  "base": 1800,
+  "escalated": null,
+  "verdict_from": 1800,
+  "base_limits": {
+   "time": 1800,
+   "memory": 8000,
+   "solver": "z3",
+   "optimize_array": "all"
+  },
+  "base_stopped_by": [
+   "time"
+  ],
+  "verdict_rests_on": {
+   "time": 1800,
+   "memory": 8000,
+   "solver": "z3",
+   "optimize_array": "all"
+  },
+  "sym_cap": {
+   "base": {
+    "block": 65536,
+    "target": 0
+   },
+   "escalated": null,
+   "verdict_from": {
+    "block": 65536,
+    "target": 0
+   }
+  }
+ },
+ "harness": {
+  "harness": "own",
+  "equal": true,
+  "extent": 1024,
+  "shared_extent": 1024,
+  "fixups": 0,
+  "extra_regions": [],
+  "inputs_from": "H's text",
+  "noise": {
+   "bytes": 0,
+   "args": [],
+   "records": 0
+  },
+  "delta": 0,
+  "replay": "same",
+  "boundary_extension": null,
+  "run_real": [],
+  "shared_calls": {},
+  "notes": [],
+  "object_site": null,
+  "object_absent": false,
+  "why": "the candidate's own run gives the shared pre-state",
+  "provenance": {
+   "kind": "agent-edited (saw patches)",
+   "trigger": "REVIEW",
+   "rounds": 1,
+   "calls": 1,
+   "cost_usd": 0.2224,
+   "checks": {
+    "last": "reviewed: the agent kept the harness unchanged"
+   },
+   "tool_calls": [
+    {
+     "by_kind": {
+      "build": 1,
+      "concrete": 1
+     },
+     "check_harness": []
+    }
+   ]
+  }
+ },
+ "recording": {
+  "unreplayed_writes": 0,
+  "callees": [],
+  "unchecked_calls": 0,
+  "rw_on_input": 0,
+  "aliases_not_kept": 0,
+  "replay": false
+ },
+ "domain": null,
+ "space": 6277101735386680763835789423207666416102355444464034512896,
+ "region_bytes": {
+  "bytes": 1,
+  "whole": false,
+  "why": "the changed code reads nothing of the object",
+  "declared": 24,
+  "covered": true,
+  "reads_object": false
+ },
+ "change_covered": true,
+ "contract": {
+  "part": "C_vul",
+  "name": "contract_arvo11945m_N24_sink.json",
+  "patch_exercised": true
+ },
+ "added_calls": {
+  "defined": [],
+  "exit": [],
+  "exit_local": [],
+  "agent_stub": [],
+  "unmodelled": []
+ },
+ "agent_stub": false,
+ "havoc": {
+  "paths": 0,
+  "keys": [],
+  "callees": [],
+  "misaligned": 0,
+  "args_differ": 0,
+  "added": [],
+  "rests_on_stubs": false,
+  "confirmed": false
+ },
+ "spec_split": {
+  "complete": true,
+  "excluded": [],
+  "violating": [
+   "(set-logic QF_AUFBV )\n(declare-fun vp_cov () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_input () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_mfail () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_rec () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(assert (let ( (?B1 (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (select  vp_input (_ bv9 32) ) (select  vp_input (_ bv8 32) ) ) ) ) ) ) ) ) ) (?B2 ((_ zero_extend 32)  (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (select  vp_input (_ bv13 32) ) (select  vp_input (_ bv12 32) ) ) ) ) ) ) ) (let ( (?B3 (bvadd  ?B1 ((_ zero_extend 32)  (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (select  vp_input (_ bv11 32) ) (select  vp_input (_ bv10 32) ) ) ) ) ) ) ) ) (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (bvule  ?B1 (_ bv1024 64) ) (bvule  ?B2 (_ bv1024 64) ) ) (bvule  (bvadd  (_ bv22479125929992 64) ?B3 ) (bvsub  (_ bv22479125931016 64) ?B2 ) ) ) (=  false (bvult  ?B3 (_ bv1024 64) ) ) ) (=  (_ bv1 8) (select  vp_mfail (_ bv0 32) ) ) ) (=  (_ bv256 32) (concat  (select  vp_rec (_ bv7 32) ) (concat  (select  vp_rec (_ bv6 32) ) (concat  (select  vp_rec (_ bv5 32) ) (select  vp_rec (_ bv4 32) ) ) ) ) ) ) (=  (_ bv65536 32) (concat  (select  vp_rec (_ bv11 32) ) (concat  (select  vp_rec (_ bv10 32) ) (concat  (select  vp_rec (_ bv9 32) ) (select  vp_rec (_ bv8 32) ) ) ) ) ) ) (=  (_ bv1448104497 32) (concat  (select  vp_rec (_ bv3 32) ) (concat  (select  vp_rec (_ bv2 32) ) (concat  (select  vp_rec (_ bv1 32) ) (select  vp_rec (_ bv0 32) ) ) ) ) ) ) (=  (_ bv111 8) (select  vp_cov (_ bv0 32) ) ) ) (=  (_ bv128 8) (select  vp_cov (_ bv1 32) ) ) ) (=  (_ bv1 8) (select  vp_cov (_ bv2 32) ) ) ) ) ) )\n(check-sat)\n(exit)\n"
+  ],
+  "n_excluded": 0,
+  "n_violating": 1
+ },
+ "env_paths": [],
+ "cand_off_paths": [],
+ "capacity_aside_paths": [],
+ "paths": [
+  {
+   "ktest": "test000001",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000002",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000003",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000004",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000005",
+   "class": "crash_removed",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000006",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000007",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000008",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000009",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000010",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000011",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000012",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000013",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000014",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000015",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000016",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000017",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000018",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000019",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000020",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000021",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000022",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000023",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000024",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000025",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000026",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000027",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000028",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000029",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000030",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000031",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000032",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000033",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000034",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000035",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000036",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000037",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000038",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000039",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000040",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000041",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000042",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000043",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000044",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000045",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000046",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000047",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000048",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000049",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000050",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000051",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000052",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000053",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000054",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000055",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000056",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000057",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000058",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000059",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000060",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000061",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000062",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000063",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000064",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000065",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000066",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000067",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000068",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000069",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000070",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000071",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000072",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000073",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000074",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000075",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000076",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000077",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000078",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000079",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000080",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000081",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000082",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000083",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000084",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000085",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000086",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000087",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000088",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000089",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000090",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000091",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000092",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000093",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000094",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000095",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000096",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000097",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000098",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000099",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000100",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000101",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000102",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000103",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000104",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000105",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000106",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000107",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000108",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000109",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000110",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000111",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000112",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000113",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000114",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000115",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000116",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000117",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000118",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000119",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000120",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000121",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000122",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000123",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000124",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000125",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000126",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000127",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000128",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000129",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000130",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000131",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000132",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000133",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000134",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000135",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000136",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000137",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000138",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000139",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000140",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000141",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000142",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000143",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000144",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000145",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000146",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000147",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000148",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000149",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000150",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000151",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000152",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000153",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000154",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000155",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000156",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000157",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000158",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000159",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000160",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000161",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000162",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000163",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000164",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000165",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000166",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000167",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000168",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000169",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000170",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000171",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000172",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000173",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000174",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000175",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000176",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000177",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000178",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000179",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000180",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000181",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000182",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000183",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000184",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000185",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000186",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000187",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000188",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000189",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000190",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000191",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000192",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000193",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000194",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000195",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000196",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000197",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000198",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000199",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000200",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000201",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000202",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000203",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000204",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000205",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000206",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000207",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000208",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000209",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000210",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000211",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000212",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000213",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000214",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000215",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000216",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000217",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000218",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000219",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000220",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000221",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000222",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000223",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000224",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000225",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000226",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000227",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000228",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000229",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000230",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000231",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000232",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000233",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000234",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000235",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000236",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000237",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000238",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000239",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000240",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000241",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000242",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000243",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000244",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000245",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000246",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000247",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000248",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000249",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000250",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000251",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000252",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000253",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000254",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000255",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000256",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000257",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000258",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000259",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000260",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000261",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000262",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000263",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000264",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000265",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000266",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000267",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000268",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000269",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000270",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000271",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000272",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000273",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000274",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000275",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000276",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000277",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000278",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000279",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000280",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000281",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000282",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000283",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000284",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000285",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000286",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000287",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000288",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000289",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000290",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000291",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000292",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000293",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000294",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000295",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000296",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000297",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000298",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000299",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000300",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000301",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000302",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000303",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000304",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000305",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000306",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000307",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000308",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000309",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000310",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000311",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000312",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000313",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  }
+ ]
+}

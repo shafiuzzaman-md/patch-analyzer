@@ -1,0 +1,15 @@
+diff --git a/src/string.c b/src/string.c
+index e61a85cff..e6869d548 100644
+--- a/src/string.c
++++ b/src/string.c
+@@ -2539,6 +2539,10 @@ mrb_str_len_to_dbl(mrb_state *mrb, const char *s, size_t len, mrb_bool badcheck)
+     }
+     else if (badcheck && prev == '_' && !ISDIGIT(c)) goto bad;
+     else {
++      if (n >= buf + sizeof(buf) - 1) {
++        if (badcheck) goto bad;
++        break;
++      }
+       *n++ = c;
+     }
+     prev = c;

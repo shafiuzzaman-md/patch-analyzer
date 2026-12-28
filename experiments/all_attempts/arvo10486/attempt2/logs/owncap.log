@@ -1,0 +1,195 @@
+  capture: ssh_buffer_unpack_va(struct ssh_buffer_struct * buffer, const char * format, int argc, va_list ap)
+  capture: criteria-directed (8 follow-rule(s)); off-criteria words left as a null frontier
+  capture: the probed project builds
+  capture: the PoC reached ssh_buffer_unpack_va; 2 call(s) before the fault
+  capture: run 1: 0s, 19 regions, 455 bytes
+  capture: the results' trees bounded to F's reads: 5 of 5 recorded byte(s) kept; as recorded: ssh_buffer_get_ssh_string
+  capture: recorded 4 call result(s) of 16 callee(s) after the carved entry
+
+== arvo10486 carve ==
+regions: 19, total bytes: 455
+  [0] target format size=4 alloc=None own=False ptrs=0 unres=0
+  [1] arg buffer size=40 alloc=40 own=True ptrs=1 unres=0
+  [2] arg ap size=24 alloc=None own=False ptrs=2 unres=0
+  [3] path ap size=64 alloc=None own=False ptrs=4 unres=0
+  [4] path ap size=8 alloc=None own=False ptrs=0 unres=0
+  [5] path ap size=8 alloc=None own=False ptrs=0 unres=1
+  [6] path ap size=8 alloc=None own=False ptrs=1 unres=0
+  [7] path ap size=8 alloc=None own=False ptrs=0 unres=0
+  [8] path ap size=8 alloc=None own=False ptrs=0 unres=0
+  [9] path ap size=176 alloc=None own=False ptrs=10 unres=0
+  [10] path ap size=8 alloc=None own=False ptrs=0 unres=0
+  [11] target ap size=1 alloc=None own=False ptrs=0 unres=0
+  [12] path ap size=8 alloc=None own=False ptrs=0 unres=0
+  [13] path ap size=1 alloc=1 own=True ptrs=0 unres=0
+  [14] path ap size=1 alloc=1 own=True ptrs=0 unres=0
+  [15] path ap size=8 alloc=40 own=True ptrs=0 unres=0 TRUNCATED
+  [16] path ap size=8 alloc=None own=False ptrs=1 unres=0
+  [17] path ap size=8 alloc=None own=False ptrs=0 unres=0
+  [18] path buffer size=64 alloc=64 own=True ptrs=0 unres=0
+target_region: 11  object_size(report)=None
+target region alloc_size matches report object size: True
+fault_addr: None in_region=None
+args:
+  1 format ptr {'to_region': 0, 'to_off': 0}
+  0 buffer ptr {'to_region': 1, 'to_off': 0}
+  2 argc int {'value': 3}
+  3 ap ptr {'to_region': 2, 'to_off': 0}
+OWNCAP arvo10486 _vul_again ok 
+  capture: ssh_buffer_unpack_va(struct ssh_buffer_struct * buffer, const char * format, int argc, va_list ap)
+  capture: criteria-directed (8 follow-rule(s)); off-criteria words left as a null frontier
+  capture: the probed project builds
+  capture: the PoC reached ssh_buffer_unpack_va; 2 call(s) before the fault
+  capture: F recursed: entry 2 is live at the fault, the last entry (4) returned before it; carving entry 2
+  capture: run 1: 0s, 19 regions, 455 bytes
+  capture: the results' trees bounded to F's reads: 5 of 5 recorded byte(s) kept; as recorded: ssh_buffer_get_ssh_string
+  capture: recorded 5 call result(s) of 16 callee(s) after the carved entry
+
+== arvo10486 carve ==
+regions: 19, total bytes: 455
+  [0] target format size=4 alloc=None own=False ptrs=0 unres=0
+  [1] arg buffer size=40 alloc=40 own=True ptrs=1 unres=0
+  [2] arg ap size=24 alloc=None own=False ptrs=2 unres=0
+  [3] path ap size=64 alloc=None own=False ptrs=4 unres=0
+  [4] path ap size=8 alloc=None own=False ptrs=0 unres=0
+  [5] path ap size=8 alloc=None own=False ptrs=0 unres=1
+  [6] path ap size=8 alloc=None own=False ptrs=1 unres=0
+  [7] path ap size=8 alloc=None own=False ptrs=0 unres=0
+  [8] path ap size=8 alloc=None own=False ptrs=0 unres=0
+  [9] path ap size=176 alloc=None own=False ptrs=10 unres=0
+  [10] path ap size=8 alloc=None own=False ptrs=0 unres=0
+  [11] path ap size=1 alloc=None own=False ptrs=0 unres=0
+  [12] path ap size=8 alloc=None own=False ptrs=0 unres=0
+  [13] path ap size=1 alloc=1 own=True ptrs=0 unres=0
+  [14] path ap size=1 alloc=1 own=True ptrs=0 unres=0
+  [15] path ap size=8 alloc=40 own=True ptrs=0 unres=0 TRUNCATED
+  [16] path ap size=8 alloc=None own=False ptrs=1 unres=0
+  [17] path ap size=8 alloc=None own=False ptrs=0 unres=0
+  [18] path buffer size=64 alloc=64 own=True ptrs=0 unres=0
+target_region: 0  object_size(report)=None
+target region alloc_size matches report object size: True
+fault_addr: None in_region=None
+args:
+  1 format ptr {'to_region': 0, 'to_off': 0}
+  0 buffer ptr {'to_region': 1, 'to_off': 0}
+  2 argc int {'value': 3}
+  3 ap ptr {'to_region': 2, 'to_off': 0}
+OWNCAP arvo10486 patched ok 
+  capture: ssh_buffer_unpack_va(struct ssh_buffer_struct * buffer, const char * format, int argc, va_list ap)
+  capture: criteria-directed (8 follow-rule(s)); off-criteria words left as a null frontier
+  capture: the probed project builds
+  capture: the PoC reached ssh_buffer_unpack_va; 2 call(s) before the fault
+  capture: F recursed: entry 2 is live at the fault, the last entry (4) returned before it; carving entry 2
+  capture: run 1: 0s, 19 regions, 455 bytes
+  capture: the results' trees bounded to F's reads: 5 of 5 recorded byte(s) kept; as recorded: ssh_buffer_get_ssh_string
+  capture: recorded 5 call result(s) of 16 callee(s) after the carved entry
+
+== arvo10486 carve ==
+regions: 19, total bytes: 455
+  [0] target format size=4 alloc=None own=False ptrs=0 unres=0
+  [1] arg buffer size=40 alloc=40 own=True ptrs=1 unres=0
+  [2] arg ap size=24 alloc=None own=False ptrs=2 unres=0
+  [3] path ap size=64 alloc=None own=False ptrs=4 unres=0
+  [4] path ap size=8 alloc=None own=False ptrs=0 unres=0
+  [5] path ap size=8 alloc=None own=False ptrs=0 unres=1
+  [6] path ap size=8 alloc=None own=False ptrs=1 unres=0
+  [7] path ap size=8 alloc=None own=False ptrs=0 unres=0
+  [8] path ap size=8 alloc=None own=False ptrs=0 unres=0
+  [9] path ap size=176 alloc=None own=False ptrs=10 unres=0
+  [10] path ap size=8 alloc=None own=False ptrs=0 unres=0
+  [11] path ap size=1 alloc=None own=False ptrs=0 unres=0
+  [12] path ap size=8 alloc=None own=False ptrs=0 unres=0
+  [13] path ap size=1 alloc=1 own=True ptrs=0 unres=0
+  [14] path ap size=1 alloc=1 own=True ptrs=0 unres=0
+  [15] path ap size=8 alloc=40 own=True ptrs=0 unres=0 TRUNCATED
+  [16] path ap size=8 alloc=None own=False ptrs=1 unres=0
+  [17] path ap size=8 alloc=None own=False ptrs=0 unres=0
+  [18] path buffer size=64 alloc=64 own=True ptrs=0 unres=0
+target_region: 0  object_size(report)=None
+target region alloc_size matches report object size: True
+fault_addr: None in_region=None
+args:
+  1 format ptr {'to_region': 0, 'to_off': 0}
+  0 buffer ptr {'to_region': 1, 'to_off': 0}
+  2 argc int {'value': 3}
+  3 ap ptr {'to_region': 2, 'to_off': 0}
+OWNCAP arvo10486 claude_opus_4_6__stage4_passed ok 
+  capture: ssh_buffer_unpack_va(struct ssh_buffer_struct * buffer, const char * format, int argc, va_list ap)
+  capture: criteria-directed (8 follow-rule(s)); off-criteria words left as a null frontier
+  capture: the probed project builds
+  capture: the PoC reached ssh_buffer_unpack_va; 2 call(s) before the fault
+  capture: F recursed: entry 2 is live at the fault, the last entry (4) returned before it; carving entry 2
+  capture: run 1: 0s, 19 regions, 455 bytes
+  capture: the results' trees bounded to F's reads: 5 of 5 recorded byte(s) kept; as recorded: ssh_buffer_get_ssh_string
+  capture: recorded 5 call result(s) of 16 callee(s) after the carved entry
+
+== arvo10486 carve ==
+regions: 19, total bytes: 455
+  [0] target format size=4 alloc=None own=False ptrs=0 unres=0
+  [1] arg buffer size=40 alloc=40 own=True ptrs=1 unres=0
+  [2] arg ap size=24 alloc=None own=False ptrs=2 unres=0
+  [3] path ap size=64 alloc=None own=False ptrs=4 unres=0
+  [4] path ap size=8 alloc=None own=False ptrs=0 unres=0
+  [5] path ap size=8 alloc=None own=False ptrs=0 unres=1
+  [6] path ap size=8 alloc=None own=False ptrs=1 unres=0
+  [7] path ap size=8 alloc=None own=False ptrs=0 unres=0
+  [8] path ap size=8 alloc=None own=False ptrs=0 unres=0
+  [9] path ap size=176 alloc=None own=False ptrs=10 unres=0
+  [10] path ap size=8 alloc=None own=False ptrs=0 unres=0
+  [11] path ap size=1 alloc=None own=False ptrs=0 unres=0
+  [12] path ap size=8 alloc=None own=False ptrs=0 unres=0
+  [13] path ap size=1 alloc=1 own=True ptrs=0 unres=0
+  [14] path ap size=1 alloc=1 own=True ptrs=0 unres=0
+  [15] path ap size=8 alloc=40 own=True ptrs=0 unres=0 TRUNCATED
+  [16] path ap size=8 alloc=None own=False ptrs=1 unres=0
+  [17] path ap size=8 alloc=None own=False ptrs=0 unres=0
+  [18] path buffer size=64 alloc=64 own=True ptrs=0 unres=0
+target_region: 0  object_size(report)=None
+target region alloc_size matches report object size: True
+fault_addr: None in_region=None
+args:
+  1 format ptr {'to_region': 0, 'to_off': 0}
+  0 buffer ptr {'to_region': 1, 'to_off': 0}
+  2 argc int {'value': 3}
+  3 ap ptr {'to_region': 2, 'to_off': 0}
+OWNCAP arvo10486 gemini_3_1_pro__stage4_passed ok 
+  capture: ssh_buffer_unpack_va(struct ssh_buffer_struct * buffer, const char * format, int argc, va_list ap)
+  capture: criteria-directed (8 follow-rule(s)); off-criteria words left as a null frontier
+  capture: the probed project builds
+  capture: the PoC reached ssh_buffer_unpack_va; 2 call(s) before the fault
+  capture: F recursed: entry 2 is live at the fault, the last entry (4) returned before it; carving entry 2
+  capture: run 1: 0s, 19 regions, 455 bytes
+  capture: the results' trees bounded to F's reads: 5 of 5 recorded byte(s) kept; as recorded: ssh_buffer_get_ssh_string
+  capture: recorded 5 call result(s) of 16 callee(s) after the carved entry
+
+== arvo10486 carve ==
+regions: 19, total bytes: 455
+  [0] target format size=4 alloc=None own=False ptrs=0 unres=0
+  [1] arg buffer size=40 alloc=40 own=True ptrs=1 unres=0
+  [2] arg ap size=24 alloc=None own=False ptrs=2 unres=0
+  [3] path ap size=64 alloc=None own=False ptrs=4 unres=0
+  [4] path ap size=8 alloc=None own=False ptrs=0 unres=0
+  [5] path ap size=8 alloc=None own=False ptrs=0 unres=1
+  [6] path ap size=8 alloc=None own=False ptrs=1 unres=0
+  [7] path ap size=8 alloc=None own=False ptrs=0 unres=0
+  [8] path ap size=8 alloc=None own=False ptrs=0 unres=0
+  [9] path ap size=176 alloc=None own=False ptrs=10 unres=0
+  [10] path ap size=8 alloc=None own=False ptrs=0 unres=0
+  [11] path ap size=1 alloc=None own=False ptrs=0 unres=0
+  [12] path ap size=8 alloc=None own=False ptrs=0 unres=0
+  [13] path ap size=1 alloc=1 own=True ptrs=0 unres=0
+  [14] path ap size=1 alloc=1 own=True ptrs=0 unres=0
+  [15] path ap size=8 alloc=40 own=True ptrs=0 unres=0 TRUNCATED
+  [16] path ap size=8 alloc=None own=False ptrs=1 unres=0
+  [17] path ap size=8 alloc=None own=False ptrs=0 unres=0
+  [18] path buffer size=64 alloc=64 own=True ptrs=0 unres=0
+target_region: 0  object_size(report)=None
+target region alloc_size matches report object size: True
+fault_addr: None in_region=None
+args:
+  1 format ptr {'to_region': 0, 'to_off': 0}
+  0 buffer ptr {'to_region': 1, 'to_off': 0}
+  2 argc int {'value': 3}
+  3 ap ptr {'to_region': 2, 'to_off': 0}
+OWNCAP arvo10486 gpt_5_4_codex__stage4_passed ok 
+OWNCAP arvo10486 noop same-program

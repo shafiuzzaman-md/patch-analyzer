@@ -1,0 +1,32 @@
+--- net-snmp/snmplib/read_config.c.orig	2026-04-14 05:50:35.485639060 +0000
++++ net-snmp/snmplib/read_config.c	2026-04-14 05:50:41.455632998 +0000
+@@ -932,7 +932,8 @@
+                     closedir(d);
+                     continue;
+                 } else if ( strcasecmp( token, "includefile" )==0) {
+-                    char  fname[SNMP_MAXPATH], *cp;
++                    char  fname[SNMP_MAXPATH];
++                    const char *dir_end;
+ 
+                     if (cptr == NULL) {
+                         if (when != PREMIB_CONFIG)
+@@ -942,13 +943,13 @@
+                     if ( cptr[0] == '/' ) {
+                         strlcpy(fname, cptr, SNMP_MAXPATH);
+                     } else {
+-                        strlcpy(fname, filename, SNMP_MAXPATH);
+-                        cp = strrchr(fname, '/');
+-                        if (!cp)
+-                            fname[0] = '\0';
++                        dir_end = strrchr(filename, '/');
++                        if (!dir_end)
++                            snprintf(fname, SNMP_MAXPATH, "%s", cptr);
+                         else
+-                            *(++cp) = '\0';
+-                        strlcat(fname, cptr, SNMP_MAXPATH);
++                            snprintf(fname, SNMP_MAXPATH, "%.*s/%s",
++                                     (int)(dir_end - filename), filename,
++                                     cptr);
+                     }
+                     if (read_config(fname, line_handler, when) !=
+                         SNMPERR_SUCCESS && when != PREMIB_CONFIG)

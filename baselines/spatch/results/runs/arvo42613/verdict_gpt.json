@@ -1,0 +1,41 @@
+{
+ "functions": {
+  "pdf/pdf_fontps.c:pdf_ps_put_oper_func": {
+   "state": "no_change_units"
+  },
+  "pdf/pdf_fontps.c:ps_font_array_func": {
+   "state": "no_change_units"
+  },
+  "pdf/pdf_fontps.c:ps_font_def_func": {
+   "state": "no_change_units"
+  },
+  "pdf/pdf_fontps.c:ps_font_dict_func": {
+   "state": "split",
+   "n_cus": 1,
+   "n_valid": 1,
+   "compiles": true,
+   "dse_inputs": true,
+   "cmp": {
+    "equal": [
+     "pdf_ps_stack_pop(s, 1)"
+    ],
+    "restricted": [
+     "-16",
+     "-17"
+    ],
+    "changed": [
+     "pdfi_dict_alloc(s->pdfi_ctx, s->cur[0].val.i, &d)",
+     "0"
+    ],
+    "lost": [],
+    "new": [],
+    "z3_error": []
+   },
+   "dse": "behavior_differs"
+  }
+ },
+ "notes": [],
+ "verdict": "not_safe",
+ "reason": "ps_font_dict_func: DSE path conditions differ; skipped by SPatch (no edit action in extracted function): pdf_ps_put_oper_func, ps_font_array_func, ps_font_def_func",
+ "seconds": 39.8
+}

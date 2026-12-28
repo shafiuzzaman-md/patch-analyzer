@@ -1,0 +1,20 @@
+[1] boundary: the program's own fz_default_error_callback, fz_default_warning_callback, fz_lock_default, fz_unlock_default appended to 6 file(s)
+[1] contract already admitted, reusing contract_ossfuzz42537168_N2_sink.json
+
+[1] C: extending contract_ossfuzz42537168_N2_sink.json once with the bytes 1 candidate(s)' changes decide on
+[1] C: carve: impact_carve; slicing 1 candidates' changed operations: 0 captured value(s) made symbolic, 0 held, 0 argument(s) and 0 pointer offset(s) made symbolic
+[1] C: no candidate's change adds a deciding byte, so C is C_vul
+[1] C: claude_opus_4_6__stage4_passed is judged on contract_ossfuzz42537168_N2_sink.json
+[1] PoC on the candidate: no error
+
+contract for nest_layer_clip  (harness harness_ossfuzz42537168_agent.c, admitted: True)
+  bound         (not found)
+  exploration   257 paths, completed: True
+  domain        257 of 65536 2-byte inputs admitted, 65279 excluded, counted: True
+  coverage      1 of 1 blocks
+  poc           b'\x01\x00': faulted True, declared bound fired True
+  violation        present True, on 1 path(s)
+  validation    bound fires on 1 of 65536 replayed, missed 0, spurious 0
+  stubs         3 function(s) the module never defines, stood in: fputs, fputc, fprintf
+  closure       1031 byte(s) from the agent: 3 macro(s), 0 type(s), 0 function(s)
+  synthesis     1 round(s): 1: ADMITTED

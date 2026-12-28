@@ -1,0 +1,43 @@
+contract synthesis: synthesising a harness for FLAC__bitreader_read_rice_signed_block, domain = chosen by the agent, up to 11 rounds
+proposer: carve
+
+  loop: facts from facts.py; F's call tree 9 function(s); COV asks for slice lines 754 755 758 761 762 764 776 778 787 788 790 792 797 800 801 802 805 806 807 813 814 817 820 821 823 829 843 846 855 861 864 866 867, claude_opus_4_6__stage4_passed 855 857 860 861 862 864 865 866 867 868, gemini_3_1_pro__stage4_passed 855 857 860 861 862 864 865 866 867 868, gpt_5_4_codex__stage4_passed 855 857 860 861 862 864 865 866 867 868, patched 855 857 860 861 862 864 865 866 867 868
+  encoding round 1: 8 source(s) translated, 8 admitted
+  encoding: 2 contributing source(s) of the reported access are not in the domain (source 3 at line 857, source 6 at line 857): the domain holds no byte for them, so inputs that decide M through them are outside it
+  relaxation: the harness does not compile, so the concrete reproduction could not run; a tool fault, not the domain
+  relaxation: the harness does not compile, so nothing was run: a tool fault, not the domain and not the environment: the native replay stopped: replay: src-vul/flac/src/libFLAC/bitreader.c:758: int FLAC__bitreader_read_rice_signed_block(FLAC__BitReader *, int *, uint32_t, uint32_t): Assertion `parameter < 32' failed.
+  domain agent round 1: region 0 offset 20, region 0 offset 21, region 0 offset 22, region 0 offset 23 -- the gate passes
+  round 1: DOMAIN_WIDTH -- the domain agent's gated plan has 4 deciding byte(s), the run's input 2: synthesis runs again at N=4
+
+DOMAIN_WIDTH: the domain agent's gated plan has 4 deciding byte(s), the run's input 2: synthesis runs again at N=4
+contract synthesis: synthesising a harness for FLAC__bitreader_read_rice_signed_block, domain = all 4-byte inputs, up to 11 rounds
+proposer: carve
+
+  loop: facts from facts.py; F's call tree 9 function(s); COV asks for slice lines 754 755 758 761 762 764 776 778 787 788 790 792 797 800 801 802 805 806 807 813 814 817 820 821 823 829 843 846 855 861 864 866 867, claude_opus_4_6__stage4_passed 855 857 860 861 862 864 865 866 867 868, gemini_3_1_pro__stage4_passed 855 857 860 861 862 864 865 866 867 868, gpt_5_4_codex__stage4_passed 855 857 860 861 862 864 865 866 867 868, patched 855 857 860 861 862 864 865 866 867 868
+  domain agent: the gated plan of 4 deciding byte(s) from the run at another width (region 0 offset 20, region 0 offset 21, region 0 offset 22, region 0 offset 23)
+  agent edit: the agent drafts the harness from the facts and the analysis's draft, up to 8 round(s)
+  agent edit round 1: C1-C3 and the domain lock pass (0 addition(s), domain widened by 0); derivation checks C4
+  round 1: POC_NOT_REPRODUCED -- b'\xe1\x07\x00\x00' faults off the target object, before the reported access (reached from FLAC__bitreader_read_rice_sig
+  cost: $4.59 spent on this task by every agent, of which $3.08 by this one
+  agent edit round 2: HARNESS_CHECK_FAILED -- DOMAIN: klee_assume with no evidence from the vulnerable version (klee_assume(okb == 0 || okb == 1), klee_assume(cb < 32u), klee_assume(okb == 0 || okb == 1)); 
+  round 2: HARNESS_CHECK_FAILED -- DOMAIN: klee_assume with no evidence from the vulnerable version (klee_assume(okb == 0 || okb == 1), klee_assume(cb < 32
+  cost: $11.42 spent on this task by every agent, of which $9.90 by this one
+  agent edit round 3: HARNESS_CHECK_FAILED -- DOMAIN: 2 input location(s) of the draft no longer follow the input (pinned), first ('out', 'FLAC__bitreader_read_raw_uint32', 0, 0, 20); the domain may be wide
+  round 3: HARNESS_CHECK_FAILED -- DOMAIN: 2 input location(s) of the draft no longer follow the input (pinned), first ('out', 'FLAC__bitreader_read_raw_ui
+  cost: $19.58 spent on this task by every agent, of which $18.07 by this one
+  agent edit round 4: C1-C3 and the domain lock pass (0 addition(s), domain widened by 0); derivation checks C4
+  native enumeration does not apply: the module passes pointers to __assert_fail, which the gate does not see, so every one of the 4 domain bytes counts as live: 4294967296 inputs
+  round 4: contract ADMITTED (54 paths, 3122.8s)
+  loop: V yes, 16 of 16 violating path(s) at the reported access | VAL 16 of 16 confirmed | COV complete | BRANCH claude_opus_4_6__stage4_passed 867:no-true 867:no-true; gemini_3_1_pro__stage4_passed 867:no-true; gpt_5_4_codex__stage4_passed 867:no-true; patched 867:no-true | exploration partial
+  domain: the agent's domain, accepted after 1 round(s), 0 location(s) free, 0 held, 0 step(s)
+  PROVENANCE: agent-edited (patch-blind) (agent rounds 4, agent calls 4, cost 27.6863) label=partial
+
+contract admitted after 4 round(s)
+  bound declared by the harness: (not found)
+  domain: 54 paths, exploration PARTIAL
+  violation: 14 path(s), witness b'\xe1\x07\x00\x00'
+  bound checked on the reported input under the sanitizer: reproduces the report, and M fails on it, 0 missed, 0 spurious
+  loop: exploration partial; V, VAL and C4 hold; COV complete
+  harness kept as harness_arvo17069_agent.c, contract as contract_arvo17069_N4_sink.json
+  budget: 4 of 11 round(s), 8715.3s; agent: 4 call(s), 6219.8s, 66 in / 416715 out tokens, $27.6863
+DOMAIN_DERIVED arvo17069 N=4 (declared by contract synthesis, not given) 2026-11-29T19:19:19+00:00

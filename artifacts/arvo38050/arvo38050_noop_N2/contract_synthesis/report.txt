@@ -1,0 +1,18 @@
+[1] contract already admitted, reusing contract_arvo38050_N2_sink.json
+
+[1] C: extending contract_arvo38050_N2_sink.json once with the bytes 1 candidate(s)' changes decide on
+[1] C: noop: unchanged program
+[1] C: no candidate changes the function, so C is C_vul
+[1] C: noop is judged on contract_arvo38050_N2_sink.json
+[1] PoC on the candidate: the report reproduces (heap-buffer-overflow in parse_content_length): Incomplete fix, witnessed by the PoC
+
+contract for parse_content_length  (harness harness_arvo38050_agent.c, admitted: True)
+  bound         (not found)
+  exploration   24 paths, completed: True
+  domain        65536 of 65536 2-byte inputs admitted, 0 excluded, counted: True
+  coverage      44 of 44 blocks
+  poc           b'3 ': faulted True, declared bound fired True
+  violation        present True, on 17 path(s)
+  validation    bound fires on 1 of 1 replayed, missed 0, spurious 0
+  closure       2208 byte(s) from the agent: 49 macro(s), 0 type(s), 1 function(s): vp_log
+  synthesis     6 round(s): 1: VIOLATION_AT_OTHER_ACCESS; 2: VIOLATION_AT_OTHER_ACCESS; 3: VIOLATION_AT_OTHER_ACCESS; 4: VIOLATION_AT_OTHER_ACCESS; 5: VIOLATION_AT_OTHER_ACCESS; 6: VIOLATION_AT_OTHER_ACCESS

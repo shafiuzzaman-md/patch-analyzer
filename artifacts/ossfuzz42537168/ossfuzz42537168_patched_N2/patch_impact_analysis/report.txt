@@ -1,0 +1,22 @@
+[3] quantifying the impact  (under /opt/counting/bin/python)
+target ossfuzz42537168, candidate patched, counting with ganak over vp_cut:1B, vp_dep:16B, vp_input:18B, vp_mfail:1B, vp_reached:1B, vp_rec:12B, vp_win:12B; projected onto vp_input
+verdict Complete fix and functionally equivalent [EXHAUSTIVE], 257 classified path(s) from differential analysis
+  the domain is the 257 inputs the harness admits, of 65536
+  vulnerability impact
+    removed                     1   crashing inputs the patch removes
+    remaining                   0   crashing inputs that remain, the fix is incomplete
+  functionality impact
+    introduced                  0   clean inputs it makes violate the bound
+    divergent                   0   the observable effects differ
+    equivalent                256   observationally equivalent
+    total                     257   the whole domain, counted exactly
+  of the 256 input(s) that do not crash, 100.0% behave as they did before the patch
+  V = 0.0% of the domain remains or is introduced; the vulnerability space is 0.3891% of it
+  shares of the candidate's own domain: removed 0.3891%, remaining 0.0%
+cells removed=1 remaining=0 introduced=0 divergent=0 equivalent=256 trivially_equivalent=0 environment_incomplete=0 candidate_off_object=0 capacity_set_aside=0 total=257 domain=257 uncounted=0 equivalent_pct=100.0 v_pct=0.0 vul_share_pct=0.3891 removed_pct=0.3891 remaining_pct=0.0 counting=exact
+counting time: 16.5s, 1200s allowed per path, 4800s in all
+CONTRACT: {"added": [], "built_from": ["patched"], "contract": "contract_ossfuzz42537168_N2_sink.json", "determined": [], "domain": {"agent": null, "held_rule": 4, "input_bytes": 2, "rule": null}, "introduced_variables": [], "new_observables": [], "unresolved": [], "vulnerability_part": "contract_ossfuzz42537168_N2_sink.json", "why_C_vul": "no candidate's change adds a deciding byte"}
+
+total time 153.6s
+=== verification output: Complete fix and functionally equivalent   [EXHAUSTIVE] ===
+=== impact output: exact   removed=1 remaining=0 introduced=0 divergent=0 equivalent=256 trivially_equivalent=0 environment_incomplete=0 candidate_off_object=0 capacity_set_aside=0 total=257 domain=257 uncounted=0 equivalent_pct=100.0 v_pct=0.0 vul_share_pct=0.3891 removed_pct=0.3891 remaining_pct=0.0 counting=exact   V=0 ===

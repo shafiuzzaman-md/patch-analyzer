@@ -1,0 +1,16 @@
+diff --git a/lib/lookup.c b/lib/lookup.c
+--- a/lib/lookup.c	2026-04-12 05:41:24.298902492 +0000
++++ b/lib/lookup.c	2026-04-12 05:41:06.665244600 +0000
+@@ -613,6 +613,12 @@
+ 
+   if (rc == IDN2_OK)
+     {
++      if (u8_strlen (output_u8) > IDN2_LABEL_MAX_LENGTH)
++	{
++	  free (output_u8);
++	  return IDN2_TOO_BIG_LABEL;
++	}
++
+       /* wow, this is ugly, but libidn manpage states:
+        * char * out  output zero terminated string that must have room for at
+        * least 63 characters plus the terminating zero.

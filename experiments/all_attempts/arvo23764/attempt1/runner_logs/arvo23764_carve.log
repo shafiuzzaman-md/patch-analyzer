@@ -1,0 +1,27 @@
+target arvo23764: is_codefence  fault_line=1792 is_write=False sink_arg=0
+  vul.ll: 15702 bytes (compiled in patch-verifier:symbolic-tools)
+  slice: ok (column 6)
+  capture: is_codefence(uint8_t * data, size_t size, size_t * width, uint8_t * chr)
+  capture: criteria-directed (4 follow-rule(s)); off-criteria words left as a null frontier
+  capture: the probed project builds
+  capture: the PoC reached is_codefence; 8 call(s) before the fault
+  capture: run 1: 0s, 1 regions, 64 bytes
+  capture: recorded 0 call result(s) of 0 callee(s) after the carved entry
+
+== arvo23764 carve ==
+regions: 1, total bytes: 64
+  [0] target data size=64 alloc=64 own=True ptrs=0 unres=0
+target_region: 0  object_size(report)=64
+target region alloc_size matches report object size: True
+fault_addr: 105965433128064 in_region=None
+args:
+  0 data ptr {'to_region': 0, 'to_off': 61}
+  2 width null {}
+  3 chr null {}
+  1 size int {'value': 3}
+  capture: carved 1 region(s) into <run root>/stage/attempt1/targets_arvo23764/arvo23764/carve.json (target region 0); CarveProposer builds the harness from it
+
+=== CARVE SUMMARY ===
+regions=1 total_bytes=64 target_region=0 object_size(report)=64 n_rules=4
+  [0] target size=64 alloc=64 ptrs=0 unres=0
+faulting={'fault_addr': '105965433128064', 'in_region': None, 'in_region_off': None} args=[{'index': 0, 'name': 'data', 'kind': 'ptr', 'to_region': 0, 'to_off': 61}, {'index': 2, 'name': 'width', 'kind': 'null'}, {'index': 3, 'name': 'chr', 'kind': 'null'}, {'index': 1, 'name': 'size', 'kind': 'int', 'value': 3}]

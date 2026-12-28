@@ -1,0 +1,45 @@
+[2] judging the candidate  (domain pinned to the declared input, for counting)
+target arvo58405: pdfi_read_cff_real    candidate: gpt_5_4_codex__stage4_passed.c    domain: all 1-byte inputs
+contract:  C_vul, contract_arvo58405_N1_sink.json
+contract:  bound (not found), harness harness_arvo58405_agent.c, violation on 18 path(s), checked on the reported input under the sanitizer: reproduces the report, and M fails on it
+[2] buf, a local of pdfi_read_cff_real, takes the engine's object in both versions (local_rewrite.py)
+[2] own harness: from the candidate's own PoC run: 0 pre-state byte(s) of its own, its object 65 byte(s) (shared 65), its own call results
+
+[2] syntactic diff: 35 blocks aligned, 5 removed, 24 added
+[2] own harness check: the PoC input through it with the candidate: bound quiet, guard page quiet; the candidate's PoC run: does not reproduce  -> agrees
+[2] the changed code reads none of the object, so varying the object cannot exercise it (the changed code reads nothing of the object)
+[2] the change also depends on e (param 1), val (param 2), which the harness holds concrete
+[2] the change's impact is within the carved criteria (2 impact rule(s) all covered)
+[2] probes: 5 region + 89 bound on the vulnerable side, 24 + 133 on the candidate
+[2] object-gated access checks by function: vulnerable cff_atof 15, pdfi_read_cff_real 74; candidate cff_atof 15, gs_throw_imp 12, pdfi_read_cff_real 106
+
+[2] symbolic run: 43 classified paths in 10.8s, exploration completed
+[2] cut points: 0 (off)
+[2] observation: [0, 5, 6, 7] byte(s) per path, from the log
+[2] past_recording=0: path(s) on which a replayed callee was called past its recording and returned a stub's zero
+[2] returned pointers the pairing did not cover, by their pointees: 0 the same, 0 differing, 36 NULL beside a known block, 0 into memory the run does not know
+[2] replay_mismatch=0: path(s) on which a replayed callee got an argument other than the one its result was recorded with
+[2] not measured: e (param 1), val (param 2) (the debug info does not settle how to read it, or it is not one plain integer); nothing is claimed about these
+[2] path classes: {'effects_agree': 7, 'crash_removed': 18, 'effects_differ': 18}
+[2] the changed code ran on 43 of 43 path(s) of C_vul
+[2] the candidate's change: 22 of 22 line(s) of f it touches reached, 18 of 32 of its own changed lines; not reached: own 712 own 713 own 719 own 720 own 734 own 735 own 746 own 747 own 753 own 754 own 760 own 761 own 775 own 776
+[2] the candidate's change not reached: the candidate's own changed lines not reached: 712 713 719 720 734 735 746 747 753 754 760 761 775 776; conditions of the change taken one way only: line 711: the true outcome is never taken; line 718: the true outcome is never taken; line 733: the true outcome is never taken; line 745: the true outcome is never taken; line 752: the true outcome is never taken; line 759: the true outcome is never taken; line 774: the true outcome is never taken
+[2] CHANGE_PARTLY_EXERCISED: 22 of 22 line(s) of f, 18 of 32 of its own; not reached: own 712 own 713 own 719 own 720 own 734 own 735 own 746 own 747 own 753 own 754 own 760 own 761 own 775 own 776
+BUDGET: {"base": 20, "escalated": null, "verdict_from": 20, "base_limits": {"time": 20, "memory": 8000, "solver": "z3", "optimize_array": "all"}, "base_stopped_by": [], "verdict_rests_on": {"time": 20, "memory": 8000, "solver": "z3", "optimize_array": "all"}, "sym_cap": {"base": {"block": 65536, "target": 0}, "escalated": null, "verdict_from": {"block": 65536, "target": 0}}}
+RECORDING: {"aliases_not_kept": 0, "callees": [], "replay": false, "rw_on_input": 0, "unchecked_calls": 0, "unreplayed_writes": 0}
+[2] havoc stubs model the callee's return value and the direct pointees of its pointer arguments only; writes to globals and below those pointees are not modelled (the same gap as the zero stub)
+
+VERDICT: Complete fix but functionality differs   [EXHAUSTIVE]
+HARNESS: own
+PROVENANCE: agent-edited (patch-blind) (agent rounds 1, agent calls 1, cost 0.1871) loop=exhaustive coverage=full partly exercised (BRANCH_OUTCOME_NOT_REACHED: 711:no-true 718:no-true 733:no-true 745:no-true 752:no-true 759:no-true 774:no-true)
+HAVOC: havoc_paths=0 havoc_callees=- havoc_misaligned=0 havoc_args_differ=0
+PAST_RECORDING: 0
+  violation (the reported bug was reproduced): True
+  crashing inputs the patch fixes:      18 path(s)
+  clean inputs whose behaviour changed: 18 path(s)
+  inputs on which it still reads past:  0 path(s)
+  flags: ['CHANGE_PARTLY_EXERCISED']
+  handed to patch impact analysis: 43 classified path(s)
+  witness, crash fixed: b'\x00'  (test000008)
+  witness, behaviour changed: b'\x0c'  (test000012)
+[2] phase time: 12.1s of 20s allowed for the exploration

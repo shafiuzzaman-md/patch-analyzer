@@ -1,0 +1,39 @@
+[1] boundary: the program's own chunk_alloc_bytes, chunk_alloc_byte_array, chunk_alloc_byte_array_immovable, chunk_alloc_bytes_immovable, chunk_alloc_string, chunk_alloc_string_immovable, chunk_alloc_struct, chunk_alloc_struct_array, chunk_alloc_struct_array_immovable, chunk_alloc_struct_immovable, chunk_consolidate_free, chunk_enable_free, chunk_free_string, chunk_register_root, chunk_resize_string, chunk_stable, chunk_unregister_root, gs_identity_transfer, gs_mapped_transfer appended to 6 file(s)
+[1] contract already admitted, reusing contract_arvo44034_N4_sink.json
+
+[1] C: extending contract_arvo44034_N4_sink.json once with the bytes 1 candidate(s)' changes decide on
+  relaxation: the PoC's values DO NOT fail M natively through this harness (it faulted off the checked object)
+  relaxation: the PoC's values do not fail M natively through this harness (it faulted off the checked object): the environment, not the domain; the marked plan stands and the agent is told
+[1] C: carve: C_vul's; slicing 1 candidates' changed operations: 0 captured value(s) made symbolic, 9 held, 0 argument(s) and 0 pointer offset(s) made symbolic
+[1] C:   argument 3: read by the change, an input location of C_vul; it stays as C_vul has it
+[1] C:   region 1 offset 232 stays 0: held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)
+[1] C:   region 1 offset 248 stays 0: held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)
+[1] C:   region 1 offset 80 stays 0: held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)
+[1] C:   region 1 offset 0 stays 99: held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)
+[1] C:   region 2 offset 0 stays 100: held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)
+[1] C:   region 5 offset 0 stays 255: held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)
+[1] C:   region 5 offset 1 stays 255: held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)
+[1] C:   region 5 offset 2 stays 255: held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)
+[1] C:   region 5 offset 3 stays 255: held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)
+[1] C:   unresolved: %_ is neither a parameter nor a load (alloca %_*, align 8)
+[1] C:   unresolved: %_ is neither a parameter nor a load (alloca i32, align 4)
+[1] C:   changed-region slice, line 241: the result of shim_strlen (a call result: its own value is not made symbolic; the objects its pointer arguments point into are, where it is defined in the module)
+[1] C:   changed-region slice, line 241: the result of pdfi_dict_get (a call result: its own value is not made symbolic; the objects its pointer arguments point into are, where it is defined in the module)
+[1] C:   changed-region slice, line 241: the result of pdfi_name_alloc (a call result: its own value is not made symbolic; the objects its pointer arguments point into are, where it is defined in the module)
+[1] C:   changed-region slice, line 241: the result of pdf_fontmap_lookup_cidfont (a call result: its own value is not made symbolic; the objects its pointer arguments point into are, where it is defined in the module)
+[1] C:   changed-region slice, line 237: the result of gp_getenv (a call result: its own value is not made symbolic; the objects its pointer arguments point into are, where it is defined in the module)
+[1] C: no candidate's change adds a deciding byte, so C is C_vul
+[1] C: gemini_3_1_pro__stage4_passed is judged on contract_arvo44034_N4_sink.json
+[1] PoC on the candidate: another error (global-buffer-overflow at memcmp)
+
+contract for pdfi_open_CIDFont_substitute_file  (harness harness_arvo44034_agent.c, admitted: True)
+  bound         (not found)
+  exploration   2 paths, completed: True
+  domain        None of 4294967296 4-byte inputs admitted, None excluded, counted: True
+  coverage      37 of 159 blocks
+  poc           b'\x00\x00\x00\x00': faulted True, declared bound fired True
+  violation        present True, on 1 path(s)
+  validation    bound fires on 1 of 2 replayed, missed 0, spurious 0
+  stubs         7 function(s) the module never defines, stood in: gp_getenv, sfseek, sftell, sfread, sfclose, outwrite, pdfi_free_object
+  closure       3207 byte(s) from the agent: 3 macro(s), 0 type(s), 8 function(s): gs_log_error, if, mm_key_is, pdf_fontmap_lookup_cidfont, pdfi_dict_get, pdfi_name_alloc, pdfi_open_resource_file, sfilename
+  synthesis     9 round(s): 1: POC_OUTSIDE_DOMAIN; 2: POC_NOT_REPRODUCED; 3: COVERAGE_INCOMPLETE; 4: COVERAGE_INCOMPLETE; 5: COVERAGE_INCOMPLETE; 6: COVERAGE_INCOMPLETE; 7: COVERAGE_INCOMPLETE; 8: COVERAGE_INCOMPLETE; 9: SYNTHESIS_BUDGET_EXHAUSTED

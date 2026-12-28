@@ -1,0 +1,118 @@
+{
+ "ok": true,
+ "additions": [],
+ "evidence": {
+  "range": [
+   {
+    "argument": 3,
+    "name": "fallback",
+    "values": [
+     "set",
+     [
+      0,
+      1
+     ]
+    ],
+    "sites": [
+     {
+      "site": "src-vul/ghostpdl/pdf/pdf_font.c:761",
+      "argument": "false",
+      "literal": null,
+      "in": null
+     },
+     {
+      "site": "src-vul/ghostpdl/pdf/pdf_font.c:763",
+      "argument": "true",
+      "literal": null,
+      "in": null
+     }
+    ],
+    "ok": true,
+    "cited_only": [
+     "src-vul/ghostpdl/pdf/pdf_font.c:761",
+     "src-vul/ghostpdl/pdf/pdf_font.c:763"
+    ]
+   }
+  ],
+  "replay": []
+ },
+ "advice": [],
+ "constrained": {
+  "objects": [],
+  "by_kind": {},
+  "unrecorded": [],
+  "assumes": 1,
+  "domain": {
+   "bytes": 4,
+   "constrained": 0,
+   "free": 4
+  }
+ },
+ "stub_plan": {
+  "entries": {
+   "pdfi_dict_get": {
+    "influences": "vulnerability",
+    "preserves": "real",
+    "constraint": "recorded",
+    "writes": "cidname (type, length, data) that pdfi_open_CIDFont_substitute_file reads at pdf_font.c:328,332",
+    "how": "the recorded call (line 176, \"BaseFont\") is summarized entirely inside closure.h, with no dependency on harness.c: on the PoC's own path it makes nothing symbolic and asserts nothing, fixing a real pdf_name (type=PDF_NAME, pdf_types.h:44) whose length is exactly 5575, the WRITE size the sanitizer report itself recorded for this run (the deep struct this call wrote was not separately captured by the carve, so the report's own number is the PoC run's recorded fact for it), data backed by closure.h's own 65536-byte buffer",
+    "the other (non-recorded) pdfi_dict_get calls in the fallback": "=true branch (CIDSystemInfo, Registry, Ordering) keep the existing default-false stub, influences=none, preserves=bypass, constraint=recorded (hc_have_csi=hc_have_regord=0, matching that those keys were never looked up on the PoC run)"
+   },
+   "sfilename": {
+    "influences": "none",
+    "preserves": "bypass",
+    "constraint": "recorded",
+    "writes": "fname (fname.size, fname.data) that pdfi_open_CIDFont_substitute_file reads only inside the hc_open_ok==1 branch, nothing pdfi_open_CIDFont_substitute_file reads on the slice (the fallback==false path never calls them before the reported access",
+    "how": "only reached if pdfi_open_resource_file succeeds, which it never does by default (hc_open_ok=0), so this stand-in's own fixed return is never exercised on any explored path sfclose, sfread, sfseek, sftell, gp_getenv, pdfi_open_resource_file, pdf_fontmap_lookup_cidfont, pdfi_name_alloc: influences=none, closure.h's existing default-false stubs (hc_have_csi=hc_have_regord=hc_fontmap_str=hc_open_ok=0) short-circuit that branch before any of these run",
+    "the fallback": "=true path is kept at its recorded default failure so it returns early)"
+   }
+  },
+  "checked": [
+   {
+    "callee": "pdfi_dict_get",
+    "kind": "stub",
+    "influence": "none",
+    "evidence": [
+     "what the tool could not trace in pdfi_open_CIDFont_substitute_file"
+    ],
+    "plan": {
+     "influences": "vulnerability",
+     "preserves": "real",
+     "constraint": "recorded",
+     "writes": "cidname (type, length, data) that pdfi_open_CIDFont_substitute_file reads at pdf_font.c:328,332",
+     "how": "the recorded call (line 176, \"BaseFont\") is summarized entirely inside closure.h, with no dependency on harness.c: on the PoC's own path it makes nothing symbolic and asserts nothing, fixing a real pdf_name (type=PDF_NAME, pdf_types.h:44) whose length is exactly 5575, the WRITE size the sanitizer report itself recorded for this run (the deep struct this call wrote was not separately captured by the carve, so the report's own number is the PoC run's recorded fact for it), data backed by closure.h's own 65536-byte buffer",
+     "the other (non-recorded) pdfi_dict_get calls in the fallback": "=true branch (CIDSystemInfo, Registry, Ordering) keep the existing default-false stub, influences=none, preserves=bypass, constraint=recorded (hc_have_csi=hc_have_regord=0, matching that those keys were never looked up on the PoC run)"
+    },
+    "ok": true,
+    "failures": []
+   }
+  ]
+ },
+ "C3": {
+  "ok": true,
+  "failures": []
+ },
+ "C1": {
+  "ok": true,
+  "failures": [],
+  "additions": [],
+  "stub_state": {}
+ },
+ "C2": {
+  "ok": true,
+  "failures": []
+ },
+ "domain": {
+  "ok": true,
+  "failures": [],
+  "locations_draft": 1,
+  "locations_agent": 1,
+  "widened": 0,
+  "widened_at": [],
+  "agent_at": [
+   "('arg', 3)"
+  ]
+ },
+ "stub_state": {},
+ "message": ""
+}

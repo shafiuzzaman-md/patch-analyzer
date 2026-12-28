@@ -1,0 +1,69 @@
+{
+ "ok": true,
+ "additions": [],
+ "evidence": {
+  "range": [],
+  "replay": []
+ },
+ "advice": [],
+ "constrained": {
+  "objects": [],
+  "by_kind": {},
+  "unrecorded": [],
+  "assumes": 0,
+  "domain": {
+   "bytes": 12,
+   "constrained": 0,
+   "free": 12
+  }
+ },
+ "stub_plan": {
+  "entries": {
+   "sc_select_file": {
+    "influences": "vulnerability",
+    "preserves": "summary",
+    "constraint": "definition card.c:845-846,863-865",
+    "writes": "parent",
+    "how": "sc_select_file's own code (card.c:825-880) returns SC_ERROR_INVALID_ARGUMENTS whenever in_path->len > SC_MAX_PATH_SIZE (16)",
+    "here in_path->len is file_path->len-2, so for file_path->len>18 the stub returns that evidenced -1300 (constraint": "definition card.c:845-846). For file_path->len in [2,18] the length check passes and the outcome depends only on the unresolved card->ops->select_file (card.c:863-865, \"its definition returns [] and values it cannot place\" per the stub plan) -- so the stub makes the return itself symbolic (klee_make_symbolic), unconstrained. vp_rr_out itself is left completely unmodified from the draft: this call's output write (case 1, under a==2) stays exactly the draft's own unconditional write of the recorded vp_rr_w3_1_2_0 object into *parent/*file, the same write the draft already performs for this call index regardless of which branch of F reached it"
+   }
+  },
+  "checked": []
+ },
+ "C3": {
+  "ok": true,
+  "failures": []
+ },
+ "C1": {
+  "ok": true,
+  "failures": [],
+  "additions": [],
+  "stub_state": {}
+ },
+ "C2": {
+  "ok": true,
+  "failures": []
+ },
+ "domain": {
+  "ok": true,
+  "failures": [],
+  "locations_draft": 10,
+  "locations_agent": 10,
+  "widened": 0,
+  "widened_at": [],
+  "agent_at": [
+   "('out', 3, 0, 2, 0)",
+   "('out', 3, 1, 2, 0)",
+   "(0, 16)",
+   "(0, 17)",
+   "(0, 18)",
+   "(0, 19)",
+   "(0, 20)",
+   "(0, 21)",
+   "(0, 22)",
+   "(0, 23)"
+  ]
+ },
+ "stub_state": {},
+ "message": ""
+}

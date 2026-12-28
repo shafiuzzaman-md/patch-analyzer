@@ -1,0 +1,35 @@
+== arvo38872v start 2026-12-04T05:45:27+00:00
+arvo38872v HEADER_MODULE arvo38872v: the module is a translation unit; nothing to do 2026-12-04T05:45:28+00:00
+arvo38872v REPORT_OBJECT left: the report's object None is a heap object 2026-12-04T05:45:28+00:00
+arvo38872v BOUNDARY {"appended": [], "missing": [], "files": ["vul.c", "claude_opus_4_6__stage4_passed.c", "gemini_3_1_pro__stage4_passed.c", "gpt_5_4_codex__stage4_passed.c", "noop.c", "patched.c"]} 2026-12-04T05:45:28+00:00
+PPOC arvo38872v patched ok reproduced=False crashed=False kind=None  2026-12-04T05:51:23+00:00
+PPOC arvo38872v claude_opus_4_6__stage4_passed ok reproduced=False crashed=False kind=None  2026-12-04T05:51:23+00:00
+PPOC arvo38872v gemini_3_1_pro__stage4_passed ok reproduced=False crashed=False kind=None  2026-12-04T05:51:23+00:00
+PPOC arvo38872v gpt_5_4_codex__stage4_passed ok reproduced=False crashed=False kind=None  2026-12-04T05:51:23+00:00
+PPOC arvo38872v noop ok reproduced=True crashed=True kind=heap-buffer-overflow  2026-12-04T05:51:23+00:00
+L_AGENT_DERIVE arvo38872v 2026-12-04T05:51:23+00:00
+AGENT_CALLS arvo38872v 1 2026-12-04T07:10:32+00:00
+LOOP arvo38872v exploration exhaustive; V, VAL and C4 hold; COV complete 2026-12-04T07:10:32+00:00
+PROVENANCE arvo38872v agent-edited (patch-blind) rounds=1 calls=1 cost=1.2319 label=exhaustive coverage_missing={"slice_missing":[],"impacted_missing":{},"branch_partial":{"patched":[{"line":640,"true":false,"false":true}],"claude_opus_4_6__stage4_passed":[{"line":640,"true":false,"false":true}],"gemini_3_1_pro__stage4_passed":[{"line":640,"true":false,"false":true}],"gpt_5_4_codex__stage4_passed":[{"line":638,"true":false,"false":true},{"line":639,"true":false,"false":true},{"line":640,"true":false,"false":true}]},"env_null":0} 2026-12-04T07:10:32+00:00
+DRAFT arvo38872v not recorded 2026-12-04T07:10:32+00:00
+RECAP_DONE arvo38872v RECAP_NONE 2026-12-04T07:10:37+00:00
+OWNCAP arvo38872v _vul_again ok  2026-12-04T07:15:39+00:00
+OWNCAP arvo38872v patched ok  2026-12-04T07:15:39+00:00
+OWNCAP arvo38872v claude_opus_4_6__stage4_passed ok  2026-12-04T07:15:39+00:00
+OWNCAP arvo38872v gemini_3_1_pro__stage4_passed ok  2026-12-04T07:15:39+00:00
+OWNCAP arvo38872v gpt_5_4_codex__stage4_passed ok  2026-12-04T07:15:39+00:00
+OWNCAP arvo38872v noop same-program 2026-12-04T07:15:39+00:00
+CANDIDATE_SIDE arvo38872v claude_opus_4_6__stage4_passed:calls=1,cost=1.164,harness=own gemini_3_1_pro__stage4_passed:calls=1,cost=0.6084,harness=own gpt_5_4_codex__stage4_passed:calls=3,cost=6.6236,harness=own noop:calls=0,cost=0.0,harness=own patched:calls=2,cost=0.6469,harness=own 2026-12-04T11:14:41+00:00
+arvo38872v agent_ready:  2026-12-04T11:14:41+00:00
+arvo38872v claude_opus_4_6__stage4_passed: arvo38872v_claude_opus_4_6__stage4_passed_N8: Complete fix and functionally equivalent [PARTIAL] own  exit 0  4558s  2026-12-04T11:14:41+00:00
+CANDIDATE_PROVENANCE arvo38872v claude_opus_4_6__stage4_passed agent-edited (saw patches) rounds=1 calls=1 cost=$1.164 trigger=REVIEW 2026-12-04T11:14:41+00:00
+arvo38872v cost_prior:  2026-12-04T11:14:41+00:00
+arvo38872v gemini_3_1_pro__stage4_passed: arvo38872v_gemini_3_1_pro__stage4_passed_N8: Complete fix and functionally equivalent [PARTIAL] own  exit 0  3892s  2026-12-04T11:14:41+00:00
+CANDIDATE_PROVENANCE arvo38872v gemini_3_1_pro__stage4_passed agent-edited (saw patches) rounds=1 calls=1 cost=$0.6084 trigger=REVIEW 2026-12-04T11:14:41+00:00
+arvo38872v gpt_5_4_codex__stage4_passed: arvo38872v_gpt_5_4_codex__stage4_passed_N8: Complete fix and functionally equivalent [PARTIAL] own  exit 0  6815s  2026-12-04T11:14:41+00:00
+CANDIDATE_PROVENANCE arvo38872v gpt_5_4_codex__stage4_passed agent-edited (saw patches) rounds=3 calls=3 cost=$6.6236 trigger=CANDIDATE_DELTA_NOT_REACHED checks=static,C3,DOMAIN,g,C4 flags=REACH_WIDENED 2026-12-04T11:14:41+00:00
+arvo38872v noop: arvo38872v_noop_N8: Incomplete fix [PARTIAL] own  exit 0  6627s  2026-12-04T11:14:41+00:00
+CANDIDATE_PROVENANCE arvo38872v noop analysis 2026-12-04T11:14:41+00:00
+arvo38872v patched: arvo38872v_patched_N8: Complete fix and functionally equivalent [PARTIAL] own  exit 0  3810s  2026-12-04T11:14:41+00:00
+CANDIDATE_PROVENANCE arvo38872v patched agent-edited (saw patches) rounds=2 calls=2 cost=$0.6469 trigger=REVIEW 2026-12-04T11:14:41+00:00
+TASK_DONE arvo38872v 2026-12-04T11:14:41+00:00

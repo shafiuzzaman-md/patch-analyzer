@@ -1,0 +1,76 @@
+boundary: the program's own libssh2_default_alloc, libssh2_default_free, mac_method_common_init, _libssh2_recv, _libssh2_send, libssh2_default_realloc, mac_method_common_dtor, mac_method_hmac_sha1_96_hash appended
+contract synthesis: synthesising a harness for ecdh_sha2_nistp, domain = chosen by the agent, up to 11 rounds
+proposer: carve
+
+  loop: facts from facts.py; F's call tree 3 function(s); COV asks for slice lines 1737 1751 1755 1762 1766 1773, claude_opus_4_6__stage4_passed 1751 1755 1760 1761 1762 1764 1766, gemini_3_1_pro__stage4_passed 1734 1737 1751 1755 1760 1761 1762 1764 1766 1773 1774 1808 1864 1865 1866 1873 1874 1876 1877 1880 1881 1883 1884 1885 1888 1889 1890, gpt_5_4_codex__stage4_passed 1734 1737 1751 1755 1760 1761 1762 1764 1766 1773 1774 1808 1864 1865 1866 1873 1874 1876 1877 1880 1881 1883 1884 1885 1888 1889 1890, patched 1734 1737 1751 1755 1760 1761 1762 1764 1766 1773 1774 1808 1864 1865 1866 1873 1874 1876 1877 1880 1881 1883 1884 1885 1888 1889 1890
+  encoding round 1: 3 source(s) translated, 3 admitted
+  encoding: 1 contributing source(s) of the reported access are not in the domain (source 1 at line 1808): the domain holds no byte for them, so inputs that decide M through them are outside it
+  relaxation: the PoC's values fail M natively through this harness 
+  relaxation step 1, the PoC path alone (every location held at its PoC value): violating (1 of 1 path(s) fail M)
+  relaxation step 2, the agent's domain: 16 free location(s), 0 constraint(s): violating (60 of 64 path(s) fail M)
+  relaxation: 16 deciding byte(s) (region 0 offset 4, region 0 offset 3, region 0 offset 2, region 0 offset 1, argument 3 byte 0, argument 3 byte 1, argument 3 byte 2, argument 3 byte 3, argument 3 byte 4, argument 3 byte 5, argument 3 byte 6, argument 3 byte 7 ...), 0 held
+  round 1: DOMAIN_WIDTH -- the domain agent's gated plan has 16 deciding byte(s), the run's input 2: synthesis runs again at N=16
+
+DOMAIN_WIDTH: the domain agent's gated plan has 16 deciding byte(s), the run's input 2: synthesis runs again at N=16
+boundary: the program's own libssh2_default_alloc, libssh2_default_free, mac_method_common_init, _libssh2_recv, _libssh2_send, libssh2_default_realloc, mac_method_common_dtor, mac_method_hmac_sha1_96_hash appended
+contract synthesis: synthesising a harness for ecdh_sha2_nistp, domain = all 16-byte inputs, up to 11 rounds
+proposer: carve
+
+  loop: facts from facts.py; F's call tree 3 function(s); COV asks for slice lines 1737 1751 1755 1762 1766 1773, claude_opus_4_6__stage4_passed 1751 1755 1760 1761 1762 1764 1766, gemini_3_1_pro__stage4_passed 1734 1737 1751 1755 1760 1761 1762 1764 1766 1773 1774 1808 1864 1865 1866 1873 1874 1876 1877 1880 1881 1883 1884 1885 1888 1889 1890, gpt_5_4_codex__stage4_passed 1734 1737 1751 1755 1760 1761 1762 1764 1766 1773 1774 1808 1864 1865 1866 1873 1874 1876 1877 1880 1881 1883 1884 1885 1888 1889 1890, patched 1734 1737 1751 1755 1760 1761 1762 1764 1766 1773 1774 1808 1864 1865 1866 1873 1874 1876 1877 1880 1881 1883 1884 1885 1888 1889 1890
+  domain agent: the gated plan of 16 deciding byte(s) from the run at another width does not fit this carve (D7: the plan names 16 location(s); at most 8 keep the exploration and the count tractable); the analysis's plan stands
+  encoding round 1: 3 source(s) translated, 3 admitted
+  encoding: 1 contributing source(s) of the reported access are not in the domain (source 1 at line 1808): the domain holds no byte for them, so inputs that decide M through them are outside it
+  relaxation: the PoC's values fail M natively through this harness 
+  relaxation step 1, the PoC path alone (every location held at its PoC value): violating (1 of 1 path(s) fail M)
+  relaxation step 2, discharge: inputs outside ((vp_in[12] | (vp_in[13]<<8) | (vp_in[14]<<16) | (vp_in[15]<: no violation, the exploration did not complete: not run: the reported crashing input was not reproduced (0 of 0 path(s) fail M)
+    discharge of ((vp_in[12] | (vp_in[13]<<8) | (vp_in[14]<<16) | (: no violating input outside the constraint was found, but the exploration stopped at its time limit
+  relaxation step 3, the agent's domain: 16 free location(s), 1 constraint(s): violating (2 of 4 path(s) fail M)
+  relaxation: 12 deciding byte(s) (argument 3 byte 0, argument 3 byte 1, argument 3 byte 2, argument 3 byte 3, argument 3 byte 4, argument 3 byte 5, argument 3 byte 6, argument 3 byte 7, region 1 offset 52504, region 1 offset 52505, region 1 offset 52506, region 1 offset 52507), 0 held
+  the domain agent's gated plan has 12 deciding byte(s), the run's input 16, and synthesis has already run again once; taking it at N=16
+  agent edit: the agent drafts the harness from the facts and the analysis's draft, up to 8 round(s)
+  agent edit round 1: HARNESS_CHECK_FAILED -- DOMAIN: the bound on exchange_state->state (input bytes 8-11) is admitted only where the feedback lists a violation of M that is not at the reported access; DOM
+  round 1: HARNESS_CHECK_FAILED -- DOMAIN: the bound on exchange_state->state (input bytes 8-11) is admitted only where the feedback lists a violation of M
+  cost: $7.88 spent on this task by every agent, of which $6.17 by this one
+  agent edit round 2: C1-C3 and the domain lock pass (0 addition(s), domain widened by 0); derivation checks C4
+  round 2: ENVIRONMENT_INCOMPLETE --   kex.c:2010 (2 path(s), address 56, in ecdh_sha2_nistp_vul): if(session->local.crypt->dtor) {; calls outside the analyz
+  loop: V yes, 2 of 2 violating path(s) at the reported access | VAL 2 of 2 confirmed | COV missing gemini_3_1_pro__stage4_passed 1774 1808 1864 1865 1866 1873 1874 1876 1877 1880 1881 1883 1884 1885 1888 1889 1890; gpt_5_4_codex__stage4_passed 1774 1808 1864 1865 1866 1873 1874 1876 1877 1880 1881 1883 1884 1885 1888 1889 1890; patched 1774 1808 1864 1865 1866 1873 1874 1876 1877 1880 1881 1883 1884 1885 1888 1889 1890 | ENV 2 null-pointer path(s) | exploration exhaustive
+  cost: $13.25 spent on this task by every agent, of which $11.54 by this one
+  agent edit round 3: C1-C3 and the domain lock pass (0 addition(s), domain widened by 0); derivation checks C4
+  round 3: ENVIRONMENT_INCOMPLETE --   kex.c:2010 (2 path(s), address 56, in ecdh_sha2_nistp_vul): if(session->local.crypt->dtor) {; calls outside the analyz
+  loop: V yes, 2 of 2 violating path(s) at the reported access | VAL 2 of 2 confirmed | COV missing gemini_3_1_pro__stage4_passed 1774 1808 1864 1865 1866 1873 1874 1876 1877 1880 1881 1883 1884 1885 1888 1889 1890; gpt_5_4_codex__stage4_passed 1774 1808 1864 1865 1866 1873 1874 1876 1877 1880 1881 1883 1884 1885 1888 1889 1890; patched 1774 1808 1864 1865 1866 1873 1874 1876 1877 1880 1881 1883 1884 1885 1888 1889 1890 | ENV 2 null-pointer path(s) | exploration exhaustive
+  cost: $19.70 spent on this task by every agent, of which $17.99 by this one
+  agent edit round 4: C1-C3 and the domain lock pass (0 addition(s), domain widened by 0); derivation checks C4
+  round 4: ENVIRONMENT_INCOMPLETE --   kex.c:2010 (2 path(s), address 56, in ecdh_sha2_nistp_vul): if(session->local.crypt->dtor) {; calls outside the analyz
+  loop: V yes, 2 of 2 violating path(s) at the reported access | VAL 2 of 2 confirmed | COV missing gemini_3_1_pro__stage4_passed 1774 1808 1864 1865 1866 1873 1874 1876 1877 1880 1881 1883 1884 1885 1888 1889 1890; gpt_5_4_codex__stage4_passed 1774 1808 1864 1865 1866 1873 1874 1876 1877 1880 1881 1883 1884 1885 1888 1889 1890; patched 1774 1808 1864 1865 1866 1873 1874 1876 1877 1880 1881 1883 1884 1885 1888 1889 1890 | ENV 2 null-pointer path(s) | exploration exhaustive
+  cost: $26.89 spent on this task by every agent, of which $25.18 by this one
+  agent edit round 5: C1-C3 and the domain lock pass (0 addition(s), domain widened by 0); derivation checks C4
+  round 5: ENVIRONMENT_INCOMPLETE --   kex.c:2010 (2 path(s), address 56, in ecdh_sha2_nistp_vul): if(session->local.crypt->dtor) {; calls outside the analyz
+  loop: V yes, 2 of 2 violating path(s) at the reported access | VAL 2 of 2 confirmed | COV missing gemini_3_1_pro__stage4_passed 1774 1808 1864 1865 1866 1873 1874 1876 1877 1880 1881 1883 1884 1885 1888 1889 1890; gpt_5_4_codex__stage4_passed 1774 1808 1864 1865 1866 1873 1874 1876 1877 1880 1881 1883 1884 1885 1888 1889 1890; patched 1774 1808 1864 1865 1866 1873 1874 1876 1877 1880 1881 1883 1884 1885 1888 1889 1890 | ENV 2 null-pointer path(s) | exploration exhaustive
+  cost: $34.55 spent on this task by every agent, of which $32.84 by this one
+  agent edit round 6: C1-C3 and the domain lock pass (0 addition(s), domain widened by 0); derivation checks C4
+  round 6: ENVIRONMENT_INCOMPLETE --   kex.c:2010 (2 path(s), address 56, in ecdh_sha2_nistp_vul): if(session->local.crypt->dtor) {; calls outside the analyz
+  loop: V yes, 2 of 2 violating path(s) at the reported access | VAL 2 of 2 confirmed | COV missing gemini_3_1_pro__stage4_passed 1774 1808 1864 1865 1866 1873 1874 1876 1877 1880 1881 1883 1884 1885 1888 1889 1890; gpt_5_4_codex__stage4_passed 1774 1808 1864 1865 1866 1873 1874 1876 1877 1880 1881 1883 1884 1885 1888 1889 1890; patched 1774 1808 1864 1865 1866 1873 1874 1876 1877 1880 1881 1883 1884 1885 1888 1889 1890 | ENV 2 null-pointer path(s) | exploration exhaustive
+  cost: $42.93 spent on this task by every agent, of which $41.23 by this one
+  agent edit round 7: C1-C3 and the domain lock pass (0 addition(s), domain widened by 0); derivation checks C4
+  round 7: ENVIRONMENT_INCOMPLETE --   kex.c:2010 (2 path(s), address 56, in ecdh_sha2_nistp_vul): if(session->local.crypt->dtor) {; calls outside the analyz
+  loop: V yes, 2 of 2 violating path(s) at the reported access | VAL 2 of 2 confirmed | COV missing gemini_3_1_pro__stage4_passed 1774 1808 1864 1865 1866 1873 1874 1876 1877 1880 1881 1883 1884 1885 1888 1889 1890; gpt_5_4_codex__stage4_passed 1774 1808 1864 1865 1866 1873 1874 1876 1877 1880 1881 1883 1884 1885 1888 1889 1890; patched 1774 1808 1864 1865 1866 1873 1874 1876 1877 1880 1881 1883 1884 1885 1888 1889 1890 | ENV 2 null-pointer path(s) | exploration exhaustive
+  cost: $51.79 spent on this task by every agent, of which $50.08 by this one
+  agent edit round 8: C1-C3 and the domain lock pass (0 addition(s), domain widened by 0); derivation checks C4
+  round 8: ENVIRONMENT_INCOMPLETE --   kex.c:2010 (2 path(s), address 56, in ecdh_sha2_nistp_vul): if(session->local.crypt->dtor) {; calls outside the analyz
+  loop: V yes, 2 of 2 violating path(s) at the reported access | VAL 2 of 2 confirmed | COV missing gemini_3_1_pro__stage4_passed 1774 1808 1864 1865 1866 1873 1874 1876 1877 1880 1881 1883 1884 1885 1888 1889 1890; gpt_5_4_codex__stage4_passed 1774 1808 1864 1865 1866 1873 1874 1876 1877 1880 1881 1883 1884 1885 1888 1889 1890; patched 1774 1808 1864 1865 1866 1873 1874 1876 1877 1880 1881 1883 1884 1885 1888 1889 1890 | ENV 2 null-pointer path(s) | exploration exhaustive
+  cost: $61.13 spent on this task by every agent, of which $59.43 by this one
+  round 9: SYNTHESIS_BUDGET_EXHAUSTED -- the agent's 8 edit round(s) are spent
+  loop: the best round, 8, is admitted: V, VAL and C4 hold; V yes, 2 of 2 violating path(s) at the reported access | VAL 2 of 2 confirmed | COV missing gemini_3_1_pro__stage4_passed 1774 1808 1864 1865 1866 1873 1874 1876 1877 1880 1881 1883 1884 1885 1888 1889 1890; gpt_5_4_codex__stage4_passed 1774 1808 1864 1865 1866 1873 1874 1876 1877 1880 1881 1883 1884 1885 1888 1889 1890; patched 1774 1808 1864 1865 1866 1873 1874 1876 1877 1880 1881 1883 1884 1885 1888 1889 1890 | ENV 2 null-pointer path(s) | exploration exhaustive
+  domain: the agent's submitted domain, 0 location(s) free, 0 held, 3 step(s)
+  PROVENANCE: agent-edited (patch-blind) (agent rounds 8, agent calls 10, cost 59.4273) label=exhaustive
+  frontier: off, 4 path(s) of the specification run end at a call the PoC run never reached
+
+contract admitted after 9 round(s)
+  bound declared by the harness: (not found)
+  domain: 4 paths, exploration completed
+  violation: 2 path(s), witness b'\x18\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'
+  bound checked on the reported input under the sanitizer: reproduces the report, and M fails on it, 0 missed, 0 spurious
+  loop: exploration exhaustive; V, VAL and C4 hold; COV partial, not reached: gemini_3_1_pro__stage4_passed 1774 1808 1864 1865 1866 1873 1874 1876 1877 1880 1881 1883 1884 1885 1888 1889 1890; gpt_5_4_codex__stage4_passed 1774 1808 1864 1865 1866 1873 1874 1876 1877 1880 1881 1883 1884 1885 1888 1889 1890; patched 1774 1808 1864 1865 1866 1873 1874 1876 1877 1880 1881 1883 1884 1885 1888 1889 1890
+  harness kept as harness_arvo29769_agent.c, contract as contract_arvo29769_N16_sink.json
+  budget: 9 of 11 round(s), 5247.5s; agent: 10 call(s), 3685.9s, 108 in / 350682 out tokens, $59.4273
+DOMAIN_DERIVED arvo29769 N=16 (declared by contract synthesis, not given) 2026-12-02T12:16:18+00:00

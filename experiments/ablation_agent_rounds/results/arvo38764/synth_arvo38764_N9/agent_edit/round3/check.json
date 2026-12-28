@@ -1,0 +1,75 @@
+{
+ "ok": false,
+ "additions": [],
+ "evidence": {
+  "range": [],
+  "replay": []
+ },
+ "advice": [],
+ "constrained": {
+  "objects": [],
+  "by_kind": {},
+  "unrecorded": [],
+  "assumes": 4,
+  "domain": {
+   "bytes": 9,
+   "constrained": 4,
+   "free": 5
+  }
+ },
+ "stub_plan": {
+  "entries": {
+   "__archive_read_ahead": {
+    "influences": "vulnerability",
+    "preserves": "summary",
+    "constraint": "definition archive_read.c:1315-1319",
+    "writes": "none (its avail argument is NULL on the slice's call, line 996)",
+    "how": "kept in vp_rr_names since its recorded call's own argument (min=step) is itself recomputed here from the same arithmetic read_children uses (archive_read_support_format_iso9660.c:994-995)"
+   },
+   "heap_add_entry": {
+    "influences": "vulnerability",
+    "preserves": "summary",
+    "constraint": "source archive_read_support_format_xar.c:1239,1246,1268,1276",
+    "bound": "return in {ARCHIVE_OK, ARCHIVE_FATAL}",
+    "writes": "the recorded heap-bookkeeping bytes in regions 2/3 that read_children itself never reads back on the slice, applied only when the symbolic return is ARCHIVE_OK (the real function performs no such write before either of its two ARCHIVE_FATAL returns at 1239/1246)",
+    "how": "this call's own arguments carry no comparable scalar to match against, so per the CALL SUMMARY's first alternative it is taken out of vp_rr_names (no longer a replayed call C2 compares against the recording) and its two occurrences are unconditionally klee_make_symbolic, narrowed with klee_assume to {ARCHIVE_OK(0), ARCHIVE_FATAL(-30)}, the only two literals the cited lines ever return."
+   }
+  },
+  "checked": []
+ },
+ "C3": {
+  "ok": true,
+  "failures": []
+ },
+ "C1": {
+  "ok": null,
+  "skipped": "static checks failed",
+  "failures": []
+ },
+ "C2": {
+  "ok": false,
+  "failures": [
+   "C2: vp_rr_arg no longer checks the arguments of the replayed call parse_file_info; restore its case as the draft has it. A replayed result answers only the arguments it was recorded with. Where F calls parse_file_info with other arguments, do not hand it the recording: where the module defines parse_file_info or it is the allocator, drop parse_file_info from vp_rr_names (with its cases) so F runs parse_file_info's own code; otherwise keep it in vp_rr_names and make its replay a stub that returns symbolic outputs under a VP_STUB_PLAN entry. A path on which a replayed parse_file_info still gets other arguments is reported unexplored, not judged",
+   "C2: the replay of parse_file_info bounds its result with klee_assume; state the callee's code that bounds it in its VP_STUB_PLAN entry as constraint=source <file:line>, ...; bound=<output> <relation> (see read_source)"
+  ]
+ },
+ "domain": {
+  "ok": false,
+  "failures": [
+   "DOMAIN: klee_assume with no evidence from the vulnerable version (klee_assume(vp_sum_r == 0 || vp_sum_r == -30), klee_assume(vp_sum_r == 0 || vp_sum_r == -30)); a constraint is admitted only in one of the checked forms: inside the stub that produces the value, with its VP_STUB_PLAN entry constraint=<definition|recorded|observed|source> stating the values; a VP_RANGE_PLAN over one of F's parameters citing every caller; after a violation away from the reported access, a VP_RANGE_PLAN bound on an input location, <field> (input bytes K-L): assume=<expression over vp_in>; source=<file:line>, ..., with klee_assume(<the same expression>); a relation between two input locations, <fieldA>, <fieldB> (input bytes K-L, P-Q): assume=<expression over those bytes>; source=<file:line>, ..., each field named on a cited line, or between two of F's parameters, <nameA>, <nameB> (arguments I, J): assume=<expression over vp_aI, vp_aJ>; source=<file:line>, ...; a replayed result's bound citing the callee's code; or, for a callee whose result is a leaf, an assume over that result inside its leaf vprr__<callee> with the leaf's VP_STUB_PLAN entry <callee>: constraint=source <file:line>, ...; bound=<name> <relation>, each cited line naming <name> (an assume over vp_in bytes elsewhere, as in vp_rr_ret, is not one of these). Each is checked against the vulnerable program; the patches may suggest a constraint, never justify one"
+  ]
+ },
+ "summary_requests": [
+  {
+   "callee": "__archive_read_ahead",
+   "entry": "__archive_read_ahead: influences=vulnerability; preserves=summary; constraint=definition archive_read.c:1315-1319",
+   "text": "CALL SUMMARY (__archive_read_ahead): the analysis's draft replays read_children's call to __archive_read_ahead at its recorded result, but that result decides the address line 1020 accesses, and the call reads the domain (its argument 1 is computed from input bytes at region 1 offset 56). A recorded value there stands for every input, so summarize __archive_read_ahead for this vulnerability from your first harness on, instead of replaying it; a harness that keeps the replay at its recorded value is refused before any other check.\n  its definition, src-vul/libarchive/libarchive/archive_read.c:1315-1319:\n    const void *\n    __archive_read_ahead(struct archive_read *a, size_t min, ssize_t *avail)\n    {\n    \treturn (__archive_read_filter_ahead(a->filter, min, avail));\n    }\n  the PoC run's recorded call(s):\n    call 0 at line 996: args {0=80000000e0610000, 1=0008010000000000, 2=0000000000000000}, returned 0020e3696b7f0000\n  answer one of:\n   (a) its own code: the program's definition of __archive_read_ahead, copied unchanged into closure.h, runs over the symbolic input (run_callee runs it for you first); or\n   (b) a summary stub: define __archive_read_ahead with the entry `VP_STUB_PLAN: __archive_read_ahead: influences=vulnerability; preserves=summary; constraint=definition archive_read.c:1315-1319`. Its return is symbolic over its type (klee_make_symbolic), narrowed only by klee_assume lines whose identifiers and literals the cited lines give; what it writes through a pointer argument comes from what the definition writes there (a copy from a pointer argument the definition copies from is allowed); on the PoC run's recorded arguments it gives the recorded result. Either leave __archive_read_ahead out of vp_rr_names, or make its replay case return the summary's value, which the PoC run's check compares with the recording. The PoC check runs the harness concretely on the PoC input, where a symbolic object other than the input has no value (the driver fills it) and a klee_assume over it is false, which puts the PoC outside the domain (POC_OUTSIDE_DOMAIN): on the PoC's path the summary makes nothing symbolic and asserts nothing. Where the call's index and its recorded non-pointer arguments match a recorded call, return the recorded result (a recorded pointer as the replay case hands it back); make the result symbolic only on the other calls."
+  },
+  {
+   "callee": "heap_add_entry",
+   "entry": "heap_add_entry: influences=vulnerability; preserves=summary; constraint=definition archive_read_support_format_xar.c:1219-1277",
+   "text": "CALL SUMMARY (heap_add_entry): the analysis's draft replays read_children's call to heap_add_entry at its recorded result, but that result decides line 1055: a branch that decides reaching the vulnerable statement, and the call reads the domain (its argument 1 points into region 2, whose pointer words lead to region 1, which holds input bytes). A recorded value there stands for every input, so summarize heap_add_entry for this vulnerability from your first harness on, instead of replaying it; a harness that keeps the replay at its recorded value is refused before any other check.\n  its definition, src-vul/libarchive/libarchive/archive_read_support_format_xar.c:1219-1277:\n    static int\n    heap_add_entry(struct archive_read *a,\n        struct heap_queue *heap, struct xar_file *file)\n    {\n    \tuint64_t file_id, parent_id;\n    \tint hole, parent;\n    \n    \t/* Expand our pending files list as necessary. */\n    \tif (heap->used >= heap->allocated) {\n    \t\tstruct xar_file **new_pending_files;\n    \t\tint new_size;\n    \n    \t\tif (heap->allocated < 1024)\n    \t\t\tnew_size = 1024;\n    \t\telse\n    \t\t\tnew_size = heap->allocated * 2;\n    \t\t/* Overflow might keep us from growing the list. */\n    \t\tif (new_size <= heap->allocated) {\n    \t\t\tarchive_set_error(&a->archive,\n    \t\t\t    ENOMEM, \"Out of memory\");\n    \t\t\treturn (ARCHIVE_FATAL);\n    \t\t}\n    \t\tnew_pending_files = (struct xar_file **)\n    \t\t    malloc(new_size * sizeof(new_pending_files[0]));\n    \t\tif (new_pending_files == NULL) {\n    \t\t\tarchive_set_error(&a->archive,\n    \t\t\t    ENOMEM, \"Out of memory\");\n    \t\t\treturn (ARCHIVE_FATAL);\n    \t\t}\n    \t\tif (heap->allocated) {\n    \t\t\tmemcpy(new_pending_files, heap->files,\n    \t\t\t    heap->allocated * sizeof(new_pending_files[0]));\n    \t\t\tfree(heap->files);\n    \t\t}\n    \t\theap->files = new_pending_files;\n    \t\theap->allocated = new_size;\n    \t}\n    \n    \tfile_id = file->id;\n    \n    \t/*\n    \t * Start with hole at end, walk it up tree to find insertion point.\n    \t */\n    \thole = heap->used++;\n    \twhile (hole > 0) {\n    \t\tparent = (hole - 1)/2;\n    \t\tparent_id = heap->files[parent]->id;\n    \t\tif (file_id >= parent_id) {\n    \t\t\theap->files[hole] = file;\n    \t\t\treturn (ARCHIVE_OK);\n    \t\t}\n    \t\t/* Move parent into hole <==> move hole up tree. */\n    \t\theap->files[hole] = heap->files[parent];\n    \t\thole = parent;\n    \t}\n    \theap->files[0] = file;\n    \n    \treturn (ARCHIVE_OK);\n    }\n  the PoC run's recorded call(s):\n    call 0 at line 1064: args {}, returned 00000000\n    call 1 at line 1064: args {}, returned 00000000\n  answer one of:\n   (a) its own code: the program's definition of heap_add_entry, copied unchanged into closure.h, runs over the symbolic input (run_callee runs it for you first); or\n   (b) a summary stub: define heap_add_entry with the entry `VP_STUB_PLAN: heap_add_entry: influences=vulnerability; preserves=summary; constraint=definition archive_read_support_format_xar.c:1219-1277`. Its return is symbolic over its type (klee_make_symbolic), narrowed only by klee_assume lines whose identifiers and literals the cited lines give; what it writes through a pointer argument comes from what the definition writes there (a copy from a pointer argument the definition copies from is allowed); on the PoC run's recorded arguments it gives the recorded result. Either leave heap_add_entry out of vp_rr_names, or make its replay case return the summary's value, which the PoC run's check compares with the recording. The PoC check runs the harness concretely on the PoC input, where a symbolic object other than the input has no value (the driver fills it) and a klee_assume over it is false, which puts the PoC outside the domain (POC_OUTSIDE_DOMAIN): on the PoC's path the summary makes nothing symbolic and asserts nothing. Where the call's index and its recorded non-pointer arguments match a recorded call, return the recorded result (a recorded pointer as the replay case hands it back); make the result symbolic only on the other calls."
+  }
+ ],
+ "message": "DOMAIN: klee_assume with no evidence from the vulnerable version (klee_assume(vp_sum_r == 0 || vp_sum_r == -30), klee_assume(vp_sum_r == 0 || vp_sum_r == -30)); a constraint is admitted only in one of the checked forms: inside the stub that produces the value, with its VP_STUB_PLAN entry constraint=<definition|recorded|observed|source> stating the values; a VP_RANGE_PLAN over one of F's parameters citing every caller; after a violation away from the reported access, a VP_RANGE_PLAN bound on an input location, <field> (input bytes K-L): assume=<expression over vp_in>; source=<file:line>, ..., with klee_assume(<the same expression>); a relation between two input locations, <fieldA>, <fieldB> (input bytes K-L, P-Q): assume=<expression over those bytes>; source=<file:line>, ..., each field named on a cited line, or between two of F's parameters, <nameA>, <nameB> (arguments I, J): assume=<expression over vp_aI, vp_aJ>; source=<file:line>, ...; a replayed result's bound citing the callee's code; or, for a callee whose result is a leaf, an assume over that result inside its leaf vprr__<callee> with the leaf's VP_STUB_PLAN entry <callee>: constraint=source <file:line>, ...; bound=<name> <relation>, each cited line naming <name> (an assume over vp_in bytes elsewhere, as in vp_rr_ret, is not one of these). Each is checked against the vulnerable program; the patches may suggest a constraint, never justify one; C2: vp_rr_arg no longer checks the arguments of the replayed call parse_file_info; restore its case as the draft has it. A replayed result answers only the arguments it was recorded with. Where F calls parse_file_info with other arguments, do not hand it the recording: where the module defines parse_file_info or it is the allocator, drop parse_file_info from vp_rr_names (with its cases) so F runs parse_file_info's own code; otherwise keep it in vp_rr_names and make its replay a stub that returns symbolic outputs under a VP_STUB_PLAN entry. A path on which a replayed parse_file_info still gets other arguments is reported unexplored, not judged; C2: the replay of parse_file_info bounds its result with klee_assume; state the callee's code that bounds it in its VP_STUB_PLAN entry as constraint=source <file:line>, ...; bound=<output> <relation> (see read_source)"
+}

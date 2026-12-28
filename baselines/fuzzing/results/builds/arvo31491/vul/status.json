@@ -1,0 +1,31 @@
+{
+ "task": "arvo31491",
+ "cand": "vul",
+ "rc": 0,
+ "seconds": 109,
+ "fuzzer": "server-fuzz",
+ "apply": "none",
+ "compile_rc": "0",
+ "sha_before": "c400ead934f360203dbae05e813379066ac0289f1f857c3d69d4dd941028ff9d",
+ "sha_after": "c400ead934f360203dbae05e813379066ac0289f1f857c3d69d4dd941028ff9d",
+ "poc_rc": "1",
+ "engine": "afl",
+ "patch_source": "original diff",
+ "rebuilt": false,
+ "poc": {
+  "error": "==2926==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x6020000bc2ff at pc 0x0000006bc3a5 bp 0x7ffc40324930 sp 0x7ffc40324928",
+  "summary": "SUMMARY: AddressSanitizer: heap-buffer-overflow /work/Build/../../src/irssi/src/irc/core/irc.c:395:9 in unescape_tag",
+  "top": {
+   "func": "unescape_tag",
+   "file": "irc.c",
+   "line": 395
+  },
+  "F_depth": 0,
+  "F_in_stack": true,
+  "in_F": true,
+  "at_reported_line": true,
+  "in_reported_func": true,
+  "match": true
+ },
+ "ok": true
+}

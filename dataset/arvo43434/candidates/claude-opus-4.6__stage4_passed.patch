@@ -1,0 +1,12 @@
+--- a/binutils-gdb/bfd/vms-alpha.c
++++ b/binutils-gdb/bfd/vms-alpha.c
+@@ -7390,7 +7390,8 @@ evax_bfd_print_dst (struct evax_private_udata_struct *dst_data, FILE *file)
+ 	  fprintf (file, _("standard data: %s\n"),
+ 		   evax_bfd_get_dsc_name (type));
+ 	  evax_bfd_print_valspec (buf, len, 4, file);
+-	  fprintf (file, _("    name: %.*s\n"), buf[5], buf + 6);
++	  if (len > 5)
++	    fprintf (file, _("    name: %.*s\n"), buf[5], buf + 6);
+ 	  break;
+ 	case DST__K_MODBEG:
+ 	  {

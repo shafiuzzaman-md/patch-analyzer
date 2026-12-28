@@ -1,0 +1,27 @@
+--- a/opensc/src/libopensc/card-sc-hsm.c
++++ b/opensc/src/libopensc/card-sc-hsm.c
+@@ -844,6 +844,7 @@ static int sc_hsm_write_ef(sc_card_t *card,
+ 		LOG_FUNC_RETURN(card->ctx, SC_ERROR_OUT_OF_MEMORY);
+ 	}
+
++	size_t buf_offset = 0;
+ 	size_t bytes_left = count;
+ 	// 8 bytes are required for T54(4) and T53(4)
+ 	size_t blk_size = card->max_send_size - 8;
+@@ -875,7 +876,7 @@ static int sc_hsm_write_ef(sc_card_t *card,
+ 		}
+
+ 		if (buf != NULL)
+-			memcpy(p, buf+offset, to_send);
++			memcpy(p, buf + buf_offset, to_send);
+ 		len += to_send;
+
+ 		sc_format_apdu(card, &apdu, SC_APDU_CASE_3, 0xD7, fid >> 8, fid & 0xFF);
+@@ -889,6 +890,7 @@ static int sc_hsm_write_ef(sc_card_t *card,
+
+ 		bytes_left -= to_send;
+ 		offset += to_send;
++		buf_offset += to_send;
+ 	} while (0 < bytes_left);
+
+ err:

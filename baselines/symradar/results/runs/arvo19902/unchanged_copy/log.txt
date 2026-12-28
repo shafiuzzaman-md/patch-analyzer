@@ -1,0 +1,64 @@
+task=arvo19902 script=sr_task8 image=n132/arvo:19902-vul clang=10 fuzzer=mruby_fuzzer F=mrb_str_len_to_dbl file=/src/mruby/src/string.c wd=/src labels=dev claude gemini gpt replay_flags=[--allocate-determ-size=2048 --istats-write-interval=1000000s --uncovered-update-interval=1000000s] run_flags=[--allocate-determ-size=2048 --istats-write-interval=1000000s] disk_cap_gb=30 start=2026-12-23T07:12:04Z
+clangdir=/usr/local/bin
+preload= fill=
+cleaned=1
+build_rc=0 build_s=17
+B_BUILT
+x86_stripped=0
+ir8 renamed=- own=- cpuid=0 valgrind=0 fdzero=4 asm_left=0
+x86_left=0 defs=1864 target_defs=1 copies=0
+cxx_mangled=0
+B_OK
+== vul
+rc_filter=0 filter_s=1791 disk_gb=2 trace_emptied=0
+[meta-data] [state 0] [crashId 0] [patchId -1] [stateType 0] [isCrash false] [actuallyCrashed false] [use false] [exitLoc /src/mruby/src/string.c:2542:12:148351] [exit ptr.err] 
+rc_snapshot=0 snapshot_s=1785 disk_gb=3 trace_emptied=0
+snapshot_ok
+{"report": [{"status": "N1_OUTSIDE_F", "label": "dev"}, {"status": "eligible", "line": 2491, "label": "claude", "how": "git -p1"}, {"status": "eligible", "line": 2491, "label": "gemini", "how": "git -p1"}, {"status": "eligible", "line": 2491, "label": "gpt", "how": "git -p1"}], "ids": {"2": "gemini", "1": "claude", "3": "gpt"}, "n": 3, "nargs": 4, "status": "ok", "void": false}
+ircheck 
+{"report": [{"status": "N1_OUTSIDE_F", "label": "dev"}, {"status": "eligible", "label": "claude", "how": "git -p1", "line": 2491}, {"status": "eligible", "label": "gemini", "how": "git -p1", "line": 2491}, {"status": "eligible", "label": "gpt", "how": "git -p1", "line": 2491}], "status": "ok", "void": false, "n": 3, "nargs": 4, "ids": {"1": "claude", "3": "gpt", "2": "gemini"}}
+build_rc=0 build_s=16
+B_BUILT
+x86_stripped=0
+x86_left=0 defs=1870 target_defs=1 copies=4
+cxx_mangled=0
+B_OK
+== joint
+rc_filter=0 filter_s=2062 disk_gb=2 trace_emptied=0
+[meta-data] [state 3] [crashId 0] [patchId 0] [stateType 3] [isCrash false] [actuallyCrashed true] [use true] [exitLoc /src/mruby/src/string.c:2542:12:149911] [exit ptr.err] 
+[meta-data] [state 1] [crashId 0] [patchId 0] [stateType 2] [isCrash true] [actuallyCrashed true] [use true] [exitLoc /src/mruby/src/string.c:2542:12:149911] [exit ptr.err] 
+[meta-data] [state 2] [crashId 0] [patchId 1] [stateType 3] [isCrash false] [actuallyCrashed false] [use false] [exitLoc /root/projects/uni-klee/runtime/POSIX/illegal.c:35:3:253712] [exit xxx.err] 
+[meta-data] [state 4] [crashId 0] [patchId 2] [stateType 3] [isCrash false] [actuallyCrashed false] [use false] [exitLoc /root/projects/uni-klee/runtime/POSIX/illegal.c:35:3:253712] [exit xxx.err] 
+[meta-data] [state 5] [crashId 0] [patchId 3] [stateType 3] [isCrash false] [actuallyCrashed false] [use false] [exitLoc /root/projects/uni-klee/runtime/POSIX/illegal.c:35:3:253712] [exit xxx.err] 
+rc_snapshot=0 snapshot_s=1784 disk_gb=3 trace_emptied=0
+snapshot_ok
+rc_run=0 run_s=6434 disk_gb=3 trace_emptied=0
+determ_full_run=18446735294796398593
+[meta-data] [default] [correct 1] [all-patches 3] [sym-input 448] [is-correct True] [patches [1, 2, 3]]
+[meta-data] [remove-crash] [correct 1] [all-patches 3] [sym-input 446] [is-correct True] [patches [1, 2, 3]]
+[meta-data] [strict] [correct 1] [all-patches 3] [sym-input 448] [is-correct True] [patches [1]]
+[meta-data] [strict-remove-crash] [correct 1] [all-patches 3] [sym-input 446] [is-correct True] [patches [1, 2, 3]]
+KLEE: done: explored paths = 414
+KLEE: done: completed paths = 970
+{"report": [], "ids": {"1": "noop"}, "status": "ok", "n": 1, "nargs": 4, "void": false}
+build_rc=0 build_s=16
+B_BUILT
+x86_stripped=0
+x86_left=0 defs=1868 target_defs=1 copies=2
+B_OK
+== noop
+rc_filter=0 filter_s=1666 disk_gb=2 trace_emptied=0
+[meta-data] [state 2] [crashId 0] [patchId 1] [stateType 3] [isCrash false] [actuallyCrashed true] [use true] [exitLoc /src/mruby/string.c.uk1:2542:12:148404] [exit ptr.err] 
+[meta-data] [state 1] [crashId 0] [patchId 0] [stateType 2] [isCrash true] [actuallyCrashed true] [use true] [exitLoc /src/mruby/src/string.c:2542:12:148850] [exit ptr.err] 
+[meta-data] [state 3] [crashId 0] [patchId 0] [stateType 3] [isCrash false] [actuallyCrashed true] [use true] [exitLoc /src/mruby/src/string.c:2542:12:148850] [exit ptr.err] 
+rc_snapshot=0 snapshot_s=1791 disk_gb=3 trace_emptied=0
+snapshot_ok
+rc_run=0 run_s=410 disk_gb=1 trace_emptied=0
+[meta-data] [default] [correct 1] [all-patches 1] [sym-input 148] [is-correct True] [patches [1]]
+[meta-data] [remove-crash] [correct 1] [all-patches 1] [sym-input 148] [is-correct True] [patches [1]]
+[meta-data] [strict] [correct 1] [all-patches 1] [sym-input 148] [is-correct True] [patches [1]]
+[meta-data] [strict-remove-crash] [correct 1] [all-patches 1] [sym-input 148] [is-correct True] [patches [1]]
+KLEE: done: explored paths = 256
+KLEE: done: completed paths = 554
+noop_status=ok
+stage=DONE end=2026-12-23T12:10:55Z

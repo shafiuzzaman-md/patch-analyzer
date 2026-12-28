@@ -1,0 +1,12 @@
+--- a/opensc/src/pkcs15init/pkcs15-lib.c
++++ b/opensc/src/pkcs15init/pkcs15-lib.c
+@@ -623,6 +623,9 @@ sc_pkcs15init_delete_by_path(struct sc_profile *profile, struct sc_pkcs15_card *
+ 	rv = sc_select_file(p15card->card, &path, &file);
+ 	LOG_TEST_RET(ctx, rv, "cannot select file to delete");
+
++	if (file_path->len < 2)
++		LOG_TEST_RET(ctx, SC_ERROR_INVALID_ARGUMENTS, "file path too short");
++
+ 	memset(&path, 0, sizeof(path));
+ 	path.type = SC_PATH_TYPE_FILE_ID;
+ 	path.value[0] = file_path->value[file_path->len - 2];

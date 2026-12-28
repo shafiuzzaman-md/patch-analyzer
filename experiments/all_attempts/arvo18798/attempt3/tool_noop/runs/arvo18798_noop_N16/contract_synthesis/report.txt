@@ -1,0 +1,19 @@
+[1] contract already admitted, reusing contract_arvo18798_N16_sink.json
+
+[1] C: extending contract_arvo18798_N16_sink.json once with the bytes 1 candidate(s)' changes decide on
+[1] C: noop: unchanged program
+[1] C: no candidate changes the function, so C is C_vul
+[1] C: noop is judged on contract_arvo18798_N16_sink.json
+[1] PoC on the candidate: the report reproduces (heap-buffer-overflow in parse_sec_attr_44): Incomplete fix, witnessed by the PoC
+
+contract for parse_sec_attr_44  (harness harness_arvo18798_agent.c, admitted: True)
+  bound         (not found)
+  exploration   300 paths, completed: False
+  domain        None of 340282366920938463463374607431768211456 16-byte inputs admitted, None excluded, counted: True
+  coverage      58 of 63 blocks
+  poc           b'\x88       \x08\x00\x00\x00\x00\x00\x00\x00': faulted True, declared bound fired True
+  violation        present True, on 12 path(s)
+  validation    bound fires on 1 of 289 replayed, missed 0, spurious 0
+  stubs         1 function(s) the module never defines, stood in: sc_file_add_acl_entry
+  closure       0 byte(s) from the agent: 0 macro(s), 0 type(s), 0 function(s)
+  synthesis     4 round(s): 1: HARNESS_CHECK_FAILED; 2: VIOLATION_AT_OTHER_ACCESS; 3: CALL_PAST_RECORDING; 4: ADMITTED

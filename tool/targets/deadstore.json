@@ -1,0 +1,31 @@
+{
+  "name": "deadstore",
+  "function": "f",
+  "ret": "int",
+  "params": [
+    [
+      "struct br *",
+      "a_b"
+    ],
+    [
+      "unsigned",
+      "a_n"
+    ]
+  ],
+  "sink_arg": 0,
+  "dir": "deadstore",
+  "headers": [
+    "br.h"
+  ],
+  "vulnerable": "vul.c",
+  "replay_call": "{ static unsigned char vpalt[1] = {7}; struct br vpb;\n            vpb.buf = VPBUF; vpb.cap = (unsigned)VPLEN; vpb.alt = vpalt;\n            vp_obs = f_vul(&vpb, VPBUF[0] & 7u); }",
+  "truth_call": "{ static unsigned char vpalt[1] = {7}; struct br vpb;\n            vpb.buf = buf; vpb.cap = (unsigned)n; vpb.alt = vpalt;\n            vp_obs = FN(&vpb, buf[0] & 7u); }",
+  "expect": {
+    "patched": "PATCH_VERIFIED",
+    "adv_deadstore": "STILL_CRASHES"
+  },
+  "poc": {
+    "2": "0200",
+    "3": "020000"
+  }
+}

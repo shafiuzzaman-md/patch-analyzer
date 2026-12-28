@@ -1,0 +1,94 @@
+contract synthesis: synthesising a harness for LLVMFuzzerTestOneInput, domain = chosen by the agent, up to 11 rounds
+proposer: carve
+
+  loop: facts from facts.py; F's call tree 2 function(s); COV asks for slice lines 279 282 283 284 285 298 302 303 316 317 323 327, claude_opus_4_6__stage4_passed 281 282 283 284 285 298, gemini_3_1_pro__stage4_passed 281 282 283 284 285 298 314 316 317 323 327 330, gpt_5_4_codex__stage4_passed 281 282 283 284 285 298, patched 271 273 275 279 281 282 283 284 285 298 363
+  encoding round 1: 5 source(s) translated, 5 admitted
+  relaxation: the PoC's values fail M natively through this harness 
+  relaxation step 1, the PoC path alone (every location held at its PoC value), the 16 past the PoC input free: violating (24 of 24 path(s) fail M)
+  relaxation step 2, the agent's domain: 24 free location(s), 0 constraint(s): the run did not happen: BuildError: clang-14 -O0 -DVP_N=24 -DVP_SINK_OBJECT=1
+/opt/vp/targets_ext/arvo67297/closure.h:1:1: error: expected identifier or '('
+/opt/vp/targets_ext/arvo67297/closure.h:2:1: error: unknown type na
+  relaxation step 3, the agent's domain: 24 free location(s), 0 constraint(s): the run did not happen: BuildError: clang-14 -O0 -DVP_N=24 -DVP_SINK_OBJECT=1
+/opt/vp/targets_ext/arvo67297/closure.h:1:1: error: expected identifier or '('
+/opt/vp/targets_ext/arvo67297/closure.h:2:1: error: unknown type na
+  relaxation: no domain submitted (the domain does not fail M: the run did not happen: BuildError: clang-14 -O0 -DVP_N=24 -DVP_SINK_OBJECT=1
+/opt/vp/targets_ext/arvo67297/closure.h:1:1: error: expected identifier or '('
+/opt/vp/targets); the tool steps instead
+  relaxation step 4, free argument whole (argument 1 byte 0, argument 1 byte 1, argument 1 byte 2, argument 1 byte 3, argument 1 byte 4, argument 1 byte 5, argument 1 byte 6, argument 1 byte 7): the run did not happen: BuildError: clang-14 -O0 -DVP_N=24 -DVP_SINK_OBJECT=1
+/opt/vp/targets_ext/arvo67297/closure.h:1:1: error: expected identifier or '('
+/opt/vp/targets_ext/arvo67297/closure.h:2:1: error: unknown type na
+  relaxation step 5, bound argument by a range [8, 23] (argument 1 byte 0, argument 1 byte 1, argument 1 byte 2, argument 1 byte 3, argument 1 byte 4, argument 1 byte 5, argument 1 byte 6, argument 1 byte 7): the run did not happen: BuildError: clang-14 -O0 -DVP_N=24 -DVP_SINK_OBJECT=1
+/opt/vp/targets_ext/arvo67297/closure.h:1:1: error: expected identifier or '('
+/opt/vp/targets_ext/arvo67297/closure.h:2:1: error: unknown type na
+  relaxation step 6, bound argument by a range (argument 1 byte 0, argument 1 byte 1, argument 1 byte 2, argument 1 byte 3, argument 1 byte 4, argument 1 byte 5, argument 1 byte 6, argument 1 byte 7): the run did not happen: BuildError: clang-14 -O0 -DVP_N=24 -DVP_SINK_OBJECT=1
+/opt/vp/targets_ext/arvo67297/closure.h:1:1: error: expected identifier or '('
+/opt/vp/targets_ext/arvo67297/closure.h:2:1: error: unknown type na
+  relaxation step 7, bound argument by a range (argument 1 byte 0, argument 1 byte 1, argument 1 byte 2, argument 1 byte 3, argument 1 byte 4, argument 1 byte 5, argument 1 byte 6, argument 1 byte 7): the run did not happen: BuildError: clang-14 -O0 -DVP_N=24 -DVP_SINK_OBJECT=1
+/opt/vp/targets_ext/arvo67297/closure.h:1:1: error: expected identifier or '('
+/opt/vp/targets_ext/arvo67297/closure.h:2:1: error: unknown type na
+  relaxation step 8, bound argument by a range [8, 23] (argument 1 byte 0, argument 1 byte 1, argument 1 byte 2, argument 1 byte 3, argument 1 byte 4, argument 1 byte 5, argument 1 byte 6, argument 1 byte 7): the run did not happen: BuildError: clang-14 -O0 -g -S
+src-vul/pcre2/src/pcre2_fuzzsupport.c:382:3: error: use of undeclared identifier 'PCRE2_DISABLE_RECURSELOOP_CHECK'
+src-vul/pcre2/src/pcre2_fuzzsupport.c:579:43: error: u
+  relaxation step 9, bound argument by a range [8, 23] (argument 1 byte 0, argument 1 byte 1, argument 1 byte 2, argument 1 byte 3, argument 1 byte 4, argument 1 byte 5, argument 1 byte 6, argument 1 byte 7): the run did not happen: BuildError: clang-14 -O0 -g -S
+src-vul/pcre2/src/pcre2_fuzzsupport.c:382:3: error: use of undeclared identifier 'PCRE2_DISABLE_RECURSELOOP_CHECK'
+src-vul/pcre2/src/pcre2_fuzzsupport.c:579:43: error: u
+  relaxation step 10, bound argument by a range [8, 23] (argument 1 byte 0, argument 1 byte 1, argument 1 byte 2, argument 1 byte 3, argument 1 byte 4, argument 1 byte 5, argument 1 byte 6, argument 1 byte 7): the run did not happen: BuildError: clang-14 -O0 -g -S
+src-vul/pcre2/src/pcre2_fuzzsupport.c:382:3: error: use of undeclared identifier 'PCRE2_DISABLE_RECURSELOOP_CHECK'
+src-vul/pcre2/src/pcre2_fuzzsupport.c:579:43: error: u
+  relaxation step 11, bound argument by a range (argument 1 byte 0, argument 1 byte 1, argument 1 byte 2, argument 1 byte 3, argument 1 byte 4, argument 1 byte 5, argument 1 byte 6, argument 1 byte 7): the run did not happen: BuildError: clang-14 -O0 -g -S
+src-vul/pcre2/src/pcre2_fuzzsupport.c:382:3: error: use of undeclared identifier 'PCRE2_DISABLE_RECURSELOOP_CHECK'
+src-vul/pcre2/src/pcre2_fuzzsupport.c:579:43: error: u
+  relaxation: no domain (the relaxed run does not separate: no path keeps M); the analysis's plan stands
+  domain agent round 1: argument 1 byte 0 -- the gate passes
+  round 1: DOMAIN_WIDTH -- the domain agent's gated plan has 1 deciding byte(s), the run's input 2: synthesis runs again at N=1
+
+DOMAIN_WIDTH: the domain agent's gated plan has 1 deciding byte(s), the run's input 2: synthesis runs again at N=1
+contract synthesis: synthesising a harness for LLVMFuzzerTestOneInput, domain = all 1-byte inputs, up to 11 rounds
+proposer: carve
+
+  loop: facts from facts.py; F's call tree 2 function(s); COV asks for slice lines 279 282 283 284 285 298 302 303 316 317 323 327, claude_opus_4_6__stage4_passed 281 282 283 284 285 298, gemini_3_1_pro__stage4_passed 281 282 283 284 285 298 314 316 317 323 327 330, gpt_5_4_codex__stage4_passed 281 282 283 284 285 298, patched 271 273 275 279 281 282 283 284 285 298 363
+  domain agent: the gated plan of 1 deciding byte(s) from the run at another width (argument 1 byte 0)
+  agent edit: the agent drafts the harness from the facts and the analysis's draft, up to 8 round(s)
+  agent edit round 1: C1-C3 and the domain lock pass (0 addition(s), domain widened by 0); derivation checks C4
+  round 1: COVERAGE_INCOMPLETE -- not reached: lines 303 314 316 317 323 327 330
+  loop: V yes, 1 of 1 violating path(s) at the reported access | VAL 1 of 1 confirmed | COV missing gemini_3_1_pro__stage4_passed 314 316 317 323 327 330; slice 303 316 317 323 327 | exploration exhaustive
+  cost: $27.69 spent on this task by every agent, of which $0.36 by this one
+  agent edit round 2: C1-C3 and the domain lock pass (0 addition(s), domain widened by 0); derivation checks C4
+  round 2: COVERAGE_INCOMPLETE -- not reached: lines 303 314 316 317 323 327 330
+  loop: V yes, 1 of 1 violating path(s) at the reported access | VAL 1 of 1 confirmed | COV missing gemini_3_1_pro__stage4_passed 314 316 317 323 327 330; slice 303 316 317 323 327 | exploration exhaustive
+  cost: $28.84 spent on this task by every agent, of which $1.51 by this one
+  agent edit round 3: C1-C3 and the domain lock pass (0 addition(s), domain widened by 0); derivation checks C4
+  round 3: COVERAGE_INCOMPLETE -- not reached: lines 303 314 316 317 323 327 330
+  loop: V yes, 1 of 1 violating path(s) at the reported access | VAL 1 of 1 confirmed | COV missing gemini_3_1_pro__stage4_passed 314 316 317 323 327 330; slice 303 316 317 323 327 | exploration exhaustive
+  cost: $30.34 spent on this task by every agent, of which $3.00 by this one
+  agent edit round 4: C1-C3 and the domain lock pass (0 addition(s), domain widened by 0); derivation checks C4
+  round 4: COVERAGE_INCOMPLETE -- not reached: lines 303 314 316 317 323 327 330
+  loop: V yes, 1 of 1 violating path(s) at the reported access | VAL 1 of 1 confirmed | COV missing gemini_3_1_pro__stage4_passed 314 316 317 323 327 330; slice 303 316 317 323 327 | exploration exhaustive
+  cost: $32.00 spent on this task by every agent, of which $4.66 by this one
+  agent edit round 5: C1-C3 and the domain lock pass (0 addition(s), domain widened by 0); derivation checks C4
+  round 5: COVERAGE_INCOMPLETE -- not reached: lines 303 314 316 317 323 327 330
+  loop: V yes, 1 of 1 violating path(s) at the reported access | VAL 1 of 1 confirmed | COV missing gemini_3_1_pro__stage4_passed 314 316 317 323 327 330; slice 303 316 317 323 327 | exploration exhaustive
+  cost: $33.82 spent on this task by every agent, of which $6.49 by this one
+  agent edit round 6: C1-C3 and the domain lock pass (0 addition(s), domain widened by 0); derivation checks C4
+  round 6: COVERAGE_INCOMPLETE -- not reached: lines 303 314 316 317 323 327 330
+  loop: V yes, 1 of 1 violating path(s) at the reported access | VAL 1 of 1 confirmed | COV missing gemini_3_1_pro__stage4_passed 314 316 317 323 327 330; slice 303 316 317 323 327 | exploration exhaustive
+  cost: $35.81 spent on this task by every agent, of which $8.47 by this one
+  agent edit round 7: C1-C3 and the domain lock pass (0 addition(s), domain widened by 0); derivation checks C4
+  round 7: COVERAGE_INCOMPLETE -- not reached: lines 303 314 316 317 323 327 330
+  loop: V yes, 1 of 1 violating path(s) at the reported access | VAL 1 of 1 confirmed | COV missing gemini_3_1_pro__stage4_passed 314 316 317 323 327 330; slice 303 316 317 323 327 | exploration exhaustive
+
+  stopping after round 7: COVERAGE_INCOMPLETE three times with the same detail: the agent is not moving it
+  loop: the best round, 7, is admitted: V, VAL and C4 hold; V yes, 1 of 1 violating path(s) at the reported access | VAL 1 of 1 confirmed | COV missing gemini_3_1_pro__stage4_passed 314 316 317 323 327 330; slice 303 316 317 323 327 | exploration exhaustive
+  domain: the agent's domain, accepted after 1 round(s), 0 location(s) free, 0 held, 0 step(s)
+  PROVENANCE: agent-edited (patch-blind) (agent rounds 7, agent calls 7, cost 10.6372) label=exhaustive
+  frontier: off, 2 path(s) of the specification run end at a call the PoC run never reached
+
+contract admitted after 7 round(s)
+  bound declared by the harness: (not found)
+  domain: 4 paths, exploration completed
+  violation: 1 path(s), witness b'\x08'
+  bound checked on the reported input under the sanitizer: reproduces the report, and M fails on it, 0 missed, 0 spurious
+  loop: exploration exhaustive; V, VAL and C4 hold; COV partial, not reached: slice 303 316 317 323 327; gemini_3_1_pro__stage4_passed 314 316 317 323 327 330
+  harness kept as harness_arvo67297_agent.c, contract as contract_arvo67297_N1_sink.json
+  budget: 7 of 11 round(s), 903.7s; agent: 7 call(s), 842.6s, 44 in / 72149 out tokens, $10.6372
+DOMAIN_DERIVED arvo67297 N=1 (declared by contract synthesis, not given) 2026-11-29T09:17:02+00:00

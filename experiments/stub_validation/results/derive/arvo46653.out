@@ -1,0 +1,23 @@
+stubval_DERIVE - arvo46653 N=12 2026-12-06T23:17:29+00:00 S=$RUNS_ROOT/tmp/stubval/scratch/derive_arvo46653.1796599049
+specification run for sc_pkcs15init_delete_by_path (arvo46653), domain = all 12-byte inputs
+harness: harness_arvo46653_agent.c  exploration budget 300s
+
+  native enumeration does not apply: no PoC of the domain's length (12 byte(s)) to hold the dead bytes at
+[exploration]      13051 paths, 152945707 solver queries, exploration PARTIAL  (the run hit its limit and dumped remaining states; 3512 state(s) terminated early)
+[precondition]     all 79228162514264337593543950336 12-byte inputs admitted by the harness (no assume evaluated on any of the 0 witnesses or 0 sampled inputs, so nothing is excluded)
+[write set]        the call writes [14] byte(s), read off the undo log
+[coverage]         the domain reaches 30 of the function's 36 basic blocks (83%)
+[poc]              the reported crashing input b'\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00' (found by the search through the harness): faults under the guard page: yes; the declared bound fires on it: yes; 115 check(s) inside the function
+[reachability]     the crash is reproduced; the symbolic run violates the bound on 237 path(s)
+[sink object]      engine-owned, 480 byte(s): a redzone of 8, 464 byte(s) at offset 8, the input elsewhere, a redzone of 8; declared E at offset 472
+[bounds checks]    1322 access check(s) over 17 function(s): sc_pkcs15init_verify_secret 247, sc_pkcs15init_update_file 132, sc_pkcs15init_get_pin_reference 126, sc_pkcs15init_delete_by_path 115, sc_pkcs15init_get_transport_key 110, do_select_parent 107, sc_pkcs15init_authenticate 101, sc_pkcs15init
+[stubs]            20 function(s) the module calls and never defines, stood in by zero-returning stubs: sc_do_log, sc_print_path, sc_select_file, sc_strerror, sc_do_log_color, sc_file_free, sc_delete_file, sc_pkcs15_find_pin_by_type_and_reference, sc_pkcs15_verify_pin, sc_pin_cmd, sc_pkcs15_add_obje
+
+[bound validation] the harness declares a span of 464 byte(s) for an object of 12
+                   replayed the reported input under the sanitizer: reproduces the report, and M fails on it through both oracles
+                   the declared bound fires on 1 of them
+                   reads past the end that it misses:    0
+                   reads it flags that never went past:  0
+                   every path replayed on its own witness: 0 path(s), 0 disagreeing with the symbolic run
+
+contract ADMITTED, written to contract_arvo46653_N12_sink.json  (341.7s)

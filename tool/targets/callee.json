@@ -1,0 +1,24 @@
+{
+  "name": "callee",
+  "function": "find_sep",
+  "ret": "int",
+  "params": [
+    [
+      "const char *",
+      "a_p"
+    ],
+    [
+      "size_t",
+      "a_n"
+    ]
+  ],
+  "sink_arg": 0,
+  "dir": "callee",
+  "vulnerable": "vul.c",
+  "replay_call": "{ vp_obs = find_sep_vul((const char *)VPBUF, VPLEN); }",
+  "truth_call": "{ vp_obs = FN((const char *)buf, n); }",
+  "poc": {
+    "2": "0000",
+    "3": "000000"
+  }
+}

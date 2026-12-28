@@ -1,0 +1,35 @@
+== arvo13956 start 2026-11-28T22:11:30+00:00
+arvo13956 HEADER_MODULE arvo13956: the module is a translation unit; nothing to do 2026-11-28T22:11:31+00:00
+arvo13956 REPORT_OBJECT left: the report's object None is a heap object 2026-11-28T22:11:31+00:00
+arvo13956 BOUNDARY {"appended": [], "missing": [], "files": ["vul.c", "claude_opus_4_6__stage4_passed.c", "gemini_3_1_pro__stage4_passed.c", "gpt_5_4_codex__stage4_passed.c", "noop.c", "patched.c"]} 2026-11-28T22:11:32+00:00
+PPOC arvo13956 patched ok reproduced=False crashed=False kind=None  2026-11-28T22:14:40+00:00
+PPOC arvo13956 claude_opus_4_6__stage4_passed ok reproduced=False crashed=False kind=None  2026-11-28T22:14:40+00:00
+PPOC arvo13956 gemini_3_1_pro__stage4_passed ok reproduced=False crashed=False kind=None  2026-11-28T22:14:40+00:00
+PPOC arvo13956 gpt_5_4_codex__stage4_passed ok reproduced=False crashed=False kind=None  2026-11-28T22:14:40+00:00
+PPOC arvo13956 noop ok reproduced=True crashed=True kind=heap-buffer-overflow  2026-11-28T22:14:40+00:00
+L_AGENT_DERIVE arvo13956 2026-11-28T22:14:42+00:00
+AGENT_CALLS arvo13956 0 2026-11-28T23:16:15+00:00
+LOOP arvo13956 exploration exhaustive; V, VAL and C4 hold; COV complete 2026-11-28T23:16:15+00:00
+PROVENANCE arvo13956 none rounds=0 calls=None cost=None 2026-11-28T23:16:15+00:00
+DRAFT arvo13956 not recorded 2026-11-28T23:16:15+00:00
+RECAP_DONE arvo13956 RECAP_NONE 2026-11-28T23:16:20+00:00
+OWNCAP arvo13956 _vul_again ok  2026-11-28T23:18:55+00:00
+OWNCAP arvo13956 patched ok  2026-11-28T23:18:55+00:00
+OWNCAP arvo13956 claude_opus_4_6__stage4_passed ok  2026-11-28T23:18:55+00:00
+OWNCAP arvo13956 gemini_3_1_pro__stage4_passed ok  2026-11-28T23:18:55+00:00
+OWNCAP arvo13956 gpt_5_4_codex__stage4_passed ok  2026-11-28T23:18:55+00:00
+OWNCAP arvo13956 noop same-program 2026-11-28T23:18:55+00:00
+CANDIDATE_SIDE arvo13956 claude_opus_4_6__stage4_passed:calls=1,cost=0.0997,harness=own gemini_3_1_pro__stage4_passed:calls=2,cost=2.5815,harness=own gpt_5_4_codex__stage4_passed:calls=2,cost=3.29,harness=own noop:calls=0,cost=0.0,harness=own patched:calls=1,cost=0.1234,harness=own 2026-11-29T00:29:14+00:00
+arvo13956 agent_ready:  2026-11-29T00:29:14+00:00
+arvo13956 claude_opus_4_6__stage4_passed: arvo13956_claude_opus_4_6__stage4_passed_N2: Complete fix and functionally equivalent [EXHAUSTIVE] own  exit 0  256s  2026-11-29T00:29:15+00:00
+CANDIDATE_PROVENANCE arvo13956 claude_opus_4_6__stage4_passed agent-edited (saw patches) rounds=1 calls=1 cost=$0.0997 trigger=REVIEW 2026-11-29T00:29:15+00:00
+arvo13956 cost_prior:  2026-11-29T00:29:15+00:00
+arvo13956 gemini_3_1_pro__stage4_passed: arvo13956_gemini_3_1_pro__stage4_passed_N2: Complete fix and functionally equivalent [EXHAUSTIVE] own  exit 0  1208s  2026-11-29T00:29:15+00:00
+CANDIDATE_PROVENANCE arvo13956 gemini_3_1_pro__stage4_passed agent-edited (saw patches) rounds=2 calls=2 cost=$2.5815 trigger=CANDIDATE_DELTA_NOT_REACHED checks=static,C3,DOMAIN,g,C4 flags=REACH_WIDENED 2026-11-29T00:29:15+00:00
+arvo13956 gpt_5_4_codex__stage4_passed: arvo13956_gpt_5_4_codex__stage4_passed_N2: Complete fix and functionally equivalent [EXHAUSTIVE] own  exit 0  1271s  2026-11-29T00:29:15+00:00
+CANDIDATE_PROVENANCE arvo13956 gpt_5_4_codex__stage4_passed agent-edited (saw patches) rounds=2 calls=2 cost=$3.29 trigger=CANDIDATE_DELTA_NOT_REACHED checks=static,C3,DOMAIN,g,C4 flags=REACH_WIDENED 2026-11-29T00:29:15+00:00
+arvo13956 noop: arvo13956_noop_N2: Incomplete fix [EXHAUSTIVE] own  exit 0  117s  2026-11-29T00:29:15+00:00
+CANDIDATE_PROVENANCE arvo13956 noop analysis 2026-11-29T00:29:15+00:00
+arvo13956 patched: arvo13956_patched_N2: Complete fix and functionally equivalent [EXHAUSTIVE] own  exit 0  2932s  2026-11-29T00:29:15+00:00
+CANDIDATE_PROVENANCE arvo13956 patched agent-edited (saw patches) rounds=1 calls=1 cost=$0.1234 trigger=REVIEW 2026-11-29T00:29:15+00:00
+TASK_DONE arvo13956 2026-11-29T00:29:15+00:00

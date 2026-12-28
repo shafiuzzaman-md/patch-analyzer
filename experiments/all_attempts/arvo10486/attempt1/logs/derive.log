@@ -1,0 +1,29 @@
+contract synthesis: synthesising a harness for ssh_buffer_unpack_va, domain = chosen by the agent, up to 11 rounds
+proposer: carve
+
+  loop: facts from facts.py; F's call tree 16 function(s); COV asks for slice lines 1108 1110 1118 1119 1123 1125 1129 1131 1135 1137 1142 1155 1161 1183 1189 1195 1228 1236 1239 1274, claude_opus_4_6__stage4_passed 1242 1243 1244 1245 1249 1250 1251 1252 1256 1257 1258 1259 1263 1264 1265 1266, gemini_3_1_pro__stage4_passed 1242 1243 1244 1245 1249 1250 1251 1252 1256 1257 1258 1259 1263 1264 1265 1266, gpt_5_4_codex__stage4_passed 1242 1243 1244 1245 1249 1250 1251 1252 1256 1257 1258 1259 1263 1264 1265 1266, patched 1242 1243 1244 1245 1249 1250 1251 1252 1256 1257 1258 1259 1263 1264 1265 1266
+  encoding round 1: 8 source(s) translated, 4 admitted; source 0 encodes region 0 offset 0, which is not a byte the input may stand for; source 0 encodes region 0 offset 1, which is not a byte the input may stand for
+  encoding round 2: 4 source(s) translated, 4 admitted
+  encoding: 8 contributing source(s) of the reported access are not in the domain (source 2 at line 1110, source 11 at line 1227, source 0 at line 1108, source 3 at line 1110, source 5 at line 1110, source 7 at line 1110): the domain holds no byte for them, so inputs that decide M through them are outside it
+  relaxation: the PoC's values fail M natively through this harness 
+  relaxation step 1, the PoC path alone (every location held at its PoC value): violating (1 of 1 path(s) fail M)
+  relaxation step 2, the agent's domain: 13 free location(s), 0 constraint(s): violating (3 of 12 path(s) fail M)
+  relaxation: 9 deciding byte(s) (argument 2 byte 0, argument 2 byte 1, argument 2 byte 2, argument 2 byte 3, region 1 offset 0, the return of ssh_buffer_get_u8 byte 0, the return of ssh_buffer_get_u8 byte 1, the return of ssh_buffer_get_u8 byte 2, the return of ssh_buffer_get_u8 byte 3), 0 held
+  round 1: DOMAIN_WIDTH -- the domain agent's gated plan has 9 deciding byte(s), the run's input 2: synthesis runs again at N=9
+
+DOMAIN_WIDTH: the domain agent's gated plan has 9 deciding byte(s), the run's input 2: synthesis runs again at N=9
+contract synthesis: synthesising a harness for ssh_buffer_unpack_va, domain = all 9-byte inputs, up to 11 rounds
+proposer: carve
+
+  loop: facts from facts.py; F's call tree 16 function(s); COV asks for slice lines 1108 1110 1118 1119 1123 1125 1129 1131 1135 1137 1142 1155 1161 1183 1189 1195 1228 1236 1239 1274, claude_opus_4_6__stage4_passed 1242 1243 1244 1245 1249 1250 1251 1252 1256 1257 1258 1259 1263 1264 1265 1266, gemini_3_1_pro__stage4_passed 1242 1243 1244 1245 1249 1250 1251 1252 1256 1257 1258 1259 1263 1264 1265 1266, gpt_5_4_codex__stage4_passed 1242 1243 1244 1245 1249 1250 1251 1252 1256 1257 1258 1259 1263 1264 1265 1266, patched 1242 1243 1244 1245 1249 1250 1251 1252 1256 1257 1258 1259 1263 1264 1265 1266
+  domain agent: the gated plan of 9 deciding byte(s) from the run at another width (argument 2 byte 0, argument 2 byte 1, argument 2 byte 2, argument 2 byte 3, region 1 offset 0, the return of ssh_buffer_get_u8 byte 0, the return of ssh_buffer_get_u8 byte 1, the return of ssh_buffer_get_u8 byte 2, the return of ssh_buffer_get_u8 byte 3)
+  agent edit: the agent drafts the harness from the facts and the analysis's draft, up to 8 round(s)
+  agent edit round 1: C1-C3 and the domain lock pass (0 addition(s), domain widened by 0); derivation checks C4
+  round 1: COVERAGE_INCOMPLETE -- not reached: lines 1123 1125 1129 1131 1135 1137 1155 1161 1183 1189 1195 1228 1249 1250 1251 1252 1256 1257 1258 1259 1
+  loop: V yes, 1 of 1 violating path(s) at the reported access | VAL 1 of 1 confirmed | COV missing claude_opus_4_6__stage4_passed 1249 1250 1251 1252 1256 1257 1258 1259 1263 1264 1265 1266; gemini_3_1_pro__stage4_passed 1249 1250 1251 1252 1256 1257 1258 1259 1263 1264 1265 1266; gpt_5_4_codex__stage4_passed 1249 1250 1251 1252 1256 1257 1258 1259 1263 1264 1265 1266; patched 1249 1250 1251 1252 1256 1257 1258 1259 1263 1264 1265 1266; slice 1123 1125 1129 1131 1135 1137 1155 1161 1183 1189 1195 1228 | exploration exhaustive
+  cost: $5.35 spent on this task by every agent, of which $3.08 by this one
+  round 2: the agent gave no reply: [agent rate limited] You've hit your weekly limit · resets 4am (UTC)
+
+
+AGENT_RATE_LIMITED: You've hit your weekly limit · resets 4am (UTC)
+DOMAIN_DERIVED arvo10486 N=9 (declared by contract synthesis, not given) 2026-11-28T21:19:49+00:00

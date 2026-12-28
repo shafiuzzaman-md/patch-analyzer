@@ -1,0 +1,36 @@
+arvo27241 SLOT_WAIT 36 running, load 6.12, 239 GB available 2026-12-02T09:27:06+00:00
+== arvo27241 start 2026-12-02T10:27:59+00:00
+arvo27241 HEADER_MODULE arvo27241: the module is a translation unit; nothing to do 2026-12-02T10:28:00+00:00
+arvo27241 REPORT_OBJECT left: the report's object None is a heap object 2026-12-02T10:28:00+00:00
+arvo27241 BOUNDARY {"appended": [], "missing": [], "files": ["vul.c", "claude_opus_4_6__other.c", "gemini_3_1_pro__stage4_passed.c", "gpt_5_4_codex__stage4_passed.c", "noop.c", "patched.c"]} 2026-12-02T10:28:01+00:00
+PPOC arvo27241 patched ok reproduced=False crashed=False kind=None  2026-12-02T10:39:15+00:00
+PPOC arvo27241 claude_opus_4_6__other ok reproduced=False crashed=False kind=None  2026-12-02T10:39:15+00:00
+PPOC arvo27241 gemini_3_1_pro__stage4_passed ok reproduced=False crashed=False kind=None  2026-12-02T10:39:15+00:00
+PPOC arvo27241 gpt_5_4_codex__stage4_passed ok reproduced=False crashed=False kind=None  2026-12-02T10:39:15+00:00
+PPOC arvo27241 noop ok reproduced=True crashed=True kind=heap-buffer-overflow  2026-12-02T10:39:15+00:00
+L_AGENT_DERIVE arvo27241 2026-12-02T10:39:15+00:00
+AGENT_CALLS arvo27241 14 2026-12-02T15:22:12+00:00
+LOOP arvo27241 exploration exhaustive; V, VAL and C4 hold; COV partial, not reached: slice 188 189 193 194 201 202 207 208 213 214 219 220 225 226 231 232 237 238 243 244 253 267 278 292 301 302 313 314 320 323 324 329 332 333 338 339 346 347 352 353 360 364 373 374 375 388 389 395 397 404 411 416 417 423 424 433 446 451 452 461 462 487 490 524 528 559 560 573 581 601 2026-12-02T15:22:12+00:00
+PROVENANCE arvo27241 agent-edited (patch-blind) rounds=8 calls=14 cost=56.2168 label=exhaustive coverage_missing={"slice_missing":[188,189,193,194,201,202,207,208,213,214,219,220,225,226,231,232,237,238,243,244,253,267,278,292,301,302,313,314,320,323,324,329,332,333,338,339,346,347,352,353,360,364,373,374,375,388,389,395,397,404,411,416,417,423,424,433,446,451,452,461,462,487,490,524,528,559,560,573,581,601],"impacted_missing":{},"branch_partial":{},"env_null":0} 2026-12-02T15:22:12+00:00
+DRAFT arvo27241 not recorded 2026-12-02T15:22:12+00:00
+RECAP_DONE arvo27241 RECAP_NONE 2026-12-02T15:22:36+00:00
+OWNCAP arvo27241 _vul_again ok  2026-12-02T15:32:26+00:00
+OWNCAP arvo27241 patched ok  2026-12-02T15:32:26+00:00
+OWNCAP arvo27241 claude_opus_4_6__other ok  2026-12-02T15:32:26+00:00
+OWNCAP arvo27241 gemini_3_1_pro__stage4_passed ok  2026-12-02T15:32:26+00:00
+OWNCAP arvo27241 gpt_5_4_codex__stage4_passed ok  2026-12-02T15:32:26+00:00
+OWNCAP arvo27241 noop same-program 2026-12-02T15:32:26+00:00
+CANDIDATE_SIDE arvo27241 claude_opus_4_6__other:calls=1,cost=0.3178,harness=own gemini_3_1_pro__stage4_passed:calls=1,cost=0.2773,harness=own gpt_5_4_codex__stage4_passed:calls=1,cost=0.402,harness=own noop:calls=0,cost=0.0,harness=own patched:calls=1,cost=0.2972,harness=own 2026-12-02T16:10:33+00:00
+arvo27241 agent_ready:  2026-12-02T16:10:33+00:00
+arvo27241 claude_opus_4_6__other: arvo27241_claude_opus_4_6__other_N9: Complete fix but functionality differs [EXHAUSTIVE] own  exit 0  1776s  2026-12-02T16:10:33+00:00
+CANDIDATE_PROVENANCE arvo27241 claude_opus_4_6__other agent-edited (saw patches) rounds=1 calls=1 cost=$0.3178 trigger=REVIEW 2026-12-02T16:10:33+00:00
+arvo27241 cost_prior:  2026-12-02T16:10:33+00:00
+arvo27241 gemini_3_1_pro__stage4_passed: arvo27241_gemini_3_1_pro__stage4_passed_N9: Complete fix but functionality differs [EXHAUSTIVE] own  exit 0  1154s  2026-12-02T16:10:33+00:00
+CANDIDATE_PROVENANCE arvo27241 gemini_3_1_pro__stage4_passed agent-edited (saw patches) rounds=1 calls=1 cost=$0.2773 trigger=REVIEW 2026-12-02T16:10:33+00:00
+arvo27241 gpt_5_4_codex__stage4_passed: arvo27241_gpt_5_4_codex__stage4_passed_N9: Complete fix but functionality differs [EXHAUSTIVE] own  exit 0  296s  2026-12-02T16:10:33+00:00
+CANDIDATE_PROVENANCE arvo27241 gpt_5_4_codex__stage4_passed agent-edited (saw patches) rounds=1 calls=1 cost=$0.402 trigger=REVIEW 2026-12-02T16:10:33+00:00
+arvo27241 noop: arvo27241_noop_N9: Incomplete fix [EXHAUSTIVE] own  exit 0  23s  2026-12-02T16:10:33+00:00
+CANDIDATE_PROVENANCE arvo27241 noop analysis 2026-12-02T16:10:33+00:00
+arvo27241 patched: arvo27241_patched_N9: Complete fix but functionality differs [EXHAUSTIVE] own  exit 0  227s  2026-12-02T16:10:33+00:00
+CANDIDATE_PROVENANCE arvo27241 patched agent-edited (saw patches) rounds=1 calls=1 cost=$0.2972 trigger=REVIEW 2026-12-02T16:10:33+00:00
+TASK_DONE arvo27241 2026-12-02T16:10:33+00:00

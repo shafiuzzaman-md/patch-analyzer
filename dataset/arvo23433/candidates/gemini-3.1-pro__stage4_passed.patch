@@ -1,0 +1,11 @@
+--- a/leptonica/src/ccbord.c	2026-04-15 19:36:27.818624721 +0000
++++ b/leptonica/src/ccbord.c	2026-04-15 19:36:15.554900783 +0000
+@@ -1080,6 +1080,8 @@
+         pos = (qpos + i) % 8;
+         npx = px + xpostab[pos];
+         npy = py + ypostab[pos];
++        if (npx < 0 || npx >= w || npy < 0 || npy >= h)
++            continue;
+         line = data + npy * wpl;
+         val = GET_DATA_BIT(line, npx);
+         if (val) {

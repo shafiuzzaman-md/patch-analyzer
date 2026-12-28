@@ -1,0 +1,32 @@
+target arvo33251: get_meta_from_header  fault_line=1202 is_write=False sink_arg=2
+  vul.ll: 94913 bytes (compiled in patch-verifier:symbolic-tools)
+  slice: ok (column 5)
+  capture: get_meta_from_header(blosc2_frame_s * frame, blosc2_schunk * schunk, uint8_t * header, int32_t header_len)
+  capture: criteria-directed (4 follow-rule(s)); off-criteria words left as a null frontier
+  capture: the probed project builds
+  capture: the PoC reached get_meta_from_header; 1 call(s) before the fault
+  capture: run 1: 0s, 3 regions, 597 bytes
+  capture: the results' trees bounded to F's reads: 110 of 110 recorded byte(s) kept; as recorded: calloc, malloc
+  capture: recorded 17 call result(s) of 4 callee(s) after the carved entry
+
+== arvo33251 carve ==
+regions: 3, total bytes: 597
+  [0] target header size=173 alloc=173 own=True ptrs=0 unres=0
+  [1] arg frame size=56 alloc=56 own=True ptrs=1 unres=0
+  [2] arg schunk size=368 alloc=368 own=True ptrs=1 unres=3
+target_region: 0  object_size(report)=173
+target region alloc_size matches report object size: True
+fault_addr: 106583908418013 in_region=None
+args:
+  2 header ptr {'to_region': 0, 'to_off': 0}
+  0 frame ptr {'to_region': 1, 'to_off': 0}
+  1 schunk ptr {'to_region': 2, 'to_off': 0}
+  3 header_len int {'value': 173}
+  capture: carved 3 region(s) into <run root>/stage/attempt1/targets_arvo33251/arvo33251/carve.json (target region 0); CarveProposer builds the harness from it
+
+=== CARVE SUMMARY ===
+regions=3 total_bytes=597 target_region=0 object_size(report)=173 n_rules=4
+  [0] target size=173 alloc=173 ptrs=0 unres=0
+  [1] arg size=56 alloc=56 ptrs=1 unres=0
+  [2] arg size=368 alloc=368 ptrs=1 unres=3
+faulting={'fault_addr': '106583908418013', 'in_region': None, 'in_region_off': None} args=[{'index': 2, 'name': 'header', 'kind': 'ptr', 'to_region': 0, 'to_off': 0}, {'index': 0, 'name': 'frame', 'kind': 'ptr', 'to_region': 1, 'to_off': 0}, {'index': 1, 'name': 'schunk', 'kind': 'ptr', 'to_region': 2, 'to_off': 0}, {'index': 3, 'name': 'header_len', 'kind': 'int', 'value': 173}]

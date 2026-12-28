@@ -1,0 +1,125 @@
+{
+ "ok": false,
+ "additions": [],
+ "evidence": {
+  "range": [
+   {
+    "argument": 3,
+    "name": "buflen",
+    "values": [
+     "range",
+     [
+      0,
+      261
+     ]
+    ],
+    "sites": [
+     {
+      "site": "src-vul/opensc/src/libopensc/card-iasecc.c:1011",
+      "argument": "apdu.resplen",
+      "literal": null,
+      "in": null
+     }
+    ],
+    "ok": true,
+    "cited_only": [
+     "src-vul/opensc/src/libopensc/card-iasecc.c:1011"
+    ]
+   }
+  ],
+  "replay": []
+ },
+ "advice": [],
+ "constrained": {
+  "objects": [],
+  "by_kind": {},
+  "unrecorded": [],
+  "assumes": 1,
+  "domain": {
+   "bytes": 10,
+   "constrained": 0,
+   "free": 10
+  }
+ },
+ "stub_plan": {
+  "entries": {
+   "closure_sc_asn1_find_tag": {
+    "influences": "vulnerability",
+    "preserves": "summary",
+    "constraint": "definition closure.h:129-165,63-126",
+    "writes": "taglen (its out-parameter, read back by iasecc_process_fci as the length of tag/acls at lines 1089,1097,1109-1113,1122,1131)",
+    "how": "replay drop - removed from vp_rr_names so closure.h's own verbatim sc_asn1_find_tag code (closure.h:129-165, calling its own verbatim sc_asn1_read_tag at closure.h:63-126) runs on the symbolic buf/buflen",
+    "its 4 calls are on the slice (lines 1084,1092,1109,1111,1113) and its return decides whether acls is reached and where it points, so a fixed replayed pointer (right for buflen": "256 only) would misrepresent every other buflen"
+   },
+   "sc_do_log": {
+    "influences": "none",
+    "preserves": "bypass",
+    "constraint": "recorded",
+    "writes": "nothing iasecc_process_fci reads later",
+    "how": "kept replayed with its recorded (void-like) result"
+   },
+   "sc_dump_hex": {
+    "influences": "functionality",
+    "preserves": "bypass",
+    "constraint": "recorded",
+    "writes": "nothing iasecc_process_fci reads later",
+    "how": "kept replayed with its recorded pointer (vp_rr_mod remaps the PoC run's static-buffer address into the running variant)"
+   },
+   "sc_file_add_acl_entry": {
+    "influences": "none (writes file->acl entries iasecc_process_fci never reads again before returning)",
+    "preserves": "real",
+    "constraint": "definition sc.c:474-531",
+    "how": "replay drop - removed from vp_rr_names"
+   },
+   "sc_file_clear_acl_entries": {
+    "influences": "none",
+    "preserves": "real, bypass",
+    "constraint": "definition sc.c:562-583, recorded",
+    "how": "the helper sc_file_add_acl_entry's own code calls internally, kept replayed with its recorded (0) return: closure.h's closure_iso_process_fci (the real stand-in it is wired to by LOG_FUNC_CALLED) always returns SC_SUCCESS and writes nothing for any buf/buflen, so the recorded constant is exactly what its own definition gives on every explored path.",
+    "never called directly by iasecc_process_fci. vpic:1100:7:iso7816_process_fci: influences": "vulnerability (its return gates the guard at line 1101)",
+    "writes": "nothing iasecc_process_fci reads later"
+   }
+  },
+  "checked": [
+   {
+    "callee": "sc_file_add_acl_entry",
+    "kind": "real",
+    "ok": true
+   },
+   {
+    "callee": "sc_file_clear_acl_entries",
+    "kind": "real",
+    "ok": true
+   }
+  ]
+ },
+ "C3": {
+  "ok": true,
+  "failures": []
+ },
+ "C1": {
+  "ok": true,
+  "failures": [],
+  "additions": [],
+  "stub_state": {}
+ },
+ "C2": {
+  "ok": false,
+  "failures": [
+   "C2: the recorded callee sc_file_add_acl_entry is no longer replayed (vp_rr_names drops it); a stub of sc_file_add_acl_entry in the harness with the entry `VP_STUB_PLAN: sc_file_add_acl_entry: influences=vulnerability; preserves=summary; constraint=definition <file:lines>` (or constraint=source <file:lines>; bound=...), whose cited lines the stub check accepts, is admitted in its place (a summary, as the CALL SUMMARY answer (b) describes it)"
+  ]
+ },
+ "domain": {
+  "ok": true,
+  "failures": [],
+  "locations_draft": 1,
+  "locations_agent": 1,
+  "widened": 0,
+  "widened_at": [],
+  "agent_at": [
+   "('arg', 3)"
+  ]
+ },
+ "stub_state": {},
+ "message": "C2: the recorded callee sc_file_add_acl_entry is no longer replayed (vp_rr_names drops it); a stub of sc_file_add_acl_entry in the harness with the entry `VP_STUB_PLAN: sc_file_add_acl_entry: influences=vulnerability; preserves=summary; constraint=definition <file:lines>` (or constraint=source <file:lines>; bound=...), whose cited lines the stub check accepts, is admitted in its place (a summary, as the CALL SUMMARY answer (b) describes it)"
+}

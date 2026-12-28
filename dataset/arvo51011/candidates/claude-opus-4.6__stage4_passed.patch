@@ -1,0 +1,13 @@
+--- a/ghostpdl/base/gxtype1.c
++++ b/ghostpdl/base/gxtype1.c
+@@ -548,7 +548,9 @@ gs_type1_piece_codes(/*const*/ gs_font_type1 *pfont, /* lgtm[cpp/use-of-goto] *
+             case ce1_seac:
+                 goto do_seac;
+             case ce1_callothersubr:
+-                switch (fixed2int_var(*csp)) {
++                if (csp < cstack)
++                    goto out;
++                switch (fixed2int_var(*csp)) {
+                 default:
+                     goto out;
+                 case 3:

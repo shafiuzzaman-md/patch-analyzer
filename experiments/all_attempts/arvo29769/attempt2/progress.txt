@@ -1,0 +1,42 @@
+arvo29769 SLOT_WAIT 36 running, load 5.71, 239 GB available 2026-12-02T09:30:13+00:00
+== arvo29769 start 2026-12-02T10:27:39+00:00
+arvo29769 HEADER_MODULE arvo29769: the module is a translation unit; nothing to do 2026-12-02T10:27:39+00:00
+arvo29769 REPORT_OBJECT left: the report's object None is a heap object 2026-12-02T10:27:39+00:00
+arvo29769 BOUNDARY {"appended": [], "missing": [], "files": ["vul.c", "claude_opus_4_6__stage4_passed.c", "gemini_3_1_pro__stage4_passed.c", "gpt_5_4_codex__stage4_passed.c", "noop.c", "patched.c"]} 2026-12-02T10:27:40+00:00
+PPOC arvo29769 patched ok reproduced=False crashed=False kind=None  2026-12-02T10:35:32+00:00
+PPOC arvo29769 claude_opus_4_6__stage4_passed ok reproduced=False crashed=False kind=None  2026-12-02T10:35:32+00:00
+PPOC arvo29769 gemini_3_1_pro__stage4_passed ok reproduced=False crashed=False kind=None  2026-12-02T10:35:32+00:00
+PPOC arvo29769 gpt_5_4_codex__stage4_passed ok reproduced=False crashed=False kind=None  2026-12-02T10:35:32+00:00
+PPOC arvo29769 noop ok reproduced=True crashed=True kind=heap-buffer-overflow  2026-12-02T10:35:32+00:00
+L_AGENT_DERIVE arvo29769 2026-12-02T10:35:32+00:00
+AGENT_CALLS arvo29769 10 2026-12-02T12:16:18+00:00
+LOOP arvo29769 exploration exhaustive; V, VAL and C4 hold; COV partial, not reached: gemini_3_1_pro__stage4_passed 1774 1808 1864 1865 1866 1873 1874 1876 1877 1880 1881 1883 1884 1885 1888 1889 1890; gpt_5_4_codex__stage4_passed 1774 1808 1864 1865 1866 1873 1874 1876 1877 1880 1881 1883 1884 1885 1888 1889 1890; patched 1774 1808 1864 1865 1866 1873 1874 1876 1877 1880 1881 1883 1884 1885 1888 1
+PROVENANCE arvo29769 agent-edited (patch-blind) rounds=8 calls=10 cost=59.4273 label=exhaustive coverage_missing={"slice_missing":[],"impacted_missing":{"patched":[1774,1808,1864,1865,1866,1873,1874,1876,1877,1880,1881,1883,1884,1885,1888,1889,1890],"gemini_3_1_pro__stage4_passed":[1774,1808,1864,1865,1866,1873,1874,1876,1877,1880,1881,1883,1884,1885,1888,1889,1890],"gpt_5_4_codex__stage4_passed":[1774,1808,1864,1865,1866,1873,1874,1876,1877,1880,1881,1883,1884,1885,1888,1889,1890]},"branch_partial":{},"env_null":2} 2026-12-02T12:16:18+00:00
+DRAFT arvo29769 not recorded 2026-12-02T12:16:18+00:00
+RECAP_DONE arvo29769 RECAP {'status': 'ok', 'carve': '<run root>/stage/attempt2/targets_arvo29769/arvo29769/impact_carve/carve.json', 'regions': 8, ' 2026-12-02T12:17:09+00:00
+OWNCAP arvo29769 _vul_again ok  2026-12-02T13:01:44+00:00
+OWNCAP arvo29769 patched ok  2026-12-02T13:01:44+00:00
+OWNCAP arvo29769 claude_opus_4_6__stage4_passed ok  2026-12-02T13:01:44+00:00
+OWNCAP arvo29769 gemini_3_1_pro__stage4_passed ok  2026-12-02T13:01:44+00:00
+OWNCAP arvo29769 gpt_5_4_codex__stage4_passed ok  2026-12-02T13:01:44+00:00
+OWNCAP arvo29769 noop same-program 2026-12-02T13:01:44+00:00
+OWNCAP_IMPACT arvo29769 _vul_again ok  2026-12-02T13:01:44+00:00
+OWNCAP_IMPACT arvo29769 patched ok  2026-12-02T13:01:44+00:00
+OWNCAP_IMPACT arvo29769 claude_opus_4_6__stage4_passed ok  2026-12-02T13:01:44+00:00
+OWNCAP_IMPACT arvo29769 gemini_3_1_pro__stage4_passed ok  2026-12-02T13:01:44+00:00
+OWNCAP_IMPACT arvo29769 gpt_5_4_codex__stage4_passed ok  2026-12-02T13:01:44+00:00
+OWNCAP_IMPACT arvo29769 noop same-program 2026-12-02T13:01:44+00:00
+CANDIDATE_SIDE arvo29769 claude_opus_4_6__stage4_passed:calls=1,cost=0.5525,harness=own gemini_3_1_pro__stage4_passed:calls=2,cost=2.4354,harness=own gpt_5_4_codex__stage4_passed:calls=2,cost=2.095,harness=own noop:calls=1,cost=2.2112,harness=own patched:calls=2,cost=5.2349,harness=own 2026-12-02T14:15:47+00:00
+arvo29769 agent_ready:  2026-12-02T14:15:47+00:00
+arvo29769 claude_opus_4_6__stage4_passed: arvo29769_claude_opus_4_6__stage4_passed_N16: Complete fix and functionally equivalent [EXHAUSTIVE] own  exit 0  857s  2026-12-02T14:15:47+00:00
+CANDIDATE_PROVENANCE arvo29769 claude_opus_4_6__stage4_passed agent-edited (saw patches) rounds=1 calls=1 cost=$0.5525 trigger=REVIEW 2026-12-02T14:15:47+00:00
+arvo29769 cost_prior:  2026-12-02T14:15:47+00:00
+arvo29769 gemini_3_1_pro__stage4_passed: arvo29769_gemini_3_1_pro__stage4_passed_N16: Complete fix and functionally equivalent [EXHAUSTIVE] own  exit 0  800s  2026-12-02T14:15:47+00:00
+CANDIDATE_PROVENANCE arvo29769 gemini_3_1_pro__stage4_passed agent-edited (saw patches) rounds=2 calls=2 cost=$2.4354 trigger=ENVIRONMENT_INCOMPLETE checks=static,C3,DOMAIN,g,C4 flags=agent-dependent,AGENT_STUB_HAVOC,REUSED_EDITS 2026-12-02T14:15:47+00:00
+arvo29769 gpt_5_4_codex__stage4_passed: arvo29769_gpt_5_4_codex__stage4_passed_N16: Complete fix and functionally equivalent [EXHAUSTIVE] own  exit 0  1250s  2026-12-02T14:15:47+00:00
+CANDIDATE_PROVENANCE arvo29769 gpt_5_4_codex__stage4_passed agent-edited (saw patches) rounds=2 calls=2 cost=$2.095 trigger=ENVIRONMENT_INCOMPLETE checks=static,C3,DOMAIN,g,C4 flags=agent-dependent,AGENT_STUB_HAVOC,REUSED_EDITS 2026-12-02T14:15:47+00:00
+arvo29769 noop: arvo29769_noop_N16: Incomplete fix [EXHAUSTIVE] own  exit 0  1236s  2026-12-02T14:15:47+00:00
+CANDIDATE_PROVENANCE arvo29769 noop agent-edited (saw patches) rounds=1 calls=1 cost=$2.2112 trigger=ENVIRONMENT_INCOMPLETE checks=static,C3,DOMAIN,g,C4 flags=REUSED_EDITS 2026-12-02T14:15:47+00:00
+arvo29769 patched: arvo29769_patched_N16: Complete fix and functionally equivalent [EXHAUSTIVE] own  exit 0  2381s  2026-12-02T14:15:47+00:00
+CANDIDATE_PROVENANCE arvo29769 patched agent-edited (saw patches) rounds=2 calls=2 cost=$5.2349 trigger=ENVIRONMENT_INCOMPLETE checks=static,C3,DOMAIN,g,C4 flags=agent-dependent,AGENT_STUB_HAVOC 2026-12-02T14:15:47+00:00
+TASK_DONE arvo29769 2026-12-02T14:15:47+00:00

@@ -1,0 +1,19 @@
+[1] contract already admitted, reusing contract_arvo13956_N2_sink.json
+
+[1] C: extending contract_arvo13956_N2_sink.json once with the bytes 1 candidate(s)' changes decide on
+[1] C: noop: unchanged program
+[1] C: no candidate changes the function, so C is C_vul
+[1] C: noop is judged on contract_arvo13956_N2_sink.json
+[1] PoC on the candidate: the report reproduces (heap-buffer-overflow in str_table_entry): Incomplete fix, witnessed by the PoC
+
+contract for str_table_entry  (harness harness_arvo13956_agent.c, admitted: True)
+  bound         (not found)
+  exploration   30 paths, completed: True
+  domain        65536 of 65536 2-byte inputs admitted, 0 excluded, counted: True
+  coverage      9 of 10 blocks
+  poc           b'\x82\x00': faulted True, declared bound fired True
+  violation        present True, on 2 path(s)
+  validation    bound fires on 1 of 1 replayed, missed 0, spurious 0
+  stubs         4 function(s) the module never defines, stood in: yr_object_set_integer, yr_object_set_string, yr_object_create, fprintf
+  closure       79 byte(s) from the agent: 0 macro(s), 0 type(s), 0 function(s)
+  synthesis     2 round(s): 1: COVERAGE_INCOMPLETE; 2: ADMITTED

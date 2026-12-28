@@ -1,0 +1,28 @@
+target ossfuzz42537168: nest_layer_clip  fault_line=214 is_write=True sink_arg=0
+  vul.ll: 226945 bytes (compiled in patch-verifier:symbolic-tools)
+  slice: ok (column 38)
+  capture: nest_layer_clip(fz_context * ctx, pdf_run_processor * proc)
+  capture: criteria-directed (3 follow-rule(s)); off-criteria words left as a null frontier
+  capture: the probed project builds
+  capture: the PoC reached nest_layer_clip; 4441 call(s) before the fault
+  capture: run 1: 1s, 2 regions, 62440 bytes
+  capture: 99 pointer word(s) name a function of the program
+  capture: recorded 0 call result(s) of 0 callee(s) after the carved entry
+
+== ossfuzz42537168 carve ==
+regions: 2, total bytes: 62440
+  [0] target ctx size=60400 alloc=60400 own=True ptrs=45 unres=71
+  [1] target proc size=2040 alloc=None own=False ptrs=1 unres=9
+target_region: 1  object_size(report)=2040
+target region alloc_size matches report object size: True
+fault_addr: 89953795052168 in_region=None
+args:
+  0 ctx ptr {'to_region': 0, 'to_off': 16}
+  1 proc ptr {'to_region': 1, 'to_off': 0}
+  capture: carved 2 region(s) into <run root>/stage/attempt1/targets_ossfuzz42537168/ossfuzz42537168/carve.json (target region 1); CarveProposer builds the harness from it
+
+=== CARVE SUMMARY ===
+regions=2 total_bytes=62440 target_region=1 object_size(report)=2040 n_rules=3
+  [0] target size=60400 alloc=60400 ptrs=45 unres=71
+  [1] target size=2040 alloc=None ptrs=1 unres=9
+faulting={'fault_addr': '89953795052168', 'in_region': None, 'in_region_off': None} args=[{'index': 0, 'name': 'ctx', 'kind': 'ptr', 'to_region': 0, 'to_off': 16}, {'index': 1, 'name': 'proc', 'kind': 'ptr', 'to_region': 1, 'to_off': 0}]

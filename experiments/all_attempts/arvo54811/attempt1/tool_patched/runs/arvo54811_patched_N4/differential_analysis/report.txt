@@ -1,0 +1,55 @@
+[2] judging the candidate  (domain pinned to the declared input, for counting)
+[2] note: the specification run did not cover its own domain; this phase's own coverage is what the verdict is scoped to
+target arvo54811: xml_check_first_element_from_data    candidate: patched.c    domain: the 4-byte inputs the harness admits, of 281474976710656, as the counter measures them
+contract:  C, the impact extension of contract_arvo54811_N4_sink.json, contract_arvo54811_N4_sink_impact_patched.json
+contract:  bound (not found), harness harness_arvo54811_impact_patched.c, violation on 39 path(s), checked on the reported input under the sanitizer: reproduces the report, and M fails on it
+[2] own harness: the candidate's own PoC run gives the shared pre-state, object and call results, so its own harness is the shared one
+
+[2] syntactic diff: 50 blocks aligned, 1 removed, 3 added
+[2] the changed code reads none of the object, so varying the object cannot exercise it (the changed code reads nothing of the object)
+[2] the change also depends on length (param 1); the harness declares 1 object(s) symbolic beside the engine's, so some of these may already vary
+[2] the change reaches 1 object(s) the carve does not hold; judging over the carve there is
+[2] probes: 1 region + 218 bound on the vulnerable side, 3 + 220 on the candidate
+[2] object-gated access checks by function: vulnerable g_strstr_len 38, shim_memchr 17, shim_memcmp 20, shim_strlen 8, xml_check_first_element_from_data 135; candidate g_strstr_len 38, shim_memchr 17, shim_memcmp 20, shim_strlen 8, xml_check_first_element_from_data 137
+
+[2] symbolic run: 226 classified paths in 122.8s, exploration PARTIAL  (the run hit its limit and dumped remaining states; 117 state(s) terminated early)
+[2] cut points: 0 (off)
+[2] paths that ended before the epilogue: {'early': 117}
+[2]   attributed: 0 to the candidate, 0 to the vulnerable version, 0 to neither
+[2] observation: [0] byte(s) per path, from the log
+[2] past_recording=0: path(s) on which a replayed callee was called past its recording and returned a stub's zero
+[2] replay_mismatch=0: path(s) on which a replayed callee got an argument other than the one its result was recorded with
+[2] measured: length (param 1) was symbolic at the call
+[2] path classes: {'patch_not_reached': 226}
+[2] the changed code ran on 0 of 226 path(s) of C
+PATCH_NOT_EXERCISED: no path of contract_arvo54811_N4_sink_impact_patched.json ran a changed block of patched.c
+[2] the exploration stopped short; the contract's violating input through the harness with the candidate: bound quiet
+[2] native enumeration does not apply: vp_impact is symbolic beside the domain bytes
+ANALYSIS_BUDGET_EXHAUSTED: the exploration stopped at its time or memory limit after 226 classified path(s); what follows rests on the paths seen
+[2] the candidate's change: 0 of 1 line(s) of f it touches reached, 0 of 2 of its own changed lines; not reached: 571 own 573 own 574
+[2] the candidate's change not reached: lines of f the change touches not reached: 571; the candidate's own changed lines not reached: 573 574; conditions of the change taken one way only: line 573: the true outcome is never taken
+[2] candidate-side edit on CANDIDATE_DELTA_NOT_REACHED: not accepted (the agent found no value of a held location that reaches the change (harness unchanged))
+[2] CHANGE_PARTLY_EXERCISED: 0 of 1 line(s) of f, 0 of 2 of its own; not reached: 571 own 573 own 574
+BUDGET: {"base": 120, "escalated": null, "verdict_from": 120, "base_limits": {"time": 120, "memory": 8000, "solver": "z3", "optimize_array": "all"}, "base_stopped_by": ["time"], "verdict_rests_on": {"time": 120, "memory": 8000, "solver": "z3", "optimize_array": "all"}, "sym_cap": {"base": {"block": 65536, "target": 0}, "escalated": null, "verdict_from": {"block": 65536, "target": 0}}}
+RECORDING: {"aliases_not_kept": 2, "callees": [], "replay": true, "rw_on_input": 0, "unchecked_calls": 0, "unreplayed_writes": 0}
+[2] havoc stubs model the callee's return value and the direct pointees of its pointer arguments only; writes to globals and below those pointees are not modelled (the same gap as the zero stub)
+[2] BOUNDED CONCRETE: the exploration stopped at its limit with no verdict; its inputs replayed natively through both versions under the admitted harness (24.6s)
+[2]   on record: 6860 test input(s) in kleeout, kleeout_1800s, kleeout, kleeout_1800s (0 without a readable input, 3951 duplicate, 0 left out by the cap of 4096; 2909 carry values of other symbolic objects, replayed with them)
+[2]   replayed: 2910 input(s); skipped: 0 outside the domain (a false klee_assume), 1 refused not measured; measured: 2909
+[2]   of the 2909: 32 fail M in the vulnerable version, 32 of them removed by the candidate; the candidate fails M on 0; clean inputs: 0 differ, 0 agree, 2877 never reach the change
+[2]   witness, violation removed: 8a000000 (kleeout_1800s/test000448)
+[2]   BOUNDED: the verdict is bounded by concrete execution; it covers the 2909 measured input(s), not the domain, and no impact is counted for it
+
+VERDICT: Complete fix and functionally equivalent   [BOUNDED_2909]
+HARNESS: own
+CANDIDATE_PROVENANCE: analysis rounds=1 calls=1 cost=$1.8055 trigger=CANDIDATE_DELTA_NOT_REACHED
+HAVOC: havoc_paths=0 havoc_callees=- havoc_misaligned=0 havoc_args_differ=0
+PAST_RECORDING: 0
+  domain: the 4-byte inputs the harness admits, of 281474976710656; the counter measures how many, and the verdict is over those
+  violation (the reported bug was reproduced): False
+  crashing inputs the patch fixes:      32 path(s)
+  clean inputs whose behaviour changed: 0 path(s)
+  inputs on which it still reads past:  0 path(s)
+  flags: ['BOUNDED_CONCRETE', 'INPUTS_UNMEASURED']
+  handed to patch impact analysis: 226 classified path(s)
+[2] phase time: 1364.5s of 120s allowed for the exploration

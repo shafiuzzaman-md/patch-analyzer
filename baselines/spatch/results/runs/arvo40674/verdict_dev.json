@@ -1,0 +1,28 @@
+{
+ "functions": {
+  "src/lib/libdwarf/dwarf_elf_load_headers.c:read_gs_section_group": {
+   "state": "split",
+   "n_cus": 3,
+   "n_valid": 1,
+   "compiles": true,
+   "dse_inputs": true,
+   "cmp": {
+    "equal": [
+     "1",
+     "0",
+     "_dwarf_object_read_random(ep->f_fd, ((char *)data), psh->gh_offset, psh->gh_size, ep->f_filesize, errcode)"
+    ],
+    "restricted": [],
+    "changed": [],
+    "lost": [],
+    "new": [],
+    "z3_error": []
+   },
+   "dse": "no_difference"
+  }
+ },
+ "notes": [],
+ "verdict": "partially_safe",
+ "reason": "1 CUs safe; read_gs_section_group: 2 of 3 CUs blacklisted",
+ "seconds": 61.0
+}

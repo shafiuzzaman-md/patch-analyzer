@@ -1,0 +1,77 @@
+$ cd /opt/vp
+$ VP_TARGET=arvo37211m VP_SINK_OBJECT=1 /usr/bin/python3 /opt/vp/verify.py --target arvo37211m --candidate gpt_5_4_codex__stage4_passed --n 2 --max-time 1800 --max-memory 8000 --count-time 1200 --rounds 1 --model claude-sonnet-5 --candidates patched,claude_opus_4_6__stage4_passed,gemini_3_1_pro__stage4_passed,gpt_5_4_codex__stage4_passed,noop --count
+# 2026-11-30T22:54:31+0000  exit 0  2.2s
+# ----------------------------------------------------------------------
+=== exif_mnote_data_apple_identify, candidate gpt_5_4_codex__stage4_passed, all 2-byte inputs ===
+
+[1] the admitted contract is reused although the engine has changed since it was derived (VP_REUSE_ADMITTED=1; derived under fa52db77fd45dd58, now 9caef81331f47311)
+[1] contract already admitted, reusing contract_arvo37211m_N2_sink.json
+
+[1] C: reusing contract_arvo37211m_N2_sink_impact_gpt_5_4_codex__stage4_passed.json, built from 1 candidate(s)
+[1] C: gpt_5_4_codex__stage4_passed is judged on contract_arvo37211m_N2_sink_impact_gpt_5_4_codex__stage4_passed.json
+[1] PoC on the candidate: no error
+[2] judging the candidate  (domain pinned to the declared input, for counting)
+target arvo37211m: exif_mnote_data_apple_identify    candidate: gpt_5_4_codex__stage4_passed.c    domain: 2-byte inputs, 393216 of 72057594037927936 admitted by the harness (72057594037534720 excluded by klee_assume)
+contract:  C, the impact extension of contract_arvo37211m_N2_sink.json, contract_arvo37211m_N2_sink_impact_gpt_5_4_codex__stage4_passed.json
+contract:  bound (not found), harness harness_arvo37211m_impact_gpt_5_4_codex__stage4_passed.c, violation on 1 path(s), checked on the reported input under the sanitizer: reproduces the report, and M fails on it
+[2] own harness: not built, ablation: the candidate is judged on H
+
+[2] syntactic diff: 3 blocks aligned, 1 removed, 4 added
+[2] the changed code reads none of the object, so varying the object cannot exercise it (the changed code reads nothing of the object)
+[2] the change also depends on e->data (param 1.0.3), e->size (param 1.0.4); the harness declares 1 object(s) symbolic beside the engine's, so some of these may already vary
+[2] the change's impact is within the carved criteria (2 impact rule(s) all covered)
+[2] probes: 1 region + 27 bound on the vulnerable side, 4 + 32 on the candidate
+[2] object-gated access checks by function: vulnerable exif_mnote_data_apple_identify 7, shim_strcmp 20; candidate exif_mnote_data_apple_identify 12, shim_memcmp 20
+
+[2] symbolic run: 5 classified paths in 1.1s, exploration completed
+[2] cut points: 0 (off)
+[2] paths that ended before the epilogue: {'ptr': 1}
+[2]   attributed: 0 to the candidate, 0 to the vulnerable version, 0 to neither
+[2] observation: [0] byte(s) per path, from the log
+[2] past_recording=0: path(s) on which a replayed callee was called past its recording and returned a stub's zero
+[2] replay_mismatch=0: path(s) on which a replayed callee got an argument other than the one its result was recorded with
+[2] measured: e->size (param 1.0.4) was symbolic at the call
+[2] not measured: e->data (param 1.0.3) (the debug info does not settle how to read it, or it is not one plain integer); nothing is claimed about these
+[2] path classes: {'effects_agree': 4, 'crash_removed': 1}
+[2] the changed code ran on 5 of 5 path(s) of C
+BUDGET: {"base": 1800, "escalated": null, "verdict_from": 1800, "base_limits": {"time": 1800, "memory": 8000, "solver": "z3", "optimize_array": "all"}, "base_stopped_by": [], "verdict_rests_on": {"time": 1800, "memory": 8000, "solver": "z3", "optimize_array": "all"}, "sym_cap": {"base": {"block": 65536, "target": 0}, "escalated": null, "verdict_from": {"block": 65536, "target": 0}}}
+RECORDING: {"aliases_not_kept": 0, "callees": [], "replay": false, "rw_on_input": 0, "unchecked_calls": 0, "unreplayed_writes": 0}
+[2] havoc stubs model the callee's return value and the direct pointees of its pointer arguments only; writes to globals and below those pointees are not modelled (the same gap as the zero stub)
+
+VERDICT: Complete fix and functionally equivalent   [EXHAUSTIVE]
+HARNESS: shared_harness (ablation: judged on H, not on its own harness)
+HAVOC: havoc_paths=0 havoc_callees=- havoc_misaligned=0 havoc_args_differ=0
+PAST_RECORDING: 0
+  domain: 393216 of 72057594037927936 2-byte inputs, 72057594037534720 excluded by the harness's klee_assume; the verdict is over those 393216
+  violation (the reported bug was reproduced): True
+  crashing inputs the patch fixes:      1 path(s)
+  clean inputs whose behaviour changed: 0 path(s)
+  inputs on which it still reads past:  0 path(s)
+  handed to patch impact analysis: 5 classified path(s)
+  witness, crash fixed: b'Ap'  (test000006)
+[2] phase time: 1.1s of 1800s allowed for the exploration
+
+[3] quantifying the impact  (under /opt/counting/bin/python)
+target arvo37211m, candidate gpt_5_4_codex__stage4_passed, counting with ganak over vp_cut:1B, vp_dep:16B, vp_impact:5B, vp_input:18B, vp_mfail:1B, vp_reached:1B, vp_rec:12B, vp_ret:20B, vp_win:12B; projected onto vp_impact, vp_input
+verdict Complete fix and functionally equivalent [EXHAUSTIVE], 5 classified path(s) from differential analysis
+  the domain is the 393216 inputs the harness admits, of 72057594037927936
+  vulnerability impact
+    removed                     3   crashing inputs the patch removes
+    remaining                   0   crashing inputs that remain, the fix is incomplete
+  functionality impact
+    introduced                  0   clean inputs it makes violate the bound
+    divergent                   0   the observable effects differ
+    equivalent             196605   observationally equivalent
+  environment_incomplete
+    environment_incomplete       196608   paths that die on a null pointer off the target object (the environment left it null): in neither V nor R
+    total                  393216   the whole domain, counted exactly
+  of the 196605 input(s) that do not crash, 100.0% behave as they did before the patch
+  V = 0.0% of the domain remains or is introduced; the vulnerability space is 0.0007% of it
+  shares of the candidate's own domain: removed 0.0007%, remaining 0.0%
+cells removed=3 remaining=0 introduced=0 divergent=0 equivalent=196605 trivially_equivalent=0 environment_incomplete=196608 candidate_off_object=0 capacity_set_aside=0 total=393216 domain=393216 uncounted=0 equivalent_pct=100.0 v_pct=0.0 vul_share_pct=0.0007 removed_pct=0.0007 remaining_pct=0.0 counting=exact
+counting time: 0.4s, 1200s allowed per path, 4800s in all
+CONTRACT: {"added": [{"bound": 2, "bound_why": "2 is the measured size of region 2 in bytes", "by": "gpt_5_4_codex__stage4_passed", "captured": 2, "kind": "bounded", "off": 24, "region": 0, "rule": "candidate-read value", "width": 4}], "built_from": ["gpt_5_4_codex__stage4_passed"], "contract": "contract_arvo37211m_N2_sink_impact_gpt_5_4_codex__stage4_passed.json", "determined": [], "domain": {"agent": {"gate": null, "locations": null, "ok": null}, "held_rule": 4, "input_bytes": 2, "rule": null}, "introduced_variables": [{"assume": "2 is the measured size of region 2 in bytes", "by": "gpt_5_4_codex__stage4_passed", "captured": 2, "name": "region 0 offset 24 (e)", "range": "0..2", "rule": "candidate-read value", "width": 4}, {"by": "gpt_5_4_codex__stage4_passed", "captured": 0, "name": "pointer word region 0 offset 16", "range": "region 2 + 0 or null", "rule": "null or captured", "width": 1}], "new_observables": [], "unresolved": [], "vulnerability_part": "contract_arvo37211m_N2_sink.json"}
+
+total time 2.1s
+=== verification output: Complete fix and functionally equivalent   [EXHAUSTIVE] ===
+=== impact output: exact   removed=3 remaining=0 introduced=0 divergent=0 equivalent=196605 trivially_equivalent=0 environment_incomplete=196608 candidate_off_object=0 capacity_set_aside=0 total=393216 domain=393216 uncounted=0 equivalent_pct=100.0 v_pct=0.0 vul_share_pct=0.0007 removed_pct=0.0007 remaining_pct=0.0 counting=exact   V=0 ===

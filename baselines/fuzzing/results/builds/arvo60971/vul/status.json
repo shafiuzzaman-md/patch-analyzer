@@ -1,0 +1,31 @@
+{
+ "task": "arvo60971",
+ "cand": "vul",
+ "rc": 0,
+ "seconds": 32,
+ "fuzzer": "fuzz_pkcs11",
+ "apply": "none",
+ "compile_rc": "0",
+ "sha_before": "194ec31661142bebb7645e6de4477b883b9647d8efe43bd8de8c15851a5cafa5",
+ "sha_after": "194ec31661142bebb7645e6de4477b883b9647d8efe43bd8de8c15851a5cafa5",
+ "poc_rc": "1",
+ "engine": "libf",
+ "patch_source": "original diff",
+ "rebuilt": false,
+ "poc": {
+  "error": "==20859==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x61d00000135c at pc 0x000000531e21 bp 0x7ffc43fa1530 sp 0x7ffc43fa0d00",
+  "summary": "SUMMARY: AddressSanitizer: heap-buffer-overflow /src/llvm-project/compiler-rt/lib/asan/asan_interceptors_memintrinsics.cpp:22:3 in __asan_memcpy",
+  "top": {
+   "func": "test_verify",
+   "file": "fuzz_pkcs11.c",
+   "line": 515
+  },
+  "F_depth": 0,
+  "F_in_stack": true,
+  "in_F": true,
+  "at_reported_line": true,
+  "in_reported_func": true,
+  "match": true
+ },
+ "ok": true
+}

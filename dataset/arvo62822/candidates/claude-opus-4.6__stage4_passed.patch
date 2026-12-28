@@ -1,0 +1,11 @@
+--- a/mruby/mrbgems/mruby-pack/src/pack.c
++++ b/mruby/mrbgems/mruby-pack/src/pack.c
+@@ -923,6 +923,8 @@
+   const char *sptr = sptr0;
+   if (count == -1)
+     count = slen * 8;
++  else if (count > slen * 8)
++    count = slen * 8;
+
+   mrb_value dst = mrb_str_new(mrb, NULL, count);
+   char *dptr = RSTRING_PTR(dst);

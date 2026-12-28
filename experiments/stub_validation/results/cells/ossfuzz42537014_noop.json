@@ -1,0 +1,44 @@
+{
+ "p": {
+  "mode": "report",
+  "version": "noop.c",
+  "harness": "harness_ossfuzz42537014_agent.c",
+  "witnesses": 1,
+  "reproduced": 1,
+  "checked": 1,
+  "callees": [
+   {
+    "callee": "gf_dynstrcat",
+    "stub": "replayed",
+    "built": true,
+    "added": [
+     "gf_dynstrcat",
+     "gf_realloc"
+    ],
+    "stood_in": [
+     "REALLOC"
+    ],
+    "library": [],
+    "inner": [],
+    "globals": [],
+    "recorded": true
+   },
+   {
+    "callee": "gf_list_get",
+    "stub": "replayed",
+    "built": false,
+    "why": "the program's tree gives no definition of it that compiles with the module (gf_list_get (its file does not compile alone either: /opt/vp/work/src_ossfuzz42537014/src-vul/gpac/include/gpac/configuration.h:221:2: error: \"Unknown target platform used w))"
+   }
+  ],
+  "outcomes": {
+   "unchecked": 1
+  },
+  "inconsistent": [],
+  "unchecked": [
+   {
+    "witness": "vp_input=000000000000000000000000000000000000",
+    "why": "gf_dynstrcat: the run with the callee's own code faults outside the target object; gf_list_get: the program's tree gives no definition of it that compiles with the module (gf_list_get (its file does not compile alone either: /opt/vp/work/src_ossfuzz42537014/src-vul/gpac/include/gpac/configuration.h:221:2: error: \"Unknown target platform used w))"
+   }
+  ]
+ }
+}

@@ -1,0 +1,22 @@
+stubval_DERIVE - arvo3408 N=2 2026-12-06T22:53:18+00:00 S=$RUNS_ROOT/tmp/stubval/scratch/derive_arvo3408
+specification run for zbee_sec_add_key_to_keyring (arvo3408), domain = all 2-byte inputs
+harness: harness_arvo3408_agent.c  exploration budget 300s
+
+[exploration]      2 paths, 39738759 solver queries, exploration completed
+[precondition]     all 65536 2-byte inputs admitted by the harness (every one of the 65536 inputs run through the harness)
+[write set]        the call writes [0, 40] byte(s), read off the undo log
+[coverage]         the domain reaches 10 of the function's 11 basic blocks (91%)
+[poc]              the reported crashing input b'aa' (found by the search through the harness): faults under the guard page: yes; the declared bound fires on it: yes; 36 check(s) inside the function
+[reachability]     the crash is reproduced; the symbolic run violates the bound on 1 path(s)
+[sink object]      engine-owned, 24 byte(s): a redzone of 8, 8 byte(s) at offset 8, the input elsewhere, a redzone of 8; declared E at offset 16
+[bounds checks]    217 access check(s) over 5 function(s): zbee_sec_ccm_decrypt 133, zbee_sec_add_key_to_keyring 36, shim_memcmp 20, shim_memcpy 15, shim_memset 13
+[stubs]            13 function(s) the module calls and never defines, stood in by zero-returning stubs: gcry_cipher_open, gcry_cipher_setkey, gcry_cipher_close, gcry_cipher_setctr, gcry_cipher_encrypt, wmem_file_scope, proto_get_id_by_filter_name, p_get_proto_data, g_hash_table_lookup, g_malloc0, g_
+
+[bound validation] the harness declares a span of 8 byte(s) for an object of 2
+                   replayed the reported input under the sanitizer: reproduces the report, and M fails on it through both oracles
+                   the declared bound fires on 1 of them
+                   reads past the end that it misses:    0
+                   reads it flags that never went past:  0
+                   every path replayed on its own witness: 2 path(s), 0 disagreeing with the symbolic run
+
+contract ADMITTED, written to contract_arvo3408_N2_sink.json  (147.9s)

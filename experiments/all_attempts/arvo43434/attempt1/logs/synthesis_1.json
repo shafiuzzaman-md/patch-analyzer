@@ -1,0 +1,544 @@
+{
+ "rounds": 5,
+ "history": [
+  {
+   "round": 1,
+   "signal": "HARNESS_CHECK_FAILED",
+   "detail": "DOMAIN: evax_bfd_print_dst's integer argument(s) 1 follow the input with no VP_RANGE_PLAN line. List evax_bfd_print_dst's callers (callers) and state for each, in /* VP_RANGE_PLAN ... */, either `<name> (argument K): values={...} or [lo, hi]; callers=<file:line>, ...` with a klee_assume over vp_aK, or `<name> (argument K): values=any; source=<file:line>, ...` where a caller takes it from the progr",
+   "harness": null,
+   "seconds": 2444.2,
+   "paths": 0,
+   "agent": {
+    "calls": 1,
+    "input_tokens": 54,
+    "output_tokens": 126831,
+    "cache_read_tokens": 2354201,
+    "cost_usd": 2.4452,
+    "seconds": 1896.3,
+    "model": "claude-sonnet-5",
+    "cost_unknown_calls": 0
+   },
+   "agent_round": true
+  },
+  {
+   "round": 2,
+   "signal": "CALL_PAST_RECORDING",
+   "detail": "2 of 7 path(s) called a replayed callee past its recording (bfd_bread x2, dgettext x2), 2 of them violating M; summarize it or run its own code, as the CALL SUMMARY block asks",
+   "harness": "45c6871a5623cb59",
+   "inputs": "d8a77dc83cfda7e9",
+   "seconds": 553.8,
+   "paths": 5,
+   "budget": {
+    "base": 1800,
+    "escalated": null,
+    "verdict_from": 1800,
+    "base_limits": {
+     "time": 1800,
+     "memory": 8000,
+     "solver": "z3",
+     "optimize_array": "all"
+    },
+    "base_stopped_by": [],
+    "verdict_rests_on": {
+     "time": 1800,
+     "memory": 8000,
+     "solver": "z3",
+     "optimize_array": "all"
+    },
+    "sym_cap": {
+     "base": {
+      "block": 65536,
+      "target": 0
+     },
+     "escalated": null,
+     "verdict_from": {
+      "block": 65536,
+      "target": 0
+     }
+    }
+   },
+   "agent": {
+    "calls": 1,
+    "input_tokens": 6,
+    "output_tokens": 24625,
+    "cache_read_tokens": 650204,
+    "cost_usd": 3.071,
+    "seconds": 436.4,
+    "model": "claude-sonnet-5",
+    "cost_unknown_calls": 0
+   },
+   "loop": "V yes, 2 of 2 violating path(s) at the reported access | VAL 2 of 2 confirmed | COV complete | REC 2 of 7 path(s) past the recording | exploration exhaustive",
+   "agent_round": true
+  },
+  {
+   "round": 3,
+   "signal": "HARNESS_CHECK_FAILED",
+   "detail": "C2: bfd_bread was named for a summary in round 2 because the run called it past its recording, and vp_rr_ret still returns the stub's zero past the recording; keep the recorded calls replayed and model the calls past the recording (a summary, a symbolic result under its evidence, or its own code); the request stands (CALL SUMMARY) and this harness is refused before any other check",
+   "harness": null,
+   "seconds": 1012.9,
+   "paths": 0,
+   "agent": {
+    "calls": 1,
+    "input_tokens": 6,
+    "output_tokens": 39911,
+    "cache_read_tokens": 858625,
+    "cost_usd": 3.9652,
+    "seconds": 610.3,
+    "model": "claude-sonnet-5",
+    "cost_unknown_calls": 0
+   },
+   "agent_round": true
+  },
+  {
+   "round": 4,
+   "signal": "HARNESS_CHECK_FAILED",
+   "detail": "C2: bfd_bread was named for a summary in round 2 because the run called it past its recording, and vp_rr_ret still returns the stub's zero past the recording; keep the recorded calls replayed and model the calls past the recording (a summary, a symbolic result under its evidence, or its own code); the request stands (CALL SUMMARY) and this harness is refused before any other check",
+   "harness": null,
+   "seconds": 527.2,
+   "paths": 0,
+   "agent": {
+    "calls": 1,
+    "input_tokens": 6,
+    "output_tokens": 32269,
+    "cache_read_tokens": 1097352,
+    "cost_usd": 4.8076,
+    "seconds": 525.8,
+    "model": "claude-sonnet-5",
+    "cost_unknown_calls": 0
+   },
+   "agent_round": true
+  },
+  {
+   "round": 5,
+   "signal": "HARNESS_CHECK_FAILED",
+   "detail": "C2: bfd_bread was named for a summary in round 2 because the run called it past its recording, and vp_rr_ret still returns the stub's zero past the recording; keep the recorded calls replayed and model the calls past the recording (a summary, a symbolic result under its evidence, or its own code); the request stands (CALL SUMMARY) and this harness is refused before any other check",
+   "harness": null,
+   "seconds": 478.2,
+   "paths": 0,
+   "agent": {
+    "calls": 1,
+    "input_tokens": 8,
+    "output_tokens": 28727,
+    "cache_read_tokens": 1790984,
+    "cost_usd": 5.7392,
+    "seconds": 476.8,
+    "model": "claude-sonnet-5",
+    "cost_unknown_calls": 0
+   },
+   "agent_round": true
+  }
+ ],
+ "budget": {
+  "rounds": 11,
+  "max_time": 1800,
+  "max_memory": 8000,
+  "escalated_time": 3600,
+  "escalated_memory": 16000
+ },
+ "seconds": 5016.3,
+ "agent": "carve",
+ "model": "claude-sonnet-5",
+ "usage": {
+  "calls": 5,
+  "input_tokens": 80,
+  "output_tokens": 252363,
+  "cache_read_tokens": 6751366,
+  "cost_usd": 20.0283,
+  "seconds": 3945.6,
+  "model": "claude-sonnet-5",
+  "cost_unknown_calls": 0
+ },
+ "transcript": [
+  {
+   "round": 1,
+   "signal": "AGENT_DRAFTS",
+   "question": "edit",
+   "prompt_bytes": 53615,
+   "got_code": true,
+   "reply_tail": "es) so the environment doesn't let `len` take values the real 16-bit decode could never produce. The one unresolved item is the `VP_RANGE_PLAN` line for `dst_size`, which I could not get the DOMAIN checker to recognize despite matching the documented format \u2014 flagged as a possible tool defect above."
+  },
+  {
+   "round": 2,
+   "signal": "HARNESS_CHECK_FAILED",
+   "question": "edit",
+   "prompt_bytes": 69742,
+   "got_code": true,
+   "reply_tail": "ers all 10 slice lines and all 6 impacted lines, finding two violations of M exactly at the reported access (`vms-alpha.c:7260`), both confirmed natively through the harness, with the reconstructed PoC input (`08000000040000000000000000b20000`) reproducing the original crash at the real object size."
+  },
+  {
+   "round": 3,
+   "signal": "CALL_PAST_RECORDING",
+   "question": "edit",
+   "prompt_bytes": 78839,
+   "got_code": true,
+   "reply_tail": "];\n      if (vp_input_size() > 15) ((unsigned char *)&vp_v)[3] = vp_in[15];\n      vp_a1 = (void *)(uintptr_t)vp_v; }\n    vp_a2 = (void *)((char *)vp_r1 + 0);\n}\n\nint vp_harness_call(void)\n{\n    evax_bfd_print_dst((struct bfd *)vp_a0, (unsigned int)(uintptr_t)vp_a1, (void *)vp_a2);\n    return 0;\n}\n```"
+  },
+  {
+   "round": 4,
+   "signal": "HARNESS_CHECK_FAILED",
+   "question": "edit",
+   "prompt_bytes": 81414,
+   "got_code": true,
+   "reply_tail": "the nuance into the `how=` field resolved it. The harness now passes every check: C1\u2013C3, STUB PLAN, DOMAIN, NO-TOUCH, NO INVENTED VALUE, BOUND, no CALL_PAST_RECORDING, exhaustive symbolic coverage of all 10 slice lines and all 6 impacted lines, and 3 confirmed violations of M at the reported access."
+  },
+  {
+   "round": 5,
+   "signal": "HARNESS_CHECK_FAILED",
+   "question": "edit",
+   "prompt_bytes": 80973,
+   "got_code": true,
+   "reply_tail": "];\n      if (vp_input_size() > 15) ((unsigned char *)&vp_v)[3] = vp_in[15];\n      vp_a1 = (void *)(uintptr_t)vp_v; }\n    vp_a2 = (void *)((char *)vp_r1 + 0);\n}\n\nint vp_harness_call(void)\n{\n    evax_bfd_print_dst((struct bfd *)vp_a0, (unsigned int)(uintptr_t)vp_a1, (void *)vp_a2);\n    return 0;\n}\n```"
+  }
+ ],
+ "callee_rules_dropped": 12,
+ "callee_rules_dropped_why": {
+  "depth": 12
+ },
+ "draft_validation": null,
+ "session": {
+  "continued": true,
+  "resets": []
+ },
+ "agent_edit": {
+  "rounds": 5,
+  "log": [
+   {
+    "round": 1,
+    "ok": false,
+    "message": "DOMAIN: evax_bfd_print_dst's integer argument(s) 1 follow the input with no VP_RANGE_PLAN line. List evax_bfd_print_dst's callers (callers) and state for each, in /* VP_RANGE_PLAN ... */, either `<name> (argument K): values={...} or [lo, hi]; callers=<file:line>, ...` with a klee_assume over vp_aK, or `<name> (argument K): values=any; source=<file:line>, ...` where a caller takes it from the progr",
+    "tool_calls": {
+     "by_kind": {
+      "static": 8,
+      "read_source": 2,
+      "callers": 1,
+      "build": 1,
+      "check_harness": 7,
+      "concrete": 2,
+      "report_tool_defect": 1
+     },
+     "check_harness": [
+      "BUILD: ok. the engine's object is 21 bytes, the 16-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: DOMAIN: evax_bfd_print_dst's integer argument(s) 1 follow the input with no VP_RANGE_PLAN line. List evax_bfd_print_dst's callers (callers) and state for eac",
+      "BUILD: ok. the engine's object is 21 bytes, the 16-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: DOMAIN: evax_bfd_print_dst's integer argument(s) 1 follow the input with no VP_RANGE_PLAN line. List evax_bfd_print_dst's callers (callers) and state for eac",
+      "BUILD: ok. the engine's object is 21 bytes, the 16-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: DOMAIN: klee_assume with no evidence from the vulnerable version (klee_assume(vp_v <= 0xFFFFULL)); a constraint is admitted only in one of the checked forms:",
+      "BUILD: ok. the engine's object is 21 bytes, the 16-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: DOMAIN: klee_assume with no evidence from the vulnerable version (klee_assume(vp_v <= 0xFFFFULL)); a constraint is admitted only in one of the checked forms:",
+      "BUILD: ok. the engine's object is 21 bytes, the 16-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: DOMAIN: evax_bfd_print_dst's integer argument(s) 1 follow the input with no VP_RANGE_PLAN line. List evax_bfd_print_dst's callers (callers) and state for eac",
+      "BUILD: ok. the engine's object is 21 bytes, the 16-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: DOMAIN: evax_bfd_print_dst's integer argument(s) 1 follow the input with no VP_RANGE_PLAN line. List evax_bfd_print_dst's callers (callers) and state for eac",
+      "BUILD: ok. the engine's object is 21 bytes, the 16-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: DOMAIN: evax_bfd_print_dst's integer argument(s) 1 follow the input with no VP_RANGE_PLAN line. List evax_bfd_print_dst's callers (callers) and state for eac"
+     ]
+    }
+   },
+   {
+    "round": 2,
+    "ok": true,
+    "message": "",
+    "tool_calls": {
+     "by_kind": {
+      "check_harness": 2
+     },
+     "check_harness": [
+      "BUILD: ok. the engine's object is 21 bytes, the 16-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: pass\nNO-TOUCH, NO INVENTED VALUE, BOUND (the loop's own checks): pass\nDERIVATION (the round's own diagnosis): None: \nSYMBOLIC (V, COV, BRANCH, ENV):\nBUILD: o",
+      "BUILD: ok. the engine's object is 21 bytes, the 16-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: pass\nNO-TOUCH, NO INVENTED VALUE, BOUND (the loop's own checks): pass\nDERIVATION (the round's own diagnosis): None: \nSYMBOLIC (V, COV, BRANCH, ENV):\nBUILD: o"
+     ]
+    }
+   },
+   {
+    "round": 3,
+    "ok": false,
+    "message": "C2: bfd_bread was named for a summary in round 2 because the run called it past its recording, and vp_rr_ret still returns the stub's zero past the recording; keep the recorded calls replayed and model the calls past the recording (a summary, a symbolic result under its evidence, or its own code); the request stands (CALL SUMMARY) and this harness is refused before any other check",
+    "tool_calls": {
+     "by_kind": {
+      "check_harness": 2
+     },
+     "check_harness": [
+      "BUILD: ok. the engine's object is 21 bytes, the 16-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: pass\nNO-TOUCH, NO INVENTED VALUE, BOUND (the loop's own checks): pass\nDERIVATION (the round's own diagnosis): None: \nSYMBOLIC (V, COV, BRANCH, ENV):\nBUILD: o",
+      "BUILD: ok. the engine's object is 21 bytes, the 16-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: pass\nNO-TOUCH, NO INVENTED VALUE, BOUND (the loop's own checks): pass\nDERIVATION (the round's own diagnosis): None: \nSYMBOLIC (V, COV, BRANCH, ENV):\nBUILD: o"
+     ]
+    }
+   },
+   {
+    "round": 4,
+    "ok": false,
+    "message": "C2: bfd_bread was named for a summary in round 2 because the run called it past its recording, and vp_rr_ret still returns the stub's zero past the recording; keep the recorded calls replayed and model the calls past the recording (a summary, a symbolic result under its evidence, or its own code); the request stands (CALL SUMMARY) and this harness is refused before any other check",
+    "tool_calls": {
+     "by_kind": {
+      "check_harness": 2
+     },
+     "check_harness": [
+      "BUILD: ok. the engine's object is 21 bytes, the 16-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: pass\nNO-TOUCH, NO INVENTED VALUE, BOUND (the loop's own checks): pass\nDERIVATION (the round's own diagnosis): None: \nSYMBOLIC (V, COV, BRANCH, ENV):\nBUILD: o",
+      "BUILD: ok. the engine's object is 21 bytes, the 16-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: pass\nNO-TOUCH, NO INVENTED VALUE, BOUND (the loop's own checks): pass\nDERIVATION (the round's own diagnosis): None: \nSYMBOLIC (V, COV, BRANCH, ENV):\nBUILD: o"
+     ]
+    }
+   },
+   {
+    "round": 5,
+    "ok": false,
+    "message": "C2: bfd_bread was named for a summary in round 2 because the run called it past its recording, and vp_rr_ret still returns the stub's zero past the recording; keep the recorded calls replayed and model the calls past the recording (a summary, a symbolic result under its evidence, or its own code); the request stands (CALL SUMMARY) and this harness is refused before any other check",
+    "tool_calls": {
+     "by_kind": {
+      "check_harness": 2,
+      "report_tool_defect": 1
+     },
+     "check_harness": [
+      "BUILD: ok. the engine's object is 21 bytes, the 16-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: C3: a replayed write in vp_rr_out is not under M's check (vp_rr_fits) as the draft's are (if (k == 0u) { if (a == 0 && vp_rr_fits(p, 0, 4)) { static const un",
+      "BUILD: ok. the engine's object is 21 bytes, the 16-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: pass\nNO-TOUCH, NO INVENTED VALUE, BOUND (the loop's own checks): pass\nDERIVATION (the round's own diagnosis): None: \nSYMBOLIC (V, COV, BRANCH, ENV):\nBUILD: o"
+     ]
+    }
+   }
+  ]
+ },
+ "loop": {
+  "facts": "facts.py",
+  "feedback": "klee_feedback.py",
+  "scope": {
+   "tree": [
+    "_bfd_malloc_and_read",
+    "evax_bfd_get_dsc_name",
+    "evax_bfd_print_desc",
+    "evax_bfd_print_dst",
+    "evax_bfd_print_indent",
+    "evax_bfd_print_typspec",
+    "evax_bfd_print_valspec"
+   ],
+   "out_of_scope": {
+    "slice": [],
+    "patched": [],
+    "claude_opus_4_6__stage4_passed": [],
+    "gemini_3_1_pro__stage4_passed": [],
+    "gpt_5_4_codex__stage4_passed": []
+   },
+   "no_code": {
+    "slice": [],
+    "patched": [],
+    "claude_opus_4_6__stage4_passed": [],
+    "gemini_3_1_pro__stage4_passed": [],
+    "gpt_5_4_codex__stage4_passed": []
+   }
+  },
+  "rounds": [
+   {
+    "round": 1,
+    "agent": true,
+    "signal": "HARNESS_CHECK_FAILED",
+    "detail": "DOMAIN: evax_bfd_print_dst's integer argument(s) 1 follow the input with no VP_RANGE_PLAN line. List evax_bfd_print_dst's callers (callers) and state for each, in /* VP_RANGE_PLAN ... */, either `<name> (argument K): values={...} or [lo, hi]; callers=<file:line>, ...` with a klee_assume over vp_aK, ",
+    "c4": false,
+    "t": null
+   },
+   {
+    "round": 2,
+    "agent": true,
+    "t": null,
+    "derived": true,
+    "feedback": "round2/loop_feedback.json",
+    "signal": "CALL_PAST_RECORDING",
+    "detail": "2 of 7 path(s) called a replayed callee past its recording (bfd_bread x2, dgettext x2), 2 of them violating M; summarize it or run its own code, as the CALL SUMMARY block asks",
+    "c4": true,
+    "criteria": "V yes, 2 of 2 violating path(s) at the reported access | VAL 2 of 2 confirmed | COV complete | REC 2 of 7 path(s) past the recording | exploration exhaustive",
+    "past": {
+     "paths": 2,
+     "total": 7,
+     "violating": 2,
+     "callees": {
+      "bfd_bread": 2,
+      "dgettext": 2
+     },
+     "unnamed": 0
+    },
+    "other": []
+   },
+   {
+    "round": 3,
+    "agent": true,
+    "signal": "HARNESS_CHECK_FAILED",
+    "detail": "C2: bfd_bread was named for a summary in round 2 because the run called it past its recording, and vp_rr_ret still returns the stub's zero past the recording; keep the recorded calls replayed and model the calls past the recording (a summary, a symbolic result under its evidence, or its own code); t",
+    "c4": false,
+    "t": null
+   },
+   {
+    "round": 4,
+    "agent": true,
+    "signal": "HARNESS_CHECK_FAILED",
+    "detail": "C2: bfd_bread was named for a summary in round 2 because the run called it past its recording, and vp_rr_ret still returns the stub's zero past the recording; keep the recorded calls replayed and model the calls past the recording (a summary, a symbolic result under its evidence, or its own code); t",
+    "c4": false,
+    "t": null
+   },
+   {
+    "round": 5,
+    "agent": true,
+    "signal": "HARNESS_CHECK_FAILED",
+    "detail": "C2: bfd_bread was named for a summary in round 2 because the run called it past its recording, and vp_rr_ret still returns the stub's zero past the recording; keep the recorded calls replayed and model the calls past the recording (a summary, a symbolic result under its evidence, or its own code); t",
+    "c4": false,
+    "t": null
+   }
+  ],
+  "edits": {
+   "1": [],
+   "2": [],
+   "3": [],
+   "4": [],
+   "5": []
+  },
+  "questions": [
+   {
+    "id": "FAITHFUL-1",
+    "question": "Is F's entry state the one the PoC run had?",
+    "check": "C1",
+    "where": "harness_check.check (compare_state, off harness_check.run_native)",
+    "how": "concrete",
+    "answer": null,
+    "established": false
+   },
+   {
+    "id": "FAITHFUL-2",
+    "question": "Does every replayed call return what the PoC run's call returned?",
+    "check": "C2",
+    "where": "harness_check.check (compare_calls)",
+    "how": "concrete",
+    "answer": null,
+    "established": false
+   },
+   {
+    "id": "FAITHFUL-3",
+    "question": "What may a call the PoC run never made return?",
+    "check": "C2 stub rules, Evidence",
+    "where": "harness_check.stub_constraint_check, evidence.py",
+    "how": "static",
+    "answer": null,
+    "established": false
+   },
+   {
+    "id": "FAITHFUL-4",
+    "question": "Is any state F reads left unset?",
+    "check": null,
+    "where": "envfault.py finds a near-null fault off the object, which is one symptom, not the question",
+    "how": "assumed",
+    "answer": null,
+    "established": false,
+    "assumption": true
+   },
+   {
+    "id": "FAITHFUL-5",
+    "question": "Does the PoC fail M concretely from this entry state?",
+    "check": "C4, D3",
+    "where": "contract.crash_witness, domain_gate D3 (the probe)",
+    "how": "concrete",
+    "answer": null,
+    "established": false
+   },
+   {
+    "id": "PRECISE-1",
+    "question": "Is the object M checks the one the report names at the access?",
+    "check": "D1, sink_object",
+    "where": "domain_gate D1, contract.sink_object",
+    "how": "static",
+    "answer": null,
+    "established": false
+   },
+   {
+    "id": "PRECISE-2",
+    "question": "Which entry locations contribute to the access?",
+    "check": "the slice",
+    "where": "slice/leaves (contract['leaves'], loop scope)",
+    "how": "static",
+    "answer": null,
+    "established": false
+   },
+   {
+    "id": "PRECISE-3",
+    "question": "What does each byte mean: its width, order and signedness?",
+    "check": "the encoding's PoC round trip",
+    "where": "widen.check_encoding",
+    "how": "concrete",
+    "answer": null,
+    "established": false
+   },
+   {
+    "id": "PRECISE-4",
+    "question": "Does every symbolic location carry a constraint, so none is free over its type?",
+    "check": "the symbolic census",
+    "where": "harness_check.symbolic_census: every symbolic location by kind, which carry a constraint, and any introduced object with none. A free domain byte is the domain's extent and a stub's output is unconstrained by design, so the answer is the census rather than one assertion",
+    "how": "static",
+    "answer": null,
+    "established": false
+   },
+   {
+    "id": "PRECISE-5",
+    "question": "Does the domain separate, some input failing M and some keeping it?",
+    "check": "D5, the relaxation's separation",
+    "where": "domain_gate D5 (concrete), widen.path_counts/run (symbolic)",
+    "how": "concrete",
+    "answer": null,
+    "established": false
+   },
+   {
+    "id": "PRECISE-6",
+    "question": "Is the PoC inside the domain?",
+    "check": "D2, D3",
+    "where": "domain_gate D2 and D3",
+    "how": "concrete",
+    "answer": null,
+    "established": false
+   },
+   {
+    "id": "REQUIRED-1",
+    "question": "Does every symbolic location decide M or change how far the checked accesses reach?",
+    "check": "the held-decider report",
+    "where": "widen (held deciders), loop RED",
+    "how": "symbolic",
+    "answer": null,
+    "established": false
+   },
+   {
+    "id": "REQUIRED-2",
+    "question": "Which contributing sources are not in the domain, and what does that cost?",
+    "check": "the recorded assumption",
+    "where": "widen.encode (a source left out becomes an assumption)",
+    "how": "assumed",
+    "answer": null,
+    "established": false
+   },
+   {
+    "id": "REQUIRED-3",
+    "question": "Is any bound or assumption narrower than its evidence supports?",
+    "check": "D4, the narrowing report, the discharge",
+    "where": "domain_gate D4, widen.discharge (PROVED, NOT_FOUND, REFUTED, DISCHARGE_FAILED)",
+    "how": "symbolic",
+    "answer": null,
+    "established": false
+   },
+   {
+    "id": "SYMBOLIC-1",
+    "question": "Does the symbolic run reach the access and fail M?",
+    "check": "V",
+    "where": "loop criteria V",
+    "how": "symbolic",
+    "answer": null,
+    "established": false
+   },
+   {
+    "id": "SYMBOLIC-2",
+    "question": "Does the exploration complete, and if not what share of the domain does it cover?",
+    "check": "COV, the exhaustive or partial label",
+    "where": "loop criteria COV and label",
+    "how": "symbolic",
+    "answer": null,
+    "established": false
+   }
+  ],
+  "questions_summary": "0 of 16 questions answered; 1 of the 16 rest on an assumption, because no check in the tool settles them",
+  "undecided": {
+   "criterion": "VAL",
+   "signal": "CALL_PAST_RECORDING",
+   "detail": "2 of 7 path(s) called a replayed callee past its recording (bfd_bread x2, dgettext x2), 2 of them violating M; summarize it or run its own code, as the CALL SUMMARY block asks",
+   "round": 2,
+   "last_signal": "HARNESS_CHECK_FAILED"
+  }
+ },
+ "undecided": {
+  "criterion": "VAL",
+  "signal": "CALL_PAST_RECORDING",
+  "detail": "2 of 7 path(s) called a replayed callee past its recording (bfd_bread x2, dgettext x2), 2 of them violating M; summarize it or run its own code, as the CALL SUMMARY block asks",
+  "round": 2,
+  "last_signal": "HARNESS_CHECK_FAILED"
+ },
+ "stopped_cycling": "HARNESS_CHECK_FAILED three times with the same detail: the agent is not moving it"
+}

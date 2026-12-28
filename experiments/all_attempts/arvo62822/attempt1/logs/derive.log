@@ -1,0 +1,62 @@
+boundary: the program's own mrb_default_allocf appended
+contract synthesis: synthesising a harness for unpack_bstr, domain = chosen by the agent, up to 11 rounds
+proposer: carve
+
+  loop: facts from facts.py; F's call tree 2 function(s); COV asks for slice lines 920 923 925 932 935 940, claude_opus_4_6__stage4_passed 922 923 924, gemini_3_1_pro__stage4_passed 920 922 923 924 925, gpt_5_4_codex__stage4_passed 932 934 935 939 940, patched 920 922 923 924
+  encoding round 1: 4 source(s) translated, 4 admitted
+  relaxation: the PoC's values fail M natively through this harness 
+  native enumeration does not apply: 16 live domain byte(s), 340282366920938463463374607431768211456 inputs, more than 65536
+  relaxation step 1, the PoC path alone (every location held at its PoC value): no violation, the exploration stopped at its time limit (0 of 1 path(s) fail M)
+  round 1: DOMAIN_WIDTH -- the marked plan has 28 deciding byte(s), the run's input 2: synthesis runs again at N=28
+
+DOMAIN_WIDTH: the marked plan has 28 deciding byte(s), the run's input 2: synthesis runs again at N=28
+boundary: the program's own mrb_default_allocf appended
+contract synthesis: synthesising a harness for unpack_bstr, domain = all 28-byte inputs, up to 11 rounds
+proposer: carve
+
+  loop: facts from facts.py; F's call tree 2 function(s); COV asks for slice lines 920 923 925 932 935 940, claude_opus_4_6__stage4_passed 922 923 924, gemini_3_1_pro__stage4_passed 920 922 923 924 925, gpt_5_4_codex__stage4_passed 932 934 935 939 940, patched 920 922 923 924
+  encoding round 1: 3 source(s) translated, 3 admitted
+  encoding: 1 contributing source(s) of the reported access are not in the domain (source 0 at line 940): the domain holds no byte for them, so inputs that decide M through them are outside it
+  relaxation: the PoC's values fail M natively through this harness 
+  native enumeration does not apply: 12 live domain byte(s), 79228162514264337593543950336 inputs, more than 65536
+  relaxation step 1, the PoC path alone (every location held at its PoC value): no violation, the exploration stopped at its time limit (0 of 1 path(s) fail M)
+  relaxation: the PoC path does not fail M symbolically through this harness (no violation, the exploration stopped at its time limit): the environment, not the domain; the marked plan has 12 deciding byte(s) and the run's input is 28, and synthesis has already run again once; taking the plan at N=28 rather than ending the run
+  agent edit: the agent drafts the harness from the facts and the analysis's draft, up to 8 round(s)
+  agent edit round 1: HARNESS_CHECK_FAILED -- DOMAIN: klee_assume with no evidence from the vulnerable version (klee_assume(vp_v == 0x300ULL || vp_v == 0x380ULL)); a constraint is admitted only in one of th
+  round 1: HARNESS_CHECK_FAILED -- DOMAIN: klee_assume with no evidence from the vulnerable version (klee_assume(vp_v == 0x300ULL || vp_v == 0x380ULL)); a 
+  cost: $2.44 spent on this task by every agent, of which $2.32 by this one
+  agent edit round 2: C1-C3 and the domain lock pass (0 addition(s), domain widened by 0); derivation checks C4
+  encoding round 1: 3 source(s) translated, 3 admitted
+  encoding: 1 contributing source(s) of the reported access are not in the domain (source 0 at line 940): the domain holds no byte for them, so inputs that decide M through them are outside it
+  relaxation: the PoC's values fail M natively through this harness 
+  native enumeration does not apply: 12 live domain byte(s), 79228162514264337593543950336 inputs, more than 65536
+  relaxation step 1, the PoC path alone (every location held at its PoC value): no violation, the exploration stopped at its time limit (0 of 1 path(s) fail M)
+  relaxation on the agent's harness: no domain (the PoC path does not fail M symbolically through this harness (no violation, the exploration stopped at its time limit): the environment, not the domain)
+  native enumeration does not apply: 9 live domain byte(s), 4722366482869645213696 inputs, more than 65536
+  round 2: EXPLORATION_PARTIAL -- no path of the symbolic run finished before it stopped: the run hit its limit and dumped remaining states; 35 state(s) t
+  cost: $9.59 spent on this task by every agent, of which $9.47 by this one
+  agent edit round 3: C1-C3 and the domain lock pass (0 addition(s), domain widened by 0); derivation checks C4
+  encoding round 1: 3 source(s) translated, 3 admitted
+  encoding: 1 contributing source(s) of the reported access are not in the domain (source 0 at line 940): the domain holds no byte for them, so inputs that decide M through them are outside it
+  relaxation: the PoC's values fail M natively through this harness 
+  native enumeration does not apply: 12 live domain byte(s), 79228162514264337593543950336 inputs, more than 65536
+  relaxation step 1, the PoC path alone (every location held at its PoC value): no violation, the exploration stopped at its time limit (0 of 1 path(s) fail M)
+  relaxation on the agent's harness: no domain (the PoC path does not fail M symbolically through this harness (no violation, the exploration stopped at its time limit): the environment, not the domain)
+  native enumeration does not apply: 9 live domain byte(s), 4722366482869645213696 inputs, more than 65536
+  round 3: EXPLORATION_PARTIAL -- no path of the symbolic run finished before it stopped: the run hit its limit and dumped remaining states; 36 state(s) t
+  cost: $18.59 spent on this task by every agent, of which $18.47 by this one
+  agent edit round 4: C1-C3 and the domain lock pass (0 addition(s), domain widened by 0); derivation checks C4
+  encoding round 1: 3 source(s) translated, 3 admitted
+  encoding: 1 contributing source(s) of the reported access are not in the domain (source 0 at line 940): the domain holds no byte for them, so inputs that decide M through them are outside it
+  relaxation: the PoC's values fail M natively through this harness 
+  native enumeration does not apply: 12 live domain byte(s), 79228162514264337593543950336 inputs, more than 65536
+  relaxation step 1, the PoC path alone (every location held at its PoC value): no violation, the exploration stopped at its time limit (0 of 1 path(s) fail M)
+  relaxation on the agent's harness: no domain (the PoC path does not fail M symbolically through this harness (no violation, the exploration stopped at its time limit): the environment, not the domain)
+  native enumeration does not apply: 9 live domain byte(s), 4722366482869645213696 inputs, more than 65536
+  round 4: EXPLORATION_PARTIAL -- no path of the symbolic run finished before it stopped: the run hit its limit and dumped remaining states; 36 state(s) t
+  cost: $28.56 spent on this task by every agent, of which $28.45 by this one
+  round 5: the agent gave no reply: [agent rate limited] You've hit your weekly limit · resets Dec 5, 1am (UTC)
+
+
+AGENT_RATE_LIMITED: You've hit your weekly limit · resets Dec 5, 1am (UTC)
+DOMAIN_DERIVED arvo62822 N=28 (declared by contract synthesis, not given) 2026-11-29T11:16:07+00:00

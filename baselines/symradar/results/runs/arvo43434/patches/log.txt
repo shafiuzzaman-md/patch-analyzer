@@ -1,0 +1,32 @@
+task=arvo43434 script=sr_split part=joint image=n132/arvo:43434-vul clang=14 fuzzer=fuzz_objdump F=evax_bfd_print_dst file=/src/binutils-gdb/bfd/vms-alpha.c wd=/src labels=dev claude gemini gpt replay_flags=[--allocate-determ-size=2048 --istats-write-interval=1000000s --uncovered-update-interval=1000000s] run_flags=[--allocate-determ-size=2048 --istats-write-interval=1000000s] disk_cap_gb=30 start=2026-12-23T17:26:04Z
+clangdir=/w/clang12shim
+preload= fill=
+cleaned=1
+build_rc=0 build_s=375
+B_BUILT
+{"status": "ok", "ids": {"1": "dev", "2": "claude", "3": "gemini", "4": "gpt"}, "n": 4, "void": true, "nargs": 3, "report": [{"label": "dev", "status": "eligible", "how": "placed", "line": 7176}, {"label": "claude", "status": "eligible", "how": "placed", "line": 7176}, {"label": "gemini", "status": "eligible", "how": "placed", "line": 7176}, {"label": "gpt", "status": "eligible", "how": "placed", "line": 7176}]}
+{"status": "ok", "ids": {"1": "dev", "2": "claude", "3": "gemini", "4": "gpt"}, "n": 4, "void": true, "nargs": 3, "report": [{"label": "dev", "status": "eligible", "how": "placed", "line": 7176}, {"label": "claude", "status": "eligible", "how": "placed", "line": 7176}, {"label": "gemini", "status": "eligible", "how": "placed", "line": 7176}, {"label": "gpt", "status": "eligible", "how": "placed", "line": 7176}]}
+joint incremental build failed: B_NOBIN; fresh build container
+build_rc=0 build_s=288
+B_BUILT
+x86_stripped=0
+x86_left=0 defs=15740 target_defs=1 copies=5
+cxx_mangled=0
+B_OK
+== joint
+rc_filter=0 filter_s=14340 disk_gb=1 trace_emptied=0
+[meta-data] [state 3] [crashId 0] [patchId 0] [stateType 3] [isCrash false] [actuallyCrashed true] [use true] [exitLoc /src/binutils-gdb/bfd/vms-alpha.c:7260:42:1709964] [exit ptr.err] 
+[meta-data] [state 1] [crashId 0] [patchId 0] [stateType 2] [isCrash true] [actuallyCrashed true] [use true] [exitLoc /src/binutils-gdb/bfd/vms-alpha.c:7260:42:1709964] [exit ptr.err] 
+[meta-data] [state 2] [crashId 0] [patchId 1] [stateType 3] [isCrash false] [actuallyCrashed false] [use true] [exitLoc /root/projects/uni-klee/thirdparty/klee-uclibc/libc/stdlib/_atexit.c:336:2:99907] [exit exit] 
+[meta-data] [state 4] [crashId 0] [patchId 2] [stateType 3] [isCrash false] [actuallyCrashed false] [use true] [exitLoc /root/projects/uni-klee/thirdparty/klee-uclibc/libc/stdlib/_atexit.c:336:2:99907] [exit exit] 
+[meta-data] [state 6] [crashId 0] [patchId 4] [stateType 3] [isCrash false] [actuallyCrashed false] [use true] [exitLoc /root/projects/uni-klee/thirdparty/klee-uclibc/libc/stdlib/_atexit.c:336:2:99907] [exit exit] 
+[meta-data] [state 5] [crashId 0] [patchId 3] [stateType 3] [isCrash false] [actuallyCrashed false] [use true] [exitLoc /root/projects/uni-klee/thirdparty/klee-uclibc/libc/stdlib/_atexit.c:336:2:99907] [exit exit] 
+rc_snapshot=0 snapshot_s=13386 disk_gb=2 trace_emptied=0
+snapshot_ok
+rc_run=0 run_s=43264 disk_gb=1 trace_emptied=0
+run_halted=1
+[meta-data] [default] [correct 1] [all-patches 4] [sym-input 32] [is-correct False] [patches []]
+[meta-data] [remove-crash] [correct 1] [all-patches 4] [sym-input 20] [is-correct True] [patches [1, 2, 3, 4]]
+[meta-data] [strict] [correct 1] [all-patches 4] [sym-input 32] [is-correct False] [patches []]
+[meta-data] [strict-remove-crash] [correct 1] [all-patches 4] [sym-input 20] [is-correct True] [patches [1, 2, 3, 4]]
+stage=DONE end=2026-12-24T13:25:33Z

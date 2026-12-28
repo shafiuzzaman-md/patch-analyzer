@@ -1,0 +1,110 @@
+{
+ "ok": false,
+ "additions": [],
+ "evidence": {
+  "range": [],
+  "replay": [
+   {
+    "callee": "pe_rva_to_offset",
+    "bound": "result -1<=result<4343",
+    "ok": true,
+    "why": "cited: src-vul/yara/libyara/modules/pe/pe_utils.c:252",
+    "cites": [
+     {
+      "cite": "src-vul/yara/libyara/modules/pe/pe_utils.c:252",
+      "text": "if (result >= pe->data_size)"
+     }
+    ],
+    "leaf": true
+   }
+  ]
+ },
+ "advice": [],
+ "constrained": {
+  "objects": [],
+  "by_kind": {},
+  "unrecorded": [],
+  "assumes": 2,
+  "domain": {
+   "bytes": 28,
+   "constrained": 0,
+   "free": 28
+  }
+ },
+ "stub_plan": {
+  "entries": {
+   "pe_rva_to_offset": {
+    "influences": "vulnerability",
+    "preserves": "summary",
+    "constraint": "source src-vul/yara/libyara/modules/pe/pe_utils.c:252,255",
+    "bound": "result -1<=result<4343",
+    "writes": "its int64_t return, which pe.c:309-312 and pe.c:331-337 use to form debug_dir_offset/ pcv_hdr_offset and the pointer dereferenced at pe.c:339",
+    "how": "pe_rva_to_offset's call at pe.c:331 reads the domain (rva is debug_dir->AddressOfRawData, state this harness varies) and its result decides pe.c:339's address, so it is summarized, not replayed at a fixed value (CALL SUMMARY). pe_rva_to_offset stays a leaf (in vp_rr_names, as the draft already had it)",
+    "the replay table in vp_rr_ret keeps both recorded cases (k": "=0 -> 0x4f, k==1 -> the recorded -1) for documentation, but the leaf vprr__pe_rva_to_offset decides: for k==0 it returns the recorded 0x4f (matches the only recorded call with args, pe.c:309, ret 4f00000000000000)"
+   },
+   "produce": {
+    "result": "=-1 (every early return in pe_utils.c:167-256) or 0<=result<4343 (pe_utils.c:252 'if (result >= pe->data_size) return -1",
+    "', with pe->data_size bounded <": "4343 by this harness's own vp_domain_rule below, and section_offset/rva/ section_rva all non-negative DWORD values so result>=0 when not -1). vp_poc sets indices 18-25 to 4341 (0x10f5, 2 bytes past the 4343-byte object for this 4-byte read, matching the report exactly), Type (8-11) to 2 and AddressOfRawData (12-15) to 1 (merely nonzero, matching its already-nonzero carved value in spirit)."
+   }
+  },
+  "checked": []
+ },
+ "C3": {
+  "ok": true,
+  "failures": []
+ },
+ "C1": {
+  "ok": false,
+  "failures": [
+   "C1: region 1 offset 91 is 0x02 at F's entry, the carve has 0x63",
+   "C1: region 1 offset 92 is 0x00 at F's entry, the carve has 0x61",
+   "C1: region 1 offset 93 is 0x00 at F's entry, the carve has 0x6e",
+   "C1: region 1: 8 carved bytes changed in all"
+  ],
+  "additions": [],
+  "stub_state": {}
+ },
+ "C2": {
+  "ok": true,
+  "failures": []
+ },
+ "domain": {
+  "ok": true,
+  "failures": [],
+  "locations_draft": 10,
+  "locations_agent": 18,
+  "widened": 8,
+  "widened_at": [
+   "(1, 100)",
+   "(1, 101)",
+   "(1, 102)",
+   "(1, 91)",
+   "(1, 92)",
+   "(1, 93)",
+   "(1, 94)",
+   "(1, 99)"
+  ],
+  "agent_at": [
+   "(0, 8)",
+   "(0, 9)",
+   "(1, 100)",
+   "(1, 101)",
+   "(1, 102)",
+   "(1, 368)",
+   "(1, 369)",
+   "(1, 370)",
+   "(1, 371)",
+   "(1, 372)",
+   "(1, 373)",
+   "(1, 374)",
+   "(1, 375)",
+   "(1, 91)",
+   "(1, 92)",
+   "(1, 93)",
+   "(1, 94)",
+   "(1, 99)"
+  ]
+ },
+ "stub_state": {},
+ "message": "C1: region 1 offset 91 is 0x02 at F's entry, the carve has 0x63; C1: region 1 offset 92 is 0x00 at F's entry, the carve has 0x61; C1: region 1 offset 93 is 0x00 at F's entry, the carve has 0x6e; C1: region 1: 8 carved bytes changed in all"
+}

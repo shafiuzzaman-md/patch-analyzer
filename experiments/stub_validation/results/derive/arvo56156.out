@@ -1,0 +1,22 @@
+stubval_DERIVE - arvo56156 N=1 2026-12-06T23:23:39+00:00 S=$RUNS_ROOT/tmp/stubval/scratch/derive_arvo56156
+specification run for pdfi_read_cff_real (arvo56156), domain = all 1-byte inputs
+harness: harness_arvo56156_agent.c  exploration budget 300s
+
+[exploration]      43 paths, 4533866 solver queries, exploration completed
+[precondition]     all 256 1-byte inputs admitted by the harness (no assume evaluated on any of the 0 witnesses or 0 sampled inputs, so nothing is excluded)
+[write set]        the call writes [4] byte(s), read off the undo log
+[coverage]         the domain reaches 40 of the function's 40 basic blocks (100%)
+[poc]              the reported crashing input b'a' (found by the search through the harness): faults under the guard page: yes; the declared bound fires on it: yes; 74 check(s) inside the function
+[reachability]     the crash is reproduced; the symbolic run violates the bound on 18 path(s)
+[sink object]      engine-owned, 80 byte(s): a redzone of 8, 64 byte(s) at offset 8, the input elsewhere, a redzone of 8; declared E at offset 72
+[bounds checks]    89 access check(s) over 2 function(s): pdfi_read_cff_real 74, ext_atof 15
+[stubs]            1 function(s) the module calls and never defines, stood in by zero-returning stubs: ext_local_size
+
+[bound validation] the harness declares a span of 64 byte(s) for an object of 1
+                   replayed the reported input under the sanitizer: reproduces the report, and M fails on it through both oracles
+                   the declared bound fires on 1 of them
+                   reads past the end that it misses:    0
+                   reads it flags that never went past:  0
+                   every path replayed on its own witness: 0 path(s), 0 disagreeing with the symbolic run
+
+contract ADMITTED, written to contract_arvo56156_N1_sink.json  (11.5s)

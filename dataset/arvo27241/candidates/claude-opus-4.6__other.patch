@@ -1,0 +1,16 @@
+--- a/src/flb_strptime.c
++++ b/src/flb_strptime.c
+@@ -437,9 +437,11 @@ literal:
+ 		case 'G':	/* The year corresponding to the ISO week
+ 				 * number with century.
+ 				 */
+-			do
++			if (isdigit(*bp)) {
+ 				bp++;
+-			while (isdigit(*bp));
++				while (isdigit(*bp))
++					bp++;
++			}
+ 			continue;
+
+ 		case 'V':	/* The ISO 8601:1988 week number as decimal */

@@ -1,0 +1,803 @@
+{
+ "verdict": {
+  "verdict": "Incomplete fix",
+  "completeness": "EXHAUSTIVE",
+  "reason": "no crash was seen removed, so the violation stands as it is and is not refined into a behaviour change",
+  "counts": {
+   "candidate_violates_bound": 9,
+   "crash_removed": 0,
+   "effects_differ": 0,
+   "unexplained_difference": 0,
+   "effects_agree": 0,
+   "patch_not_reached": 88,
+   "regression": 0,
+   "vulnerable_not_run": 1
+  },
+  "witness": "test000084",
+  "flags": [
+   "VULNERABLE_NOT_RUN",
+   "VULNERABLE_ON_WITNESS",
+   "RESTS_ON_STUB_VALUES"
+  ]
+ },
+ "budget": {
+  "base": 1800,
+  "escalated": null,
+  "verdict_from": 1800,
+  "base_limits": {
+   "time": 1800,
+   "memory": 8000,
+   "solver": "z3",
+   "optimize_array": "all"
+  },
+  "base_stopped_by": [],
+  "verdict_rests_on": {
+   "time": 1800,
+   "memory": 8000,
+   "solver": "z3",
+   "optimize_array": "all"
+  },
+  "sym_cap": {
+   "base": {
+    "block": 65536,
+    "target": 0
+   },
+   "escalated": null,
+   "verdict_from": {
+    "block": 65536,
+    "target": 0
+   }
+  }
+ },
+ "harness": {
+  "harness": "own",
+  "equal": true,
+  "why": "the candidate's F is the program's own, so its PoC run is the vulnerable one"
+ },
+ "recording": {
+  "unreplayed_writes": 0,
+  "callees": [],
+  "unchecked_calls": 0,
+  "rw_on_input": 0,
+  "aliases_not_kept": 0,
+  "replay": true
+ },
+ "domain": null,
+ "space": 39402006196394479212279040100143613805079739270465446667948293404245721771497210611414266254884915640806627990306816,
+ "region_bytes": {
+  "bytes": 1,
+  "whole": false,
+  "why": "the changed code reads nothing of the object",
+  "declared": 48,
+  "covered": true,
+  "reads_object": false
+ },
+ "change_covered": null,
+ "contract": {
+  "part": "C_vul",
+  "name": "contract_arvo65996m_N48_sink.json",
+  "patch_exercised": true
+ },
+ "added_calls": {
+  "defined": [],
+  "exit": [],
+  "exit_local": [],
+  "agent_stub": [],
+  "unmodelled": []
+ },
+ "agent_stub": false,
+ "havoc": {
+  "paths": 38,
+  "keys": [
+   "shim_memcmp"
+  ],
+  "callees": [],
+  "misaligned": 0,
+  "args_differ": 0,
+  "added": [],
+  "rests_on_stubs": true,
+  "confirmed": false,
+  "detail": "Incomplete fix rests on 9 path(s), each reading a havoc value of 3846 before the candidate's violation; no native run of the real program confirms it"
+ },
+ "spec_split": {
+  "complete": true,
+  "excluded": [],
+  "violating": [
+   "(set-logic QF_AUFBV )\n(declare-fun shim_memcmp_ret () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_1 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_10 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_11 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_12 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_13 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_14 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_15 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_16 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_17 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_18 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_19 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_2 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_20 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_21 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_22 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_23 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_24 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_25 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_26 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_27 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_3 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_4 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_5 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_6 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_7 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_8 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_9 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_cov () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_input () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_mfail () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_rec () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(assert (let ( (?B1 (concat  (select  vp_input (_ bv20 32) ) (concat  (select  vp_input (_ bv19 32) ) (concat  (select  vp_input (_ bv18 32) ) (concat  (select  vp_input (_ bv17 32) ) (concat  (select  vp_input (_ bv16 32) ) (concat  (select  vp_input (_ bv15 32) ) (concat  (select  vp_input (_ bv14 32) ) (select  vp_input (_ bv13 32) ) ) ) ) ) ) ) ) ) (?B2 (concat  (select  vp_input (_ bv28 32) ) (concat  (select  vp_input (_ bv27 32) ) (concat  (select  vp_input (_ bv26 32) ) (concat  (select  vp_input (_ bv25 32) ) (concat  (select  vp_input (_ bv24 32) ) (concat  (select  vp_input (_ bv23 32) ) (concat  (select  vp_input (_ bv22 32) ) (select  vp_input (_ bv21 32) ) ) ) ) ) ) ) ) ) ) (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (bvule  ?B1 (_ bv29 64) ) (bvule  ?B2 (_ bv29 64) ) ) (bvule  ?B1 (_ bv42076 64) ) ) (=  false (bvslt  ?B2 ?B1 ) ) ) (=  false (=  ?B1 ?B2 ) ) ) (=  false (bvslt  ?B1 (_ bv1 64) ) ) ) (=  false (=  (_ bv1 64) ?B1 ) ) ) (=  (_ bv32 8) ((_ extract 7  0)  ((_ zero_extend 24)  (select  vp_input (_ bv8 32) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret (_ bv3 32) ) (concat  (select  shim_memcmp_ret (_ bv2 32) ) (concat  (select  shim_memcmp_ret (_ bv1 32) ) (select  shim_memcmp_ret (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_1 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_1 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_1 (_ bv1 32) ) (select  shim_memcmp_ret_1 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_2 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_2 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_2 (_ bv1 32) ) (select  shim_memcmp_ret_2 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_3 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_3 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_3 (_ bv1 32) ) (select  shim_memcmp_ret_3 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_4 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_4 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_4 (_ bv1 32) ) (select  shim_memcmp_ret_4 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_5 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_5 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_5 (_ bv1 32) ) (select  shim_memcmp_ret_5 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_6 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_6 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_6 (_ bv1 32) ) (select  shim_memcmp_ret_6 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_7 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_7 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_7 (_ bv1 32) ) (select  shim_memcmp_ret_7 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_8 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_8 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_8 (_ bv1 32) ) (select  shim_memcmp_ret_8 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_9 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_9 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_9 (_ bv1 32) ) (select  shim_memcmp_ret_9 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_10 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_10 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_10 (_ bv1 32) ) (select  shim_memcmp_ret_10 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_11 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_11 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_11 (_ bv1 32) ) (select  shim_memcmp_ret_11 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_12 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_12 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_12 (_ bv1 32) ) (select  shim_memcmp_ret_12 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_13 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_13 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_13 (_ bv1 32) ) (select  shim_memcmp_ret_13 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_14 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_14 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_14 (_ bv1 32) ) (select  shim_memcmp_ret_14 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_15 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_15 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_15 (_ bv1 32) ) (select  shim_memcmp_ret_15 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_16 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_16 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_16 (_ bv1 32) ) (select  shim_memcmp_ret_16 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_17 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_17 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_17 (_ bv1 32) ) (select  shim_memcmp_ret_17 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_18 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_18 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_18 (_ bv1 32) ) (select  shim_memcmp_ret_18 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_19 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_19 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_19 (_ bv1 32) ) (select  shim_memcmp_ret_19 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_20 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_20 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_20 (_ bv1 32) ) (select  shim_memcmp_ret_20 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_21 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_21 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_21 (_ bv1 32) ) (select  shim_memcmp_ret_21 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_22 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_22 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_22 (_ bv1 32) ) (select  shim_memcmp_ret_22 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_23 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_23 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_23 (_ bv1 32) ) (select  shim_memcmp_ret_23 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_24 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_24 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_24 (_ bv1 32) ) (select  shim_memcmp_ret_24 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_25 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_25 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_25 (_ bv1 32) ) (select  shim_memcmp_ret_25 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_26 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_26 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_26 (_ bv1 32) ) (select  shim_memcmp_ret_26 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_27 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_27 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_27 (_ bv1 32) ) (select  shim_memcmp_ret_27 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  (_ bv1 8) (select  vp_mfail (_ bv0 32) ) ) ) (=  false (bvult  (_ bv2 64) (bvadd  (_ bv1 64) (bvsub  ?B2 ?B1 ) ) ) ) ) (=  (_ bv256 32) (concat  (select  vp_rec (_ bv7 32) ) (concat  (select  vp_rec (_ bv6 32) ) (concat  (select  vp_rec (_ bv5 32) ) (select  vp_rec (_ bv4 32) ) ) ) ) ) ) (=  (_ bv1024 32) (concat  (select  vp_rec (_ bv11 32) ) (concat  (select  vp_rec (_ bv10 32) ) (concat  (select  vp_rec (_ bv9 32) ) (select  vp_rec (_ bv8 32) ) ) ) ) ) ) (=  (_ bv1448104497 32) (concat  (select  vp_rec (_ bv3 32) ) (concat  (select  vp_rec (_ bv2 32) ) (concat  (select  vp_rec (_ bv1 32) ) (select  vp_rec (_ bv0 32) ) ) ) ) ) ) (=  (_ bv85 8) (select  vp_cov (_ bv0 32) ) ) ) (=  (_ bv252 8) (select  vp_cov (_ bv1 32) ) ) ) (=  (_ bv43 8) (select  vp_cov (_ bv2 32) ) ) ) ) )\n(check-sat)\n(exit)\n",
+   "(set-logic QF_AUFBV )\n(declare-fun shim_memcmp_ret () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_1 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_10 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_11 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_12 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_13 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_14 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_15 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_16 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_17 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_18 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_19 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_2 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_20 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_21 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_22 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_23 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_24 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_25 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_26 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_27 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_3 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_4 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_5 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_6 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_7 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_8 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_9 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_cov () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_input () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_mfail () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_rec () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(assert (let ( (?B1 (concat  (select  vp_input (_ bv20 32) ) (concat  (select  vp_input (_ bv19 32) ) (concat  (select  vp_input (_ bv18 32) ) (concat  (select  vp_input (_ bv17 32) ) (concat  (select  vp_input (_ bv16 32) ) (concat  (select  vp_input (_ bv15 32) ) (concat  (select  vp_input (_ bv14 32) ) (select  vp_input (_ bv13 32) ) ) ) ) ) ) ) ) ) (?B2 (concat  (select  vp_input (_ bv28 32) ) (concat  (select  vp_input (_ bv27 32) ) (concat  (select  vp_input (_ bv26 32) ) (concat  (select  vp_input (_ bv25 32) ) (concat  (select  vp_input (_ bv24 32) ) (concat  (select  vp_input (_ bv23 32) ) (concat  (select  vp_input (_ bv22 32) ) (select  vp_input (_ bv21 32) ) ) ) ) ) ) ) ) ) ) (let ( (?B3 (bvadd  (_ bv1 64) (bvsub  ?B2 ?B1 ) ) ) ) (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (bvule  ?B1 (_ bv29 64) ) (bvule  ?B2 (_ bv29 64) ) ) (bvule  ?B1 (_ bv42076 64) ) ) (=  false (bvslt  ?B2 ?B1 ) ) ) (=  false (=  ?B1 ?B2 ) ) ) (=  false (bvslt  ?B1 (_ bv1 64) ) ) ) (=  false (=  (_ bv1 64) ?B1 ) ) ) (=  (_ bv32 8) ((_ extract 7  0)  ((_ zero_extend 24)  (select  vp_input (_ bv8 32) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret (_ bv3 32) ) (concat  (select  shim_memcmp_ret (_ bv2 32) ) (concat  (select  shim_memcmp_ret (_ bv1 32) ) (select  shim_memcmp_ret (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_1 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_1 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_1 (_ bv1 32) ) (select  shim_memcmp_ret_1 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_2 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_2 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_2 (_ bv1 32) ) (select  shim_memcmp_ret_2 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_3 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_3 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_3 (_ bv1 32) ) (select  shim_memcmp_ret_3 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_4 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_4 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_4 (_ bv1 32) ) (select  shim_memcmp_ret_4 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_5 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_5 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_5 (_ bv1 32) ) (select  shim_memcmp_ret_5 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_6 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_6 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_6 (_ bv1 32) ) (select  shim_memcmp_ret_6 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_7 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_7 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_7 (_ bv1 32) ) (select  shim_memcmp_ret_7 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_8 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_8 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_8 (_ bv1 32) ) (select  shim_memcmp_ret_8 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_9 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_9 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_9 (_ bv1 32) ) (select  shim_memcmp_ret_9 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_10 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_10 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_10 (_ bv1 32) ) (select  shim_memcmp_ret_10 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_11 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_11 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_11 (_ bv1 32) ) (select  shim_memcmp_ret_11 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_12 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_12 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_12 (_ bv1 32) ) (select  shim_memcmp_ret_12 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_13 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_13 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_13 (_ bv1 32) ) (select  shim_memcmp_ret_13 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_14 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_14 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_14 (_ bv1 32) ) (select  shim_memcmp_ret_14 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_15 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_15 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_15 (_ bv1 32) ) (select  shim_memcmp_ret_15 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_16 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_16 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_16 (_ bv1 32) ) (select  shim_memcmp_ret_16 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_17 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_17 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_17 (_ bv1 32) ) (select  shim_memcmp_ret_17 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_18 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_18 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_18 (_ bv1 32) ) (select  shim_memcmp_ret_18 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_19 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_19 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_19 (_ bv1 32) ) (select  shim_memcmp_ret_19 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_20 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_20 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_20 (_ bv1 32) ) (select  shim_memcmp_ret_20 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_21 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_21 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_21 (_ bv1 32) ) (select  shim_memcmp_ret_21 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_22 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_22 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_22 (_ bv1 32) ) (select  shim_memcmp_ret_22 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_23 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_23 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_23 (_ bv1 32) ) (select  shim_memcmp_ret_23 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_24 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_24 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_24 (_ bv1 32) ) (select  shim_memcmp_ret_24 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_25 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_25 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_25 (_ bv1 32) ) (select  shim_memcmp_ret_25 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_26 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_26 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_26 (_ bv1 32) ) (select  shim_memcmp_ret_26 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_27 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_27 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_27 (_ bv1 32) ) (select  shim_memcmp_ret_27 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  (_ bv1 8) (select  vp_mfail (_ bv0 32) ) ) ) (bvult  (_ bv2 64) ?B3 ) ) (=  false (bvult  (_ bv3 64) ?B3 ) ) ) (=  (_ bv256 32) (concat  (select  vp_rec (_ bv7 32) ) (concat  (select  vp_rec (_ bv6 32) ) (concat  (select  vp_rec (_ bv5 32) ) (select  vp_rec (_ bv4 32) ) ) ) ) ) ) (=  (_ bv1024 32) (concat  (select  vp_rec (_ bv11 32) ) (concat  (select  vp_rec (_ bv10 32) ) (concat  (select  vp_rec (_ bv9 32) ) (select  vp_rec (_ bv8 32) ) ) ) ) ) ) (=  (_ bv1448104497 32) (concat  (select  vp_rec (_ bv3 32) ) (concat  (select  vp_rec (_ bv2 32) ) (concat  (select  vp_rec (_ bv1 32) ) (select  vp_rec (_ bv0 32) ) ) ) ) ) ) (=  (_ bv85 8) (select  vp_cov (_ bv0 32) ) ) ) (=  (_ bv252 8) (select  vp_cov (_ bv1 32) ) ) ) (=  (_ bv43 8) (select  vp_cov (_ bv2 32) ) ) ) ) ) )\n(check-sat)\n(exit)\n",
+   "(set-logic QF_AUFBV )\n(declare-fun shim_memcmp_ret () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_1 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_10 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_11 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_12 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_13 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_14 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_15 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_16 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_17 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_18 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_19 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_2 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_20 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_21 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_22 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_23 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_24 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_25 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_26 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_27 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_3 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_4 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_5 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_6 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_7 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_8 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_9 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_cov () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_input () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_mfail () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_rec () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(assert (let ( (?B1 (concat  (select  vp_input (_ bv20 32) ) (concat  (select  vp_input (_ bv19 32) ) (concat  (select  vp_input (_ bv18 32) ) (concat  (select  vp_input (_ bv17 32) ) (concat  (select  vp_input (_ bv16 32) ) (concat  (select  vp_input (_ bv15 32) ) (concat  (select  vp_input (_ bv14 32) ) (select  vp_input (_ bv13 32) ) ) ) ) ) ) ) ) ) (?B2 (concat  (select  vp_input (_ bv28 32) ) (concat  (select  vp_input (_ bv27 32) ) (concat  (select  vp_input (_ bv26 32) ) (concat  (select  vp_input (_ bv25 32) ) (concat  (select  vp_input (_ bv24 32) ) (concat  (select  vp_input (_ bv23 32) ) (concat  (select  vp_input (_ bv22 32) ) (select  vp_input (_ bv21 32) ) ) ) ) ) ) ) ) ) ) (let ( (?B3 (bvadd  (_ bv1 64) (bvsub  ?B2 ?B1 ) ) ) ) (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (bvule  ?B1 (_ bv29 64) ) (bvule  ?B2 (_ bv29 64) ) ) (bvule  ?B1 (_ bv42076 64) ) ) (=  false (bvslt  ?B2 ?B1 ) ) ) (=  false (=  ?B1 ?B2 ) ) ) (=  false (bvslt  ?B1 (_ bv1 64) ) ) ) (=  false (=  (_ bv1 64) ?B1 ) ) ) (=  (_ bv32 8) ((_ extract 7  0)  ((_ zero_extend 24)  (select  vp_input (_ bv8 32) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret (_ bv3 32) ) (concat  (select  shim_memcmp_ret (_ bv2 32) ) (concat  (select  shim_memcmp_ret (_ bv1 32) ) (select  shim_memcmp_ret (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_1 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_1 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_1 (_ bv1 32) ) (select  shim_memcmp_ret_1 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_2 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_2 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_2 (_ bv1 32) ) (select  shim_memcmp_ret_2 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_3 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_3 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_3 (_ bv1 32) ) (select  shim_memcmp_ret_3 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_4 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_4 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_4 (_ bv1 32) ) (select  shim_memcmp_ret_4 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_5 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_5 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_5 (_ bv1 32) ) (select  shim_memcmp_ret_5 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_6 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_6 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_6 (_ bv1 32) ) (select  shim_memcmp_ret_6 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_7 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_7 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_7 (_ bv1 32) ) (select  shim_memcmp_ret_7 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_8 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_8 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_8 (_ bv1 32) ) (select  shim_memcmp_ret_8 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_9 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_9 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_9 (_ bv1 32) ) (select  shim_memcmp_ret_9 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_10 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_10 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_10 (_ bv1 32) ) (select  shim_memcmp_ret_10 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_11 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_11 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_11 (_ bv1 32) ) (select  shim_memcmp_ret_11 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_12 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_12 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_12 (_ bv1 32) ) (select  shim_memcmp_ret_12 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_13 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_13 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_13 (_ bv1 32) ) (select  shim_memcmp_ret_13 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_14 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_14 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_14 (_ bv1 32) ) (select  shim_memcmp_ret_14 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_15 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_15 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_15 (_ bv1 32) ) (select  shim_memcmp_ret_15 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_16 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_16 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_16 (_ bv1 32) ) (select  shim_memcmp_ret_16 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_17 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_17 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_17 (_ bv1 32) ) (select  shim_memcmp_ret_17 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_18 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_18 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_18 (_ bv1 32) ) (select  shim_memcmp_ret_18 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_19 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_19 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_19 (_ bv1 32) ) (select  shim_memcmp_ret_19 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_20 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_20 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_20 (_ bv1 32) ) (select  shim_memcmp_ret_20 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_21 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_21 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_21 (_ bv1 32) ) (select  shim_memcmp_ret_21 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_22 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_22 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_22 (_ bv1 32) ) (select  shim_memcmp_ret_22 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_23 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_23 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_23 (_ bv1 32) ) (select  shim_memcmp_ret_23 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_24 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_24 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_24 (_ bv1 32) ) (select  shim_memcmp_ret_24 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_25 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_25 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_25 (_ bv1 32) ) (select  shim_memcmp_ret_25 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_26 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_26 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_26 (_ bv1 32) ) (select  shim_memcmp_ret_26 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_27 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_27 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_27 (_ bv1 32) ) (select  shim_memcmp_ret_27 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  (_ bv1 8) (select  vp_mfail (_ bv0 32) ) ) ) (bvult  (_ bv2 64) ?B3 ) ) (bvult  (_ bv3 64) ?B3 ) ) (=  false (bvult  (_ bv4 64) ?B3 ) ) ) (=  (_ bv256 32) (concat  (select  vp_rec (_ bv7 32) ) (concat  (select  vp_rec (_ bv6 32) ) (concat  (select  vp_rec (_ bv5 32) ) (select  vp_rec (_ bv4 32) ) ) ) ) ) ) (=  (_ bv1024 32) (concat  (select  vp_rec (_ bv11 32) ) (concat  (select  vp_rec (_ bv10 32) ) (concat  (select  vp_rec (_ bv9 32) ) (select  vp_rec (_ bv8 32) ) ) ) ) ) ) (=  (_ bv1448104497 32) (concat  (select  vp_rec (_ bv3 32) ) (concat  (select  vp_rec (_ bv2 32) ) (concat  (select  vp_rec (_ bv1 32) ) (select  vp_rec (_ bv0 32) ) ) ) ) ) ) (=  (_ bv85 8) (select  vp_cov (_ bv0 32) ) ) ) (=  (_ bv252 8) (select  vp_cov (_ bv1 32) ) ) ) (=  (_ bv43 8) (select  vp_cov (_ bv2 32) ) ) ) ) ) )\n(check-sat)\n(exit)\n",
+   "(set-logic QF_AUFBV )\n(declare-fun shim_memcmp_ret () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_1 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_10 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_11 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_12 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_13 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_14 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_15 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_16 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_17 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_18 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_19 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_2 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_20 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_21 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_22 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_23 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_24 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_25 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_26 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_27 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_3 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_4 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_5 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_6 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_7 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_8 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_9 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_cov () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_input () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_mfail () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_rec () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(assert (let ( (?B1 (concat  (select  vp_input (_ bv20 32) ) (concat  (select  vp_input (_ bv19 32) ) (concat  (select  vp_input (_ bv18 32) ) (concat  (select  vp_input (_ bv17 32) ) (concat  (select  vp_input (_ bv16 32) ) (concat  (select  vp_input (_ bv15 32) ) (concat  (select  vp_input (_ bv14 32) ) (select  vp_input (_ bv13 32) ) ) ) ) ) ) ) ) ) (?B2 (concat  (select  vp_input (_ bv28 32) ) (concat  (select  vp_input (_ bv27 32) ) (concat  (select  vp_input (_ bv26 32) ) (concat  (select  vp_input (_ bv25 32) ) (concat  (select  vp_input (_ bv24 32) ) (concat  (select  vp_input (_ bv23 32) ) (concat  (select  vp_input (_ bv22 32) ) (select  vp_input (_ bv21 32) ) ) ) ) ) ) ) ) ) ) (let ( (?B3 (bvadd  (_ bv1 64) (bvsub  ?B2 ?B1 ) ) ) ) (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (bvule  ?B1 (_ bv29 64) ) (bvule  ?B2 (_ bv29 64) ) ) (bvule  ?B1 (_ bv42076 64) ) ) (=  false (bvslt  ?B2 ?B1 ) ) ) (=  false (=  ?B1 ?B2 ) ) ) (=  false (bvslt  ?B1 (_ bv1 64) ) ) ) (=  false (=  (_ bv1 64) ?B1 ) ) ) (=  (_ bv32 8) ((_ extract 7  0)  ((_ zero_extend 24)  (select  vp_input (_ bv8 32) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret (_ bv3 32) ) (concat  (select  shim_memcmp_ret (_ bv2 32) ) (concat  (select  shim_memcmp_ret (_ bv1 32) ) (select  shim_memcmp_ret (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_1 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_1 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_1 (_ bv1 32) ) (select  shim_memcmp_ret_1 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_2 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_2 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_2 (_ bv1 32) ) (select  shim_memcmp_ret_2 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_3 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_3 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_3 (_ bv1 32) ) (select  shim_memcmp_ret_3 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_4 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_4 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_4 (_ bv1 32) ) (select  shim_memcmp_ret_4 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_5 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_5 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_5 (_ bv1 32) ) (select  shim_memcmp_ret_5 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_6 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_6 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_6 (_ bv1 32) ) (select  shim_memcmp_ret_6 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_7 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_7 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_7 (_ bv1 32) ) (select  shim_memcmp_ret_7 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_8 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_8 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_8 (_ bv1 32) ) (select  shim_memcmp_ret_8 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_9 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_9 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_9 (_ bv1 32) ) (select  shim_memcmp_ret_9 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_10 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_10 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_10 (_ bv1 32) ) (select  shim_memcmp_ret_10 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_11 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_11 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_11 (_ bv1 32) ) (select  shim_memcmp_ret_11 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_12 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_12 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_12 (_ bv1 32) ) (select  shim_memcmp_ret_12 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_13 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_13 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_13 (_ bv1 32) ) (select  shim_memcmp_ret_13 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_14 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_14 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_14 (_ bv1 32) ) (select  shim_memcmp_ret_14 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_15 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_15 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_15 (_ bv1 32) ) (select  shim_memcmp_ret_15 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_16 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_16 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_16 (_ bv1 32) ) (select  shim_memcmp_ret_16 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_17 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_17 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_17 (_ bv1 32) ) (select  shim_memcmp_ret_17 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_18 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_18 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_18 (_ bv1 32) ) (select  shim_memcmp_ret_18 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_19 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_19 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_19 (_ bv1 32) ) (select  shim_memcmp_ret_19 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_20 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_20 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_20 (_ bv1 32) ) (select  shim_memcmp_ret_20 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_21 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_21 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_21 (_ bv1 32) ) (select  shim_memcmp_ret_21 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_22 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_22 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_22 (_ bv1 32) ) (select  shim_memcmp_ret_22 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_23 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_23 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_23 (_ bv1 32) ) (select  shim_memcmp_ret_23 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_24 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_24 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_24 (_ bv1 32) ) (select  shim_memcmp_ret_24 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_25 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_25 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_25 (_ bv1 32) ) (select  shim_memcmp_ret_25 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_26 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_26 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_26 (_ bv1 32) ) (select  shim_memcmp_ret_26 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_27 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_27 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_27 (_ bv1 32) ) (select  shim_memcmp_ret_27 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  (_ bv1 8) (select  vp_mfail (_ bv0 32) ) ) ) (bvult  (_ bv2 64) ?B3 ) ) (bvult  (_ bv3 64) ?B3 ) ) (bvult  (_ bv4 64) ?B3 ) ) (=  false (bvult  (_ bv5 64) ?B3 ) ) ) (=  (_ bv256 32) (concat  (select  vp_rec (_ bv7 32) ) (concat  (select  vp_rec (_ bv6 32) ) (concat  (select  vp_rec (_ bv5 32) ) (select  vp_rec (_ bv4 32) ) ) ) ) ) ) (=  (_ bv1024 32) (concat  (select  vp_rec (_ bv11 32) ) (concat  (select  vp_rec (_ bv10 32) ) (concat  (select  vp_rec (_ bv9 32) ) (select  vp_rec (_ bv8 32) ) ) ) ) ) ) (=  (_ bv1448104497 32) (concat  (select  vp_rec (_ bv3 32) ) (concat  (select  vp_rec (_ bv2 32) ) (concat  (select  vp_rec (_ bv1 32) ) (select  vp_rec (_ bv0 32) ) ) ) ) ) ) (=  (_ bv85 8) (select  vp_cov (_ bv0 32) ) ) ) (=  (_ bv252 8) (select  vp_cov (_ bv1 32) ) ) ) (=  (_ bv43 8) (select  vp_cov (_ bv2 32) ) ) ) ) ) )\n(check-sat)\n(exit)\n",
+   "(set-logic QF_AUFBV )\n(declare-fun shim_memcmp_ret () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_1 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_10 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_11 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_12 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_13 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_14 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_15 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_16 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_17 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_18 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_19 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_2 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_20 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_21 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_22 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_23 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_24 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_25 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_26 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_27 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_3 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_4 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_5 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_6 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_7 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_8 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_9 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_cov () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_input () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_mfail () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_rec () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(assert (let ( (?B1 (concat  (select  vp_input (_ bv20 32) ) (concat  (select  vp_input (_ bv19 32) ) (concat  (select  vp_input (_ bv18 32) ) (concat  (select  vp_input (_ bv17 32) ) (concat  (select  vp_input (_ bv16 32) ) (concat  (select  vp_input (_ bv15 32) ) (concat  (select  vp_input (_ bv14 32) ) (select  vp_input (_ bv13 32) ) ) ) ) ) ) ) ) ) (?B2 (concat  (select  vp_input (_ bv28 32) ) (concat  (select  vp_input (_ bv27 32) ) (concat  (select  vp_input (_ bv26 32) ) (concat  (select  vp_input (_ bv25 32) ) (concat  (select  vp_input (_ bv24 32) ) (concat  (select  vp_input (_ bv23 32) ) (concat  (select  vp_input (_ bv22 32) ) (select  vp_input (_ bv21 32) ) ) ) ) ) ) ) ) ) ) (let ( (?B3 (bvadd  (_ bv1 64) (bvsub  ?B2 ?B1 ) ) ) ) (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (bvule  ?B1 (_ bv29 64) ) (bvule  ?B2 (_ bv29 64) ) ) (bvule  ?B1 (_ bv42076 64) ) ) (=  false (bvslt  ?B2 ?B1 ) ) ) (=  false (=  ?B1 ?B2 ) ) ) (=  false (bvslt  ?B1 (_ bv1 64) ) ) ) (=  false (=  (_ bv1 64) ?B1 ) ) ) (=  (_ bv32 8) ((_ extract 7  0)  ((_ zero_extend 24)  (select  vp_input (_ bv8 32) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret (_ bv3 32) ) (concat  (select  shim_memcmp_ret (_ bv2 32) ) (concat  (select  shim_memcmp_ret (_ bv1 32) ) (select  shim_memcmp_ret (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_1 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_1 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_1 (_ bv1 32) ) (select  shim_memcmp_ret_1 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_2 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_2 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_2 (_ bv1 32) ) (select  shim_memcmp_ret_2 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_3 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_3 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_3 (_ bv1 32) ) (select  shim_memcmp_ret_3 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_4 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_4 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_4 (_ bv1 32) ) (select  shim_memcmp_ret_4 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_5 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_5 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_5 (_ bv1 32) ) (select  shim_memcmp_ret_5 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_6 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_6 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_6 (_ bv1 32) ) (select  shim_memcmp_ret_6 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_7 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_7 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_7 (_ bv1 32) ) (select  shim_memcmp_ret_7 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_8 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_8 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_8 (_ bv1 32) ) (select  shim_memcmp_ret_8 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_9 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_9 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_9 (_ bv1 32) ) (select  shim_memcmp_ret_9 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_10 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_10 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_10 (_ bv1 32) ) (select  shim_memcmp_ret_10 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_11 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_11 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_11 (_ bv1 32) ) (select  shim_memcmp_ret_11 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_12 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_12 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_12 (_ bv1 32) ) (select  shim_memcmp_ret_12 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_13 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_13 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_13 (_ bv1 32) ) (select  shim_memcmp_ret_13 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_14 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_14 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_14 (_ bv1 32) ) (select  shim_memcmp_ret_14 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_15 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_15 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_15 (_ bv1 32) ) (select  shim_memcmp_ret_15 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_16 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_16 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_16 (_ bv1 32) ) (select  shim_memcmp_ret_16 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_17 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_17 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_17 (_ bv1 32) ) (select  shim_memcmp_ret_17 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_18 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_18 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_18 (_ bv1 32) ) (select  shim_memcmp_ret_18 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_19 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_19 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_19 (_ bv1 32) ) (select  shim_memcmp_ret_19 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_20 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_20 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_20 (_ bv1 32) ) (select  shim_memcmp_ret_20 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_21 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_21 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_21 (_ bv1 32) ) (select  shim_memcmp_ret_21 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_22 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_22 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_22 (_ bv1 32) ) (select  shim_memcmp_ret_22 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_23 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_23 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_23 (_ bv1 32) ) (select  shim_memcmp_ret_23 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_24 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_24 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_24 (_ bv1 32) ) (select  shim_memcmp_ret_24 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_25 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_25 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_25 (_ bv1 32) ) (select  shim_memcmp_ret_25 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_26 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_26 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_26 (_ bv1 32) ) (select  shim_memcmp_ret_26 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_27 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_27 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_27 (_ bv1 32) ) (select  shim_memcmp_ret_27 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  (_ bv1 8) (select  vp_mfail (_ bv0 32) ) ) ) (bvult  (_ bv2 64) ?B3 ) ) (bvult  (_ bv3 64) ?B3 ) ) (bvult  (_ bv4 64) ?B3 ) ) (bvult  (_ bv5 64) ?B3 ) ) (=  false (bvult  (_ bv6 64) ?B3 ) ) ) (=  (_ bv256 32) (concat  (select  vp_rec (_ bv7 32) ) (concat  (select  vp_rec (_ bv6 32) ) (concat  (select  vp_rec (_ bv5 32) ) (select  vp_rec (_ bv4 32) ) ) ) ) ) ) (=  (_ bv1024 32) (concat  (select  vp_rec (_ bv11 32) ) (concat  (select  vp_rec (_ bv10 32) ) (concat  (select  vp_rec (_ bv9 32) ) (select  vp_rec (_ bv8 32) ) ) ) ) ) ) (=  (_ bv1448104497 32) (concat  (select  vp_rec (_ bv3 32) ) (concat  (select  vp_rec (_ bv2 32) ) (concat  (select  vp_rec (_ bv1 32) ) (select  vp_rec (_ bv0 32) ) ) ) ) ) ) (=  (_ bv85 8) (select  vp_cov (_ bv0 32) ) ) ) (=  (_ bv252 8) (select  vp_cov (_ bv1 32) ) ) ) (=  (_ bv43 8) (select  vp_cov (_ bv2 32) ) ) ) ) ) )\n(check-sat)\n(exit)\n",
+   "(set-logic QF_AUFBV )\n(declare-fun shim_memcmp_ret () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_1 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_10 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_11 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_12 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_13 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_14 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_15 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_16 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_17 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_18 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_19 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_2 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_20 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_21 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_22 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_23 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_24 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_25 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_26 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_27 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_3 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_4 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_5 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_6 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_7 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_8 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_9 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_cov () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_input () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_mfail () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_rec () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(assert (let ( (?B1 (concat  (select  vp_input (_ bv20 32) ) (concat  (select  vp_input (_ bv19 32) ) (concat  (select  vp_input (_ bv18 32) ) (concat  (select  vp_input (_ bv17 32) ) (concat  (select  vp_input (_ bv16 32) ) (concat  (select  vp_input (_ bv15 32) ) (concat  (select  vp_input (_ bv14 32) ) (select  vp_input (_ bv13 32) ) ) ) ) ) ) ) ) ) (?B2 (concat  (select  vp_input (_ bv28 32) ) (concat  (select  vp_input (_ bv27 32) ) (concat  (select  vp_input (_ bv26 32) ) (concat  (select  vp_input (_ bv25 32) ) (concat  (select  vp_input (_ bv24 32) ) (concat  (select  vp_input (_ bv23 32) ) (concat  (select  vp_input (_ bv22 32) ) (select  vp_input (_ bv21 32) ) ) ) ) ) ) ) ) ) ) (let ( (?B3 (bvadd  (_ bv1 64) (bvsub  ?B2 ?B1 ) ) ) ) (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (bvule  ?B1 (_ bv29 64) ) (bvule  ?B2 (_ bv29 64) ) ) (bvule  ?B1 (_ bv42076 64) ) ) (=  false (bvslt  ?B2 ?B1 ) ) ) (=  false (=  ?B1 ?B2 ) ) ) (=  false (bvslt  ?B1 (_ bv1 64) ) ) ) (=  false (=  (_ bv1 64) ?B1 ) ) ) (=  (_ bv32 8) ((_ extract 7  0)  ((_ zero_extend 24)  (select  vp_input (_ bv8 32) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret (_ bv3 32) ) (concat  (select  shim_memcmp_ret (_ bv2 32) ) (concat  (select  shim_memcmp_ret (_ bv1 32) ) (select  shim_memcmp_ret (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_1 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_1 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_1 (_ bv1 32) ) (select  shim_memcmp_ret_1 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_2 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_2 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_2 (_ bv1 32) ) (select  shim_memcmp_ret_2 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_3 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_3 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_3 (_ bv1 32) ) (select  shim_memcmp_ret_3 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_4 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_4 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_4 (_ bv1 32) ) (select  shim_memcmp_ret_4 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_5 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_5 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_5 (_ bv1 32) ) (select  shim_memcmp_ret_5 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_6 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_6 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_6 (_ bv1 32) ) (select  shim_memcmp_ret_6 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_7 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_7 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_7 (_ bv1 32) ) (select  shim_memcmp_ret_7 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_8 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_8 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_8 (_ bv1 32) ) (select  shim_memcmp_ret_8 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_9 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_9 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_9 (_ bv1 32) ) (select  shim_memcmp_ret_9 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_10 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_10 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_10 (_ bv1 32) ) (select  shim_memcmp_ret_10 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_11 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_11 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_11 (_ bv1 32) ) (select  shim_memcmp_ret_11 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_12 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_12 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_12 (_ bv1 32) ) (select  shim_memcmp_ret_12 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_13 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_13 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_13 (_ bv1 32) ) (select  shim_memcmp_ret_13 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_14 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_14 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_14 (_ bv1 32) ) (select  shim_memcmp_ret_14 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_15 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_15 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_15 (_ bv1 32) ) (select  shim_memcmp_ret_15 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_16 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_16 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_16 (_ bv1 32) ) (select  shim_memcmp_ret_16 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_17 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_17 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_17 (_ bv1 32) ) (select  shim_memcmp_ret_17 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_18 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_18 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_18 (_ bv1 32) ) (select  shim_memcmp_ret_18 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_19 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_19 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_19 (_ bv1 32) ) (select  shim_memcmp_ret_19 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_20 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_20 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_20 (_ bv1 32) ) (select  shim_memcmp_ret_20 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_21 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_21 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_21 (_ bv1 32) ) (select  shim_memcmp_ret_21 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_22 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_22 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_22 (_ bv1 32) ) (select  shim_memcmp_ret_22 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_23 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_23 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_23 (_ bv1 32) ) (select  shim_memcmp_ret_23 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_24 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_24 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_24 (_ bv1 32) ) (select  shim_memcmp_ret_24 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_25 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_25 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_25 (_ bv1 32) ) (select  shim_memcmp_ret_25 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_26 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_26 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_26 (_ bv1 32) ) (select  shim_memcmp_ret_26 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_27 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_27 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_27 (_ bv1 32) ) (select  shim_memcmp_ret_27 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  (_ bv1 8) (select  vp_mfail (_ bv0 32) ) ) ) (bvult  (_ bv2 64) ?B3 ) ) (bvult  (_ bv3 64) ?B3 ) ) (bvult  (_ bv4 64) ?B3 ) ) (bvult  (_ bv5 64) ?B3 ) ) (bvult  (_ bv6 64) ?B3 ) ) (=  false (bvult  (_ bv7 64) ?B3 ) ) ) (=  (_ bv256 32) (concat  (select  vp_rec (_ bv7 32) ) (concat  (select  vp_rec (_ bv6 32) ) (concat  (select  vp_rec (_ bv5 32) ) (select  vp_rec (_ bv4 32) ) ) ) ) ) ) (=  (_ bv1024 32) (concat  (select  vp_rec (_ bv11 32) ) (concat  (select  vp_rec (_ bv10 32) ) (concat  (select  vp_rec (_ bv9 32) ) (select  vp_rec (_ bv8 32) ) ) ) ) ) ) (=  (_ bv1448104497 32) (concat  (select  vp_rec (_ bv3 32) ) (concat  (select  vp_rec (_ bv2 32) ) (concat  (select  vp_rec (_ bv1 32) ) (select  vp_rec (_ bv0 32) ) ) ) ) ) ) (=  (_ bv85 8) (select  vp_cov (_ bv0 32) ) ) ) (=  (_ bv252 8) (select  vp_cov (_ bv1 32) ) ) ) (=  (_ bv43 8) (select  vp_cov (_ bv2 32) ) ) ) ) ) )\n(check-sat)\n(exit)\n",
+   "(set-logic QF_AUFBV )\n(declare-fun shim_memcmp_ret () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_1 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_10 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_11 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_12 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_13 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_14 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_15 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_16 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_17 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_18 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_19 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_2 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_20 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_21 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_22 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_23 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_24 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_25 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_26 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_27 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_3 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_4 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_5 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_6 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_7 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_8 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_9 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_input () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_mfail () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(assert (let ( (?B1 (concat  (select  vp_input (_ bv20 32) ) (concat  (select  vp_input (_ bv19 32) ) (concat  (select  vp_input (_ bv18 32) ) (concat  (select  vp_input (_ bv17 32) ) (concat  (select  vp_input (_ bv16 32) ) (concat  (select  vp_input (_ bv15 32) ) (concat  (select  vp_input (_ bv14 32) ) (select  vp_input (_ bv13 32) ) ) ) ) ) ) ) ) ) (?B2 (concat  (select  vp_input (_ bv28 32) ) (concat  (select  vp_input (_ bv27 32) ) (concat  (select  vp_input (_ bv26 32) ) (concat  (select  vp_input (_ bv25 32) ) (concat  (select  vp_input (_ bv24 32) ) (concat  (select  vp_input (_ bv23 32) ) (concat  (select  vp_input (_ bv22 32) ) (select  vp_input (_ bv21 32) ) ) ) ) ) ) ) ) ) ) (let ( (?B3 (bvadd  (_ bv1 64) (bvsub  ?B2 ?B1 ) ) ) ) (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (bvule  ?B1 (_ bv29 64) ) (bvule  ?B2 (_ bv29 64) ) ) (bvule  ?B1 (_ bv42076 64) ) ) (=  false (bvslt  ?B2 ?B1 ) ) ) (=  false (=  ?B1 ?B2 ) ) ) (=  false (bvslt  ?B1 (_ bv1 64) ) ) ) (=  false (=  (_ bv1 64) ?B1 ) ) ) (=  (_ bv32 8) ((_ extract 7  0)  ((_ zero_extend 24)  (select  vp_input (_ bv8 32) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret (_ bv3 32) ) (concat  (select  shim_memcmp_ret (_ bv2 32) ) (concat  (select  shim_memcmp_ret (_ bv1 32) ) (select  shim_memcmp_ret (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_1 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_1 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_1 (_ bv1 32) ) (select  shim_memcmp_ret_1 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_2 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_2 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_2 (_ bv1 32) ) (select  shim_memcmp_ret_2 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_3 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_3 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_3 (_ bv1 32) ) (select  shim_memcmp_ret_3 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_4 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_4 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_4 (_ bv1 32) ) (select  shim_memcmp_ret_4 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_5 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_5 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_5 (_ bv1 32) ) (select  shim_memcmp_ret_5 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_6 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_6 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_6 (_ bv1 32) ) (select  shim_memcmp_ret_6 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_7 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_7 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_7 (_ bv1 32) ) (select  shim_memcmp_ret_7 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_8 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_8 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_8 (_ bv1 32) ) (select  shim_memcmp_ret_8 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_9 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_9 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_9 (_ bv1 32) ) (select  shim_memcmp_ret_9 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_10 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_10 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_10 (_ bv1 32) ) (select  shim_memcmp_ret_10 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_11 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_11 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_11 (_ bv1 32) ) (select  shim_memcmp_ret_11 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_12 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_12 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_12 (_ bv1 32) ) (select  shim_memcmp_ret_12 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_13 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_13 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_13 (_ bv1 32) ) (select  shim_memcmp_ret_13 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_14 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_14 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_14 (_ bv1 32) ) (select  shim_memcmp_ret_14 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_15 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_15 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_15 (_ bv1 32) ) (select  shim_memcmp_ret_15 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_16 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_16 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_16 (_ bv1 32) ) (select  shim_memcmp_ret_16 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_17 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_17 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_17 (_ bv1 32) ) (select  shim_memcmp_ret_17 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_18 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_18 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_18 (_ bv1 32) ) (select  shim_memcmp_ret_18 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_19 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_19 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_19 (_ bv1 32) ) (select  shim_memcmp_ret_19 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_20 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_20 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_20 (_ bv1 32) ) (select  shim_memcmp_ret_20 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_21 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_21 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_21 (_ bv1 32) ) (select  shim_memcmp_ret_21 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_22 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_22 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_22 (_ bv1 32) ) (select  shim_memcmp_ret_22 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_23 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_23 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_23 (_ bv1 32) ) (select  shim_memcmp_ret_23 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_24 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_24 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_24 (_ bv1 32) ) (select  shim_memcmp_ret_24 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_25 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_25 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_25 (_ bv1 32) ) (select  shim_memcmp_ret_25 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_26 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_26 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_26 (_ bv1 32) ) (select  shim_memcmp_ret_26 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_27 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_27 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_27 (_ bv1 32) ) (select  shim_memcmp_ret_27 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  (_ bv1 8) (select  vp_mfail (_ bv0 32) ) ) ) (bvult  (_ bv2 64) ?B3 ) ) (bvult  (_ bv3 64) ?B3 ) ) (bvult  (_ bv4 64) ?B3 ) ) (bvult  (_ bv5 64) ?B3 ) ) (bvult  (_ bv6 64) ?B3 ) ) (bvult  (_ bv7 64) ?B3 ) ) (bvult  (_ bv8 64) ?B3 ) ) (bvult  (_ bv9 64) ?B3 ) ) ) ) )\n(check-sat)\n(exit)\n",
+   "(set-logic QF_AUFBV )\n(declare-fun shim_memcmp_ret () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_1 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_10 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_11 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_12 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_13 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_14 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_15 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_16 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_17 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_18 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_19 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_2 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_20 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_21 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_22 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_23 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_24 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_25 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_26 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_27 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_3 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_4 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_5 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_6 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_7 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_8 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_9 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_cov () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_input () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_mfail () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_rec () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(assert (let ( (?B1 (concat  (select  vp_input (_ bv20 32) ) (concat  (select  vp_input (_ bv19 32) ) (concat  (select  vp_input (_ bv18 32) ) (concat  (select  vp_input (_ bv17 32) ) (concat  (select  vp_input (_ bv16 32) ) (concat  (select  vp_input (_ bv15 32) ) (concat  (select  vp_input (_ bv14 32) ) (select  vp_input (_ bv13 32) ) ) ) ) ) ) ) ) ) (?B2 (concat  (select  vp_input (_ bv28 32) ) (concat  (select  vp_input (_ bv27 32) ) (concat  (select  vp_input (_ bv26 32) ) (concat  (select  vp_input (_ bv25 32) ) (concat  (select  vp_input (_ bv24 32) ) (concat  (select  vp_input (_ bv23 32) ) (concat  (select  vp_input (_ bv22 32) ) (select  vp_input (_ bv21 32) ) ) ) ) ) ) ) ) ) ) (let ( (?B3 (bvadd  (_ bv1 64) (bvsub  ?B2 ?B1 ) ) ) ) (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (bvule  ?B1 (_ bv29 64) ) (bvule  ?B2 (_ bv29 64) ) ) (bvule  ?B1 (_ bv42076 64) ) ) (=  false (bvslt  ?B2 ?B1 ) ) ) (=  false (=  ?B1 ?B2 ) ) ) (=  false (bvslt  ?B1 (_ bv1 64) ) ) ) (=  false (=  (_ bv1 64) ?B1 ) ) ) (=  (_ bv32 8) ((_ extract 7  0)  ((_ zero_extend 24)  (select  vp_input (_ bv8 32) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret (_ bv3 32) ) (concat  (select  shim_memcmp_ret (_ bv2 32) ) (concat  (select  shim_memcmp_ret (_ bv1 32) ) (select  shim_memcmp_ret (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_1 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_1 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_1 (_ bv1 32) ) (select  shim_memcmp_ret_1 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_2 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_2 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_2 (_ bv1 32) ) (select  shim_memcmp_ret_2 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_3 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_3 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_3 (_ bv1 32) ) (select  shim_memcmp_ret_3 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_4 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_4 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_4 (_ bv1 32) ) (select  shim_memcmp_ret_4 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_5 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_5 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_5 (_ bv1 32) ) (select  shim_memcmp_ret_5 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_6 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_6 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_6 (_ bv1 32) ) (select  shim_memcmp_ret_6 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_7 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_7 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_7 (_ bv1 32) ) (select  shim_memcmp_ret_7 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_8 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_8 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_8 (_ bv1 32) ) (select  shim_memcmp_ret_8 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_9 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_9 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_9 (_ bv1 32) ) (select  shim_memcmp_ret_9 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_10 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_10 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_10 (_ bv1 32) ) (select  shim_memcmp_ret_10 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_11 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_11 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_11 (_ bv1 32) ) (select  shim_memcmp_ret_11 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_12 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_12 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_12 (_ bv1 32) ) (select  shim_memcmp_ret_12 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_13 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_13 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_13 (_ bv1 32) ) (select  shim_memcmp_ret_13 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_14 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_14 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_14 (_ bv1 32) ) (select  shim_memcmp_ret_14 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_15 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_15 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_15 (_ bv1 32) ) (select  shim_memcmp_ret_15 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_16 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_16 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_16 (_ bv1 32) ) (select  shim_memcmp_ret_16 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_17 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_17 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_17 (_ bv1 32) ) (select  shim_memcmp_ret_17 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_18 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_18 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_18 (_ bv1 32) ) (select  shim_memcmp_ret_18 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_19 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_19 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_19 (_ bv1 32) ) (select  shim_memcmp_ret_19 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_20 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_20 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_20 (_ bv1 32) ) (select  shim_memcmp_ret_20 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_21 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_21 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_21 (_ bv1 32) ) (select  shim_memcmp_ret_21 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_22 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_22 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_22 (_ bv1 32) ) (select  shim_memcmp_ret_22 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_23 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_23 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_23 (_ bv1 32) ) (select  shim_memcmp_ret_23 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_24 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_24 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_24 (_ bv1 32) ) (select  shim_memcmp_ret_24 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_25 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_25 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_25 (_ bv1 32) ) (select  shim_memcmp_ret_25 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_26 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_26 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_26 (_ bv1 32) ) (select  shim_memcmp_ret_26 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_27 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_27 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_27 (_ bv1 32) ) (select  shim_memcmp_ret_27 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  (_ bv1 8) (select  vp_mfail (_ bv0 32) ) ) ) (bvult  (_ bv2 64) ?B3 ) ) (bvult  (_ bv3 64) ?B3 ) ) (bvult  (_ bv4 64) ?B3 ) ) (bvult  (_ bv5 64) ?B3 ) ) (bvult  (_ bv6 64) ?B3 ) ) (bvult  (_ bv7 64) ?B3 ) ) (=  false (bvult  (_ bv8 64) ?B3 ) ) ) (=  (_ bv256 32) (concat  (select  vp_rec (_ bv7 32) ) (concat  (select  vp_rec (_ bv6 32) ) (concat  (select  vp_rec (_ bv5 32) ) (select  vp_rec (_ bv4 32) ) ) ) ) ) ) (=  (_ bv1024 32) (concat  (select  vp_rec (_ bv11 32) ) (concat  (select  vp_rec (_ bv10 32) ) (concat  (select  vp_rec (_ bv9 32) ) (select  vp_rec (_ bv8 32) ) ) ) ) ) ) (=  (_ bv1448104497 32) (concat  (select  vp_rec (_ bv3 32) ) (concat  (select  vp_rec (_ bv2 32) ) (concat  (select  vp_rec (_ bv1 32) ) (select  vp_rec (_ bv0 32) ) ) ) ) ) ) (=  (_ bv85 8) (select  vp_cov (_ bv0 32) ) ) ) (=  (_ bv252 8) (select  vp_cov (_ bv1 32) ) ) ) (=  (_ bv43 8) (select  vp_cov (_ bv2 32) ) ) ) ) ) )\n(check-sat)\n(exit)\n",
+   "(set-logic QF_AUFBV )\n(declare-fun shim_memcmp_ret () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_1 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_10 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_11 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_12 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_13 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_14 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_15 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_16 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_17 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_18 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_19 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_2 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_20 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_21 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_22 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_23 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_24 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_25 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_26 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_27 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_3 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_4 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_5 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_6 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_7 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_8 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun shim_memcmp_ret_9 () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_cov () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_input () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_mfail () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_rec () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(assert (let ( (?B1 (concat  (select  vp_input (_ bv20 32) ) (concat  (select  vp_input (_ bv19 32) ) (concat  (select  vp_input (_ bv18 32) ) (concat  (select  vp_input (_ bv17 32) ) (concat  (select  vp_input (_ bv16 32) ) (concat  (select  vp_input (_ bv15 32) ) (concat  (select  vp_input (_ bv14 32) ) (select  vp_input (_ bv13 32) ) ) ) ) ) ) ) ) ) (?B2 (concat  (select  vp_input (_ bv28 32) ) (concat  (select  vp_input (_ bv27 32) ) (concat  (select  vp_input (_ bv26 32) ) (concat  (select  vp_input (_ bv25 32) ) (concat  (select  vp_input (_ bv24 32) ) (concat  (select  vp_input (_ bv23 32) ) (concat  (select  vp_input (_ bv22 32) ) (select  vp_input (_ bv21 32) ) ) ) ) ) ) ) ) ) ) (let ( (?B3 (bvadd  (_ bv1 64) (bvsub  ?B2 ?B1 ) ) ) ) (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (bvule  ?B1 (_ bv29 64) ) (bvule  ?B2 (_ bv29 64) ) ) (bvule  ?B1 (_ bv42076 64) ) ) (=  false (bvslt  ?B2 ?B1 ) ) ) (=  false (=  ?B1 ?B2 ) ) ) (=  false (bvslt  ?B1 (_ bv1 64) ) ) ) (=  false (=  (_ bv1 64) ?B1 ) ) ) (=  (_ bv32 8) ((_ extract 7  0)  ((_ zero_extend 24)  (select  vp_input (_ bv8 32) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret (_ bv3 32) ) (concat  (select  shim_memcmp_ret (_ bv2 32) ) (concat  (select  shim_memcmp_ret (_ bv1 32) ) (select  shim_memcmp_ret (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_1 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_1 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_1 (_ bv1 32) ) (select  shim_memcmp_ret_1 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_2 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_2 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_2 (_ bv1 32) ) (select  shim_memcmp_ret_2 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_3 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_3 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_3 (_ bv1 32) ) (select  shim_memcmp_ret_3 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_4 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_4 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_4 (_ bv1 32) ) (select  shim_memcmp_ret_4 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_5 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_5 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_5 (_ bv1 32) ) (select  shim_memcmp_ret_5 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_6 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_6 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_6 (_ bv1 32) ) (select  shim_memcmp_ret_6 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_7 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_7 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_7 (_ bv1 32) ) (select  shim_memcmp_ret_7 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_8 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_8 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_8 (_ bv1 32) ) (select  shim_memcmp_ret_8 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_9 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_9 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_9 (_ bv1 32) ) (select  shim_memcmp_ret_9 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_10 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_10 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_10 (_ bv1 32) ) (select  shim_memcmp_ret_10 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_11 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_11 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_11 (_ bv1 32) ) (select  shim_memcmp_ret_11 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_12 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_12 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_12 (_ bv1 32) ) (select  shim_memcmp_ret_12 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_13 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_13 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_13 (_ bv1 32) ) (select  shim_memcmp_ret_13 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_14 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_14 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_14 (_ bv1 32) ) (select  shim_memcmp_ret_14 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_15 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_15 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_15 (_ bv1 32) ) (select  shim_memcmp_ret_15 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_16 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_16 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_16 (_ bv1 32) ) (select  shim_memcmp_ret_16 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_17 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_17 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_17 (_ bv1 32) ) (select  shim_memcmp_ret_17 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_18 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_18 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_18 (_ bv1 32) ) (select  shim_memcmp_ret_18 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_19 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_19 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_19 (_ bv1 32) ) (select  shim_memcmp_ret_19 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_20 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_20 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_20 (_ bv1 32) ) (select  shim_memcmp_ret_20 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_21 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_21 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_21 (_ bv1 32) ) (select  shim_memcmp_ret_21 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_22 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_22 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_22 (_ bv1 32) ) (select  shim_memcmp_ret_22 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_23 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_23 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_23 (_ bv1 32) ) (select  shim_memcmp_ret_23 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_24 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_24 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_24 (_ bv1 32) ) (select  shim_memcmp_ret_24 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_25 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_25 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_25 (_ bv1 32) ) (select  shim_memcmp_ret_25 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_26 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_26 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_26 (_ bv1 32) ) (select  shim_memcmp_ret_26 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ((_ extract 31  0)  ((_ zero_extend 32)  (concat  (select  shim_memcmp_ret_27 (_ bv3 32) ) (concat  (select  shim_memcmp_ret_27 (_ bv2 32) ) (concat  (select  shim_memcmp_ret_27 (_ bv1 32) ) (select  shim_memcmp_ret_27 (_ bv0 32) ) ) ) ) ) ) ) ) ) (=  (_ bv1 8) (select  vp_mfail (_ bv0 32) ) ) ) (bvult  (_ bv2 64) ?B3 ) ) (bvult  (_ bv3 64) ?B3 ) ) (bvult  (_ bv4 64) ?B3 ) ) (bvult  (_ bv5 64) ?B3 ) ) (bvult  (_ bv6 64) ?B3 ) ) (bvult  (_ bv7 64) ?B3 ) ) (bvult  (_ bv8 64) ?B3 ) ) (=  false (bvult  (_ bv9 64) ?B3 ) ) ) (=  (_ bv256 32) (concat  (select  vp_rec (_ bv7 32) ) (concat  (select  vp_rec (_ bv6 32) ) (concat  (select  vp_rec (_ bv5 32) ) (select  vp_rec (_ bv4 32) ) ) ) ) ) ) (=  (_ bv1024 32) (concat  (select  vp_rec (_ bv11 32) ) (concat  (select  vp_rec (_ bv10 32) ) (concat  (select  vp_rec (_ bv9 32) ) (select  vp_rec (_ bv8 32) ) ) ) ) ) ) (=  (_ bv1448104497 32) (concat  (select  vp_rec (_ bv3 32) ) (concat  (select  vp_rec (_ bv2 32) ) (concat  (select  vp_rec (_ bv1 32) ) (select  vp_rec (_ bv0 32) ) ) ) ) ) ) (=  (_ bv85 8) (select  vp_cov (_ bv0 32) ) ) ) (=  (_ bv252 8) (select  vp_cov (_ bv1 32) ) ) ) (=  (_ bv43 8) (select  vp_cov (_ bv2 32) ) ) ) ) ) )\n(check-sat)\n(exit)\n"
+  ],
+  "n_excluded": 0,
+  "n_violating": 9
+ },
+ "env_paths": [],
+ "cand_off_paths": [],
+ "capacity_aside_paths": [],
+ "paths": [
+  {
+   "ktest": "test000001",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000002",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000003",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000004",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000005",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000006",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000007",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000008",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000009",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000010",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000011",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000012",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000013",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000014",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000015",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000016",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000017",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000018",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000019",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000020",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000021",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000022",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000023",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000024",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000025",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000026",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000027",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000028",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000029",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000030",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000031",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000032",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000033",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000034",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000035",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000036",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000037",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000038",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000039",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000040",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000041",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000042",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000043",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000044",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000045",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000046",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000047",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000048",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000049",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000050",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000051",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000052",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000053",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000054",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000055",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000056",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000057",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000058",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000059",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000060",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000061",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000062",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000063",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000064",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000065",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000066",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000067",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000068",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000069",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000070",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000071",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000072",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000073",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000074",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000075",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000076",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000077",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000078",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000079",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000080",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000081",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000082",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000083",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000084",
+   "class": "candidate_violates_bound",
+   "regression": false,
+   "v_ran": false,
+   "viol_w": true
+  },
+  {
+   "ktest": "test000085",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000086",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000087",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000088",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000089",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000090",
+   "class": "candidate_violates_bound",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000091",
+   "class": "candidate_violates_bound",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000092",
+   "class": "candidate_violates_bound",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000093",
+   "class": "candidate_violates_bound",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000094",
+   "class": "candidate_violates_bound",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000095",
+   "class": "candidate_violates_bound",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000096",
+   "class": "candidate_violates_bound",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000097",
+   "class": "candidate_violates_bound",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  }
+ ]
+}

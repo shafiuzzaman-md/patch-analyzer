@@ -1,0 +1,112 @@
+{
+ "ok": true,
+ "additions": [],
+ "evidence": {
+  "range": [],
+  "replay": []
+ },
+ "advice": [],
+ "constrained": {
+  "objects": [],
+  "by_kind": {},
+  "unrecorded": [],
+  "assumes": 1,
+  "domain": {
+   "bytes": 16,
+   "constrained": 0,
+   "free": 16
+  }
+ },
+ "stub_plan": {
+  "entries": {
+   "fk_bn_new": {
+    "influences": "none",
+    "preserves": "bypass",
+    "constraint": "recorded",
+    "writes": "exchange_state->k",
+    "how": "replay the PoC run's single recorded call (vp_rr_b0_0, a 24-byte block) unchanged -- k is only written here (inside the state==idle branch) and is never read before the reported access at kex.c:1773, so its value cannot change whether that access or its extent is reached."
+   },
+   "vp_session_alloc": {
+    "influences": "functionality",
+    "preserves": "alloc",
+    "constraint": "definition",
+    "writes": "returns a freshly malloc'd block of the requested size (never a guessed address)",
+    "how": "session->alloc (offset 8) must be callable to reach kex.c:1764 (session->server_hostkey = LIBSSH2_ALLOC(...))"
+   },
+   "vp_session_realloc": {
+    "influences": "none",
+    "preserves": "alloc",
+    "constraint": "definition",
+    "writes": "returns a freshly realloc'd block (not reached before the access",
+    "how": "identical body to libssh2_default_realloc (session.c:79-85, \"return realloc(ptr, count)"
+   },
+   "vp_session_free": {
+    "influences": "none",
+    "preserves": "bypass",
+    "constraint": "definition",
+    "writes": "none (frees only)",
+    "how": "identical body to libssh2_default_free (session.c:70-77, \"free(ptr)"
+   }
+  },
+  "checked": [
+   {
+    "callee": "vp_session_alloc",
+    "kind": "alloc",
+    "ok": true
+   },
+   {
+    "callee": "vp_session_free",
+    "kind": "stub",
+    "influence": "none",
+    "evidence": [
+     "what the tool could not trace in ecdh_sha2_nistp"
+    ],
+    "plan": {
+     "influences": "none",
+     "preserves": "bypass",
+     "constraint": "definition",
+     "writes": "none (frees only)",
+     "how": "identical body to libssh2_default_free (session.c:70-77, \"free(ptr)"
+    },
+    "ok": true,
+    "failures": []
+   },
+   {
+    "callee": "vp_session_realloc",
+    "kind": "alloc",
+    "ok": true
+   }
+  ]
+ },
+ "C3": {
+  "ok": true,
+  "failures": []
+ },
+ "C1": {
+  "ok": true,
+  "failures": [],
+  "additions": [],
+  "stub_state": {}
+ },
+ "C2": {
+  "ok": true,
+  "failures": []
+ },
+ "domain": {
+  "ok": true,
+  "failures": [],
+  "locations_draft": 5,
+  "locations_agent": 5,
+  "widened": 0,
+  "widened_at": [],
+  "agent_at": [
+   "('arg', 3)",
+   "(1, 52504)",
+   "(1, 52505)",
+   "(1, 52506)",
+   "(1, 52507)"
+  ]
+ },
+ "stub_state": {},
+ "message": ""
+}

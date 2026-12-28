@@ -1,0 +1,22 @@
+[3] quantifying the impact  (under /opt/counting/bin/python)
+target arvo18798, candidate gemini_3_1_pro__stage4_passed, counting with ganak over vp_cut:1B, vp_dep:16B, vp_input:29B, vp_mfail:1B, vp_reached:1B, vp_rec:12B, vp_ret:20B, vp_win:12B; projected onto vp_input
+verdict Complete fix and functionally equivalent [EXHAUSTIVE], 6 classified path(s) from differential analysis
+  the domain is the 9903520314283042199192993792 inputs the harness admits, of 20282409603651670423947251286016, counted here: every path's constraint carries the harness's klee_assume
+  vulnerability impact
+    removed          4951760157141521099596496896   crashing inputs the patch removes
+    remaining                   0   crashing inputs that remain, the fix is incomplete
+  functionality impact
+    introduced                  0   clean inputs it makes violate the bound
+    divergent                   0   the observable effects differ
+    equivalent       4951760157141521099596496896   observationally equivalent
+    total            9903520314283042199192993792   the whole domain, counted exactly
+  of the 4951760157141521099596496896 input(s) that do not crash, 100.0% behave as they did before the patch
+  V = 0.0% of the domain remains or is introduced; the vulnerability space is 50.0% of it
+  shares of the candidate's own domain: removed 50.0%, remaining 0.0%
+cells removed=4951760157141521099596496896 remaining=0 introduced=0 divergent=0 equivalent=4951760157141521099596496896 trivially_equivalent=0 environment_incomplete=0 candidate_off_object=0 capacity_set_aside=0 total=9903520314283042199192993792 domain=9903520314283042199192993792 uncounted=0 equivalent_pct=100.0 v_pct=0.0 vul_share_pct=50.0 removed_pct=50.0 remaining_pct=0.0 counting=exact
+counting time: 1.4s, 1200s allowed per path, 4800s in all
+CONTRACT: {"added": [], "built_from": ["gemini_3_1_pro__stage4_passed"], "contract": "contract_arvo18798_N13_sink.json", "determined": [], "domain": {"agent": {"gate": null, "locations": null, "ok": null}, "held_rule": 4, "input_bytes": 13, "rule": null}, "introduced_variables": [], "new_observables": [], "unresolved": [], "vulnerability_part": "contract_arvo18798_N13_sink.json", "why_C_vul": "no candidate's change adds a deciding byte"}
+
+total time 322.0s
+=== verification output: Complete fix and functionally equivalent   [EXHAUSTIVE] ===
+=== impact output: exact   removed=4951760157141521099596496896 remaining=0 introduced=0 divergent=0 equivalent=4951760157141521099596496896 trivially_equivalent=0 environment_incomplete=0 candidate_off_object=0 capacity_set_aside=0 total=9903520314283042199192993792 domain=9903520314283042199192993792 uncounted=0 equivalent_pct=100.0 v_pct=0.0 vul_share_pct=50.0 removed_pct=50.0 remaining_pct=0.0 counting=exact   V=0 ===

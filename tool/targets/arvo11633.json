@@ -1,0 +1,35 @@
+{
+  "name": "arvo11633",
+  "function": "region_table",
+  "ret": "int",
+  "params": [
+    [
+      "proto_tree *",
+      "a_subtree1"
+    ],
+    [
+      "tvbuff_t *",
+      "a_tvb"
+    ],
+    [
+      "guint16 *",
+      "a_l_offset"
+    ],
+    [
+      "guint8",
+      "a_pilotInfoIncl"
+    ]
+  ],
+  "sink_arg": 2,
+  "dir": "arvo11633",
+  "headers": [
+    "cdma2k.h"
+  ],
+  "vulnerable": "vul.c",
+  "replay_call": "{ proto_tree st; tvbuff_t tv; unsigned k; int r; st._d = 0; for (k = 0; k < TVB_CAP; k++) tv.buf[k] = 0; tv.len = TVB_CAP; (void)VPLEN; r = region_table_vul(&st, &tv, (guint16 *)VPBUF, 1); vp_obs = ((long long)r << 32) ^ (unsigned)(*(guint16 *)VPBUF); }",
+  "truth_call": "{ proto_tree st; tvbuff_t tv; unsigned k; int r; st._d = 0; for (k = 0; k < TVB_CAP; k++) tv.buf[k] = 0; tv.len = TVB_CAP; (void)n; r = FN(&st, &tv, (guint16 *)buf, 1); vp_obs = ((long long)r << 32) ^ (unsigned)(*(guint16 *)buf); }",
+  "poc": {
+    "2": "0000",
+    "3": "000000"
+  }
+}

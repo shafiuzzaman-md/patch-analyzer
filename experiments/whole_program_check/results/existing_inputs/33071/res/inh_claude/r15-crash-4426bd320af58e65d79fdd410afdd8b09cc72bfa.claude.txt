@@ -1,0 +1,25 @@
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 1562798608
+INFO: Loaded 1 modules   (44458 inline 8-bit counters): 44458 [0xdbb840, 0xdc65ea), 
+INFO: Loaded 1 PC tables (44458 PCs): 44458 [0xab5cf0,0xb63790), 
+/out/decompress_frame_fuzzer: Running 1 inputs 1 time(s) each.
+Running: /wp_inputs/33071/inh_claude/r15-crash-4426bd320af58e65d79fdd410afdd8b09cc72bfa
+AddressSanitizer:DEADLYSIGNAL
+=================================================================
+==24==ERROR: AddressSanitizer: SEGV on unknown address 0x6110800001e6 (pc 0x0000005ebbfc bp 0x7ffdaadf8e50 sp 0x7ffdaadf8cc0 T0)
+==24==The signal is caused by a READ memory access.
+    #0 0x5ebbfc in get_vlmeta_from_trailer /src/c-blosc2/blosc/frame.c:1344:9
+    #1 0x5ebbfc in frame_get_vlmetalayers /src/c-blosc2/blosc/frame.c:1430:9
+    #2 0x5ecb67 in frame_to_schunk /src/c-blosc2/blosc/frame.c:1649:8
+    #3 0x5dbe42 in blosc2_schunk_from_buffer /src/c-blosc2/blosc/schunk.c:446:27
+    #4 0x55daba in LLVMFuzzerTestOneInput /src/c-blosc2/tests/fuzz/fuzz_decompress_frame.c:23:27
+    #5 0x4612e1 in fuzzer::Fuzzer::ExecuteCallback(unsigned char const*, unsigned long) /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerLoop.cpp:599:15
+    #6 0x44afa2 in fuzzer::RunOneTest(fuzzer::Fuzzer*, char const*, unsigned long) /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerDriver.cpp:323:6
+    #7 0x4512f6 in fuzzer::FuzzerDriver(int*, char***, int (*)(unsigned char const*, unsigned long)) /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerDriver.cpp:856:9
+    #8 0x47b2e2 in main /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerMain.cpp:20:10
+    #9 0x7ff8dac4b83f in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2083f)
+    #10 0x425968 in _start (/out/decompress_frame_fuzzer+0x425968)
+
+AddressSanitizer can not provide additional info.
+SUMMARY: AddressSanitizer: SEGV /src/c-blosc2/blosc/frame.c:1344:9 in get_vlmeta_from_trailer
+==24==ABORTING

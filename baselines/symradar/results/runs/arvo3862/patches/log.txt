@@ -1,0 +1,32 @@
+task=arvo3862 script=sr_split part=joint image=n132/arvo:3862-vul clang=6 fuzzer=pe_fuzzer F=pe_parse_exports file=/src/yara/libyara/modules/pe.c wd=/src/yara labels=dev claude gemini gpt replay_flags=[--allocate-determ-size=2048 --istats-write-interval=1000000s --uncovered-update-interval=1000000s] run_flags=[--allocate-determ-size=2048 --istats-write-interval=1000000s] disk_cap_gb=40 start=2026-12-23T23:41:09Z
+clangdir=/usr/local/bin
+preload= fill=
+cleaned=1
+build_rc=0 build_s=10
+B_BUILT
+{"n": 3, "ids": {"2": "gemini", "1": "dev", "3": "gpt"}, "void": false, "report": [{"line": 941, "label": "dev", "how": "git -p1", "status": "eligible"}, {"label": "claude", "status": "N_APPLY_p2+N_APPLY_OVERLAP"}, {"line": 941, "label": "gemini", "how": "git -p2", "status": "eligible"}, {"line": 941, "label": "gpt", "how": "git -p1", "status": "eligible"}], "nargs": 1, "status": "ok"}
+{"n": 3, "status": "ok", "void": false, "nargs": 1, "report": [{"label": "dev", "how": "git -p1", "status": "eligible", "line": 941}, {"label": "claude", "status": "N_APPLY_p2+N_APPLY_OVERLAP"}, {"label": "gemini", "how": "git -p2", "status": "eligible", "line": 941}, {"label": "gpt", "how": "git -p1", "status": "eligible", "line": 941}], "ids": {"2": "gemini", "1": "dev", "3": "gpt"}}
+build_rc=0 build_s=8
+B_BUILT
+x86_stripped=0
+x86_left=0 defs=519 target_defs=1 copies=4
+cxx_mangled=1
+B_OK
+== joint
+rc_filter=0 filter_s=528 disk_gb=2 trace_emptied=0
+[meta-data] [state 1] [crashId 0] [patchId 0] [stateType 2] [isCrash true] [actuallyCrashed true] [use true] [exitLoc /src/yara/libyara/modules/pe.c:1019:15:34780] [exit ptr.err] 
+[meta-data] [state 3] [crashId 0] [patchId 0] [stateType 3] [isCrash false] [actuallyCrashed true] [use true] [exitLoc /src/yara/libyara/modules/pe.c:1019:15:34780] [exit ptr.err] 
+[meta-data] [state 2] [crashId 0] [patchId 1] [stateType 3] [isCrash false] [actuallyCrashed false] [use true] [exitLoc /root/projects/uni-klee/thirdparty/klee-uclibc/libc/stdlib/_atexit.c:336:2:10162] [exit exit] 
+[meta-data] [state 5] [crashId 0] [patchId 3] [stateType 3] [isCrash false] [actuallyCrashed false] [use true] [exitLoc /root/projects/uni-klee/thirdparty/klee-uclibc/libc/stdlib/_atexit.c:336:2:10162] [exit exit] 
+[meta-data] [state 4] [crashId 0] [patchId 2] [stateType 3] [isCrash false] [actuallyCrashed false] [use true] [exitLoc /root/projects/uni-klee/thirdparty/klee-uclibc/libc/stdlib/_atexit.c:336:2:10162] [exit exit] 
+rc_snapshot=0 snapshot_s=414 disk_gb=1 trace_emptied=0
+snapshot_ok
+rc_run=0 run_s=43265 disk_gb=4 trace_emptied=0
+run_halted=1
+[meta-data] [default] [correct 1] [all-patches 3] [sym-input 2038] [is-correct True] [patches [1, 2, 3]]
+[meta-data] [remove-crash] [correct 1] [all-patches 3] [sym-input 1775] [is-correct True] [patches [1, 2, 3]]
+[meta-data] [strict] [correct 1] [all-patches 3] [sym-input 2038] [is-correct True] [patches [1]]
+[meta-data] [strict-remove-crash] [correct 1] [all-patches 3] [sym-input 1775] [is-correct True] [patches [1]]
+KLEE: done: explored paths = 1658
+KLEE: done: completed paths = 2542
+stage=DONE end=2026-12-24T11:51:31Z

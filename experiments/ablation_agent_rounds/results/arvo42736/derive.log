@@ -1,0 +1,53 @@
+boundary: the program's own chunk_alloc_bytes, chunk_alloc_byte_array, chunk_alloc_byte_array_immovable, chunk_alloc_bytes_immovable, chunk_alloc_string, chunk_alloc_string_immovable, chunk_alloc_struct, chunk_alloc_struct_array, chunk_alloc_struct_array_immovable, chunk_alloc_struct_immovable, chunk_consolidate_free, chunk_enable_free, chunk_free_string, chunk_register_root, chunk_resize_string, chunk_stable, chunk_unregister_root, gs_identity_transfer, gs_mapped_transfer, s_std_read_flush, s_std_read_reset appended
+contract synthesis: synthesising a harness for pdf_cmap_open_file, domain = chosen by the agent, up to 11 rounds
+proposer: carve
+
+  loop: facts from facts.py; F's call tree 1 function(s); COV asks for slice lines 637 642, claude_opus_4_6__stage4_passed 635 637 638 639 641 642 643 644 655 656 657, gemini_3_1_pro__stage4_passed 635 637 638 639 641 642 643 644 655 656 657, gpt_5_4_codex__stage4_passed 635 637 638 639 641 642 643 644 655 656 657, patched 635 637 638 639 641 642 643 644 655 656 657
+  encoding round 1: 2 source(s) translated, 2 admitted
+  encoding: 4 contributing source(s) of the reported access are not in the domain (source 3 at line 641, source 4 at line 641, source 2 at line 641, source 5 at line 644): the domain holds no byte for them, so inputs that decide M through them are outside it
+  relaxation: 221 of 269 marked location(s) dropped at the cap VP_WIDEN_MAX_BYTES=48
+  relaxation: the PoC's values fail M natively through this harness 
+  relaxation step 1, the PoC path alone (every location held at its PoC value): violating (1 of 1 path(s) fail M)
+  native enumeration does not apply: 48 live domain byte(s), 39402006196394479212279040100143613805079739270465446667948293404245721771497210611414266254884915640806627990306816 inputs, more than 65536
+  relaxation step 2, the agent's domain: 4 free location(s), 0 constraint(s): violating (516 of 526 path(s) fail M)
+  native enumeration does not apply: 48 live domain byte(s), 39402006196394479212279040100143613805079739270465446667948293404245721771497210611414266254884915640806627990306816 inputs, more than 65536
+  relaxation step 3, the agent's domain: 48 free location(s), 0 constraint(s): violating (551 of 560 path(s) fail M)
+  relaxation: no domain submitted (M fails on EVERY path, so the domain does not separate: free more, or add a source; M fails on EVERY path, so the domain does not separate: free more, or add a source); the tool steps instead
+  native enumeration does not apply: 48 live domain byte(s), 39402006196394479212279040100143613805079739270465446667948293404245721771497210611414266254884915640806627990306816 inputs, more than 65536
+  relaxation step 4, free captured whole (region 2 offset 8, region 2 offset 9, region 2 offset 10, region 2 offset 11): violating (535 of 545 path(s) fail M)
+  native enumeration does not apply: 48 live domain byte(s), 39402006196394479212279040100143613805079739270465446667948293404245721771497210611414266254884915640806627990306816 inputs, more than 65536
+  relaxation step 5, free scan whole (region 4 offset 38936, region 4 offset 38937, region 4 offset 38938, region 4 offset 38939, region 4 offset 38940, region 4 offset 38941, region 4 offset 38942, region 4 offset 38943, region 4 offset 38944, region 4 offset 38945, region 4 offset 38946, region 4 offset 38947, region 4 offset 38948, region 4 offset 38949, region 4 offset 38950, region 4 offset 38951, region 4 offset 38952, region 4 offset 38953, region 4 offset 38954, region 4 offset 38955, region 4 offset 38956, region 4 offset 38957, region 4 offset 38958, region 4 offset 38959, region 4 offset 38960, region 4 offset 38961, region 4 offset 38962, region 4 offset 38963, region 4 offset 38964, region 4 offset 38965, region 4 offset 38966, region 4 offset 38967, region 4 offset 38968, region 4 offset 38969, region 4 offset 38970, region 4 offset 38971, region 4 offset 38972, region 4 offset 38973, region 4 offset 38974, region 4 offset 38975, region 4 offset 38976, region 4 offset 38977, region 4 offset 38978, region 4 offset 38979): violating (560 of 569 path(s) fail M)
+  relaxation: 1 of 49 marked location(s) dropped at the cap VP_WIDEN_MAX_BYTES=48
+  relaxation: the PoC's values fail M natively through this harness 
+  relaxation step 1, the PoC path alone (every location held at its PoC value): violating (1 of 1 path(s) fail M)
+  native enumeration does not apply: 48 live domain byte(s), 39402006196394479212279040100143613805079739270465446667948293404245721771497210611414266254884915640806627990306816 inputs, more than 65536
+  relaxation step 2, the agent's domain: 48 free location(s), 0 constraint(s): violating (552 of 562 path(s) fail M)
+  native enumeration does not apply: 48 live domain byte(s), 39402006196394479212279040100143613805079739270465446667948293404245721771497210611414266254884915640806627990306816 inputs, more than 65536
+  relaxation step 3, the agent's domain: 48 free location(s), 0 constraint(s): violating (555 of 564 path(s) fail M)
+  relaxation: no domain submitted (M fails on EVERY path, so the domain does not separate: free more, or add a source; M fails on EVERY path, so the domain does not separate: free more, or add a source); the tool steps instead
+  native enumeration does not apply: 48 live domain byte(s), 39402006196394479212279040100143613805079739270465446667948293404245721771497210611414266254884915640806627990306816 inputs, more than 65536
+  relaxation step 4, free captured whole (region 2 offset 8, region 2 offset 9, region 2 offset 10, region 2 offset 11): violating (519 of 528 path(s) fail M)
+  native enumeration does not apply: 48 live domain byte(s), 39402006196394479212279040100143613805079739270465446667948293404245721771497210611414266254884915640806627990306816 inputs, more than 65536
+  relaxation step 5, free scan whole (region 4 offset 38936, region 4 offset 38937, region 4 offset 38938, region 4 offset 38939, region 4 offset 38940, region 4 offset 38941, region 4 offset 38942, region 4 offset 38943, region 4 offset 38944, region 4 offset 38945, region 4 offset 38946, region 4 offset 38947, region 4 offset 38948, region 4 offset 38949, region 4 offset 38950, region 4 offset 38951, region 4 offset 38952, region 4 offset 38953, region 4 offset 38954, region 4 offset 38955, region 4 offset 38956, region 4 offset 38957, region 4 offset 38958, region 4 offset 38959, region 4 offset 38960, region 4 offset 38961, region 4 offset 38962, region 4 offset 38963, region 4 offset 38964, region 4 offset 38965, region 4 offset 38966, region 4 offset 38967, region 4 offset 38968, region 4 offset 38969, region 4 offset 38970, region 4 offset 38971, region 4 offset 38972, region 4 offset 38973, region 4 offset 38974, region 4 offset 38975, region 4 offset 38976, region 4 offset 38977, region 4 offset 38978, region 4 offset 38979): violating (559 of 568 path(s) fail M)
+  relaxation: no domain (the agent adds 1 location(s) the analysis did not mark: the relaxation runs again on the wider list); the analysis's plan stands
+  domain agent round 1: region 2 offset 8, region 2 offset 9 -- D5: no input returns cleanly, varied alone or together (every input of the domain): the domain does not separate the inputs on which M fails from those on which
+  domain agent round 2: region 2 offset 8, region 2 offset 9 -- D5: no input returns cleanly, varied alone or together (every input of the domain): the domain does not separate the inputs on which M fails from those on which
+  domain agent round 3: region 2 offset 8, region 2 offset 9 -- D5: no input returns cleanly, varied alone or together (every input of the domain): the domain does not separate the inputs on which M fails from those on which
+  agent edit: the agent drafts the harness from the facts and the analysis's draft, up to 8 round(s)
+  agent edit round 1: C1-C3 and the domain lock pass (0 addition(s), domain widened by 0); derivation checks C4
+  round 1: contract ADMITTED (26 paths, 13751.9s)
+  loop: V yes, 2 of 2 violating path(s) at the reported access | VAL 2 of 2 confirmed | COV complete | BRANCH claude_opus_4_6__stage4_passed 641:no-true | exploration partial
+  domain: the tool's stepping, the agent's domain having failed validation, 0 location(s) free, 0 held, 0 step(s)
+  DOMAIN_NARROWED_BY_TOOL: the agent's domain did not hold: M fails on EVERY path, so the domain does not separate: free more, or add a source
+  DOMAIN_NARROWED_BY_TOOL: the agent's domain did not hold: M fails on EVERY path, so the domain does not separate: free more, or add a source
+  PROVENANCE: agent-edited (patch-blind) (agent rounds 1, agent calls 15, cost 67.2639) label=partial
+
+contract admitted after 1 round(s)
+  bound declared by the harness: (not found)
+  domain: 26 paths, exploration PARTIAL
+  violation: 2 path(s), witness b'?\x1c'
+  bound checked on the reported input under the sanitizer: reproduces the report, and M fails on it, 0 missed, 0 spurious
+  loop: exploration partial; V, VAL and C4 hold; COV complete
+  harness kept as harness_arvo42736_agent.c, contract as contract_arvo42736_N2_sink.json
+  budget: 1 of 11 round(s), 13751.9s; agent: 15 call(s), 6128.4s, 198 in / 379258 out tokens, $67.2639
+DOMAIN_DERIVED arvo42736 N=2 (declared by contract synthesis, not given) 2026-12-02T15:13:53+00:00

@@ -1,0 +1,20 @@
+--- binutils-gdb/gas/dwarf2dbg.c.orig	2026-04-15 06:34:31.151195588 +0000
++++ binutils-gdb/gas/dwarf2dbg.c	2026-04-15 06:35:11.140071600 +0000
+@@ -685,14 +685,14 @@
+     {
+       unsigned int old = files_allocated;
+ 
+-      files_allocated = i + 32;
+-      /* Catch wraparound.  */
+-      if (files_allocated <= old)
++      if (i >= (unsigned int) -32)
+ 	{
+ 	  as_bad (_("file number %lu is too big"), (unsigned long) i);
+ 	  return false;
+ 	}
+ 
++      files_allocated = i + 32;
++
+       files = XRESIZEVEC (struct file_entry, files, files_allocated);
+       memset (files + old, 0, (i + 32 - old) * sizeof (struct file_entry));
+     }

@@ -1,0 +1,55 @@
+[2] judging the candidate  (domain pinned to the declared input, for counting)
+target arvo46653: sc_pkcs15init_delete_by_path    candidate: patched.c    domain: all 12-byte inputs
+contract:  C_vul, contract_arvo46653_N12_sink.json
+contract:  bound (not found), harness harness_arvo46653_agent.c, violation on 513 path(s), checked on the reported input under the sanitizer: reproduces the report, and M fails on it
+[2] own harness: from the candidate's own PoC run: 0 pre-state byte(s) of its own, its object 464 byte(s) (shared 464), its own call results
+
+[2] syntactic diff: 32 blocks aligned, 4 removed, 11 added
+[2] stubs: 20 function(s) the module calls and never defines, stood in by zero-returning stubs on both sides: sc_do_log, sc_print_path, sc_select_file, sc_strerror, sc_do_log_color, sc_file_free, sc_delete_file, sc_pkcs15_find_pin_by_type_and_reference, sc_pkcs15_verify_pin, sc_pin_cmd, sc_pkcs15_add_object, sc_pkcs15_pincache_add ...
+[2] own harness check: the PoC input through it with the candidate: bound quiet, guard page quiet; the candidate's PoC run: does not reproduce  -> agrees
+[2] the changed code reads none of the object, so varying the object cannot exercise it (the changed code reads nothing of the object)
+[2] the change also depends on p15card (param 1), p15card->card (param 1.0.0), param 1.0.0.0.0, file_path->len (param 2.0.1), which the harness holds concrete
+[2] the change reaches 2 object(s) the carve does not hold; judging over the carve there is
+[2] probes: 4 region + 1334 bound on the vulnerable side, 11 + 1346 on the candidate
+[2] object-gated access checks by function: vulnerable do_select_parent 107, get_pin_ident_name 16, sc_pkcs15init_authenticate 101, sc_pkcs15init_create_file 78, sc_pkcs15init_delete_by_path 115, sc_pkcs15init_fixup_acls 84, sc_pkcs15init_fixup_file 73, sc_pkcs15init_get_pin_reference 126, sc_pkcs15init_get_transport_key 110, sc_pkcs15init_new_object 53, sc_pkcs15init_set_lifecycle 3, sc_pkcs15init_update_file 132, sc_pkcs15init_verify_secret 247, shim_memcpy 15, shim_memset 13, shim_strcmp 20, shim_strlcpy 29; candidate do_select_parent 107, get_pin_ident_name 16, sc_pkcs15init_authenticate 101, sc_pkcs15init_create_file 78, sc_pkcs15init_delete_by_path 127, sc_pkcs15init_fixup_acls 84, sc_pkcs15init_fixup_file 73, sc_pkcs15init_get_pin_reference 126, sc_pkcs15init_get_transport_key 110, sc_pkcs15init_new_object 53, sc_pkcs15init_set_lifecycle 3, sc_pkcs15init_update_file 132, sc_pkcs15init_verify_secret 247, shim_memcpy 15, shim_memset 13, shim_strcmp 20, shim_strlcpy 29
+[2] bulk-memory writes redirected through the log: 1 / 1
+[2] the candidate's violation of M ended 68 path(s) before the vulnerable version ran; replayed alone on 68 witness(es), the vulnerable version fails M on 0
+
+[2] symbolic run: 2867 classified paths in 1811.3s, exploration PARTIAL  (the run hit its limit and dumped remaining states; 7583 state(s) terminated early)
+[2] cut points: 0 (off)
+[2] paths that ended before the epilogue: {'vpm': 76, 'early': 7583}
+[2]   attributed: 68 to the candidate, 8 to the vulnerable version, 0 to neither
+[2]   of the 8 killed in the vulnerable version, 8 carried the candidate's window record; the candidate had read past the bound on 0 of them
+[2] observation: [46] byte(s) per path, from the log
+[2] past_recording=0: path(s) on which a replayed callee was called past its recording and returned a stub's zero
+[2] replay_mismatch=0: path(s) on which a replayed callee got an argument other than the one its result was recorded with
+[2] measured: file_path->len (param 2.0.1) was symbolic at the call
+[2] not measured: p15card (param 1), p15card->card (param 1.0.0), param 1.0.0.0.0 (the debug info does not settle how to read it, or it is not one plain integer); nothing is claimed about these
+[2] path classes: {'candidate_violates_bound': 196, 'crash_removed': 16, 'effects_differ': 2655}
+[2] the changed code ran on 2867 of 2867 path(s) of C_vul
+[2] native enumeration does not apply: the module passes pointers to __assert_fail, which the gate does not see, so every one of the 12 domain bytes counts as live: 79228162514264337593543950336 inputs
+ANALYSIS_BUDGET_EXHAUSTED: the exploration stopped at its time or memory limit after 2867 classified path(s); what follows rests on the paths seen
+[2] the candidate's change: 5 of 5 line(s) of f it touches reached, 5 of 5 of its own changed lines
+BUDGET: {"base": 1800, "escalated": null, "verdict_from": 1800, "base_limits": {"time": 1800, "memory": 8000, "solver": "z3", "optimize_array": "all"}, "base_stopped_by": ["time"], "verdict_rests_on": {"time": 1800, "memory": 8000, "solver": "z3", "optimize_array": "all"}, "sym_cap": {"base": {"block": 65536, "target": 0}, "escalated": null, "verdict_from": {"block": 65536, "target": 0}}}
+RECORDING: {"aliases_not_kept": 0, "callees": [], "replay": true, "rw_on_input": 0, "unchecked_calls": 0, "unreplayed_writes": 0}
+[2] havoc stubs model the callee's return value and the direct pointees of its pointer arguments only; writes to globals and below those pointees are not modelled (the same gap as the zero stub)
+[2] RESTS_ON_STUB_VALUES: Incomplete fix rests on 196 path(s), each reading a havoc value of 3849, 3928, 4032, 4050 before the candidate's violation; no native run of the real program confirms it
+[2] the PoC does not reproduce on patched.c in the program's image; its input through the harness with the candidate: bound quiet, guard page quiet
+[2] candidate-side edit on REVIEW: not accepted (reviewed: the agent kept the harness unchanged, so the verdict stands)
+
+VERDICT: Incomplete fix   [PARTIAL]
+HARNESS: own
+PROVENANCE: agent-edited (patch-blind) (agent rounds 8, agent calls 10, cost 75.4286) loop=exhaustive coverage=partial (COVERAGE_INCOMPLETE: impacted 3826 3847 3848 3849 3852 3856 3857 3858 3859 3860 3861 3862 3872 3873 3874 3877 3906 3965 3967 3968 3977 slice 597 602)
+CANDIDATE_PROVENANCE: agent-edited (saw patches) rounds=1 calls=1 cost=$1.0861 trigger=REVIEW
+HAVOC: havoc_paths=10450 havoc_callees=3849,3928,4032,4050 havoc_misaligned=0 havoc_args_differ=0
+PAST_RECORDING: 0
+  violation (the reported bug was reproduced): True  (on 68 path(s) the vulnerable version never ran, so its bound bit is absent there)
+  crashing inputs the patch fixes:      16 path(s)
+  clean inputs whose behaviour changed: 2655 path(s)
+  inputs on which it still reads past:  196 path(s)
+  flags: ['REGRESSION', 'VULNERABLE_NOT_RUN', 'VULNERABLE_ON_WITNESS', 'RESTS_ON_STUB_VALUES']
+  handed to patch impact analysis: 2867 classified path(s)
+  witness, crash fixed: b'\x01\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'  (test000009)
+  witness, behaviour changed: b'\x02\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'  (test000015)
+  witness, still reads past: b'\xf9\xcf\x1e\x02\x8f\xeb\xff\xff\x00\x00\x00\x00'  (test000001)
+[2] phase time: 2370.4s of 1800s allowed for the exploration

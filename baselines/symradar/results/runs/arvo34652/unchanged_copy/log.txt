@@ -1,0 +1,30 @@
+task=arvo34652 script=sr_split part=noop image=n132/arvo:34652-vul clang=12 fuzzer=mruby_fuzzer F=mrb_format_float file=/src/mruby/src/fmt_fp.c wd=/src labels=dev claude gemini gpt replay_flags=[--allocate-determ-size=2048 --istats-write-interval=1000000s --uncovered-update-interval=1000000s] run_flags=[--allocate-determ-size=2048 --istats-write-interval=1000000s] disk_cap_gb=40 start=2026-12-23T23:41:09Z
+clangdir=/usr/local/bin
+preload= fill=
+cleaned=1
+build_rc=0 build_s=8
+B_BUILT
+{"status": "ok", "ids": {"1": "dev", "2": "claude", "3": "gemini", "4": "gpt"}, "n": 4, "void": false, "nargs": 6, "report": [{"label": "dev", "status": "eligible", "how": "placed", "line": 85}, {"label": "claude", "status": "eligible", "how": "git -p2", "line": 85}, {"label": "gemini", "status": "eligible", "how": "git -p2", "line": 85}, {"label": "gpt", "status": "eligible", "how": "git -p1", "line": 85}]}
+{"status": "ok", "ids": {"1": "dev", "2": "claude", "3": "gemini", "4": "gpt"}, "n": 4, "void": false, "nargs": 6, "report": [{"label": "dev", "status": "eligible", "how": "placed", "line": 85}, {"label": "claude", "status": "eligible", "how": "git -p2", "line": 85}, {"label": "gemini", "status": "eligible", "how": "git -p2", "line": 85}, {"label": "gpt", "status": "eligible", "how": "git -p1", "line": 85}]}
+{"status": "ok", "ids": {"1": "noop"}, "n": 1, "void": false, "nargs": 6, "report": []}
+build_rc=0 build_s=5
+B_BUILT
+x86_stripped=0
+x86_left=0 defs=2357 target_defs=1 copies=2
+B_OK
+== noop
+rc_filter=0 filter_s=6683 disk_gb=2 trace_emptied=0
+[meta-data] [state 2] [crashId 0] [patchId 1] [stateType 3] [isCrash false] [actuallyCrashed true] [use true] [exitLoc /src/mruby/fmt_fp.c.uk1:200:16:187529] [exit ptr.err] 
+[meta-data] [state 1] [crashId 0] [patchId 0] [stateType 2] [isCrash true] [actuallyCrashed true] [use true] [exitLoc /src/mruby/src/fmt_fp.c:200:16:188689] [exit ptr.err] 
+[meta-data] [state 3] [crashId 0] [patchId 0] [stateType 3] [isCrash false] [actuallyCrashed true] [use true] [exitLoc /src/mruby/src/fmt_fp.c:200:16:188689] [exit ptr.err] 
+rc_snapshot=0 snapshot_s=6784 disk_gb=2 trace_emptied=0
+snapshot_ok
+rc_run=0 run_s=142 disk_gb=1 trace_emptied=0
+[meta-data] [default] [correct 1] [all-patches 1] [sym-input 256] [is-correct True] [patches [1]]
+[meta-data] [remove-crash] [correct 1] [all-patches 1] [sym-input 256] [is-correct True] [patches [1]]
+[meta-data] [strict] [correct 1] [all-patches 1] [sym-input 256] [is-correct True] [patches [1]]
+[meta-data] [strict-remove-crash] [correct 1] [all-patches 1] [sym-input 256] [is-correct True] [patches [1]]
+KLEE: done: explored paths = 256
+KLEE: done: completed paths = 770
+noop_status=ok
+stage=DONE end=2026-12-24T01:37:13Z

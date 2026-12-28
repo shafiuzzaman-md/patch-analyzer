@@ -1,0 +1,74 @@
+{
+ "ok": true,
+ "additions": [],
+ "evidence": {
+  "range": [],
+  "replay": []
+ },
+ "advice": [],
+ "constrained": {
+  "objects": [],
+  "by_kind": {},
+  "unrecorded": [],
+  "assumes": 2,
+  "domain": {
+   "bytes": 13,
+   "constrained": 0,
+   "free": 13
+  }
+ },
+ "stub_plan": {
+  "entries": {
+   "calloc": {
+    "influences": "functionality",
+    "preserves": "real",
+    "constraint": "recorded",
+    "writes": "schunk->vlmetalayers[nmetalayer] (frame.c:1306), a store that outlives get_vlmeta_from_trailer but is never read back on the slice to the reported access",
+    "how": "replay the PoC's recorded 24-byte zeroed block (its own arg0=24,arg1=1 matched by vp_rr_arg)"
+   },
+   "h_malloc_exact": {
+    "influences": "none",
+    "preserves": "real",
+    "constraint": "recorded",
+    "writes": "the return pointer only (the `ns` and `content` destination buffers of the two memcpy's",
+    "how": "replay the PoC's two recorded blocks, sized exactly to the recorded request (12, 67, matching closure.h's h_malloc_exact which just mallocs the exact size), with vp_rr_arg checking the request size against the recording. endian_handler (lines 1271,1289,1336,1354): dropped from replay (see vp_rr_names) because recorded_calls shows \"writes\": [] for all four calls - nothing was captured to replay through its dest pointer, so a replayed stub would leave nmetalayers/offset/content_len uninitialized (ENVIRONMENT bug: the PoC's own bytes returned cleanly through the draft). Its own code (blosc-private.h:44-82, unchanged) now runs for real on the harness's symbolic/concrete trailer bytes, which is the only way the slice's guards (frame.c:1291,1338,1355,1362) and the access at frame.c:1366 see the correct values"
+   }
+  },
+  "checked": []
+ },
+ "C3": {
+  "ok": true,
+  "failures": []
+ },
+ "C1": {
+  "ok": true,
+  "failures": [],
+  "additions": [],
+  "stub_state": {}
+ },
+ "C2": {
+  "ok": true,
+  "failures": []
+ },
+ "domain": {
+  "ok": true,
+  "failures": [],
+  "locations_draft": 9,
+  "locations_agent": 9,
+  "widened": 0,
+  "widened_at": [],
+  "agent_at": [
+   "('arg', 3)",
+   "(0, 109)",
+   "(0, 110)",
+   "(0, 111)",
+   "(0, 112)",
+   "(0, 125)",
+   "(0, 126)",
+   "(0, 127)",
+   "(0, 128)"
+  ]
+ },
+ "stub_state": {},
+ "message": ""
+}

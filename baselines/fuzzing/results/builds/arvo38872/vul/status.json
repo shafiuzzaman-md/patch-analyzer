@@ -1,0 +1,31 @@
+{
+ "task": "arvo38872",
+ "cand": "vul",
+ "rc": 0,
+ "seconds": 61,
+ "fuzzer": "sleuthkit_fls_ext_fuzzer",
+ "apply": "none",
+ "compile_rc": "0",
+ "sha_before": "d4139285670678498d5b4fc3be25a974a09219aeefe4c08b15f870c84e8c68eb",
+ "sha_after": "b374108635c5cf0bd4ee763a1d4dde235f235409256e2254fde19b995814e5c3",
+ "poc_rc": "1",
+ "engine": "libf",
+ "patch_source": "original diff",
+ "rebuilt": true,
+ "poc": {
+  "error": "==9876==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x6140000005f7 at pc 0x0000005215f7 bp 0x7ffc152d7290 sp 0x7ffc152d6a58",
+  "summary": "SUMMARY: AddressSanitizer: heap-buffer-overflow /src/llvm-project/compiler-rt/lib/asan/asan_interceptors_memintrinsics.cpp:22:3 in __asan_memcpy",
+  "top": {
+   "func": "ext4_load_attrs_inline",
+   "file": "ext2fs.c",
+   "line": 677
+  },
+  "F_depth": 0,
+  "F_in_stack": true,
+  "in_F": true,
+  "at_reported_line": true,
+  "in_reported_func": true,
+  "match": true
+ },
+ "ok": true
+}

@@ -1,0 +1,41 @@
+contract synthesis: synthesising a harness for check_utc, domain = chosen by the agent, up to 11 rounds
+proposer: carve
+
+  loop: facts from facts.py; F's call tree 4 function(s); COV asks for slice lines 3445 3446, claude_opus_4_6__stage4_passed 3445 3446, gemini_3_1_pro__stage4_passed 3445 3446, gpt_5_4_codex__stage4_passed 3445 3446, patched 3445 3446; claude_opus_4_6__stage4_passed outside the call tree 3694 3709 4326 4464 4596; gemini_3_1_pro__stage4_passed outside the call tree 2708 2715 2716 2719 3694 3709 4326 4464 4596; gpt_5_4_codex__stage4_passed outside the call tree 3694 3709 4326 4464 4596; patched outside the call tree 3694 3709 4326 4464 4596
+  encoding round 1: 1 source(s) translated, 1 admitted
+  encoding: 1 contributing source(s) of the reported access are not in the domain (source 0 at line 3446): the domain holds no byte for them, so inputs that decide M through them are outside it
+  relaxation: the PoC's values fail M natively through this harness 
+  relaxation step 1, the PoC path alone (every location held at its PoC value): the run did not happen: BuildError: clang-14 -O0 -DVP_N=8 -DVP_SINK_OBJECT=1
+/usr/bin/ld: /opt/vp/work/tmp/harness-e2935c.o: in function `vp_extent_str':
+harness.c:(.text+0x23c): undefined reference to `klee_is_symbolic'
+cla
+  relaxation: no domain (the PoC path did not run: the run did not happen: BuildError: clang-14 -O0 -DVP_N=8 -DVP_SINK_OBJECT=1
+/usr/bin/ld: /opt/vp/work/tmp/harness-e2935c.o: in function `vp_extent_str':
+harness.c:(.text+0x23c): undefined reference to `klee_is_symbolic'
+cla); the analysis's plan stands
+  domain agent round 1: region 0 offset 0 -- the gate passes
+  round 1: DOMAIN_WIDTH -- the domain agent's gated plan has 1 deciding byte(s), the run's input 2: synthesis runs again at N=1
+
+DOMAIN_WIDTH: the domain agent's gated plan has 1 deciding byte(s), the run's input 2: synthesis runs again at N=1
+contract synthesis: synthesising a harness for check_utc, domain = all 1-byte inputs, up to 11 rounds
+proposer: carve
+
+  loop: facts from facts.py; F's call tree 4 function(s); COV asks for slice lines 3445 3446, claude_opus_4_6__stage4_passed 3445 3446, gemini_3_1_pro__stage4_passed 3445 3446, gpt_5_4_codex__stage4_passed 3445 3446, patched 3445 3446; claude_opus_4_6__stage4_passed outside the call tree 3694 3709 4326 4464 4596; gemini_3_1_pro__stage4_passed outside the call tree 2708 2715 2716 2719 3694 3709 4326 4464 4596; gpt_5_4_codex__stage4_passed outside the call tree 3694 3709 4326 4464 4596; patched outside the call tree 3694 3709 4326 4464 4596
+  domain agent: the gated plan of 1 deciding byte(s) from the run at another width (region 0 offset 0)
+  agent edit: the agent drafts the harness from the facts and the analysis's draft, up to 8 round(s)
+  agent edit round 1: C1-C3 and the domain lock pass (0 addition(s), domain widened by 0); derivation checks C4
+  round 1: contract ADMITTED (2 paths, 550.0s)
+  loop: V yes, 1 of 1 violating path(s) at the reported access | VAL 1 of 1 confirmed | COV complete | BRANCH gemini_3_1_pro__stage4_passed 3447:no-false 3447:no-false | exploration exhaustive
+  domain: the agent's domain, accepted after 1 round(s), 0 location(s) free, 0 held, 0 step(s)
+  PROVENANCE: agent-edited (patch-blind) (agent rounds 1, agent calls 1, cost 0.6742) label=exhaustive
+  frontier: on, the specification run has the same 2 path(s) with it and none ends at a call the PoC run never reached (print_error); a candidate's path that runs on to such a call ends there
+
+contract admitted after 1 round(s)
+  bound declared by the harness: (not found)
+  domain: 2 paths, exploration completed
+  violation: 1 path(s), witness b'\x00'
+  bound checked on the reported input under the sanitizer: reproduces the report, and M fails on it, 0 missed, 0 spurious
+  loop: exploration exhaustive; V, VAL and C4 hold; COV complete
+  harness kept as harness_arvo40508_agent.c, contract as contract_arvo40508_N1_sink.json
+  budget: 1 of 11 round(s), 550.0s; agent: 1 call(s), 412.2s, 22 in / 32322 out tokens, $0.6742
+DOMAIN_DERIVED arvo40508 N=1 (declared by contract synthesis, not given) 2026-11-29T03:44:21+00:00

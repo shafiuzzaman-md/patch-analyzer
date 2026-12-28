@@ -1,0 +1,11 @@
+--- a/sleuthkit/tsk/fs/ext2fs.c
++++ b/sleuthkit/tsk/fs/ext2fs.c
+@@ -637,7 +637,7 @@
+                 // The offset is from the beginning of the entries, i.e., four bytes into the buffer.
+                 uint16_t offset = tsk_getu16(fs_file->fs_info->endian, ea_entry->val_off);
+                 uint32_t size = tsk_getu32(fs_file->fs_info->endian, ea_entry->val_size);
+-                if (4 + offset + size <= ea_buf_len) {
++                if (ea_buf_len >= 4 + offset && size <= ea_buf_len - 4 - offset) {
+                     ea_inline_data = &(ea_buf[4 + offset]);
+                     ea_inline_data_len = size;
+                     break;

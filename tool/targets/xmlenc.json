@@ -1,0 +1,34 @@
+{
+  "name": "xmlenc",
+  "function": "xml_encoding_error",
+  "ret": "int",
+  "params": [
+    [
+      "const unsigned char *",
+      "a_cur"
+    ],
+    [
+      "const unsigned char *",
+      "a_end"
+    ],
+    [
+      "unsigned char *",
+      "a_out"
+    ]
+  ],
+  "sink_arg": 0,
+  "dir": "xmlenc",
+  "vulnerable": "vul.c",
+  "replay_call": "{ unsigned char o[8] = {0}; unsigned off = VPBUF[0] & 3u;  int r = xml_encoding_error_vul(VPBUF + off, VPBUF + VPLEN, o);  vp_obs = ((long long)r << 40) ^ o[0] ^ ((long long)o[1] << 8)           ^ ((long long)o[2] << 16) ^ ((long long)o[3] << 24)           ^ ((long long)o[4] << 32); }",
+  "truth_call": "{ unsigned char o[8] = {0}; unsigned off = buf[0] & 3u;  int r = FN(buf + off, buf + n, o);  vp_obs = ((long long)r << 40) ^ o[0] ^ ((long long)o[1] << 8)           ^ ((long long)o[2] << 16) ^ ((long long)o[3] << 24)           ^ ((long long)o[4] << 32); }",
+  "expect": {
+    "patched_cmp": "PATCH_VERIFIED",
+    "overbroad": "FIXES_BUT_CHANGES",
+    "halffix": "STILL_CRASHES",
+    "noop": "STILL_CRASHES"
+  },
+  "poc": {
+    "2": "0000",
+    "3": "000000"
+  }
+}

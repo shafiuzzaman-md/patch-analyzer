@@ -1,0 +1,18 @@
+[1] contract already admitted, reusing contract_arvo54811_N4_sink.json
+
+[1] C: extending contract_arvo54811_N4_sink.json once with the bytes 1 candidate(s)' changes decide on
+[1] C: noop: unchanged program
+[1] C: no candidate changes the function, so C is C_vul
+[1] C: noop is judged on contract_arvo54811_N4_sink.json
+[1] PoC on the candidate: the report reproduces (heap-buffer-overflow in xml_check_first_element_from_data): Incomplete fix, witnessed by the PoC
+
+contract for xml_check_first_element_from_data  (harness harness_arvo54811_agent.c, admitted: True)
+  bound         (not found)
+  exploration   510 paths, completed: True
+  domain        None of 4294967296 4-byte inputs admitted, None excluded, counted: True
+  coverage      13 of 51 blocks
+  poc           b'\x00\x02\x00\x00': faulted True, declared bound fired True
+  violation        present True, on 1 path(s)
+  validation    bound fires on 1 of 510 replayed, missed 0, spurious 0
+  closure       7305 byte(s) from the agent: 46 macro(s), 5 type(s), 2 function(s): g_strstr_len, while
+  synthesis     1 round(s): 1: ADMITTED

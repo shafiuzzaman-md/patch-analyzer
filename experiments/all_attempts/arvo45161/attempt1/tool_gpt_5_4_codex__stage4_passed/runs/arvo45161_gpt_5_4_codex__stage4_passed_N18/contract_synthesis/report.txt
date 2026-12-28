@@ -1,0 +1,23 @@
+[1] contract already admitted, reusing contract_arvo45161_N18_sink.json
+
+[1] C: extending contract_arvo45161_N18_sink.json once with the bytes 1 candidate(s)' changes decide on
+  domain agent: the gated plan of 18 deciding byte(s) from the run at another width (region 1 offset 800, region 1 offset 801, region 0 offset 8, region 0 offset 9, region 0 offset 10, region 0 offset 11, region 0 offset 12, region 0 offset 13, region 0 offset 14, region 0 offset 15, region 1 offset 784, region 1 offset 785, region 1 offset 786, region 1 offset 787, region 1 offset 788, region 1 offset 789, region 1 offset 790, region 1 offset 791)
+[1] C: carve: impact_carve; slicing 1 candidates' changed operations: 0 captured value(s) made symbolic, 2 held, 0 argument(s) and 0 pointer offset(s) made symbolic
+[1] C:   region 0 offset 0 stays 0: held at its captured value: a pointer moved alone over its object's extent admits states no run reaches; it moves only with the length argument that describes the object (k + length <= size)
+[1] C:   argument 1 stays 776: held at its captured value: a pointer moved alone over its object's extent admits states no run reaches; it moves only with the length argument that describes the object (k + length <= size); the changed-region slice reached it for line 425, so the change depends on it and this hold is an assumption of the functionality contract
+[1] C:   changed-region slice, line 436: unresolved: argument 7 is not a carved pointer
+[1] C: no candidate's change adds a deciding byte, so C is C_vul
+[1] C: gpt_5_4_codex__stage4_passed is judged on contract_arvo45161_N18_sink.json
+[1] PoC on the candidate: no error
+
+contract for dotnet_parse_tilde_2  (harness harness_arvo45161_agent.c, admitted: True)
+  bound         (not found)
+  exploration   193 paths, completed: True
+  domain        None of 22300745198530623141535718272648361505980416 18-byte inputs admitted, None excluded, counted: True
+  coverage      16 of 320 blocks
+  poc           b'\x00\x00"\x03\x00\x00\x00\x00\x00\x00s\x15\xa0\x01\t\x01\xff\xff': faulted True, declared bound fired True
+  violation        present True, on 192 path(s)
+  validation    bound fires on 1 of 194 replayed, missed 0, spurious 0
+  stubs         6 function(s) the module never defines, stood in: memmem, yr_object_set_string, yr_object_set_integer, pe_rva_to_offset, yr_object_create, fprintf
+  closure       68 byte(s) from the agent: 0 macro(s), 0 type(s), 0 function(s)
+  synthesis     9 round(s): 1: COVERAGE_INCOMPLETE; 2: COVERAGE_INCOMPLETE; 3: COVERAGE_INCOMPLETE; 4: COVERAGE_INCOMPLETE; 5: COVERAGE_INCOMPLETE; 6: COVERAGE_INCOMPLETE; 7: COVERAGE_INCOMPLETE; 8: COVERAGE_INCOMPLETE; 9: SYNTHESIS_BUDGET_EXHAUSTED

@@ -1,0 +1,2752 @@
+{
+  "target": "arvo65383v",
+  "candidate": "gpt_5_4_codex__stage4_passed",
+  "N": 2,
+  "when": "2026-12-16T00:23:20+0000",
+  "vulnerability": {
+    "project": "htslib",
+    "source_file": "src-vul/htslib/cram/cram_encode.c",
+    "function": "cram_encode_aux",
+    "kind": "heap-buffer-overflow",
+    "access": "READ of size 1",
+    "reported_at": 3109,
+    "object": "heap",
+    "object_bytes": 7,
+    "domain_derived": true,
+    "domain_rule": "the length argument that drives the index is the input"
+  },
+  "harness": "harness_arvo65383v_agent.c",
+  "synthesis": {
+    "rounds": 4,
+    "history": [
+      {
+        "round": 1,
+        "signal": "COVERAGE_INCOMPLETE",
+        "detail": "not reached: lines 2804 2806 2818 2820 2831 2832 2833 2834 2840 3027 3030 3031 3044 3046 3047 3060 3062 3063 3067 3071 3076 3078 3079 3093 3095 3096 3114 3125 3128 3130 3131 3133 3134 3136 3137 3143 3144 3147 3149 3150",
+        "harness": "ac92d352aadbbca4",
+        "inputs": "92b7cac7057fc872",
+        "seconds": 2495.1,
+        "paths": 25,
+        "budget": {
+          "base": 1800,
+          "escalated": null,
+          "verdict_from": 1800,
+          "base_limits": {
+            "time": 1800,
+            "memory": 8000,
+            "solver": "z3",
+            "optimize_array": "all"
+          },
+          "base_stopped_by": [],
+          "verdict_rests_on": {
+            "time": 1800,
+            "memory": 8000,
+            "solver": "z3",
+            "optimize_array": "all"
+          },
+          "sym_cap": {
+            "base": {
+              "block": 65536,
+              "target": 0
+            },
+            "escalated": null,
+            "verdict_from": {
+              "block": 65536,
+              "target": 0
+            }
+          }
+        },
+        "agent": {
+          "calls": 4,
+          "input_tokens": 78,
+          "output_tokens": 188887,
+          "cache_read_tokens": 5534242,
+          "cost_usd": 7.2557,
+          "seconds": 2296.2,
+          "model": "claude-sonnet-5",
+          "cost_unknown_calls": 0
+        },
+        "loop": "V yes, 4 of 4 violating path(s) at the reported access | VAL 4 of 4 confirmed | COV missing gpt_5_4_codex__stage4_passed 3125 3128 3130 3131 3133 3134 3136 3137 3143 3144 3147 3149 3150; slice 2804 2806 2818 2820 2831 2832 2833 2834 2840 3027 3030 3031 3044 3046 3047 3060 3062 3063 3067 3071 3076 3078 3079 3093 3095 3096 3114 3125 3133 3136 3143 3144 3147 3149 | exploration exhaustive",
+        "agent_round": true
+      },
+      {
+        "round": 2,
+        "signal": "COVERAGE_INCOMPLETE",
+        "detail": "not reached: lines 2804 2806 2818 2820 2831 2832 2833 2834 2840 3027 3030 3031 3044 3046 3047 3060 3062 3063 3067 3071 3076 3078 3079 3093 3095 3096 3114 3125 3128 3130 3131 3133 3134 3136 3137 3143 3144 3147 3149 3150",
+        "harness": "ac92d352aadbbca4",
+        "inputs": "e17b78d435696123",
+        "seconds": 2058.3,
+        "paths": 25,
+        "budget": {
+          "base": 1800,
+          "escalated": null,
+          "verdict_from": 1800,
+          "base_limits": {
+            "time": 1800,
+            "memory": 8000,
+            "solver": "z3",
+            "optimize_array": "all"
+          },
+          "base_stopped_by": [],
+          "verdict_rests_on": {
+            "time": 1800,
+            "memory": 8000,
+            "solver": "z3",
+            "optimize_array": "all"
+          },
+          "sym_cap": {
+            "base": {
+              "block": 65536,
+              "target": 0
+            },
+            "escalated": null,
+            "verdict_from": {
+              "block": 65536,
+              "target": 0
+            }
+          }
+        },
+        "agent": {
+          "calls": 1,
+          "input_tokens": 16,
+          "output_tokens": 91887,
+          "cache_read_tokens": 3145454,
+          "cost_usd": 6.3713,
+          "seconds": 1897.2,
+          "model": "claude-sonnet-5",
+          "cost_unknown_calls": 0
+        },
+        "loop": "V yes, 4 of 4 violating path(s) at the reported access | VAL 4 of 4 confirmed | COV missing gpt_5_4_codex__stage4_passed 3125 3128 3130 3131 3133 3134 3136 3137 3143 3144 3147 3149 3150; slice 2804 2806 2818 2820 2831 2832 2833 2834 2840 3027 3030 3031 3044 3046 3047 3060 3062 3063 3067 3071 3076 3078 3079 3093 3095 3096 3114 3125 3133 3136 3143 3144 3147 3149 | exploration exhaustive",
+        "agent_round": true
+      },
+      {
+        "round": 3,
+        "signal": "COVERAGE_INCOMPLETE",
+        "detail": "not reached: lines 2804 2806 2818 2820 2831 2832 2833 2834 2840 3027 3030 3031 3044 3046 3047 3060 3062 3063 3067 3071 3076 3078 3079 3093 3095 3096 3114 3125 3128 3130 3131 3133 3134 3136 3137 3143 3144 3147 3149 3150",
+        "harness": "ac92d352aadbbca4",
+        "inputs": "e17b78d435696123",
+        "seconds": 271.2,
+        "paths": 25,
+        "budget": {
+          "base": 1800,
+          "escalated": null,
+          "verdict_from": 1800,
+          "base_limits": {
+            "time": 1800,
+            "memory": 8000,
+            "solver": "z3",
+            "optimize_array": "all"
+          },
+          "base_stopped_by": [],
+          "verdict_rests_on": {
+            "time": 1800,
+            "memory": 8000,
+            "solver": "z3",
+            "optimize_array": "all"
+          },
+          "sym_cap": {
+            "base": {
+              "block": 65536,
+              "target": 0
+            },
+            "escalated": null,
+            "verdict_from": {
+              "block": 65536,
+              "target": 0
+            }
+          }
+        },
+        "agent": {
+          "calls": 1,
+          "input_tokens": 2,
+          "output_tokens": 14557,
+          "cache_read_tokens": 465658,
+          "cost_usd": 6.8871,
+          "seconds": 112.5,
+          "model": "claude-sonnet-5",
+          "cost_unknown_calls": 0
+        },
+        "loop": "V yes, 4 of 4 violating path(s) at the reported access | VAL 4 of 4 confirmed | COV missing gpt_5_4_codex__stage4_passed 3125 3128 3130 3131 3133 3134 3136 3137 3143 3144 3147 3149 3150; slice 2804 2806 2818 2820 2831 2832 2833 2834 2840 3027 3030 3031 3044 3046 3047 3060 3062 3063 3067 3071 3076 3078 3079 3093 3095 3096 3114 3125 3133 3136 3143 3144 3147 3149 | exploration exhaustive",
+        "agent_round": true
+      },
+      {
+        "round": 4,
+        "signal": "COVERAGE_INCOMPLETE",
+        "detail": "not reached: lines 2804 2806 2818 2820 2831 2832 2833 2834 2840 3027 3030 3031 3044 3046 3047 3060 3062 3063 3067 3071 3076 3078 3079 3093 3095 3096 3114 3125 3128 3130 3131 3133 3134 3136 3137 3143 3144 3147 3149 3150",
+        "harness": "ac92d352aadbbca4",
+        "inputs": "e17b78d435696123",
+        "seconds": 282.8,
+        "paths": 25,
+        "budget": {
+          "base": 1800,
+          "escalated": null,
+          "verdict_from": 1800,
+          "base_limits": {
+            "time": 1800,
+            "memory": 8000,
+            "solver": "z3",
+            "optimize_array": "all"
+          },
+          "base_stopped_by": [],
+          "verdict_rests_on": {
+            "time": 1800,
+            "memory": 8000,
+            "solver": "z3",
+            "optimize_array": "all"
+          },
+          "sym_cap": {
+            "base": {
+              "block": 65536,
+              "target": 0
+            },
+            "escalated": null,
+            "verdict_from": {
+              "block": 65536,
+              "target": 0
+            }
+          }
+        },
+        "agent": {
+          "calls": 1,
+          "input_tokens": 2,
+          "output_tokens": 15450,
+          "cache_read_tokens": 534945,
+          "cost_usd": 7.4351,
+          "seconds": 124.5,
+          "model": "claude-sonnet-5",
+          "cost_unknown_calls": 0
+        },
+        "loop": "V yes, 4 of 4 violating path(s) at the reported access | VAL 4 of 4 confirmed | COV missing gpt_5_4_codex__stage4_passed 3125 3128 3130 3131 3133 3134 3136 3137 3143 3144 3147 3149 3150; slice 2804 2806 2818 2820 2831 2832 2833 2834 2840 3027 3030 3031 3044 3046 3047 3060 3062 3063 3067 3071 3076 3078 3079 3093 3095 3096 3114 3125 3133 3136 3143 3144 3147 3149 | exploration exhaustive",
+        "agent_round": true
+      }
+    ],
+    "budget": {
+      "rounds": 11,
+      "max_time": 1800,
+      "max_memory": 8000,
+      "escalated_time": 3600,
+      "escalated_memory": 16000
+    },
+    "seconds": 5107.4,
+    "agent": "carve",
+    "model": "claude-sonnet-5",
+    "usage": {
+      "calls": 7,
+      "input_tokens": 98,
+      "output_tokens": 310781,
+      "cache_read_tokens": 9680299,
+      "cost_usd": 27.9493,
+      "seconds": 4430.4,
+      "model": "claude-sonnet-5",
+      "cost_unknown_calls": 0
+    },
+    "transcript": [
+      {
+        "round": 1,
+        "signal": "AGENT_DRAFTS",
+        "question": "edit",
+        "prompt_bytes": 93274,
+        "got_code": true,
+        "reply_tail": "ruct cram_fd *)vp_a0, (struct bam1_t *)vp_a1, (struct cram_container *)vp_a2, (struct cram_slice *)vp_a3, (struct cram_record *)vp_a4, (int)(uintptr_t)vp_a5, (int)(uintptr_t)vp_a6, (int)(uintptr_t)vp_a7, (struct kstring_t *)vp_a8, (int)(uintptr_t)vp_a9, (int)(uintptr_t)vp_a10, (int *)vp_a11));\n}\n```"
+      },
+      {
+        "round": 2,
+        "signal": "COVERAGE_INCOMPLETE",
+        "question": "edit",
+        "prompt_bytes": 122166,
+        "got_code": true,
+        "reply_tail": "ruct cram_fd *)vp_a0, (struct bam1_t *)vp_a1, (struct cram_container *)vp_a2, (struct cram_slice *)vp_a3, (struct cram_record *)vp_a4, (int)(uintptr_t)vp_a5, (int)(uintptr_t)vp_a6, (int)(uintptr_t)vp_a7, (struct kstring_t *)vp_a8, (int)(uintptr_t)vp_a9, (int)(uintptr_t)vp_a10, (int *)vp_a11));\n}\n```"
+      },
+      {
+        "round": 3,
+        "signal": "COVERAGE_INCOMPLETE",
+        "question": "edit",
+        "prompt_bytes": 122766,
+        "got_code": true,
+        "reply_tail": "ruct cram_fd *)vp_a0, (struct bam1_t *)vp_a1, (struct cram_container *)vp_a2, (struct cram_slice *)vp_a3, (struct cram_record *)vp_a4, (int)(uintptr_t)vp_a5, (int)(uintptr_t)vp_a6, (int)(uintptr_t)vp_a7, (struct kstring_t *)vp_a8, (int)(uintptr_t)vp_a9, (int)(uintptr_t)vp_a10, (int *)vp_a11));\n}\n```"
+      },
+      {
+        "round": 4,
+        "signal": "COVERAGE_INCOMPLETE",
+        "question": "edit",
+        "prompt_bytes": 123359,
+        "got_code": true,
+        "reply_tail": "ruct cram_fd *)vp_a0, (struct bam1_t *)vp_a1, (struct cram_container *)vp_a2, (struct cram_slice *)vp_a3, (struct cram_record *)vp_a4, (int)(uintptr_t)vp_a5, (int)(uintptr_t)vp_a6, (int)(uintptr_t)vp_a7, (struct kstring_t *)vp_a8, (int)(uintptr_t)vp_a9, (int)(uintptr_t)vp_a10, (int *)vp_a11));\n}\n```"
+      }
+    ],
+    "callee_rules_dropped": 1,
+    "callee_rules_dropped_why": {
+      "depth": 1
+    },
+    "draft_validation": null,
+    "session": {
+      "continued": true,
+      "resets": []
+    },
+    "agent_edit": {
+      "rounds": 4,
+      "log": [
+        {
+          "round": 1,
+          "ok": true,
+          "message": "",
+          "tool_calls": {
+            "by_kind": {
+              "check_harness": 1,
+              "static": 7,
+              "read_source": 1,
+              "concrete": 3
+            },
+            "check_harness": [
+              "BUILD: ok. the engine's object is 23 bytes, the 2-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: pass\nADVICE: the function under test returns a pointer, and cram_new_block, cram_new_metrics build or grow an object and are left to a zero-returning stub, so"
+            ]
+          }
+        },
+        {
+          "round": 2,
+          "ok": true,
+          "message": "",
+          "tool_calls": {
+            "by_kind": {
+              "check_harness": 4
+            },
+            "check_harness": [
+              "BUILD: ok. the engine's object is 23 bytes, the 2-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: C1: the check build of the harness failed: clang-14 -O0 -g -S\n/opt/vp/work/synth_arvo65383v/agent/tools/check4/agent/harness_check.c:32:13: error: conflicting",
+              "BUILD: ok. the engine's object is 23 bytes, the 2-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: pass\nADVICE: the function under test returns a pointer, and cram_new_metrics build or grow an object and are left to a zero-returning stub, so neither version",
+              "BUILD: ok. the engine's object is 23 bytes, the 2-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: C2: the stub sam_hrecs_find_rg constrains its outputs, but the constraint is not supported by evidence (no source named (definition, type, recorded or observe",
+              "BUILD: ok. the engine's object is 23 bytes, the 2-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: pass\nADVICE: the function under test returns a pointer, and cram_new_metrics build or grow an object and are left to a zero-returning stub, so neither version"
+            ]
+          }
+        },
+        {
+          "round": 3,
+          "ok": true,
+          "message": "",
+          "tool_calls": {
+            "by_kind": {},
+            "check_harness": []
+          }
+        },
+        {
+          "round": 4,
+          "ok": true,
+          "message": "",
+          "tool_calls": {
+            "by_kind": {},
+            "check_harness": []
+          }
+        }
+      ]
+    },
+    "harness": "harness_arvo65383v_agent.c",
+    "contract": "contract_arvo65383v_N2_sink.json",
+    "stopped_cycling": "COVERAGE_INCOMPLETE three times with the same detail: the agent is not moving it",
+    "loop_end": "COVERAGE_INCOMPLETE three times with the same detail: the agent is not moving it",
+    "closure": "closure_arvo65383v_agent.h",
+    "provenance": {
+      "kind": "agent-edited (patch-blind)",
+      "agent_rounds": 4,
+      "agent_calls": 7,
+      "cost_usd": 27.9493,
+      "checks_log": [
+        {
+          "round": 1,
+          "ok": true,
+          "message": "",
+          "tool_calls": {
+            "by_kind": {
+              "check_harness": 1,
+              "static": 7,
+              "read_source": 1,
+              "concrete": 3
+            },
+            "check_harness": [
+              "BUILD: ok. the engine's object is 23 bytes, the 2-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: pass\nADVICE: the function under test returns a pointer, and cram_new_block, cram_new_metrics build or grow an object and are left to a zero-returning stub, so"
+            ]
+          }
+        },
+        {
+          "round": 2,
+          "ok": true,
+          "message": "",
+          "tool_calls": {
+            "by_kind": {
+              "check_harness": 4
+            },
+            "check_harness": [
+              "BUILD: ok. the engine's object is 23 bytes, the 2-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: C1: the check build of the harness failed: clang-14 -O0 -g -S\n/opt/vp/work/synth_arvo65383v/agent/tools/check4/agent/harness_check.c:32:13: error: conflicting",
+              "BUILD: ok. the engine's object is 23 bytes, the 2-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: pass\nADVICE: the function under test returns a pointer, and cram_new_metrics build or grow an object and are left to a zero-returning stub, so neither version",
+              "BUILD: ok. the engine's object is 23 bytes, the 2-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: C2: the stub sam_hrecs_find_rg constrains its outputs, but the constraint is not supported by evidence (no source named (definition, type, recorded or observe",
+              "BUILD: ok. the engine's object is 23 bytes, the 2-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: pass\nADVICE: the function under test returns a pointer, and cram_new_metrics build or grow an object and are left to a zero-returning stub, so neither version"
+            ]
+          }
+        },
+        {
+          "round": 3,
+          "ok": true,
+          "message": "",
+          "tool_calls": {
+            "by_kind": {},
+            "check_harness": []
+          }
+        },
+        {
+          "round": 4,
+          "ok": true,
+          "message": "",
+          "tool_calls": {
+            "by_kind": {},
+            "check_harness": []
+          }
+        }
+      ],
+      "domain_widening": {
+        "ok": false,
+        "rule": "iterative relaxation from the PoC (widen.py)",
+        "agent_rounds": [],
+        "rejected": [],
+        "dropped": 18,
+        "groups": [
+          {
+            "kind": "argument",
+            "line": 2776,
+            "signed": true,
+            "bytes": [
+              [
+                "arg",
+                9,
+                0
+              ],
+              [
+                "arg",
+                9,
+                1
+              ],
+              [
+                "arg",
+                9,
+                2
+              ],
+              [
+                "arg",
+                9,
+                3
+              ]
+            ]
+          },
+          {
+            "kind": "captured",
+            "line": 2776,
+            "signed": true,
+            "bytes": [
+              [
+                0,
+                12
+              ],
+              [
+                0,
+                13
+              ],
+              [
+                0,
+                14
+              ],
+              [
+                0,
+                15
+              ]
+            ]
+          },
+          {
+            "kind": "captured",
+            "line": 2792,
+            "signed": true,
+            "bytes": [
+              [
+                1,
+                24
+              ],
+              [
+                1,
+                25
+              ],
+              [
+                1,
+                26
+              ],
+              [
+                1,
+                27
+              ]
+            ]
+          },
+          {
+            "kind": "captured",
+            "line": 2792,
+            "signed": false,
+            "bytes": [
+              [
+                1,
+                18
+              ],
+              [
+                1,
+                19
+              ]
+            ]
+          },
+          {
+            "kind": "captured",
+            "line": 2792,
+            "signed": false,
+            "bytes": [
+              [
+                1,
+                20
+              ],
+              [
+                1,
+                21
+              ],
+              [
+                1,
+                22
+              ],
+              [
+                1,
+                23
+              ]
+            ]
+          },
+          {
+            "kind": "captured",
+            "line": 2792,
+            "signed": true,
+            "bytes": [
+              [
+                1,
+                64
+              ],
+              [
+                1,
+                65
+              ],
+              [
+                1,
+                66
+              ],
+              [
+                1,
+                67
+              ]
+            ]
+          },
+          {
+            "kind": "call",
+            "line": 2792,
+            "signed": true,
+            "bytes": [
+              [
+                "ret",
+                "block_append",
+                0
+              ],
+              [
+                "ret",
+                "block_append",
+                1
+              ],
+              [
+                "ret",
+                "block_append",
+                2
+              ],
+              [
+                "ret",
+                "block_append",
+                3
+              ]
+            ]
+          },
+          {
+            "kind": "scan",
+            "line": 2792,
+            "signed": false,
+            "bytes": [
+              [
+                11,
+                0
+              ]
+            ]
+          },
+          {
+            "kind": "scan",
+            "line": 2792,
+            "signed": false,
+            "bytes": [
+              [
+                11,
+                1
+              ]
+            ]
+          },
+          {
+            "kind": "scan",
+            "line": 2792,
+            "signed": false,
+            "bytes": [
+              [
+                11,
+                2
+              ]
+            ]
+          },
+          {
+            "kind": "scan",
+            "line": 2792,
+            "signed": false,
+            "bytes": [
+              [
+                11,
+                3
+              ]
+            ]
+          },
+          {
+            "kind": "scan",
+            "line": 2792,
+            "signed": false,
+            "bytes": [
+              [
+                11,
+                4
+              ]
+            ]
+          },
+          {
+            "kind": "scan",
+            "line": 2792,
+            "signed": false,
+            "bytes": [
+              [
+                11,
+                5
+              ]
+            ]
+          },
+          {
+            "kind": "scan",
+            "line": 2792,
+            "signed": false,
+            "bytes": [
+              [
+                11,
+                6
+              ]
+            ]
+          },
+          {
+            "kind": "scan",
+            "line": 2792,
+            "signed": false,
+            "bytes": [
+              [
+                11,
+                7
+              ]
+            ]
+          },
+          {
+            "kind": "scan",
+            "line": 2792,
+            "signed": false,
+            "bytes": [
+              [
+                11,
+                8
+              ]
+            ]
+          },
+          {
+            "kind": "scan",
+            "line": 2792,
+            "signed": false,
+            "bytes": [
+              [
+                11,
+                9
+              ]
+            ]
+          },
+          {
+            "kind": "scan",
+            "line": 2792,
+            "signed": false,
+            "bytes": [
+              [
+                11,
+                10
+              ]
+            ]
+          },
+          {
+            "kind": "scan",
+            "line": 2792,
+            "signed": false,
+            "bytes": [
+              [
+                11,
+                11
+              ]
+            ]
+          },
+          {
+            "kind": "scan",
+            "line": 2792,
+            "signed": false,
+            "bytes": [
+              [
+                11,
+                12
+              ]
+            ]
+          },
+          {
+            "kind": "scan",
+            "line": 2792,
+            "signed": false,
+            "bytes": [
+              [
+                11,
+                13
+              ]
+            ]
+          },
+          {
+            "kind": "scan",
+            "line": 2792,
+            "signed": false,
+            "bytes": [
+              [
+                11,
+                14
+              ]
+            ]
+          },
+          {
+            "kind": "scan",
+            "line": 2792,
+            "signed": false,
+            "bytes": [
+              [
+                11,
+                15
+              ]
+            ]
+          },
+          {
+            "kind": "argument",
+            "line": 2792,
+            "signed": true,
+            "bytes": [
+              [
+                "arg",
+                7,
+                0
+              ],
+              [
+                "arg",
+                7,
+                1
+              ],
+              [
+                "arg",
+                7,
+                2
+              ],
+              [
+                "arg",
+                7,
+                3
+              ]
+            ]
+          },
+          {
+            "kind": "argument",
+            "line": 2792,
+            "signed": true,
+            "bytes": [
+              [
+                "arg",
+                5,
+                0
+              ],
+              [
+                "arg",
+                5,
+                1
+              ]
+            ]
+          }
+        ],
+        "poc": "0300000000030000000000000400090000002b0000000000000000000000000000000500000000000000000000000000",
+        "concrete": {
+          "ok": false,
+          "detail": "(the harness does not compile)"
+        },
+        "build_error": "the native replay stopped: killed by SIGSEGV, it read or wrote out of bounds before the harness could report, with nothing on stderr",
+        "stop": "the harness does not compile, so nothing was run: a tool fault, not the domain and not the environment: the native replay stopped: killed by SIGSEGV, it read or wrote out of bounds before the harness could report, with nothing on stderr",
+        "seconds": 2.4,
+        "environment": false
+      },
+      "questions": [
+        {
+          "id": "FAITHFUL-1",
+          "question": "Is F's entry state the one the PoC run had?",
+          "check": "C1",
+          "where": "harness_check.check (compare_state, off harness_check.run_native)",
+          "how": "concrete",
+          "answer": null,
+          "established": false
+        },
+        {
+          "id": "FAITHFUL-2",
+          "question": "Does every replayed call return what the PoC run's call returned?",
+          "check": "C2",
+          "where": "harness_check.check (compare_calls)",
+          "how": "concrete",
+          "answer": null,
+          "established": false
+        },
+        {
+          "id": "FAITHFUL-3",
+          "question": "What may a call the PoC run never made return?",
+          "check": "C2 stub rules, Evidence",
+          "where": "harness_check.stub_constraint_check, evidence.py",
+          "how": "static",
+          "answer": null,
+          "established": false
+        },
+        {
+          "id": "FAITHFUL-4",
+          "question": "Is any state F reads left unset?",
+          "check": null,
+          "where": "envfault.py finds a near-null fault off the object, which is one symptom, not the question",
+          "how": "assumed",
+          "answer": null,
+          "established": false,
+          "assumption": true
+        },
+        {
+          "id": "FAITHFUL-5",
+          "question": "Does the PoC fail M concretely from this entry state?",
+          "check": "C4, D3",
+          "where": "contract.crash_witness, domain_gate D3 (the probe)",
+          "how": "concrete",
+          "answer": null,
+          "established": false
+        },
+        {
+          "id": "PRECISE-1",
+          "question": "Is the object M checks the one the report names at the access?",
+          "check": "D1, sink_object",
+          "where": "domain_gate D1, contract.sink_object",
+          "how": "static",
+          "answer": null,
+          "established": false
+        },
+        {
+          "id": "PRECISE-2",
+          "question": "Which entry locations contribute to the access?",
+          "check": "the slice",
+          "where": "slice/leaves (contract['leaves'], loop scope)",
+          "how": "static",
+          "answer": null,
+          "established": false
+        },
+        {
+          "id": "PRECISE-3",
+          "question": "What does each byte mean: its width, order and signedness?",
+          "check": "the encoding's PoC round trip",
+          "where": "widen.check_encoding",
+          "how": "concrete",
+          "answer": null,
+          "established": false
+        },
+        {
+          "id": "PRECISE-4",
+          "question": "Does every symbolic location carry a constraint, so none is free over its type?",
+          "check": "the symbolic census",
+          "where": "harness_check.symbolic_census: every symbolic location by kind, which carry a constraint, and any introduced object with none. A free domain byte is the domain's extent and a stub's output is unconstrained by design, so the answer is the census rather than one assertion",
+          "how": "static",
+          "answer": null,
+          "established": false
+        },
+        {
+          "id": "PRECISE-5",
+          "question": "Does the domain separate, some input failing M and some keeping it?",
+          "check": "D5, the relaxation's separation",
+          "where": "domain_gate D5 (concrete), widen.path_counts/run (symbolic)",
+          "how": "concrete",
+          "answer": null,
+          "established": false
+        },
+        {
+          "id": "PRECISE-6",
+          "question": "Is the PoC inside the domain?",
+          "check": "D2, D3",
+          "where": "domain_gate D2 and D3",
+          "how": "concrete",
+          "answer": null,
+          "established": false
+        },
+        {
+          "id": "REQUIRED-1",
+          "question": "Does every symbolic location decide M or change how far the checked accesses reach?",
+          "check": "the held-decider report",
+          "where": "widen (held deciders), loop RED",
+          "how": "symbolic",
+          "answer": null,
+          "established": false
+        },
+        {
+          "id": "REQUIRED-2",
+          "question": "Which contributing sources are not in the domain, and what does that cost?",
+          "check": "the recorded assumption",
+          "where": "widen.encode (a source left out becomes an assumption)",
+          "how": "assumed",
+          "answer": null,
+          "established": false
+        },
+        {
+          "id": "REQUIRED-3",
+          "question": "Is any bound or assumption narrower than its evidence supports?",
+          "check": "D4, the narrowing report, the discharge",
+          "where": "domain_gate D4, widen.discharge (PROVED, NOT_FOUND, REFUTED, DISCHARGE_FAILED)",
+          "how": "symbolic",
+          "answer": null,
+          "established": false
+        },
+        {
+          "id": "SYMBOLIC-1",
+          "question": "Does the symbolic run reach the access and fail M?",
+          "check": "V",
+          "where": "loop criteria V",
+          "how": "symbolic",
+          "answer": null,
+          "established": false
+        },
+        {
+          "id": "SYMBOLIC-2",
+          "question": "Does the exploration complete, and if not what share of the domain does it cover?",
+          "check": "COV, the exhaustive or partial label",
+          "where": "loop criteria COV and label",
+          "how": "symbolic",
+          "answer": null,
+          "established": false
+        }
+      ],
+      "questions_summary": "0 of 16 questions answered; 1 of the 16 rest on an assumption, because no check in the tool settles them",
+      "domain": {
+        "source": "path widening",
+        "by": "the agent's domain, accepted after 1 round(s)",
+        "held": 0,
+        "released": 0,
+        "separates": false,
+        "steps": 0,
+        "agent_rounds": 1,
+        "stop": "the harness does not compile, so nothing was run: a tool fault, not the domain and not the environment: the native replay stopped: killed by SIGSEGV, it read or wrote out of bounds before the harness could report, with nothing on stderr"
+      },
+      "round": 4,
+      "checks": {
+        "C1": "pass",
+        "C2": "pass",
+        "C3": "pass",
+        "domain": "pass (widened by 0)",
+        "C4": "derivation"
+      },
+      "additions": [],
+      "concrete_additions": 0,
+      "agent_stubs": [],
+      "draft": "harness_arvo65383v_draft.c",
+      "diff": "harness_arvo65383v_agent.diff",
+      "loop": {
+        "label": "exhaustive",
+        "criteria": {
+          "V": true,
+          "VAL": {
+            "replayed": 4,
+            "confirmed": 4,
+            "capped": false
+          },
+          "COV": false
+        },
+        "coverage": {
+          "slice_missing": [
+            2804,
+            2806,
+            2818,
+            2820,
+            2831,
+            2832,
+            2833,
+            2834,
+            2840,
+            3027,
+            3030,
+            3031,
+            3044,
+            3046,
+            3047,
+            3060,
+            3062,
+            3063,
+            3067,
+            3071,
+            3076,
+            3078,
+            3079,
+            3093,
+            3095,
+            3096,
+            3114,
+            3125,
+            3133,
+            3136,
+            3143,
+            3144,
+            3147,
+            3149
+          ],
+          "impacted_missing": {
+            "gpt_5_4_codex__stage4_passed": [
+              3125,
+              3128,
+              3130,
+              3131,
+              3133,
+              3134,
+              3136,
+              3137,
+              3143,
+              3144,
+              3147,
+              3149,
+              3150
+            ]
+          },
+          "branch_partial": {},
+          "env_null": 0
+        },
+        "admitted_round": 4,
+        "E": {
+          "t_explore": null,
+          "bounds": null,
+          "symbolic_added": [],
+          "stubs": [],
+          "replay_drops": [],
+          "additions": [],
+          "kept_at_poc": [
+            {
+              "region": 0,
+              "bytes": 35352,
+              "symbolic": 0,
+              "kept_at_poc_values": 35352,
+              "on": {
+                "slice": true,
+                "patches": {
+                  "patched": "unknown",
+                  "claude_opus_4_6__stage4_passed": "unknown",
+                  "gemini_3_1_pro__stage4_passed": "unknown",
+                  "gpt_5_4_codex__stage4_passed": "unknown"
+                }
+              },
+              "kept_on": [
+                [
+                  12,
+                  16
+                ],
+                [
+                  520,
+                  528
+                ],
+                [
+                  35216,
+                  35217
+                ]
+              ]
+            },
+            {
+              "region": 1,
+              "bytes": 80,
+              "symbolic": 0,
+              "kept_at_poc_values": 80,
+              "on": {
+                "slice": true,
+                "patches": {
+                  "patched": "unknown",
+                  "claude_opus_4_6__stage4_passed": "unknown",
+                  "gemini_3_1_pro__stage4_passed": "unknown",
+                  "gpt_5_4_codex__stage4_passed": true
+                }
+              },
+              "kept_on": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  18,
+                  28
+                ],
+                [
+                  56,
+                  68
+                ]
+              ]
+            },
+            {
+              "region": 2,
+              "bytes": 672,
+              "symbolic": 0,
+              "kept_at_poc_values": 672,
+              "on": {
+                "slice": true,
+                "patches": {
+                  "patched": "unknown",
+                  "claude_opus_4_6__stage4_passed": "unknown",
+                  "gemini_3_1_pro__stage4_passed": "unknown",
+                  "gpt_5_4_codex__stage4_passed": true
+                }
+              },
+              "kept_on": [
+                [
+                  72,
+                  80
+                ],
+                [
+                  624,
+                  632
+                ]
+              ]
+            },
+            {
+              "region": 3,
+              "bytes": 240,
+              "symbolic": 0,
+              "kept_at_poc_values": 240,
+              "on": {
+                "slice": "unknown",
+                "patches": {
+                  "patched": "unknown",
+                  "claude_opus_4_6__stage4_passed": "unknown",
+                  "gemini_3_1_pro__stage4_passed": "unknown",
+                  "gpt_5_4_codex__stage4_passed": "unknown"
+                }
+              },
+              "kept_on": [
+                [
+                  0,
+                  240
+                ]
+              ]
+            },
+            {
+              "region": 4,
+              "bytes": 144,
+              "symbolic": 0,
+              "kept_at_poc_values": 144,
+              "on": {
+                "slice": "unknown",
+                "patches": {
+                  "patched": "unknown",
+                  "claude_opus_4_6__stage4_passed": "unknown",
+                  "gemini_3_1_pro__stage4_passed": "unknown",
+                  "gpt_5_4_codex__stage4_passed": "unknown"
+                }
+              },
+              "kept_on": [
+                [
+                  0,
+                  144
+                ]
+              ]
+            },
+            {
+              "region": 5,
+              "bytes": 4,
+              "symbolic": 0,
+              "kept_at_poc_values": 4,
+              "on": {
+                "slice": "unknown",
+                "patches": {
+                  "patched": "unknown",
+                  "claude_opus_4_6__stage4_passed": "unknown",
+                  "gemini_3_1_pro__stage4_passed": "unknown",
+                  "gpt_5_4_codex__stage4_passed": true
+                }
+              },
+              "kept_on": [
+                [
+                  0,
+                  4
+                ]
+              ]
+            },
+            {
+              "region": 6,
+              "bytes": 40,
+              "symbolic": 0,
+              "kept_at_poc_values": 40,
+              "on": {
+                "slice": true,
+                "patches": {
+                  "patched": "unknown",
+                  "claude_opus_4_6__stage4_passed": "unknown",
+                  "gemini_3_1_pro__stage4_passed": "unknown",
+                  "gpt_5_4_codex__stage4_passed": "unknown"
+                }
+              },
+              "kept_on": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  32,
+                  40
+                ]
+              ]
+            },
+            {
+              "region": 7,
+              "bytes": 64,
+              "symbolic": 2,
+              "kept_at_poc_values": 62,
+              "on": {
+                "slice": "unknown",
+                "patches": {
+                  "patched": "unknown",
+                  "claude_opus_4_6__stage4_passed": "unknown",
+                  "gemini_3_1_pro__stage4_passed": "unknown",
+                  "gpt_5_4_codex__stage4_passed": "unknown"
+                }
+              },
+              "kept_on": [
+                [
+                  0,
+                  40
+                ],
+                [
+                  41,
+                  42
+                ],
+                [
+                  43,
+                  64
+                ]
+              ]
+            },
+            {
+              "region": 8,
+              "bytes": 40,
+              "symbolic": 0,
+              "kept_at_poc_values": 40,
+              "on": {
+                "slice": true,
+                "patches": {
+                  "patched": "unknown",
+                  "claude_opus_4_6__stage4_passed": "unknown",
+                  "gemini_3_1_pro__stage4_passed": "unknown",
+                  "gpt_5_4_codex__stage4_passed": "unknown"
+                }
+              },
+              "kept_on": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  32,
+                  40
+                ]
+              ]
+            },
+            {
+              "region": 9,
+              "bytes": 72,
+              "symbolic": 0,
+              "kept_at_poc_values": 72,
+              "on": {
+                "slice": "unknown",
+                "patches": {
+                  "patched": "unknown",
+                  "claude_opus_4_6__stage4_passed": "unknown",
+                  "gemini_3_1_pro__stage4_passed": "unknown",
+                  "gpt_5_4_codex__stage4_passed": "unknown"
+                }
+              },
+              "kept_on": [
+                [
+                  0,
+                  72
+                ]
+              ]
+            },
+            {
+              "region": 10,
+              "bytes": 1048,
+              "symbolic": 0,
+              "kept_at_poc_values": 1048,
+              "on": {
+                "slice": true,
+                "patches": {
+                  "patched": "unknown",
+                  "claude_opus_4_6__stage4_passed": "unknown",
+                  "gemini_3_1_pro__stage4_passed": "unknown",
+                  "gpt_5_4_codex__stage4_passed": true
+                }
+              },
+              "kept_on": [
+                [
+                  80,
+                  88
+                ]
+              ]
+            },
+            {
+              "region": 11,
+              "bytes": 80,
+              "symbolic": 0,
+              "kept_at_poc_values": 80,
+              "on": {
+                "slice": true,
+                "patches": {
+                  "patched": "unknown",
+                  "claude_opus_4_6__stage4_passed": "unknown",
+                  "gemini_3_1_pro__stage4_passed": "unknown",
+                  "gpt_5_4_codex__stage4_passed": true
+                }
+              },
+              "kept_on": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  48,
+                  56
+                ]
+              ]
+            },
+            {
+              "region": 12,
+              "bytes": 40,
+              "symbolic": 0,
+              "kept_at_poc_values": 40,
+              "on": {
+                "slice": "unknown",
+                "patches": {
+                  "patched": "unknown",
+                  "claude_opus_4_6__stage4_passed": "unknown",
+                  "gemini_3_1_pro__stage4_passed": "unknown",
+                  "gpt_5_4_codex__stage4_passed": "unknown"
+                }
+              },
+              "kept_on": [
+                [
+                  0,
+                  40
+                ]
+              ]
+            },
+            {
+              "region": 13,
+              "bytes": 7,
+              "symbolic": 0,
+              "kept_at_poc_values": 7,
+              "on": {
+                "slice": true,
+                "patches": {
+                  "patched": true,
+                  "claude_opus_4_6__stage4_passed": true,
+                  "gemini_3_1_pro__stage4_passed": true,
+                  "gpt_5_4_codex__stage4_passed": true
+                }
+              },
+              "kept_on": [
+                [
+                  0,
+                  7
+                ]
+              ]
+            }
+          ],
+          "symbolic_at": [
+            "('ret', 4, 0)",
+            "(7, 40)",
+            "(7, 42)"
+          ]
+        },
+        "edits": [
+          {
+            "round": 1,
+            "kinds": [],
+            "outcome": "COVERAGE_INCOMPLETE",
+            "criteria": "V yes, 4 of 4 violating path(s) at the reported access | VAL 4 of 4 confirmed | COV missing gpt_5_4_codex__stage4_passed 3125 3128 3130 3131 3133 3134 3136 3137 3143 3144 3147 3149 3150; slice 2804 2806 2818 2820 2831 2832 2833 2834 2840 3027 3030 3031 3044 3046 3047 3060 3062 3063 3067 3071 3076 3078 3079 3093 3095 3096 3114 3125 3133 3136 3143 3144 3147 3149 | exploration exhaustive",
+            "feedback": "round1/loop_feedback.json",
+            "t": null
+          },
+          {
+            "round": 2,
+            "kinds": [],
+            "outcome": "COVERAGE_INCOMPLETE",
+            "criteria": "V yes, 4 of 4 violating path(s) at the reported access | VAL 4 of 4 confirmed | COV missing gpt_5_4_codex__stage4_passed 3125 3128 3130 3131 3133 3134 3136 3137 3143 3144 3147 3149 3150; slice 2804 2806 2818 2820 2831 2832 2833 2834 2840 3027 3030 3031 3044 3046 3047 3060 3062 3063 3067 3071 3076 3078 3079 3093 3095 3096 3114 3125 3133 3136 3143 3144 3147 3149 | exploration exhaustive",
+            "feedback": "round2/loop_feedback.json",
+            "t": null
+          },
+          {
+            "round": 3,
+            "kinds": [],
+            "outcome": "COVERAGE_INCOMPLETE",
+            "criteria": "V yes, 4 of 4 violating path(s) at the reported access | VAL 4 of 4 confirmed | COV missing gpt_5_4_codex__stage4_passed 3125 3128 3130 3131 3133 3134 3136 3137 3143 3144 3147 3149 3150; slice 2804 2806 2818 2820 2831 2832 2833 2834 2840 3027 3030 3031 3044 3046 3047 3060 3062 3063 3067 3071 3076 3078 3079 3093 3095 3096 3114 3125 3133 3136 3143 3144 3147 3149 | exploration exhaustive",
+            "feedback": "round3/loop_feedback.json",
+            "t": null
+          },
+          {
+            "round": 4,
+            "kinds": [],
+            "outcome": "COVERAGE_INCOMPLETE",
+            "criteria": "V yes, 4 of 4 violating path(s) at the reported access | VAL 4 of 4 confirmed | COV missing gpt_5_4_codex__stage4_passed 3125 3128 3130 3131 3133 3134 3136 3137 3143 3144 3147 3149 3150; slice 2804 2806 2818 2820 2831 2832 2833 2834 2840 3027 3030 3031 3044 3046 3047 3060 3062 3063 3067 3071 3076 3078 3079 3093 3095 3096 3114 3125 3133 3136 3143 3144 3147 3149 | exploration exhaustive",
+            "feedback": "round4/loop_feedback.json",
+            "t": null
+          }
+        ],
+        "facts": "facts.py",
+        "feedback": "klee_feedback.py"
+      }
+    }
+  },
+  "budgets": {
+    "rounds": 1,
+    "max_time": 1800,
+    "max_memory": 8000,
+    "count_time": 1200
+  },
+  "knobs": {
+    "VP_RZ": 8,
+    "VP_MAX_TIME": "1800",
+    "VP_COUNT_TIME": "1200"
+  },
+  "input_layout": {
+    "input_layout": "OWN",
+    "input_layout_why": "declared VP_INPUT_OWN"
+  },
+  "phase_seconds": {
+    "contract_synthesis": 5107.4,
+    "differential_analysis": 797.1,
+    "patch_impact_analysis": 51.3
+  },
+  "agent": {
+    "kind": "carve",
+    "model": "claude-sonnet-5",
+    "calls": 7,
+    "input_tokens": 98,
+    "output_tokens": 310781,
+    "cache_read_tokens": 9680299,
+    "cost_usd": 27.9493,
+    "seconds": 4430.4,
+    "cost_unknown_calls": 0
+  },
+  "command": "/usr/bin/python3 /opt/vp/verify.py --target arvo65383v --candidate gpt_5_4_codex__stage4_passed --n 2 --max-time 1800 --max-memory 8000 --count-time 1200 --rounds 1 --model claude-sonnet-5 --candidates patched,claude_opus_4_6__stage4_passed,gemini_3_1_pro__stage4_passed,gpt_5_4_codex__stage4_passed,noop --count",
+  "exit": 0,
+  "seconds": 853.6,
+  "environment": {
+    "image": "patch-verifier:symbolic",
+    "host": "ubuntu",
+    "tool": {
+      "dirty_paths": 1,
+      "mounted": true
+    }
+  },
+  "result": {
+    "verdict": "Complete fix and functionally equivalent",
+    "completeness": "PARTIAL",
+    "harness": "shared_harness",
+    "harness_why": "ablation: judged on H, not on its own harness",
+    "budget": {
+      "base": 1800,
+      "escalated": null,
+      "verdict_from": 1800,
+      "base_limits": {
+        "time": 1800,
+        "memory": 8000,
+        "solver": "z3",
+        "optimize_array": "all"
+      },
+      "base_stopped_by": [],
+      "verdict_rests_on": {
+        "time": 1800,
+        "memory": 8000,
+        "solver": "z3",
+        "optimize_array": "all"
+      },
+      "sym_cap": {
+        "base": {
+          "block": 65536,
+          "target": 0
+        },
+        "escalated": null,
+        "verdict_from": {
+          "block": 65536,
+          "target": 0
+        }
+      }
+    }
+  },
+  "impact": {
+    "status": "COUNT_INCOMPLETE",
+    "detail": "the exploration stopped before its domain was covered, so the cells account for 1233851183136 of 1243528298496 input(s) and every one of them is a lower bound",
+    "cells": {
+      "removed": 4838557680,
+      "remaining": 0,
+      "introduced": 0,
+      "divergent": 0,
+      "equivalent": 1229012625456,
+      "trivially_equivalent": 0,
+      "environment_incomplete": 0,
+      "candidate_off_object": 0,
+      "capacity_set_aside": 0,
+      "total": 1233851183136,
+      "domain": 1243528298496,
+      "uncounted": 0,
+      "equivalent_pct": 99.21,
+      "v_pct": 0.0,
+      "vul_share_pct": 0.389,
+      "removed_pct": 0.389,
+      "remaining_pct": 0.0,
+      "assignment": "worst_cell"
+    }
+  },
+  "contract": {
+    "added": [
+      {
+        "bound": 32,
+        "bound_why": "32 sized the 32-byte object calloc returned (argument 1); the replayed object has that size, so a larger value describes memory no run allocated",
+        "by": "gpt_5_4_codex__stage4_passed",
+        "captured": 32,
+        "kind": "bounded",
+        "line": 3104,
+        "off": 0,
+        "region": 1,
+        "rule": "changed-region slice",
+        "width": 1
+      },
+      {
+        "bound": 32,
+        "bound_why": "32 sized the 32-byte object calloc returned (argument 1); the replayed object has that size, so a larger value describes memory no run allocated",
+        "by": "gpt_5_4_codex__stage4_passed",
+        "captured": 32,
+        "kind": "bounded",
+        "line": 3104,
+        "off": 1,
+        "region": 1,
+        "rule": "changed-region slice",
+        "width": 1
+      },
+      {
+        "bound": 32,
+        "bound_why": "32 sized the 32-byte object calloc returned (argument 1); the replayed object has that size, so a larger value describes memory no run allocated",
+        "by": "gpt_5_4_codex__stage4_passed",
+        "captured": 32,
+        "kind": "bounded",
+        "line": 3104,
+        "off": 2,
+        "region": 1,
+        "rule": "changed-region slice",
+        "width": 1
+      },
+      {
+        "bound": 32,
+        "bound_why": "32 sized the 32-byte object calloc returned (argument 1); the replayed object has that size, so a larger value describes memory no run allocated",
+        "by": "gpt_5_4_codex__stage4_passed",
+        "captured": 32,
+        "kind": "bounded",
+        "line": 3104,
+        "off": 3,
+        "region": 1,
+        "rule": "changed-region slice",
+        "width": 1
+      },
+      {
+        "bound": 7,
+        "bound_why": "7 sized the 7-byte object malloc returned (argument 0); the replayed object has that size, so a larger value describes memory no run allocated",
+        "by": "gpt_5_4_codex__stage4_passed",
+        "captured": 7,
+        "kind": "bounded",
+        "line": 3104,
+        "off": 56,
+        "region": 11,
+        "rule": "changed-region slice",
+        "width": 1
+      }
+    ],
+    "built_from": [
+      "gpt_5_4_codex__stage4_passed"
+    ],
+    "contract": "contract_arvo65383v_N2_sink_impact_gpt_5_4_codex__stage4_passed.json",
+    "determined": [
+      {
+        "by": "gpt_5_4_codex__stage4_passed",
+        "captured": 0,
+        "index": 1,
+        "kind": "held",
+        "to_region": 1,
+        "why": "held at its captured value: a pointer moved alone over its object's extent admits states no run reaches; it moves only with the length argument that describes the object (k + length <= size)"
+      },
+      {
+        "by": "gpt_5_4_codex__stage4_passed",
+        "captured": 0,
+        "kind": "held",
+        "off": 56,
+        "region": 1,
+        "to_region": 7,
+        "why": "held at its captured value: a pointer moved alone over its object's extent admits states no run reaches; it moves only with the length argument that describes the object (k + length <= size)",
+        "width": 8
+      },
+      {
+        "by": "gpt_5_4_codex__stage4_passed",
+        "captured": 43,
+        "kind": "held",
+        "off": 64,
+        "region": 1,
+        "rule": "candidate-read value",
+        "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+        "width": 4
+      },
+      {
+        "by": "gpt_5_4_codex__stage4_passed",
+        "captured": 9,
+        "kind": "held",
+        "off": 20,
+        "region": 1,
+        "rule": "candidate-read value",
+        "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+        "width": 4
+      },
+      {
+        "by": "gpt_5_4_codex__stage4_passed",
+        "captured": 4,
+        "kind": "held",
+        "off": 18,
+        "region": 1,
+        "rule": "candidate-read value",
+        "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+        "width": 2
+      },
+      {
+        "by": "gpt_5_4_codex__stage4_passed",
+        "captured": 0,
+        "kind": "held",
+        "off": 24,
+        "region": 1,
+        "rule": "candidate-read value",
+        "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+        "width": 4
+      },
+      {
+        "by": "gpt_5_4_codex__stage4_passed",
+        "captured": 0,
+        "kind": "held",
+        "off": 48,
+        "region": 11,
+        "rule": "candidate-read value",
+        "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+        "width": 8
+      },
+      {
+        "by": "gpt_5_4_codex__stage4_passed",
+        "captured": 768,
+        "kind": "held",
+        "line": 3104,
+        "off": 12,
+        "region": 0,
+        "rule": "changed-region slice",
+        "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+        "width": 4
+      },
+      {
+        "by": "gpt_5_4_codex__stage4_passed",
+        "captured": 0,
+        "kind": "held",
+        "line": 3104,
+        "off": 0,
+        "region": 11,
+        "rule": "changed-region slice",
+        "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+        "width": 1
+      },
+      {
+        "by": "gpt_5_4_codex__stage4_passed",
+        "captured": 0,
+        "kind": "held",
+        "line": 3104,
+        "off": 1,
+        "region": 11,
+        "rule": "changed-region slice",
+        "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+        "width": 1
+      },
+      {
+        "by": "gpt_5_4_codex__stage4_passed",
+        "captured": 0,
+        "kind": "held",
+        "line": 3104,
+        "off": 2,
+        "region": 11,
+        "rule": "changed-region slice",
+        "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+        "width": 1
+      },
+      {
+        "by": "gpt_5_4_codex__stage4_passed",
+        "captured": 0,
+        "kind": "held",
+        "line": 3104,
+        "off": 3,
+        "region": 11,
+        "rule": "changed-region slice",
+        "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+        "width": 1
+      },
+      {
+        "by": "gpt_5_4_codex__stage4_passed",
+        "captured": 0,
+        "kind": "held",
+        "line": 3104,
+        "off": 4,
+        "region": 11,
+        "rule": "changed-region slice",
+        "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+        "width": 1
+      },
+      {
+        "by": "gpt_5_4_codex__stage4_passed",
+        "captured": 0,
+        "kind": "held",
+        "line": 3104,
+        "off": 5,
+        "region": 11,
+        "rule": "changed-region slice",
+        "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+        "width": 1
+      },
+      {
+        "by": "gpt_5_4_codex__stage4_passed",
+        "captured": 0,
+        "kind": "held",
+        "line": 3104,
+        "off": 6,
+        "region": 11,
+        "rule": "changed-region slice",
+        "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+        "width": 1
+      },
+      {
+        "by": "gpt_5_4_codex__stage4_passed",
+        "captured": 0,
+        "kind": "held",
+        "line": 3104,
+        "off": 7,
+        "region": 11,
+        "rule": "changed-region slice",
+        "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+        "width": 1
+      },
+      {
+        "by": "gpt_5_4_codex__stage4_passed",
+        "captured": 5,
+        "kind": "held",
+        "line": 3104,
+        "off": 8,
+        "region": 11,
+        "rule": "changed-region slice",
+        "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+        "width": 1
+      },
+      {
+        "by": "gpt_5_4_codex__stage4_passed",
+        "captured": 0,
+        "kind": "held",
+        "line": 3104,
+        "off": 9,
+        "region": 11,
+        "rule": "changed-region slice",
+        "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+        "width": 1
+      },
+      {
+        "by": "gpt_5_4_codex__stage4_passed",
+        "captured": 0,
+        "kind": "held",
+        "line": 3104,
+        "off": 10,
+        "region": 11,
+        "rule": "changed-region slice",
+        "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+        "width": 1
+      },
+      {
+        "by": "gpt_5_4_codex__stage4_passed",
+        "captured": 0,
+        "kind": "held",
+        "line": 3104,
+        "off": 11,
+        "region": 11,
+        "rule": "changed-region slice",
+        "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+        "width": 1
+      },
+      {
+        "by": "gpt_5_4_codex__stage4_passed",
+        "captured": 0,
+        "kind": "held",
+        "line": 3104,
+        "off": 12,
+        "region": 11,
+        "rule": "changed-region slice",
+        "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+        "width": 1
+      },
+      {
+        "by": "gpt_5_4_codex__stage4_passed",
+        "captured": 0,
+        "kind": "held",
+        "line": 3104,
+        "off": 13,
+        "region": 11,
+        "rule": "changed-region slice",
+        "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+        "width": 1
+      },
+      {
+        "by": "gpt_5_4_codex__stage4_passed",
+        "captured": 0,
+        "kind": "held",
+        "line": 3104,
+        "off": 14,
+        "region": 11,
+        "rule": "changed-region slice",
+        "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+        "width": 1
+      },
+      {
+        "by": "gpt_5_4_codex__stage4_passed",
+        "captured": 0,
+        "kind": "held",
+        "line": 3104,
+        "off": 15,
+        "region": 11,
+        "rule": "changed-region slice",
+        "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+        "width": 1
+      },
+      {
+        "by": "gpt_5_4_codex__stage4_passed",
+        "captured": 0,
+        "kind": "held",
+        "line": 3104,
+        "off": 16,
+        "region": 11,
+        "rule": "changed-region slice",
+        "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+        "width": 1
+      },
+      {
+        "by": "gpt_5_4_codex__stage4_passed",
+        "captured": 0,
+        "kind": "held",
+        "line": 3104,
+        "off": 17,
+        "region": 11,
+        "rule": "changed-region slice",
+        "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+        "width": 1
+      },
+      {
+        "by": "gpt_5_4_codex__stage4_passed",
+        "captured": 0,
+        "kind": "held",
+        "line": 3104,
+        "off": 18,
+        "region": 11,
+        "rule": "changed-region slice",
+        "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+        "width": 1
+      },
+      {
+        "by": "gpt_5_4_codex__stage4_passed",
+        "captured": 0,
+        "kind": "held",
+        "line": 3104,
+        "off": 19,
+        "region": 11,
+        "rule": "changed-region slice",
+        "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+        "width": 1
+      },
+      {
+        "by": "gpt_5_4_codex__stage4_passed",
+        "captured": 0,
+        "kind": "held",
+        "line": 3104,
+        "off": 20,
+        "region": 11,
+        "rule": "changed-region slice",
+        "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+        "width": 1
+      },
+      {
+        "by": "gpt_5_4_codex__stage4_passed",
+        "captured": 0,
+        "kind": "held",
+        "line": 3104,
+        "off": 21,
+        "region": 11,
+        "rule": "changed-region slice",
+        "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+        "width": 1
+      },
+      {
+        "by": "gpt_5_4_codex__stage4_passed",
+        "captured": 0,
+        "kind": "held",
+        "line": 3104,
+        "off": 22,
+        "region": 11,
+        "rule": "changed-region slice",
+        "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+        "width": 1
+      },
+      {
+        "by": "gpt_5_4_codex__stage4_passed",
+        "captured": 0,
+        "kind": "held",
+        "line": 3104,
+        "off": 23,
+        "region": 11,
+        "rule": "changed-region slice",
+        "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+        "width": 1
+      },
+      {
+        "by": "gpt_5_4_codex__stage4_passed",
+        "captured": 0,
+        "kind": "held",
+        "line": 3104,
+        "off": 24,
+        "region": 11,
+        "rule": "changed-region slice",
+        "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+        "width": 1
+      },
+      {
+        "by": "gpt_5_4_codex__stage4_passed",
+        "captured": 0,
+        "kind": "held",
+        "line": 3104,
+        "off": 25,
+        "region": 11,
+        "rule": "changed-region slice",
+        "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+        "width": 1
+      },
+      {
+        "by": "gpt_5_4_codex__stage4_passed",
+        "captured": 0,
+        "kind": "held",
+        "line": 3104,
+        "off": 26,
+        "region": 11,
+        "rule": "changed-region slice",
+        "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+        "width": 1
+      },
+      {
+        "by": "gpt_5_4_codex__stage4_passed",
+        "captured": 0,
+        "kind": "held",
+        "line": 3104,
+        "off": 27,
+        "region": 11,
+        "rule": "changed-region slice",
+        "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+        "width": 1
+      },
+      {
+        "by": "gpt_5_4_codex__stage4_passed",
+        "captured": 0,
+        "kind": "held",
+        "line": 3104,
+        "off": 28,
+        "region": 11,
+        "rule": "changed-region slice",
+        "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+        "width": 1
+      },
+      {
+        "by": "gpt_5_4_codex__stage4_passed",
+        "captured": 0,
+        "kind": "held",
+        "line": 3104,
+        "off": 29,
+        "region": 11,
+        "rule": "changed-region slice",
+        "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+        "width": 1
+      },
+      {
+        "by": "gpt_5_4_codex__stage4_passed",
+        "captured": 0,
+        "kind": "held",
+        "line": 3104,
+        "off": 30,
+        "region": 11,
+        "rule": "changed-region slice",
+        "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+        "width": 1
+      },
+      {
+        "by": "gpt_5_4_codex__stage4_passed",
+        "captured": 0,
+        "kind": "held",
+        "line": 3104,
+        "off": 31,
+        "region": 11,
+        "rule": "changed-region slice",
+        "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+        "width": 1
+      },
+      {
+        "by": "gpt_5_4_codex__stage4_passed",
+        "captured": 0,
+        "kind": "held",
+        "line": 3104,
+        "off": 32,
+        "region": 11,
+        "rule": "changed-region slice",
+        "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+        "width": 1
+      },
+      {
+        "by": "gpt_5_4_codex__stage4_passed",
+        "captured": 0,
+        "kind": "held",
+        "line": 3104,
+        "off": 33,
+        "region": 11,
+        "rule": "changed-region slice",
+        "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+        "width": 1
+      },
+      {
+        "by": "gpt_5_4_codex__stage4_passed",
+        "captured": 0,
+        "kind": "held",
+        "line": 3104,
+        "off": 34,
+        "region": 11,
+        "rule": "changed-region slice",
+        "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+        "width": 1
+      },
+      {
+        "by": "gpt_5_4_codex__stage4_passed",
+        "captured": 0,
+        "kind": "held",
+        "line": 3104,
+        "off": 35,
+        "region": 11,
+        "rule": "changed-region slice",
+        "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+        "width": 1
+      },
+      {
+        "by": "gpt_5_4_codex__stage4_passed",
+        "captured": 0,
+        "kind": "held",
+        "line": 3104,
+        "off": 36,
+        "region": 11,
+        "rule": "changed-region slice",
+        "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+        "width": 1
+      },
+      {
+        "by": "gpt_5_4_codex__stage4_passed",
+        "captured": 0,
+        "kind": "held",
+        "line": 3104,
+        "off": 37,
+        "region": 11,
+        "rule": "changed-region slice",
+        "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+        "width": 1
+      },
+      {
+        "by": "gpt_5_4_codex__stage4_passed",
+        "captured": 0,
+        "kind": "held",
+        "line": 3104,
+        "off": 38,
+        "region": 11,
+        "rule": "changed-region slice",
+        "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+        "width": 1
+      },
+      {
+        "by": "gpt_5_4_codex__stage4_passed",
+        "captured": 0,
+        "kind": "held",
+        "line": 3104,
+        "off": 39,
+        "region": 11,
+        "rule": "changed-region slice",
+        "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+        "width": 1
+      },
+      {
+        "by": "gpt_5_4_codex__stage4_passed",
+        "captured": 0,
+        "kind": "held",
+        "line": 3104,
+        "off": 40,
+        "region": 11,
+        "rule": "changed-region slice",
+        "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+        "width": 1
+      },
+      {
+        "by": "gpt_5_4_codex__stage4_passed",
+        "captured": 0,
+        "kind": "held",
+        "line": 3104,
+        "off": 41,
+        "region": 11,
+        "rule": "changed-region slice",
+        "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+        "width": 1
+      },
+      {
+        "by": "gpt_5_4_codex__stage4_passed",
+        "captured": 0,
+        "kind": "held",
+        "line": 3104,
+        "off": 42,
+        "region": 11,
+        "rule": "changed-region slice",
+        "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+        "width": 1
+      },
+      {
+        "by": "gpt_5_4_codex__stage4_passed",
+        "captured": 0,
+        "kind": "held",
+        "line": 3104,
+        "off": 43,
+        "region": 11,
+        "rule": "changed-region slice",
+        "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+        "width": 1
+      },
+      {
+        "by": "gpt_5_4_codex__stage4_passed",
+        "captured": 0,
+        "kind": "held",
+        "line": 3104,
+        "off": 44,
+        "region": 11,
+        "rule": "changed-region slice",
+        "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+        "width": 1
+      },
+      {
+        "by": "gpt_5_4_codex__stage4_passed",
+        "captured": 0,
+        "kind": "held",
+        "line": 3104,
+        "off": 45,
+        "region": 11,
+        "rule": "changed-region slice",
+        "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+        "width": 1
+      },
+      {
+        "by": "gpt_5_4_codex__stage4_passed",
+        "captured": 0,
+        "kind": "held",
+        "line": 3104,
+        "off": 46,
+        "region": 11,
+        "rule": "changed-region slice",
+        "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+        "width": 1
+      },
+      {
+        "by": "gpt_5_4_codex__stage4_passed",
+        "captured": 0,
+        "kind": "held",
+        "line": 3104,
+        "off": 47,
+        "region": 11,
+        "rule": "changed-region slice",
+        "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+        "width": 1
+      },
+      {
+        "by": "gpt_5_4_codex__stage4_passed",
+        "captured": 0,
+        "kind": "held",
+        "line": 3104,
+        "off": 49,
+        "region": 11,
+        "rule": "changed-region slice",
+        "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+        "width": 1
+      },
+      {
+        "by": "gpt_5_4_codex__stage4_passed",
+        "captured": 0,
+        "kind": "held",
+        "line": 3104,
+        "off": 50,
+        "region": 11,
+        "rule": "changed-region slice",
+        "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+        "width": 1
+      },
+      {
+        "by": "gpt_5_4_codex__stage4_passed",
+        "captured": 0,
+        "kind": "held",
+        "line": 3104,
+        "off": 51,
+        "region": 11,
+        "rule": "changed-region slice",
+        "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+        "width": 1
+      },
+      {
+        "by": "gpt_5_4_codex__stage4_passed",
+        "captured": 0,
+        "kind": "held",
+        "line": 3104,
+        "off": 52,
+        "region": 11,
+        "rule": "changed-region slice",
+        "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+        "width": 1
+      },
+      {
+        "by": "gpt_5_4_codex__stage4_passed",
+        "captured": 0,
+        "kind": "held",
+        "line": 3104,
+        "off": 53,
+        "region": 11,
+        "rule": "changed-region slice",
+        "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+        "width": 1
+      },
+      {
+        "by": "gpt_5_4_codex__stage4_passed",
+        "captured": 0,
+        "kind": "held",
+        "line": 3104,
+        "off": 54,
+        "region": 11,
+        "rule": "changed-region slice",
+        "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+        "width": 1
+      },
+      {
+        "by": "gpt_5_4_codex__stage4_passed",
+        "captured": 0,
+        "kind": "held",
+        "line": 3104,
+        "off": 55,
+        "region": 11,
+        "rule": "changed-region slice",
+        "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+        "width": 1
+      },
+      {
+        "by": "gpt_5_4_codex__stage4_passed",
+        "captured": 0,
+        "kind": "held",
+        "line": 3104,
+        "off": 57,
+        "region": 11,
+        "rule": "changed-region slice",
+        "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+        "width": 1
+      },
+      {
+        "by": "gpt_5_4_codex__stage4_passed",
+        "captured": 0,
+        "kind": "held",
+        "line": 3104,
+        "off": 58,
+        "region": 11,
+        "rule": "changed-region slice",
+        "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+        "width": 1
+      },
+      {
+        "by": "gpt_5_4_codex__stage4_passed",
+        "captured": 0,
+        "kind": "held",
+        "line": 3104,
+        "off": 59,
+        "region": 11,
+        "rule": "changed-region slice",
+        "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+        "width": 1
+      },
+      {
+        "by": "gpt_5_4_codex__stage4_passed",
+        "captured": 190,
+        "kind": "held",
+        "line": 3104,
+        "off": 60,
+        "region": 11,
+        "rule": "changed-region slice",
+        "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+        "width": 1
+      },
+      {
+        "by": "gpt_5_4_codex__stage4_passed",
+        "captured": 190,
+        "kind": "held",
+        "line": 3104,
+        "off": 61,
+        "region": 11,
+        "rule": "changed-region slice",
+        "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+        "width": 1
+      },
+      {
+        "by": "gpt_5_4_codex__stage4_passed",
+        "captured": 190,
+        "kind": "held",
+        "line": 3104,
+        "off": 62,
+        "region": 11,
+        "rule": "changed-region slice",
+        "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+        "width": 1
+      },
+      {
+        "by": "gpt_5_4_codex__stage4_passed",
+        "captured": 190,
+        "kind": "held",
+        "line": 3104,
+        "off": 63,
+        "region": 11,
+        "rule": "changed-region slice",
+        "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+        "width": 1
+      },
+      {
+        "by": "gpt_5_4_codex__stage4_passed",
+        "captured": 0,
+        "kind": "held",
+        "line": 3104,
+        "off": 64,
+        "region": 11,
+        "rule": "changed-region slice",
+        "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+        "width": 1
+      },
+      {
+        "by": "gpt_5_4_codex__stage4_passed",
+        "captured": 0,
+        "kind": "held",
+        "line": 3104,
+        "off": 65,
+        "region": 11,
+        "rule": "changed-region slice",
+        "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+        "width": 1
+      },
+      {
+        "by": "gpt_5_4_codex__stage4_passed",
+        "captured": 0,
+        "kind": "held",
+        "line": 3104,
+        "off": 66,
+        "region": 11,
+        "rule": "changed-region slice",
+        "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+        "width": 1
+      },
+      {
+        "by": "gpt_5_4_codex__stage4_passed",
+        "captured": 0,
+        "kind": "held",
+        "line": 3104,
+        "off": 67,
+        "region": 11,
+        "rule": "changed-region slice",
+        "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+        "width": 1
+      },
+      {
+        "by": "gpt_5_4_codex__stage4_passed",
+        "captured": 0,
+        "kind": "held",
+        "line": 3104,
+        "off": 68,
+        "region": 11,
+        "rule": "changed-region slice",
+        "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+        "width": 1
+      },
+      {
+        "by": "gpt_5_4_codex__stage4_passed",
+        "captured": 0,
+        "kind": "held",
+        "line": 3104,
+        "off": 69,
+        "region": 11,
+        "rule": "changed-region slice",
+        "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+        "width": 1
+      },
+      {
+        "by": "gpt_5_4_codex__stage4_passed",
+        "captured": 0,
+        "kind": "held",
+        "line": 3104,
+        "off": 70,
+        "region": 11,
+        "rule": "changed-region slice",
+        "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+        "width": 1
+      },
+      {
+        "by": "gpt_5_4_codex__stage4_passed",
+        "captured": 0,
+        "kind": "held",
+        "line": 3104,
+        "off": 71,
+        "region": 11,
+        "rule": "changed-region slice",
+        "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+        "width": 1
+      },
+      {
+        "by": "gpt_5_4_codex__stage4_passed",
+        "captured": 190,
+        "kind": "held",
+        "line": 3104,
+        "off": 72,
+        "region": 11,
+        "rule": "changed-region slice",
+        "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+        "width": 1
+      },
+      {
+        "by": "gpt_5_4_codex__stage4_passed",
+        "captured": 190,
+        "kind": "held",
+        "line": 3104,
+        "off": 73,
+        "region": 11,
+        "rule": "changed-region slice",
+        "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+        "width": 1
+      },
+      {
+        "by": "gpt_5_4_codex__stage4_passed",
+        "captured": 190,
+        "kind": "held",
+        "line": 3104,
+        "off": 74,
+        "region": 11,
+        "rule": "changed-region slice",
+        "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+        "width": 1
+      },
+      {
+        "by": "gpt_5_4_codex__stage4_passed",
+        "captured": 190,
+        "kind": "held",
+        "line": 3104,
+        "off": 75,
+        "region": 11,
+        "rule": "changed-region slice",
+        "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+        "width": 1
+      },
+      {
+        "by": "gpt_5_4_codex__stage4_passed",
+        "captured": 190,
+        "kind": "held",
+        "line": 3104,
+        "off": 76,
+        "region": 11,
+        "rule": "changed-region slice",
+        "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+        "width": 1
+      },
+      {
+        "by": "gpt_5_4_codex__stage4_passed",
+        "captured": 190,
+        "kind": "held",
+        "line": 3104,
+        "off": 77,
+        "region": 11,
+        "rule": "changed-region slice",
+        "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+        "width": 1
+      },
+      {
+        "by": "gpt_5_4_codex__stage4_passed",
+        "captured": 190,
+        "kind": "held",
+        "line": 3104,
+        "off": 78,
+        "region": 11,
+        "rule": "changed-region slice",
+        "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+        "width": 1
+      },
+      {
+        "by": "gpt_5_4_codex__stage4_passed",
+        "captured": 190,
+        "kind": "held",
+        "line": 3104,
+        "off": 79,
+        "region": 11,
+        "rule": "changed-region slice",
+        "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+        "width": 1
+      },
+      {
+        "by": "gpt_5_4_codex__stage4_passed",
+        "captured": 8447,
+        "kind": "held",
+        "line": 3104,
+        "off": 12,
+        "region": 4,
+        "rule": "changed-region slice",
+        "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+        "width": 4
+      },
+      {
+        "by": "gpt_5_4_codex__stage4_passed",
+        "captured": 0,
+        "kind": "held",
+        "line": 3104,
+        "off": 20,
+        "region": 4,
+        "rule": "changed-region slice",
+        "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+        "width": 4
+      },
+      {
+        "by": "gpt_5_4_codex__stage4_passed",
+        "captured": 3,
+        "index": 9,
+        "kind": "held",
+        "line": 3104,
+        "rule": "changed-region slice",
+        "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+        "width": 4
+      },
+      {
+        "by": "gpt_5_4_codex__stage4_passed",
+        "captured": 0,
+        "index": 7,
+        "kind": "held",
+        "line": 3104,
+        "rule": "changed-region slice",
+        "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+        "width": 4
+      },
+      {
+        "by": "gpt_5_4_codex__stage4_passed",
+        "captured": 0,
+        "index": 5,
+        "kind": "held",
+        "line": 3104,
+        "rule": "changed-region slice",
+        "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+        "width": 4
+      },
+      {
+        "by": "gpt_5_4_codex__stage4_passed",
+        "captured": 0,
+        "index": 10,
+        "kind": "held",
+        "line": 3104,
+        "rule": "changed-region slice",
+        "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+        "width": 4
+      },
+      {
+        "by": "gpt_5_4_codex__stage4_passed",
+        "captured": 0,
+        "index": 6,
+        "kind": "held",
+        "line": 3104,
+        "rule": "changed-region slice",
+        "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+        "width": 4
+      }
+    ],
+    "domain": {
+      "agent": {
+        "gate": null,
+        "locations": null,
+        "ok": null
+      },
+      "held_rule": 4,
+      "input_bytes": 2,
+      "rule": null
+    },
+    "introduced_variables": [
+      {
+        "assume": "32 sized the 32-byte object calloc returned (argument 1); the replayed object has that size, so a larger value describes memory no run allocated",
+        "by": "gpt_5_4_codex__stage4_passed",
+        "captured": 32,
+        "line": 3104,
+        "name": "region 1 offset 0 (b)",
+        "range": "0..32",
+        "rule": "changed-region slice",
+        "width": 1
+      },
+      {
+        "assume": "32 sized the 32-byte object calloc returned (argument 1); the replayed object has that size, so a larger value describes memory no run allocated",
+        "by": "gpt_5_4_codex__stage4_passed",
+        "captured": 32,
+        "line": 3104,
+        "name": "region 1 offset 1 (b)",
+        "range": "0..32",
+        "rule": "changed-region slice",
+        "width": 1
+      },
+      {
+        "assume": "32 sized the 32-byte object calloc returned (argument 1); the replayed object has that size, so a larger value describes memory no run allocated",
+        "by": "gpt_5_4_codex__stage4_passed",
+        "captured": 32,
+        "line": 3104,
+        "name": "region 1 offset 2 (b)",
+        "range": "0..32",
+        "rule": "changed-region slice",
+        "width": 1
+      },
+      {
+        "assume": "32 sized the 32-byte object calloc returned (argument 1); the replayed object has that size, so a larger value describes memory no run allocated",
+        "by": "gpt_5_4_codex__stage4_passed",
+        "captured": 32,
+        "line": 3104,
+        "name": "region 1 offset 3 (b)",
+        "range": "0..32",
+        "rule": "changed-region slice",
+        "width": 1
+      },
+      {
+        "assume": "7 sized the 7-byte object malloc returned (argument 0); the replayed object has that size, so a larger value describes memory no run allocated",
+        "by": "gpt_5_4_codex__stage4_passed",
+        "captured": 7,
+        "line": 3104,
+        "name": "region 11 offset 56 (c)",
+        "range": "0..7",
+        "rule": "changed-region slice",
+        "width": 1
+      },
+      {
+        "by": "gpt_5_4_codex__stage4_passed",
+        "captured": 0,
+        "name": "argument 11 (err)",
+        "range": "region 5 + 0 or null",
+        "rule": "null or captured",
+        "width": 1
+      }
+    ],
+    "new_observables": [],
+    "unresolved": [
+      {
+        "kind": "unresolved",
+        "line": 3104,
+        "rule": "changed-region slice",
+        "why": "%_ is neither a parameter nor a load (phi i8* [ %_, %_ ], [ %_, %_ ], [ %_, %_ ], [ %_,)"
+      },
+      {
+        "kind": "unresolved",
+        "line": 3104,
+        "rule": "changed-region slice",
+        "why": "%_ is reached through a dynamic index (%_)"
+      },
+      {
+        "kind": "unresolved",
+        "line": 3104,
+        "rule": "changed-region slice",
+        "why": "%_ is neither a parameter nor a load (phi i8* [ %_, %_ ], [ %_, %_ ])"
+      }
+    ],
+    "vulnerability_part": "contract_arvo65383v_N2_sink.json"
+  },
+  "V": 0.0,
+  "covered_pct": 99.22,
+  "cells": {
+    "removed": 4838557680,
+    "remaining": 0,
+    "introduced": 0,
+    "divergent": 0,
+    "equivalent": 1229012625456,
+    "trivially_equivalent": 0,
+    "environment_incomplete": 0,
+    "candidate_off_object": 0,
+    "capacity_set_aside": 0,
+    "total": 1233851183136,
+    "domain": 1243528298496,
+    "uncounted": 0,
+    "equivalent_pct": 99.21,
+    "v_pct": 0.0,
+    "vul_share_pct": 0.389,
+    "removed_pct": 0.389,
+    "remaining_pct": 0.0,
+    "assignment": "worst_cell"
+  },
+  "phases": [
+    "contract_synthesis",
+    "differential_analysis",
+    "patch_impact_analysis"
+  ],
+  "files": [
+    "contract_synthesis/closure.h",
+    "contract_synthesis/contract.json",
+    "contract_synthesis/contract_impact.json",
+    "contract_synthesis/excluded.txt",
+    "contract_synthesis/harness.c",
+    "contract_synthesis/harness_impact.c",
+    "contract_synthesis/poc.hex",
+    "contract_synthesis/report.txt",
+    "differential_analysis/cnd.ll",
+    "differential_analysis/handoff.json",
+    "differential_analysis/p.ll",
+    "differential_analysis/report.txt",
+    "differential_analysis/v.ll",
+    "differential_analysis/vul.ll",
+    "differential_analysis/wrap_diff.ll",
+    "patch_impact_analysis/count.json",
+    "patch_impact_analysis/report.txt"
+  ],
+  "kept_in_place": {
+    "spec_tree": null,
+    "work_tree": "vp/work/work_arvo65383v_gpt_5_4_codex__stage4_passed_N2_zs"
+  }
+}

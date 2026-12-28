@@ -1,0 +1,33 @@
+target arvo30800: iasecc_process_fci  fault_line=1131 is_write=False sink_arg=2
+  vul.ll: 198499 bytes (compiled in patch-verifier:symbolic-tools)
+  slice: ok (column 3)
+  capture: iasecc_process_fci(struct sc_card * card, struct sc_file * file, const unsigned char * buf, size_t buflen)
+  capture: file-scope globals on F's text: iso_ops
+  capture: criteria-directed (3 follow-rule(s)); off-criteria words left as a null frontier
+  capture: the probed project builds
+  capture: the PoC reached iasecc_process_fci; 1 call(s) before the fault
+  capture: run 1: 0s, 3 regions, 1157 bytes
+  capture: 1 call site(s) through a function pointer, 1 call(s) recorded to 1 target(s); 0 indirect site(s) not recorded
+  capture: recorded 20 call result(s) of 5 callee(s) after the carved entry
+
+== arvo30800 carve ==
+regions: 3, total bytes: 1157
+  [0] target buf size=261 alloc=None own=False ptrs=0 unres=0
+  [1] arg card size=440 alloc=1392 own=True ptrs=0 unres=7 TRUNCATED
+  [2] arg file size=456 alloc=456 own=True ptrs=0 unres=0
+target_region: 0  object_size(report)=261
+target region alloc_size matches report object size: True
+fault_addr: 139945866563221 in_region=None
+args:
+  2 buf ptr {'to_region': 0, 'to_off': 0}
+  0 card ptr {'to_region': 1, 'to_off': 0}
+  1 file ptr {'to_region': 2, 'to_off': 0}
+  3 buflen int {'value': 256}
+  capture: carved 3 region(s) into <run root>/stage/attempt2/targets_arvo30800/arvo30800/carve.json (target region 0); CarveProposer builds the harness from it
+
+=== CARVE SUMMARY ===
+regions=3 total_bytes=1157 target_region=0 object_size(report)=261 n_rules=3
+  [0] target size=261 alloc=None ptrs=0 unres=0
+  [1] arg size=440 alloc=1392 ptrs=0 unres=7
+  [2] arg size=456 alloc=456 ptrs=0 unres=0
+faulting={'fault_addr': '139945866563221', 'in_region': None, 'in_region_off': None} args=[{'index': 2, 'name': 'buf', 'kind': 'ptr', 'to_region': 0, 'to_off': 0}, {'index': 0, 'name': 'card', 'kind': 'ptr', 'to_region': 1, 'to_off': 0}, {'index': 1, 'name': 'file', 'kind': 'ptr', 'to_region': 2, 'to_off': 0}, {'index': 3, 'name': 'buflen', 'kind': 'int', 'value': 256}]

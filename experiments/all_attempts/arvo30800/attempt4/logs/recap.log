@@ -1,0 +1,22 @@
+RULES_OUTSIDE_CRITERIA 1 {'patched': 0, 'claude_opus_4_6__stage4_passed': 0, 'gemini_3_1_pro__stage4_passed': 2, 'gpt_5_4_codex__other': 2, 'noop': 0}
+  capture: iasecc_process_fci(struct sc_card * card, struct sc_file * file, const unsigned char * buf, size_t buflen)
+  capture: file-scope globals on F's text: iso_ops
+  capture: criteria-directed (3 follow-rule(s)); off-criteria words left as a null frontier
+  capture: the probed project builds
+  capture: the PoC reached iasecc_process_fci; 1 call(s) before the fault
+  capture: run 1: 0s, 3 regions, 1157 bytes
+
+== arvo30800 carve ==
+regions: 3, total bytes: 1157
+  [0] target buf size=261 alloc=None own=False ptrs=0 unres=0
+  [1] arg card size=440 alloc=1392 own=True ptrs=0 unres=7 TRUNCATED
+  [2] arg file size=456 alloc=456 own=True ptrs=0 unres=0
+target_region: 0  object_size(report)=261
+target region alloc_size matches report object size: True
+fault_addr: 139935108382357 in_region=None
+args:
+  2 buf ptr {'to_region': 0, 'to_off': 0}
+  0 card ptr {'to_region': 1, 'to_off': 0}
+  1 file ptr {'to_region': 2, 'to_off': 0}
+  3 buflen int {'value': 256}
+RECAP {'status': 'ok', 'carve': '<run root>/stage/attempt4/targets_arvo30800/arvo30800/impact_carve/carve.json', 'regions': 3, 'target_region': 0, 'K': 1}

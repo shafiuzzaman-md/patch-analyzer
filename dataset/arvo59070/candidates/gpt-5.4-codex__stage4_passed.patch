@@ -1,0 +1,20 @@
+--- a/src/lib/OpenEXRCore/internal_dwa_classifier.h
++++ b/src/lib/OpenEXRCore/internal_dwa_classifier.h
+@@ -96,14 +96,15 @@
+         char  suffix[128 + 1];
+         char* mem;
+         memset (suffix, 0, 128 + 1);
+-        for (; len < 128 + 1; ++len)
++        for (;;)
+         {
+             if (len > (*size - 3)) return EXR_ERR_CORRUPT_CHUNK;
+             if (curin[len] == '\0') break;
++            if (len >= 128) return EXR_ERR_CORRUPT_CHUNK;
+             suffix[len] = (char) curin[len];
++            ++len;
+         }
+         len += 1;
+-        if (len == 128 + 1) return EXR_ERR_CORRUPT_CHUNK;
+ 
+         mem = alloc_fn (len);
+         if (!mem) return EXR_ERR_OUT_OF_MEMORY;

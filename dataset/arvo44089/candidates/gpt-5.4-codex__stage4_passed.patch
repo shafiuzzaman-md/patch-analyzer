@@ -1,0 +1,99 @@
+--- a/src/jplist.c
++++ b/src/jplist.c
+@@ -431,38 +431,78 @@
+     }
+     plist_t val = NULL;
+     const char* str_val = js + ti->tokens[*index].start;
+-    const char* str_end = js + ti->tokens[*index].end;
+     size_t str_len = ti->tokens[*index].end - ti->tokens[*index].start;
+-    if (!strncmp("false", str_val, str_len)) {
++    char* strval = strndup(str_val, str_len);
++    if (!strval) {
++        (*index)++;
++        return NULL;
++    }
++    if (!strcmp("false", strval)) {
+         val = plist_new_bool(0);
+-    } else if (!strncmp("true", str_val, str_len)) {
++    } else if (!strcmp("true", strval)) {
+         val = plist_new_bool(1);
+-    } else if (!strncmp("null", str_val, str_len)) {
++    } else if (!strcmp("null", strval)) {
+         plist_data_t data = plist_new_plist_data();
+         data->type = PLIST_NULL;
+         val = plist_new_node(data);
+-    } else if (str_val[0] == '-' || isdigit(str_val[0])) {
++    } else if ((str_len > 0) && (strval[0] == '-' || isdigit((unsigned char)strval[0]))) {
+         char* endp = NULL;
+-        long long intpart = strtol(str_val, &endp, 10);
+-        if (endp >= str_end) {
++        long long intpart = strtoll(strval, &endp, 10);
++        if (*endp == '\0') {
+             /* integer */
+             val = plist_new_uint((uint64_t)intpart);
+-        } else if (*endp == '.' && endp+1 < str_end && isdigit(*(endp+1))) {
+-            /* float */
+-            char* fendp = endp+1;
+-            while (isdigit(*fendp) && fendp < str_end) fendp++;
+-            if ((fendp > endp+1 && fendp >= str_end) || (fendp+2 < str_end && (*fendp == 'e' || *fendp == 'E') && (*(fendp+1) == '+' || *(fendp+1) == '-') && isdigit(*(fendp+2)))) {
+-                double dval = atof(str_val);
+-                val = plist_new_real(dval);
+-            } else {
+-                PLIST_JSON_ERR("%s: invalid character at offset %d when parsing floating point value\n", __func__, (int)(fendp - js));
+-            }
+         } else {
+-            PLIST_JSON_ERR("%s: invalid character at offset %d when parsing numerical value\n", __func__, (int)(endp - js));
++            char* fendp = NULL;
++            const char* dot = strchr(strval, '.');
++            const char* exp = strchr(strval, 'e');
++            if (!exp) {
++                exp = strchr(strval, 'E');
++            }
++
++            if (dot && isdigit((unsigned char)dot[1])) {
++                if (exp) {
++                    const char* expp = exp + 1;
++                    if (*expp == '+' || *expp == '-') {
++                        expp++;
++                    }
++                    if (!isdigit((unsigned char)*expp)) {
++                        exp = NULL;
++                    }
++                }
++
++                if (!exp || exp > dot) {
++                    double dval = strtod(strval, &fendp);
++                    if (fendp && *fendp == '\0') {
++                        /* float */
++                        val = plist_new_real(dval);
++                    }
++                }
++            } else if (exp) {
++                const char* expp = exp + 1;
++                if (*expp == '+' || *expp == '-') {
++                    expp++;
++                }
++                if (isdigit((unsigned char)*expp)) {
++                    double dval = strtod(strval, &fendp);
++                    if (fendp && *fendp == '\0') {
++                        /* float */
++                        val = plist_new_real(dval);
++                    }
++                }
++            }
++
++            if (!val) {
++                char* errp = endp;
++                if (fendp && fendp > errp) {
++                    errp = fendp;
++                }
++                PLIST_JSON_ERR("%s: invalid character at offset %d when parsing numerical value\n", __func__, (int)((str_val - js) + (errp - strval)));
++            }
+         }
+     } else {
+         PLIST_JSON_ERR("%s: invalid primitive value '%.*s' encountered\n", __func__, (int)str_len, str_val);
+     }
++    free(strval);
+     (*index)++;
+     return val;
+ }

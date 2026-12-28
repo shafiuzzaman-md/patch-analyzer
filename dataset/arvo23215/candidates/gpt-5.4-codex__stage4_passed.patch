@@ -1,0 +1,22 @@
+diff --git a/src/libopensc/card-piv.c b/src/libopensc/card-piv.c
+--- a/src/libopensc/card-piv.c
++++ b/src/libopensc/card-piv.c
+@@ -1021,7 +1021,7 @@ piv_cache_internal_data(sc_card_t *card, int enumtag)
+ 		tag = sc_asn1_find_tag(card->ctx, body, bodylen, 0x71, &taglen);
+ 		/* 800-72-1 not clear if this is 80 or 01 Sent comment to NIST for 800-72-2 */
+ 		/* 800-73-3 says it is 01, keep dual test so old cards still work */
+-		if (tag && (((*tag) & 0x80) || ((*tag) & 0x01)))
++		if (tag != NULL && taglen > 0 && (((*tag) & 0x80) || ((*tag) & 0x01)))
+ 			compressed = 1;
+ 
+ 		tag = sc_asn1_find_tag(card->ctx, body, bodylen, 0x70, &taglen);
+@@ -1058,6 +1058,9 @@ piv_cache_internal_data(sc_card_t *card, int enumtag)
+ /* TODO: -DEE need to fix ...  would only be used if we cache the pub key, but we don't today */
+ 	}
+ 	else if (piv_objects[enumtag].flags & PIV_OBJECT_TYPE_PUBKEY) {
++		if (bodylen == 0)
++			LOG_FUNC_RETURN(card->ctx, SC_ERROR_OBJECT_NOT_VALID);
++
+ 		tag = sc_asn1_find_tag(card->ctx, body, bodylen, *body, &taglen);
+ 		if (tag == NULL)
+ 			LOG_FUNC_RETURN(card->ctx, SC_ERROR_OBJECT_NOT_VALID);

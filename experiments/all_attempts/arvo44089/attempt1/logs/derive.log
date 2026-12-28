@@ -1,0 +1,52 @@
+contract synthesis: synthesising a harness for parse_primitive, domain = chosen by the agent, up to 11 rounds
+proposer: carve
+
+  loop: facts from facts.py; F's call tree 5 function(s); COV asks for slice lines 423 428 430 431 433 435 439 441, claude_opus_4_6__stage4_passed 423 439 440 441 442 444 445 448 449 450 451 452 458, gemini_3_1_pro__stage4_passed 423 439 440 441 442 444 445 447 448 449 450 451 452, gpt_5_4_codex__stage4_passed -, patched 423 439 440 441 442 449 450 451 452
+  encoding round 1: 5 source(s) translated, 5 admitted
+  encoding: 2 contributing source(s) of the reported access are not in the domain (source 5 at line 431, source 7 at line 439): the domain holds no byte for them, so inputs that decide M through them are outside it
+  relaxation: the PoC's values fail M natively through this harness 
+  relaxation step 1, the PoC path alone (every location held at its PoC value): violating (1 of 1 path(s) fail M)
+  relaxation step 2, the agent's domain: 17 free location(s), 0 constraint(s): violating (5 of 12 path(s) fail M)
+  relaxation: 17 deciding byte(s) (region 1 offset 0, region 1 offset 1, region 1 offset 2, region 1 offset 3, region 1 offset 4, region 1 offset 5, region 1 offset 6, region 1 offset 7, region 1 offset 8, region 1 offset 9, region 1 offset 10, region 1 offset 11 ...), 0 held
+  round 1: DOMAIN_WIDTH -- the domain agent's gated plan has 17 deciding byte(s), the run's input 2: synthesis runs again at N=17
+
+DOMAIN_WIDTH: the domain agent's gated plan has 17 deciding byte(s), the run's input 2: synthesis runs again at N=17
+contract synthesis: synthesising a harness for parse_primitive, domain = all 17-byte inputs, up to 11 rounds
+proposer: carve
+
+  loop: facts from facts.py; F's call tree 5 function(s); COV asks for slice lines 423 428 430 431 433 435 439 441, claude_opus_4_6__stage4_passed 423 439 440 441 442 444 445 448 449 450 451 452 458, gemini_3_1_pro__stage4_passed 423 439 440 441 442 444 445 447 448 449 450 451 452, gpt_5_4_codex__stage4_passed -, patched 423 439 440 441 442 449 450 451 452
+  domain agent: the gated plan of 17 deciding byte(s) from the run at another width (region 1 offset 0, region 1 offset 1, region 1 offset 2, region 1 offset 3, region 1 offset 4, region 1 offset 5, region 1 offset 6, region 1 offset 7, region 1 offset 8, region 1 offset 9, region 1 offset 10, region 1 offset 11, region 2 offset 0, region 2 offset 1, region 2 offset 2, region 2 offset 3, region 0 offset 0)
+  agent edit: the agent drafts the harness from the facts and the analysis's draft, up to 8 round(s)
+  agent edit round 1: C1-C3 and the domain lock pass (0 addition(s), domain widened by 0); derivation checks C4
+  round 1: COVERAGE_INCOMPLETE -- not reached: lines 447 448 449 450 451 452
+  loop: V yes, 2 of 2 violating path(s) at the reported access | VAL 2 of 2 confirmed | COV missing claude_opus_4_6__stage4_passed 448 449 450 451 452; gemini_3_1_pro__stage4_passed 447 448 449 450 451 452; patched 449 450 451 452 | exploration exhaustive
+  cost: $2.91 spent on this task by every agent, of which $2.30 by this one
+  agent edit round 2: C1-C3 and the domain lock pass (0 addition(s), domain widened by 0); derivation checks C4
+  round 2: COVERAGE_INCOMPLETE -- not reached: lines 447 448 449 450 451 452
+  loop: V yes, 2 of 2 violating path(s) at the reported access | VAL 2 of 2 confirmed | COV missing claude_opus_4_6__stage4_passed 448 449 450 451 452; gemini_3_1_pro__stage4_passed 447 448 449 450 451 452; patched 449 450 451 452 | exploration exhaustive
+  cost: $6.12 spent on this task by every agent, of which $5.51 by this one
+  agent edit round 3: C1-C3 and the domain lock pass (0 addition(s), domain widened by 0); derivation checks C4
+  round 3: COVERAGE_INCOMPLETE -- not reached: lines 447 448 449 450 451 452
+  loop: V yes, 2 of 2 violating path(s) at the reported access | VAL 2 of 2 confirmed | COV missing claude_opus_4_6__stage4_passed 448 449 450 451 452; gemini_3_1_pro__stage4_passed 447 448 449 450 451 452; patched 449 450 451 452 | exploration exhaustive
+  cost: $9.80 spent on this task by every agent, of which $9.19 by this one
+  round 4: HARNESS_CHECK_FAILED -- the reply holds no ```c block named /* harness.c */
+  cost: $13.67 spent on this task by every agent, of which $13.06 by this one
+  agent edit round 5: C1-C3 and the domain lock pass (0 addition(s), domain widened by 0); derivation checks C4
+  round 5: COVERAGE_INCOMPLETE -- not reached: lines 447 448 449 450 451 452
+  loop: V yes, 2 of 2 violating path(s) at the reported access | VAL 2 of 2 confirmed | COV missing claude_opus_4_6__stage4_passed 448 449 450 451 452; gemini_3_1_pro__stage4_passed 447 448 449 450 451 452; patched 449 450 451 452 | exploration exhaustive
+
+  stopping after round 5: COVERAGE_INCOMPLETE three times with the same detail: the agent is not moving it
+  loop: the best round, 5, is admitted: V, VAL and C4 hold; V yes, 2 of 2 violating path(s) at the reported access | VAL 2 of 2 confirmed | COV missing claude_opus_4_6__stage4_passed 448 449 450 451 452; gemini_3_1_pro__stage4_passed 447 448 449 450 451 452; patched 449 450 451 452 | exploration exhaustive
+  domain: not recorded, 0 location(s) free, 0 held, 2 step(s)
+  PROVENANCE: agent-edited (patch-blind) (agent rounds 5, agent calls 5, cost 17.1509) label=exhaustive
+  frontier: on, the specification run has the same 10 path(s) with it and none ends at a call the PoC run never reached (atof, plist_new_bool, plist_new_node, plist_new_plist_data, plist_new_real, plist_new_uint); a candidate's path that runs on to such a call ends there
+
+contract admitted after 5 round(s)
+  bound declared by the harness: (not found)
+  domain: 10 paths, exploration completed
+  violation: 2 path(s), witness b'\x00\x00\x00\x00\x00\x00\x00\x00\x01\x00\x00\x00\x00\x00\x00\x003'
+  bound checked on the reported input under the sanitizer: reproduces the report, and M fails on it, 0 missed, 0 spurious
+  loop: exploration exhaustive; V, VAL and C4 hold; COV partial, not reached: claude_opus_4_6__stage4_passed 448 449 450 451 452; gemini_3_1_pro__stage4_passed 447 448 449 450 451 452; patched 449 450 451 452
+  harness kept as harness_arvo44089_agent.c, contract as contract_arvo44089_N17_sink.json
+  budget: 5 of 11 round(s), 2268.3s; agent: 5 call(s), 1829.5s, 74 in / 182291 out tokens, $17.1509
+DOMAIN_DERIVED arvo44089 N=17 (declared by contract synthesis, not given) 2026-11-29T06:10:39+00:00

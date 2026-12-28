@@ -1,0 +1,25 @@
+target arvo67297: LLVMFuzzerTestOneInput  fault_line=302 is_write=False sink_arg=0
+  vul.ll: 83079 bytes (compiled in patch-verifier:symbolic-tools)
+  slice: ok (column 7)
+  capture: LLVMFuzzerTestOneInput(unsigned char * data, size_t size)
+  capture: criteria-directed (1 follow-rule(s)); off-criteria words left as a null frontier
+  capture: the probed project builds
+  capture: the PoC reached LLVMFuzzerTestOneInput; 1 call(s) before the fault
+  capture: run 1: 0s, 1 regions, 8 bytes
+  capture: recorded 0 call result(s) of 13 callee(s) after the carved entry
+
+== arvo67297 carve ==
+regions: 1, total bytes: 8
+  [0] target data size=8 alloc=8 own=True ptrs=0 unres=0
+target_region: 0  object_size(report)=8
+target region alloc_size matches report object size: True
+fault_addr: 105690555220156 in_region=None
+args:
+  0 data ptr {'to_region': 0, 'to_off': 0}
+  1 size int {'value': 8}
+  capture: carved 1 region(s) into <run root>/stage/attempt1/targets_arvo67297/arvo67297/carve.json (target region 0); CarveProposer builds the harness from it
+
+=== CARVE SUMMARY ===
+regions=1 total_bytes=8 target_region=0 object_size(report)=8 n_rules=1
+  [0] target size=8 alloc=8 ptrs=0 unres=0
+faulting={'fault_addr': '105690555220156', 'in_region': None, 'in_region_off': None} args=[{'index': 0, 'name': 'data', 'kind': 'ptr', 'to_region': 0, 'to_off': 0}, {'index': 1, 'name': 'size', 'kind': 'int', 'value': 8}]

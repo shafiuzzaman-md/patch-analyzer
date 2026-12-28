@@ -1,0 +1,59 @@
+boundary: the program's own pe_get_directory_entry, pe_rva_to_offset appended
+contract synthesis: synthesising a harness for pe_parse_debug_directory, domain = chosen by the agent, up to 11 rounds
+proposer: carve
+
+  loop: facts from facts.py; F's call tree 5 function(s); COV asks for slice lines 292 294 297 300 303 306 309 310 312 315 317 319 320 322 331 332 337 339 341 344 348 351 356 357 359, claude_opus_4_6__stage4_passed 331 332 334 337 339, gemini_3_1_pro__stage4_passed 331 332 334 337 339, gpt_5_4_codex__stage4_passed 331 332 334 337 339, patched 331 332 334 337 339
+  encoding round 1: 5 source(s) translated, 5 admitted
+  encoding: 4 contributing source(s) of the reported access are not in the domain (source 4 at line 339, source 5 at line 339, source 6 at line 339, source 8 at line 339): the domain holds no byte for them, so inputs that decide M through them are outside it
+  relaxation: the PoC's values DO NOT fail M natively through this harness (it returned cleanly)
+  round 1: DOMAIN_WIDTH -- the marked plan has 28 deciding byte(s), the run's input 2: synthesis runs again at N=28
+
+DOMAIN_WIDTH: the marked plan has 28 deciding byte(s), the run's input 2: synthesis runs again at N=28
+boundary: the program's own pe_get_directory_entry, pe_rva_to_offset appended
+contract synthesis: synthesising a harness for pe_parse_debug_directory, domain = all 28-byte inputs, up to 11 rounds
+proposer: carve
+
+  loop: facts from facts.py; F's call tree 5 function(s); COV asks for slice lines 292 294 297 300 303 306 309 310 312 315 317 319 320 322 331 332 337 339 341 344 348 351 356 357 359, claude_opus_4_6__stage4_passed 331 332 334 337 339, gemini_3_1_pro__stage4_passed 331 332 334 337 339, gpt_5_4_codex__stage4_passed 331 332 334 337 339, patched 331 332 334 337 339
+  encoding round 1: 3 source(s) translated, 2 admitted; the encoding names source 4, which the analysis did not report
+  encoding round 2: 3 source(s) translated, 3 admitted
+  encoding: 6 contributing source(s) of the reported access are not in the domain (source 4 at line 339, source 2 at line 339, source 3 at line 339, source 5 at line 339, source 6 at line 339, source 7 at line 339): the domain holds no byte for them, so inputs that decide M through them are outside it
+  relaxation: the PoC's values DO NOT fail M natively through this harness (it returned cleanly)
+  relaxation: the PoC's values do not fail M natively through this harness (it returned cleanly): the environment, not the domain; the marked plan has 18 deciding byte(s) and the run's input is 28, and synthesis has already run again once; taking the plan at N=28 rather than ending the run
+  agent edit: the agent drafts the harness from the facts and the analysis's draft, up to 8 round(s)
+  draft check: 1 replayed call(s) read the domain and decide the vulnerability (pe_rva_to_offset): a summary is asked from round 1 (CALL SUMMARY)
+  agent edit round 1: C1-C3 and the domain lock pass (0 addition(s), domain widened by 0); derivation checks C4
+  encoding round 1: 3 source(s) translated, 2 admitted; the encoding names source 4, which the analysis did not report
+  encoding round 2: 3 source(s) translated, 3 admitted
+  encoding: 6 contributing source(s) of the reported access are not in the domain (source 4 at line 339, source 2 at line 339, source 3 at line 339, source 5 at line 339, source 6 at line 339, source 7 at line 339): the domain holds no byte for them, so inputs that decide M through them are outside it
+  relaxation: the PoC's values DO NOT fail M natively through this harness (it returned cleanly)
+  relaxation on the agent's harness: no domain (the PoC's values do not fail M natively through this harness (it returned cleanly): the environment, not the domain)
+  round 1: POC_NOT_REPRODUCED -- reproduced natively, but no symbolic path violates the bound and no path ended in an engine error: 630 path(s) finished 
+  cost: $22.88 spent on this task by every agent, of which $20.89 by this one
+  agent edit round 2: C1-C3 and the domain lock pass (0 addition(s), domain widened by 0); derivation checks C4
+  encoding round 1: 3 source(s) translated, 3 admitted
+  encoding: 6 contributing source(s) of the reported access are not in the domain (source 4 at line 339, source 2 at line 339, source 3 at line 339, source 5 at line 339, source 6 at line 339, source 7 at line 339): the domain holds no byte for them, so inputs that decide M through them are outside it
+  relaxation: the PoC's values DO NOT fail M natively through this harness (it returned cleanly)
+  relaxation on the agent's harness: no domain (the PoC's values do not fail M natively through this harness (it returned cleanly): the environment, not the domain)
+  round 2: POC_NOT_REPRODUCED -- b'O\x00\x00\x00\x00\x06\xbd\x04\x00\x00\x00\x00\x00\x00\x00\x00\xf7\x10\xff\xff\xff\xff\xff\xff\xff\xff\x00\x00' does no
+  cost: $38.47 spent on this task by every agent, of which $36.49 by this one
+  agent edit round 3: HARNESS_CHECK_FAILED -- C1: region 1 offset 91 is 0x02 at F's entry, the carve has 0x63; C1: region 1 offset 92 is 0x00 at F's entry, the carve has 0x61; C1: region 1 offset 93 is 0x00
+  round 3: HARNESS_CHECK_FAILED -- C1: region 1 offset 91 is 0x02 at F's entry, the carve has 0x63; C1: region 1 offset 92 is 0x00 at F's entry, the carve 
+  cost: $47.68 spent on this task by every agent, of which $45.69 by this one
+  agent edit round 4: C1-C3 and the domain lock pass (0 addition(s), domain widened by 0); derivation checks C4
+  encoding round 1: 3 source(s) translated, 3 admitted
+  encoding: 6 contributing source(s) of the reported access are not in the domain (source 4 at line 339, source 2 at line 339, source 3 at line 339, source 5 at line 339, source 6 at line 339, source 7 at line 339): the domain holds no byte for them, so inputs that decide M through them are outside it
+  relaxation: the PoC's values DO NOT fail M natively through this harness (it returned cleanly)
+  relaxation on the agent's harness: no domain (the PoC's values do not fail M natively through this harness (it returned cleanly): the environment, not the domain)
+  round 4: contract ADMITTED (1515 paths, 1782.2s)
+  loop: V yes, 16 of 268 violating path(s) at the reported access | VAL 268 of 268 confirmed | COV complete | BRANCH patched 361:no-true | exploration partial
+  PROVENANCE: agent-edited (patch-blind) (agent rounds 4, agent calls 10, cost 67.7441) label=partial
+
+contract admitted after 4 round(s)
+  bound declared by the harness: (not found)
+  domain: 1515 paths, exploration PARTIAL
+  violation: 268 path(s), witness b'O\x00\x00\x00\x00\x06\xbd\x04\xf5\x10\x00\x00\x00\x00\x00\x00\xf7\x10\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'
+  bound checked on the reported input under the sanitizer: reproduces the report, and M fails on it, 0 missed, 0 spurious
+  loop: exploration partial; V, VAL and C4 hold; COV complete
+  harness kept as harness_arvo20800_agent.c, contract as contract_arvo20800_N28_sink.json
+  budget: 4 of 11 round(s), 8752.6s; agent: 10 call(s), 7789.1s, 108 in / 465993 out tokens, $67.7441
+DOMAIN_DERIVED arvo20800 N=28 (declared by contract synthesis, not given) 2026-11-30T02:21:08+00:00

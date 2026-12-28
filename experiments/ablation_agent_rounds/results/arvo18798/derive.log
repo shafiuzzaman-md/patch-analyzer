@@ -1,0 +1,51 @@
+contract synthesis: synthesising a harness for parse_sec_attr_44, domain = chosen by the agent, up to 11 rounds
+proposer: carve
+
+  loop: facts from facts.py; F's call tree 1 function(s); COV asks for slice lines 790 791 792 803 804 805 806 811 832 839 875 898 913 914, claude_opus_4_6__stage4_passed 790 791 792, gemini_3_1_pro__stage4_passed 790 791 792, gpt_5_4_codex__stage4_passed 790 791 792, patched 790 791 792
+  encoding round 1: 2 source(s) translated, 2 admitted
+  relaxation: the PoC's values fail M natively through this harness 
+  relaxation step 1, the PoC path alone (every location held at its PoC value): violating (1 of 1 path(s) fail M)
+  native enumeration does not apply: 4 live domain byte(s), 4294967296 inputs, more than 65536
+  relaxation step 2, the agent's domain: 16 free location(s), 0 constraint(s): violating (12 of 5415 path(s) fail M)
+  native enumeration does not apply: 4 live domain byte(s), 4294967296 inputs, more than 65536
+  native enumeration does not apply: 4 live domain byte(s), 4294967296 inputs, more than 65536
+  relaxation: 13 deciding byte(s) (region 0 offset 0, region 0 offset 1, region 0 offset 4, region 0 offset 5, region 0 offset 6, argument 2 byte 0, argument 2 byte 1, argument 2 byte 2, argument 2 byte 3, argument 2 byte 4, argument 2 byte 5, argument 2 byte 6 ...), 0 held
+  round 1: DOMAIN_WIDTH -- the domain agent's gated plan has 13 deciding byte(s), the run's input 2: synthesis runs again at N=13
+
+DOMAIN_WIDTH: the domain agent's gated plan has 13 deciding byte(s), the run's input 2: synthesis runs again at N=13
+contract synthesis: synthesising a harness for parse_sec_attr_44, domain = all 13-byte inputs, up to 11 rounds
+proposer: carve
+
+  loop: facts from facts.py; F's call tree 1 function(s); COV asks for slice lines 790 791 792 803 804 805 806 811 832 839 875 898 913 914, claude_opus_4_6__stage4_passed 790 791 792, gemini_3_1_pro__stage4_passed 790 791 792, gpt_5_4_codex__stage4_passed 790 791 792, patched 790 791 792
+  domain agent: the gated plan of 13 deciding byte(s) from the run at another width does not fit this carve (D7: the plan names 13 location(s); at most 8 keep the exploration and the count tractable); the analysis's plan stands
+  encoding round 1: 2 source(s) translated, 2 admitted
+  relaxation: the PoC's values fail M natively through this harness 
+  relaxation step 1, the PoC path alone (every location held at its PoC value): violating (1 of 1 path(s) fail M)
+  relaxation step 2, discharge: inputs outside (vp_in[0]&0x0F) == vp_in[8]: no violation, the exploration did not complete: not run: the reported crashing input was not reproduced (0 of 0 path(s) fail M)
+    discharge of (vp_in[0]&0x0F) == vp_in[8]: no violating input outside the constraint was found, but the exploration stopped at its time limit
+  relaxation step 3, discharge: inputs outside (vp_in[0]&0x0F) >= 7: no violation, the exploration did not complete: not run: the reported crashing input was not reproduced (0 of 0 path(s) fail M)
+    discharge of (vp_in[0]&0x0F) >= 7: no violating input outside the constraint was found, but the exploration stopped at its time limit
+  relaxation step 4, the agent's domain: 2 free location(s), 2 constraint(s): violating (4 of 6 path(s) fail M)
+  relaxation step 5, discharge: inputs outside the hold of scan (line 791), location(s) [1, 2, 3, 4, 5, 6, 7]: no violation, the exploration did not complete: not run: the reported crashing input was not reproduced (0 of 0 path(s) fail M)
+    discharge of the hold of scan (line 791), location(s) [1, 2, 3, 4, 5, 6, 7]: no violating input outside the constraint was found, but the exploration stopped at its time limit
+  relaxation step 6, discharge: inputs outside the hold of argument (line 791), location(s) [9, 10, 11, 12, 13, 14, 15]: no violation, the exploration did not complete: not run: the reported crashing input was not reproduced (0 of 0 path(s) fail M)
+    discharge of the hold of argument (line 791), location(s) [9, 10, 11, 12, 13, 14, 15]: no violating input outside the constraint was found, but the exploration stopped at its time limit
+  native enumeration does not apply: 4 live domain byte(s), 4294967296 inputs, more than 65536
+  relaxation: 2 deciding byte(s) (region 0 offset 0, argument 2 byte 0), 14 held
+  the domain agent's gated plan has 2 deciding byte(s), the run's input 13, and synthesis has already run again once; taking it at N=13
+  agent edit: the agent drafts the harness from the facts and the analysis's draft, up to 8 round(s)
+  agent edit round 1: C1-C3 and the domain lock pass (0 addition(s), domain widened by 0); derivation checks C4
+  round 1: contract ADMITTED (6 paths, 1711.8s)
+  loop: V yes, 4 of 4 violating path(s) at the reported access | VAL 4 of 4 confirmed | COV complete | BRANCH claude_opus_4_6__stage4_passed 792:no-false; gemini_3_1_pro__stage4_passed 792:no-false; gpt_5_4_codex__stage4_passed 792:no-false; patched 792:no-false | exploration exhaustive
+  domain: the agent's submitted domain, 0 location(s) free, 14 held, 6 step(s)
+  PROVENANCE: agent-edited (patch-blind) (agent rounds 1, agent calls 3, cost 3.5887) label=exhaustive
+
+contract admitted after 1 round(s)
+  bound declared by the harness: (not found)
+  domain: 6 paths, exploration completed
+  violation: 4 path(s), witness b'\x88\x08\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'
+  bound checked on the reported input under the sanitizer: reproduces the report, and M fails on it, 0 missed, 0 spurious
+  loop: exploration exhaustive; V, VAL and C4 hold; COV complete
+  harness kept as harness_arvo18798_agent.c, contract as contract_arvo18798_N13_sink.json
+  budget: 1 of 11 round(s), 1711.8s; agent: 3 call(s), 1516.2s, 58 in / 105908 out tokens, $3.5887
+DOMAIN_DERIVED arvo18798 N=13 (declared by contract synthesis, not given) 2026-12-02T06:30:38+00:00

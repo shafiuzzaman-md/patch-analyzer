@@ -1,0 +1,26 @@
+stubval_DERIVE - ossfuzz42537670 N=3 2026-12-07T00:02:27+00:00 S=$RUNS_ROOT/tmp/stubval/scratch/derive_ossfuzz42537670.1796601747
+specification run for pgp_calculate_and_store_fingerprint (ossfuzz42537670), domain = all 3-byte inputs
+harness: harness_ossfuzz42537670_agent.c  exploration budget 300s
+
+[exploration]      3 paths, 2265624 solver queries, exploration completed
+[precondition]     all 16777216 3-byte inputs admitted by the harness (no assume evaluated on any of the 0 witnesses or 0 sampled inputs, so nothing is excluded)
+[write set]        the call writes [0, 20, 70] byte(s), read off the undo log
+[coverage]         the domain reaches 21 of the function's 50 basic blocks (42%)
+[poc]              the reported crashing input b'aaa' (found by the search through the harness): faults under the guard page: yes; the declared bound fires on it: yes; 212 check(s) inside the function
+[reachability]     NOT reproduced; the symbolic run violates the bound on 1 path(s)
+[sink object]      engine-owned, 130 byte(s): a redzone of 64, 2 byte(s) at offset 64, the input elsewhere, a redzone of 64; declared E at offset 66
+[bounds checks]    991 access check(s) over 18 function(s): pgp_calculate_and_store_fingerprint 212, pgp_enumerate_blob 86, pgp_new_blob 80, pgp_put_data 78, gnuk_write_certificate 77, pgp_put_data_plain 63, pgp_read_blob 61, pgp_get_blob 50, _pgp_add_algo 48, pgp_attach_acl 47, pgp_set_blob 37, pgp
+[stubs]            12 function(s) the module calls and never defines, stood in by zero-returning stubs: sc_compare_oid, _sc_card_add_xeddsa_alg, sc_do_log, _sc_card_add_rsa_alg, _sc_card_add_ec_alg, _sc_card_add_eddsa_alg, hz_alloc, ushort2bebytes, ulong2bebytes, SHA1, hz_free, vprr__pgp_find_blob
+
+[bound validation] the harness declares a span of 2 byte(s) for an object of 3
+                   replayed the reported input under the sanitizer: does not reproduce the report, and M does not fail on it through both oracles
+                   the declared bound fires on 0 of them
+                   reads past the end that it misses:    0
+                   reads it flags that never went past:  0
+                   every path replayed on its own witness: 0 path(s), 0 disagreeing with the symbolic run
+
+contract REJECTED, written to contract_ossfuzz42537670_N3_sink.json  (21.5s)
+
+  refused: SANITIZER_NOT_REPRODUCED  (the reported input gives heap-buffer-overflow at pgp_calculate_and_store_fingerprint card-openpgp.c:2711; the report is heap-buffer-overflow at pgp_calculate_and_store_fingerprint card-openpgp.c:2786)
+  The reported input, run natively through this harness under the sanitizer that produced the report, does not give the report's error at the report's function and line. The harness must set up the state the report's run had at the call.
+  a rejected contract means there is nothing to verify against; no candidate may be judged under it.

@@ -1,0 +1,35 @@
+== arvo44089v start 2026-12-04T02:11:21+00:00
+arvo44089v HEADER_MODULE arvo44089v: the module is a translation unit; nothing to do 2026-12-04T02:11:23+00:00
+arvo44089v REPORT_OBJECT left: the report's object None is a heap object 2026-12-04T02:11:23+00:00
+arvo44089v BOUNDARY {"appended": [], "missing": [], "files": ["vul.c", "claude_opus_4_6__stage4_passed.c", "gemini_3_1_pro__stage4_passed.c", "gpt_5_4_codex__stage4_passed.c", "noop.c", "patched.c"]} 2026-12-04T02:11:24+00:00
+PPOC arvo44089v patched ok reproduced=False crashed=False kind=None  2026-12-04T02:12:45+00:00
+PPOC arvo44089v claude_opus_4_6__stage4_passed ok reproduced=False crashed=False kind=None  2026-12-04T02:12:45+00:00
+PPOC arvo44089v gemini_3_1_pro__stage4_passed ok reproduced=False crashed=False kind=None  2026-12-04T02:12:45+00:00
+PPOC arvo44089v gpt_5_4_codex__stage4_passed ok reproduced=False crashed=False kind=None  2026-12-04T02:12:45+00:00
+PPOC arvo44089v noop ok reproduced=True crashed=True kind=heap-buffer-overflow  2026-12-04T02:12:45+00:00
+L_AGENT_DERIVE arvo44089v 2026-12-04T02:12:45+00:00
+AGENT_CALLS arvo44089v 10 2026-12-04T02:49:21+00:00
+LOOP arvo44089v exploration exhaustive; V, VAL and C4 hold; COV partial, not reached: claude_opus_4_6__stage4_passed 453 454 455 456 457; gemini_3_1_pro__stage4_passed 452 453 454 455 456 457; gpt_5_4_codex__stage4_passed 452 453 454 455 456 457; patched 454 455 456 457 2026-12-04T02:49:21+00:00
+PROVENANCE arvo44089v agent-edited (patch-blind) rounds=8 calls=10 cost=26.7459 label=exhaustive coverage_missing={"slice_missing":[],"impacted_missing":{"patched":[454,455,456,457],"claude_opus_4_6__stage4_passed":[453,454,455,456,457],"gemini_3_1_pro__stage4_passed":[452,453,454,455,456,457],"gpt_5_4_codex__stage4_passed":[452,453,454,455,456,457]},"branch_partial":{},"env_null":0} 2026-12-04T02:49:21+00:00
+DRAFT arvo44089v not recorded 2026-12-04T02:49:21+00:00
+RECAP_DONE arvo44089v RECAP_NONE 2026-12-04T02:49:25+00:00
+OWNCAP arvo44089v _vul_again ok  2026-12-04T02:50:37+00:00
+OWNCAP arvo44089v patched ok  2026-12-04T02:50:37+00:00
+OWNCAP arvo44089v claude_opus_4_6__stage4_passed ok  2026-12-04T02:50:37+00:00
+OWNCAP arvo44089v gemini_3_1_pro__stage4_passed ok  2026-12-04T02:50:37+00:00
+OWNCAP arvo44089v gpt_5_4_codex__stage4_passed ok  2026-12-04T02:50:37+00:00
+OWNCAP arvo44089v noop same-program 2026-12-04T02:50:37+00:00
+CANDIDATE_SIDE arvo44089v claude_opus_4_6__stage4_passed:calls=1,cost=1.2422,harness=own gemini_3_1_pro__stage4_passed:calls=1,cost=0.1435,harness=own gpt_5_4_codex__stage4_passed:calls=1,cost=1.2409,harness=own noop:calls=0,cost=0.0,harness=own patched:calls=1,cost=0.2555,harness=own 2026-12-04T05:01:02+00:00
+arvo44089v agent_ready:  2026-12-04T05:01:02+00:00
+arvo44089v claude_opus_4_6__stage4_passed: arvo44089v_claude_opus_4_6__stage4_passed_N17: Complete fix and functionally equivalent [BOUNDED_6] own (budget 1800s/8000MB 2026-12-04T05:01:02+00:00
+CANDIDATE_PROVENANCE arvo44089v claude_opus_4_6__stage4_passed analysis rounds=1 calls=1 cost=$1.2422 trigger=CANDIDATE_DELTA_NOT_REACHED 2026-12-04T05:01:02+00:00
+arvo44089v cost_prior:  2026-12-04T05:01:02+00:00
+arvo44089v gemini_3_1_pro__stage4_passed: arvo44089v_gemini_3_1_pro__stage4_passed_N17: Complete fix and functionally equivalent [EXHAUSTIVE] own  exit 0  1183s  2026-12-04T05:01:02+00:00
+CANDIDATE_PROVENANCE arvo44089v gemini_3_1_pro__stage4_passed agent-edited (saw patches) rounds=1 calls=1 cost=$0.1435 trigger=REVIEW 2026-12-04T05:01:02+00:00
+arvo44089v gpt_5_4_codex__stage4_passed: arvo44089v_gpt_5_4_codex__stage4_passed_N17: Complete fix and functionally equivalent [BOUNDED_2] own  exit 0  2241s  2026-12-04T05:01:02+00:00
+CANDIDATE_PROVENANCE arvo44089v gpt_5_4_codex__stage4_passed analysis rounds=1 calls=1 cost=$1.2409 trigger=CANDIDATE_DELTA_NOT_REACHED 2026-12-04T05:01:02+00:00
+arvo44089v noop: arvo44089v_noop_N17: Incomplete fix [EXHAUSTIVE] own  exit 0  3s  2026-12-04T05:01:02+00:00
+CANDIDATE_PROVENANCE arvo44089v noop analysis 2026-12-04T05:01:02+00:00
+arvo44089v patched: arvo44089v_patched_N17: Complete fix and functionally equivalent [EXHAUSTIVE] own  exit 0  878s  2026-12-04T05:01:02+00:00
+CANDIDATE_PROVENANCE arvo44089v patched agent-edited (saw patches) rounds=1 calls=1 cost=$0.2555 trigger=REVIEW 2026-12-04T05:01:02+00:00
+TASK_DONE arvo44089v 2026-12-04T05:01:02+00:00

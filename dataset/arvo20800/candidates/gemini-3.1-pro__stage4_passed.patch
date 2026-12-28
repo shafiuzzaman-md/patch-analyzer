@@ -1,0 +1,12 @@
+--- a/yara/libyara/modules/pe/pe.c
++++ b/yara/libyara/modules/pe/pe.c
+@@ -335,6 +335,9 @@
+ 
+     PCV_HEADER cv_hdr = (PCV_HEADER) (pe->data + pcv_hdr_offset);
+ 
++    if (!struct_fits_in_pe(pe, cv_hdr, CV_HEADER))
++      continue;
++
+     if (yr_le32toh(cv_hdr->dwSignature) == CVINFO_PDB20_CVSIGNATURE)
+     {
+       PCV_INFO_PDB20 pdb20 = (PCV_INFO_PDB20) cv_hdr;

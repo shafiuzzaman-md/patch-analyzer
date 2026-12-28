@@ -1,0 +1,40 @@
+the reported object is 'blcount', a local of huffman_tree_create_lengths, which the module's own reading of the access confirms: vul.c takes the engine's object in its place at line 249 (local_rewrite.py), and each candidate is rewritten alike before it is judged
+contract synthesis: synthesising a harness for huffman_tree_create_lengths, domain = chosen by the agent, up to 11 rounds
+proposer: carve
+
+  loop: facts from facts.py; F's call tree 2 function(s); COV asks for slice lines 245 252 253, claude_opus_4_6__stage4_passed 245 247 249 250 252 253 255 256, gemini_3_1_pro__stage4_passed 245 247 249 250 252 253 255 256, gpt_5_4_codex__stage4_passed 245 247 249 250 252 253 255 256, patched 245 247 249 250 252 253 255 256 258
+  pocreads: not recorded (the native replay stopped: killed by SIGSEGV, it read or wrote out of bounds before the harness could report, with nothing on stderr)
+  encoding round 1: 5 source(s) translated, 5 admitted
+  encoding: 1 contributing source(s) of the reported access are not in the domain (source 2 at line 253): the domain holds no byte for them, so inputs that decide M through them are outside it
+  relaxation: the PoC's values fail M natively through this harness 
+  relaxation step 1, the PoC path alone (every location held at its PoC value): violating (1 of 1 path(s) fail M)
+  native enumeration does not apply: 18 live domain byte(s), 22300745198530623141535718272648361505980416 inputs, more than 65536
+  relaxation step 2, the agent's domain: 18 free location(s), 0 constraint(s): violating (29 of 356 path(s) fail M)
+  native enumeration does not apply: 18 live domain byte(s), 22300745198530623141535718272648361505980416 inputs, more than 65536
+  relaxation: 18 deciding byte(s) (region 0 offset 76, region 0 offset 77, region 0 offset 78, region 0 offset 79, region 0 offset 80, region 0 offset 81, region 0 offset 82, region 0 offset 83, region 0 offset 84, region 0 offset 85, region 0 offset 86, region 0 offset 87 ...), 0 held
+  round 1: DOMAIN_WIDTH -- the domain agent's gated plan has 18 deciding byte(s), the run's input 2: synthesis runs again at N=18
+
+DOMAIN_WIDTH: the domain agent's gated plan has 18 deciding byte(s), the run's input 2: synthesis runs again at N=18
+contract synthesis: synthesising a harness for huffman_tree_create_lengths, domain = all 18-byte inputs, up to 11 rounds
+proposer: carve
+
+  loop: facts from facts.py; F's call tree 2 function(s); COV asks for slice lines 245 252 253, claude_opus_4_6__stage4_passed 245 247 249 250 252 253 255 256, gemini_3_1_pro__stage4_passed 245 247 249 250 252 253 255 256, gpt_5_4_codex__stage4_passed 245 247 249 250 252 253 255 256, patched 245 247 249 250 252 253 255 256 258
+  pocreads: not recorded (the native replay stopped: killed by SIGSEGV, it read or wrote out of bounds before the harness could report, with nothing on stderr)
+  domain agent: the gated plan of 18 deciding byte(s) from the run at another width (region 0 offset 76, region 0 offset 77, region 0 offset 78, region 0 offset 79, region 0 offset 80, region 0 offset 81, region 0 offset 82, region 0 offset 83, region 0 offset 84, region 0 offset 85, region 0 offset 86, region 0 offset 87, region 0 offset 88, region 0 offset 89, region 0 offset 90, region 0 offset 91, region 0 offset 2818, region 0 offset 2819)
+  agent edit: the agent drafts the harness from the facts and the analysis's draft, up to 8 round(s)
+  agent edit round 1: C1-C3 and the domain lock pass (0 addition(s), domain widened by 0); derivation checks C4
+  native enumeration does not apply: 18 live domain byte(s), 22300745198530623141535718272648361505980416 inputs, more than 65536
+  round 1: contract ADMITTED (30 paths, 3200.3s)
+  loop: V yes, 20 of 29 violating path(s) at the reported access | VAL 29 of 29 confirmed | COV complete | BRANCH patched 263:no-false 263:no-false 264:no-false 269:no-false | exploration partial
+  domain: not recorded, 0 location(s) free, 0 held, 2 step(s)
+  PROVENANCE: agent-edited (patch-blind) (agent rounds 1, agent calls 1, cost 0.4997) label=partial
+
+contract admitted after 1 round(s)
+  bound declared by the harness: (not found)
+  domain: 30 paths, exploration PARTIAL
+  violation: 29 path(s), witness b'\x0b\x00\x00\x00\x0b\x00\x00\x00\x0b\x00\x00\x00\x0b\x00\x00\x00 \x01'
+  bound checked on the reported input under the sanitizer: reproduces the report, and M fails on it, 0 missed, 0 spurious
+  loop: exploration partial; V, VAL and C4 hold; COV complete
+  harness kept as harness_arvo48959_agent.c, contract as contract_arvo48959_N18_sink.json
+  budget: 1 of 11 round(s), 3200.3s; agent: 1 call(s), 607.2s, 12 in / 27207 out tokens, $0.4997
+DOMAIN_DERIVED arvo48959 N=18 (declared by contract synthesis, not given) 2026-11-28T19:57:42+00:00

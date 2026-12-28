@@ -1,0 +1,415 @@
+{
+  "function": "exif_mnote_data_apple_identify",
+  "specification": {
+    "stand_ins_on_slice": [],
+    "status": "READY",
+    "function": "exif_mnote_data_apple_identify",
+    "bound": {
+      "object": {
+        "kind": "param",
+        "index": 1,
+        "name": "e"
+      },
+      "size": 2,
+      "predicate": "0 <= off && off + 3 <= 2",
+      "reads": "the bound is on argument 1 (e), 2 bytes, as the report has it"
+    },
+    "access": {
+      "class": "heap-buffer-overflow",
+      "line": 235
+    },
+    "domain": {
+      "input_bytes": 2,
+      "rule": "the object read past is the input",
+      "reason": "the access is a read through e, the object the report sizes at 2, and the index is derived from values inside the function; the bytes it reads past its end are the domain's own"
+    }
+  },
+  "bound_expression": "(not found)",
+  "harness": {
+    "name": "harness_arvo37211m_impact_patched.c",
+    "digest": "c6251d64e7d998ff"
+  },
+  "leaves": {
+    "parts": [
+      {
+        "kind": "region",
+        "region": 2,
+        "off": 0
+      },
+      {
+        "kind": "region",
+        "region": 2,
+        "off": 1
+      }
+    ],
+    "leaves": [],
+    "unresolved": [],
+    "rule": "domain agent (gate D1-D3, D5)"
+  },
+  "sources": {
+    "shim.h": "9d5a2824301a5afa",
+    "closure.h": "5f910c36d4915993",
+    "vul.c": "53f78c4cef5e6d3c"
+  },
+  "tool": {
+    "fingerprint": "fa52db77fd45dd58"
+  },
+  "knobs": {
+    "VP_RZ": 8,
+    "VP_MAX_TIME": "1800",
+    "VP_COUNT_TIME": "1200"
+  },
+  "spec": {
+    "name": "arvo37211m.json",
+    "digest": "bcd1229df2459baf"
+  },
+  "domain": {
+    "input_bytes": 2,
+    "paths": 5,
+    "exploration_completed": true,
+    "queries": 10170,
+    "reasons": [],
+    "space": 281474976710656,
+    "inputs": 196608,
+    "excluded": 281474976514048,
+    "excluded_listed": 0,
+    "excluded_file": "",
+    "assumes": false,
+    "counted": true,
+    "admission": "C_vul's 65536 admitted input(s) times the 3 value(s) the 4 further byte(s) admit",
+    "exclusion_reasons": [],
+    "flags": [],
+    "by": "extension",
+    "dynamic": false,
+    "excluded_paths": 0,
+    "pinned": null,
+    "not_called": 0
+  },
+  "observation": {
+    "bytes": [
+      0
+    ],
+    "source": "undo log write set"
+  },
+  "coverage": {
+    "blocks": 4,
+    "reached": 3,
+    "fraction": 0.75
+  },
+  "poc": {
+    "bytes": [
+      65,
+      112
+    ],
+    "in_domain": true,
+    "faulted": true,
+    "declared": true,
+    "checks_in_function": 7,
+    "excluded_by_assume": false,
+    "excluded_unvalued": false,
+    "at_obj": true,
+    "fault_line": 235
+  },
+  "violation": {
+    "present": true,
+    "paths": 1,
+    "witness": [
+      65,
+      112
+    ],
+    "raw_paths": 1
+  },
+  "bound_validation": {
+    "checked": true,
+    "by": "sanitizer",
+    "sanitizer": {
+      "checked": true,
+      "reproduced": true,
+      "assertion_failed": true,
+      "want": {
+        "kind": "heap-buffer-overflow",
+        "function": "exif_mnote_data_apple_identify",
+        "file": "exif-mnote-data-apple.c",
+        "line": 235
+      },
+      "got": {
+        "kind": "use-after-poison",
+        "function": "exif_mnote_data_apple_identify",
+        "file": "exif-mnote-data-apple.c",
+        "line": 235
+      },
+      "exit": 1,
+      "report": "=================================================================\n==270==ERROR: AddressSanitizer: use-after-poison on address 0x60300000004a at pc 0x0000004da940 bp 0x7ffdb4401090 sp 0x7ffdb4401088\nREAD of size 1 at 0x60300000004a thread T0\n    #0 0x4da93f in shim_strcmp /opt/vp/targets_ext/arvo37211m/shim.h:136:9\n    #1 0x4da2b6 in exif_mnote_data_apple_identify_vul /opt/vp/src-vul/libexif/libexif/apple/exif-mnote-data-apple.c:235:10\n    #2 0x4ea9ec in exif_mnote_data_apple_identify /opt/vp/work/impact_arvo37211m_N2_patched_sink/spec/asan/replay.c:53:107\n    #3 0x4dc843 in vp_harness_call /opt/vp/work/harness_arvo37211m_impact_patched.c:89:28\n    #4 0x4ecdd8 in vp_run /opt/vp/work/impact_arvo37211m_N2_patched_sink/spec/asan/replay.c:366:9\n    #5 0x4ebb94 in main /opt/vp/work/impact_arvo37211m_N2_patched_sink/spec/asan/replay.c:412:5\n    #6 0x7f39b56a8d8f  (/lib/x86_64-linux-gnu/libc.so.6+0x29d8f) (BuildId: 6a6cb5a80fd5e5bb5bf3aeaa111add98e88843a5)\n    #7 0x7f39b56a8e3f in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x29e3f) (BuildId: 6a6cb5a80fd5e5bb5bf3aeaa111add98e88843a5)\n    #8 0x41c334 in _start (/opt/vp/work/impact_arvo37211m_N2_patched_sink/spec/asan/replay+0x41c334) (BuildId: ecdf99802e29d78614eab197e0d5be695cc0478b)\n\n0x60300000004a is located 10 bytes inside of 18-byte region [0x603000000040,0x603000000052)\nallocated by thread T0 here:\n    #0 0x49f17e in __interceptor_malloc (/opt/vp/work/impact_arvo37211m_N2_patched_sink/spec/asan/replay+0x49f17e) (BuildId: ecdf99802e29d78614eab197e0d5be695cc0478b)\n    #1 0x4ebf24 in vp_place /opt/vp/work/impact_arvo37211m_N2_patched_sink/spec/asan/replay.c:192:30\n    #2 0x4dd2b3 in vp_sink_object /opt/vp/runtime/vp_probes.c:273:48\n    #3 0x4db3c8 in vp_harness_setup /opt/vp/work/harness_arvo37211m_impact_patched.c:54:46\n    #4 0x4ecb20 in vp_run /opt/vp/work/impact_arvo37211m_N2_patched_sink/spec/asan/replay.c:341:5\n    #5 0x4ebb94 in main /opt/vp/work/impact_arvo37211m_N2_patched_sink/spec/asan/replay.c:412:5\n    #6 0x7f39b56a8d8f  (/lib/x86_64-linux-gnu/libc.so.6+0x29d8f) (BuildId: 6a6cb5a80fd5e5bb5bf3aeaa111add98e88843a5)\n\nSUMMARY: AddressSanitizer: use-after-poison /opt/vp/targets_ext/arvo37211m/shim.h:136:9 in shim_strcmp\nShadow bytes around the buggy address:\n  0x0c067fff7fb0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x0c067fff7fc0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x0c067fff7fd0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x0c067fff7fe0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x0c067fff7ff0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n=>0x0c067fff8000: fa fa 00 00 00 fa fa fa f7[02]f7 fa fa fa fa fa\n  0x0c067fff8010: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa\n  0x0c067fff8020: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa\n  0x0c067fff8030: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa\n  0x0c067fff8040: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa\n  0x0c067fff8050: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa\nShadow byte legend (one shadow byte represents 8 application bytes):\n  Addressable:           00\n  Partially addressable: 01 02 03 04 05 06 07 \n  Heap left redzone:       fa\n  Freed heap region:       fd\n  Stack left redzone:      f1\n  Stack mid redzone:       f2\n  Stack right redzone:     f3\n  Stack after return:      f5\n  Stack use after scope:   f8\n  Global redzone:          f9\n  Global init order:       f6\n  Poisoned by user:        f7\n  Container overflow:      fc\n  Array cookie:            ac\n  Intra object redzone:    bb\n  ASan internal:           fe\n  Left alloca redzone:     ca\n  Right alloca redzone:    cb\n==270==ABORTING\n",
+      "line_matches": true,
+      "wild": false
+    },
+    "scope": "the reported input under the sanitizer: reproduces the report, and M fails on it",
+    "replayed": 5,
+    "full": false,
+    "fires_on": 1,
+    "missed": 0,
+    "spurious": 0,
+    "first_missed": [],
+    "first_spurious": [],
+    "per_path_mismatch": 0,
+    "witness_replayed": 5,
+    "assumes": 12318,
+    "declared_span": 2,
+    "object_bytes": 2,
+    "excluded": 0,
+    "excluded_listed": 0,
+    "excluded_file": "",
+    "sampled": 4096
+  },
+  "harness_unsound": false,
+  "harness_unsound_why": {},
+  "admitted": true,
+  "sink_object": {
+    "enabled": true,
+    "rz": 8,
+    "input_bytes": 2,
+    "input_layout": "OWN",
+    "input_layout_why": "declared VP_INPUT_OWN",
+    "allocation_bytes": 18,
+    "base_off": 8,
+    "E_off": 10,
+    "E_is_object_end": true,
+    "decl_err": 0,
+    "decl_reason": "",
+    "other_symbolic": 1,
+    "declared": {
+      "bytes": 4,
+      "objects": 1
+    }
+  },
+  "checks_by_fn": {
+    "exif_mnote_data_apple_identify": 7,
+    "shim_strcmp": 20
+  },
+  "escapes_v": [],
+  "stubs": [],
+  "callbacks": {},
+  "harness_checks_by_fn": {
+    "vp_harness_setup": 43,
+    "vp_harness_call": 2
+  },
+  "refusal": null,
+  "spec_split": {
+    "complete": true,
+    "excluded": [],
+    "violating": [
+      "(set-logic QF_AUFBV )\n(declare-fun vp_cov () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_impact () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_input () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_mfail () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_rec () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(assert (and  (and  (and  (and  (and  (and  (and  (bvule  (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  ((_ extract 7  0)  ((_ zero_extend 24)  (select  vp_impact (_ bv3 32) ) ) ) (concat  ((_ extract 7  0)  ((_ zero_extend 24)  (select  vp_impact (_ bv2 32) ) ) ) (concat  ((_ extract 7  0)  ((_ zero_extend 24)  (select  vp_impact (_ bv1 32) ) ) ) ((_ extract 7  0)  (bvxor  (_ bv2 32) ((_ zero_extend 24)  (select  vp_impact (_ bv0 32) ) ) ) ) ) ) ) ) ) ) ) (_ bv2 64) ) (=  (_ bv65 8) (select  vp_input (_ bv8 32) ) ) ) (=  (_ bv112 8) (select  vp_input (_ bv9 32) ) ) ) (=  (_ bv1 8) (select  vp_mfail (_ bv0 32) ) ) ) (=  (_ bv256 32) (concat  (select  vp_rec (_ bv7 32) ) (concat  (select  vp_rec (_ bv6 32) ) (concat  (select  vp_rec (_ bv5 32) ) (select  vp_rec (_ bv4 32) ) ) ) ) ) ) (=  (_ bv65536 32) (concat  (select  vp_rec (_ bv11 32) ) (concat  (select  vp_rec (_ bv10 32) ) (concat  (select  vp_rec (_ bv9 32) ) (select  vp_rec (_ bv8 32) ) ) ) ) ) ) (=  (_ bv1448104497 32) (concat  (select  vp_rec (_ bv3 32) ) (concat  (select  vp_rec (_ bv2 32) ) (concat  (select  vp_rec (_ bv1 32) ) (select  vp_rec (_ bv0 32) ) ) ) ) ) ) (=  (_ bv13 8) (select  vp_cov (_ bv0 32) ) ) ) )\n(check-sat)\n(exit)\n"
+    ],
+    "n_excluded": 0,
+    "n_violating": 1
+  },
+  "path_partition": {
+    "paths": [
+      {
+        "stem": "test000001",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "0000",
+        "condition": {
+          "file": "test000001.smt2",
+          "bytes": 1409
+        },
+        "blocks": [
+          0,
+          2,
+          3
+        ]
+      },
+      {
+        "stem": "test000002",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "ffff",
+        "condition": {
+          "file": "test000002.smt2",
+          "bytes": 1484
+        },
+        "blocks": [
+          0,
+          2,
+          3
+        ]
+      },
+      {
+        "stem": "test000003",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "4100",
+        "condition": {
+          "file": "test000003.smt2",
+          "bytes": 1465
+        },
+        "blocks": [
+          0,
+          2,
+          3
+        ]
+      },
+      {
+        "stem": "test000004",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "41ff",
+        "condition": {
+          "file": "test000004.smt2",
+          "bytes": 1541
+        },
+        "blocks": [
+          0,
+          2,
+          3
+        ]
+      },
+      {
+        "stem": "test000005",
+        "violated": true,
+        "hit": false,
+        "eq": false,
+        "witness": "4170",
+        "condition": {
+          "file": "test000005.smt2",
+          "bytes": 1587
+        },
+        "blocks": [
+          0,
+          2,
+          3
+        ]
+      }
+    ],
+    "n": 5,
+    "kept": 5,
+    "dropped": 0,
+    "unreadable": 0,
+    "cap": 512,
+    "violating": 1,
+    "with_blocks": 5,
+    "complete": true,
+    "violating_not_kept": []
+  },
+  "exploration_budget": {
+    "base": 1800,
+    "escalated": null,
+    "verdict_from": 1800,
+    "base_limits": {
+      "time": 1800,
+      "memory": 8000,
+      "solver": "z3",
+      "optimize_array": "all"
+    },
+    "base_stopped_by": [],
+    "verdict_rests_on": {
+      "time": 1800,
+      "memory": 8000,
+      "solver": "z3",
+      "optimize_array": "all"
+    }
+  },
+  "impact_extension": {
+    "extends": "contract_arvo37211m_N2_sink.json",
+    "extends_digest": "6aa9e24f47beae46",
+    "candidates": {
+      "patched": {
+        "digest": "2764934ac7b6835a",
+        "delta_blocks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "removed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "unchanged": false,
+        "needs": [
+          "param 1.0.3",
+          "param 1.0.4"
+        ],
+        "introduced": []
+      }
+    },
+    "held_rule": 4,
+    "carve": {
+      "carve": "C_vul's",
+      "why": "every impact rule is within C_vul's criteria"
+    },
+    "impact": {
+      "values": [
+        {
+          "region": 0,
+          "off": 24,
+          "width": 4,
+          "captured": 2,
+          "by": "patched",
+          "kind": "bounded",
+          "bound": 2,
+          "bound_why": "2 is the measured size of region 2 in bytes",
+          "rule": "candidate-read value"
+        }
+      ],
+      "determined": [
+        {
+          "region": 0,
+          "off": 16,
+          "width": 8,
+          "captured": 0,
+          "to_region": 2,
+          "by": "patched",
+          "kind": "held",
+          "why": "held at its captured value: a pointer moved alone over its object's extent admits states no run reaches; it moves only with the length argument that describes the object (k + length <= size)"
+        }
+      ],
+      "origins": [
+        {
+          "kind": "captured",
+          "off": 24,
+          "region": 0,
+          "width": 4
+        },
+        {
+          "kind": "pointer",
+          "region": 0,
+          "off": 16,
+          "to_region": 2,
+          "to_off": 0
+        },
+        {
+          "kind": "call",
+          "name": "shim_strlen",
+          "rule": "changed-region slice",
+          "line": 233
+        }
+      ],
+      "arguments": [],
+      "pointers": [],
+      "contract_arguments": [],
+      "introduced_variables": [
+        {
+          "name": "region 0 offset 24 (e)",
+          "rule": "candidate-read value",
+          "width": 4,
+          "captured": 2,
+          "by": "patched",
+          "range": "0..2",
+          "assume": "2 is the measured size of region 2 in bytes"
+        }
+      ],
+      "introduced": [],
+      "introduced_symbolic": [],
+      "new_observables": []
+    },
+    "agent_parts": 1
+  }
+}

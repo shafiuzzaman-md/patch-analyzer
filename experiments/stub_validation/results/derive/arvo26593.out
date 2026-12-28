@@ -1,0 +1,21 @@
+stubval_DERIVE - arvo26593 N=1 2026-12-06T23:01:54+00:00 S=$RUNS_ROOT/tmp/stubval/scratch/derive_arvo26593
+specification run for flb_utils_time_to_seconds (arvo26593), domain = all 1-byte inputs
+harness: harness_arvo26593_agent.c  exploration budget 300s
+
+[exploration]      14 paths, 37343 solver queries, exploration completed
+[precondition]     all 256 1-byte inputs admitted by the harness (every one of the 256 inputs run through the harness)
+[write set]        the call writes [0] byte(s), read off the undo log
+[coverage]         the domain reaches 11 of the function's 11 basic blocks (100%)
+[poc]              the reported crashing input b'\x00': faults under the guard page: yes; the declared bound fires on it: yes; 30 check(s) inside the function
+[reachability]     the crash is reproduced; the symbolic run violates the bound on 1 path(s)
+[sink object]      engine-owned, 617 byte(s): a redzone of 8, 601 byte(s) at offset 8, the input elsewhere, a redzone of 8; declared E at offset 609
+[bounds checks]    70 access check(s) over 4 function(s): flb_utils_time_to_seconds 30, shim_atoi 30, shim_strlen 8, mk_mem_free 2
+
+[bound validation] the harness declares a span of 601 byte(s) for an object of 1
+                   replayed the reported input under the sanitizer: reproduces the report, and M fails on it through both oracles
+                   the declared bound fires on 1 of them
+                   reads past the end that it misses:    0
+                   reads it flags that never went past:  0
+                   every path replayed on its own witness: 14 path(s), 0 disagreeing with the symbolic run
+
+contract ADMITTED, written to contract_arvo26593_N1_sink.json  (3.4s)

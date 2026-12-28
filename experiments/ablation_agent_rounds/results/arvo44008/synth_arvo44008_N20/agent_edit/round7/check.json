@@ -1,0 +1,107 @@
+{
+ "ok": true,
+ "additions": [],
+ "evidence": {
+  "range": [
+   {
+    "argument": 2,
+    "name": "val",
+    "values": [
+     "any",
+     null
+    ],
+    "sites": [],
+    "ok": true,
+    "cited_only": []
+   },
+   {
+    "argument": 3,
+    "name": "factor",
+    "values": [
+     "any",
+     null
+    ],
+    "sites": [],
+    "ok": true,
+    "cited_only": []
+   }
+  ],
+  "replay": []
+ },
+ "advice": [],
+ "constrained": {
+  "objects": [],
+  "by_kind": {},
+  "unrecorded": [],
+  "assumes": 2,
+  "domain": {
+   "bytes": 20,
+   "constrained": 0,
+   "free": 20
+  }
+ },
+ "stub_plan": {
+  "entries": {
+   "pixGetDepth": {
+    "influences": "vulnerability",
+    "preserves": "symbolic",
+    "constraint": "type",
+    "writes": "its own return, read at pix3.c:3353",
+    "how": "returns the 4 input bytes (this plan's \"call\" source, vp_in[4..7]) as an unconstrained l_int32 -- pixGetDepth's own body (pix1.c) only returns pix->d with no further restriction (callee_effects: open return) -- deciding the depth/colormap gate at pix3.c:3353."
+   },
+   "pixGetDimensions": {
+    "influences": "vulnerability",
+    "preserves": "real",
+    "constraint": "none",
+    "writes": "the local w,h that pixCountArbInRect reads at pix3.c:3374 (by+i>=h) and pix3.c:3377 (bx+j>=w)",
+    "how": "the module keeps pixGetDimensions's own code (closure.h, matching pix1.c:1142-1143: *pw=pix->w",
+    "*ph": "pix->h) linked and running on every call, so it reads region 0 offsets 0-3 and 4-7 live -- the same bytes this plan places there -- and never calls vp_rr_ret/vp_rr_out case 4"
+   },
+   "pixGetColormap": {
+    "influences": "vulnerability",
+    "preserves": "real",
+    "constraint": "none",
+    "writes": "the pointer pix3.c:3353 tests with !pixGetColormap(pixs)",
+    "how": "the module keeps pixGetColormap's own code (closure.h: returns pix->colormap) linked and running, so it reads region 0 offset 48 live",
+    "the auxiliary symbolic flag vp_colormap_null (klee_make_symbolic, part of e, not of d) decides whether vp_harness_setup leaves that field null or relocated to region 4, reaching the error return at pix3.c:3354 when null and pixgetdepth's returned value !": "8"
+   }
+  },
+  "checked": []
+ },
+ "C3": {
+  "ok": true,
+  "failures": []
+ },
+ "C1": {
+  "ok": true,
+  "failures": [],
+  "additions": [],
+  "stub_state": {}
+ },
+ "C2": {
+  "ok": true,
+  "failures": []
+ },
+ "domain": {
+  "ok": true,
+  "failures": [],
+  "locations_draft": 10,
+  "locations_agent": 10,
+  "widened": 0,
+  "widened_at": [],
+  "agent_at": [
+   "('arg', 2)",
+   "('arg', 3)",
+   "(0, 0)",
+   "(0, 1)",
+   "(0, 2)",
+   "(0, 3)",
+   "(0, 4)",
+   "(0, 5)",
+   "(0, 6)",
+   "(0, 7)"
+  ]
+ },
+ "stub_state": {},
+ "message": ""
+}

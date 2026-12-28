@@ -1,0 +1,13 @@
+--- a/irssi/src/irc/core/irc.c
++++ b/irssi/src/irc/core/irc.c
+@@ -394,6 +394,10 @@ static void unescape_tag(char *tag)
+ 	tmp = tag;
+ 	for (; *tmp != '\0'; tmp++, tag++) {
+ 		if (*tmp == '\\') {
++			if (*(tmp + 1) == '\0') {
++				*tag = *tmp;
++				break;
++			}
+ 			tmp++;
+ 			switch (*tmp) {
+ 			case ':':

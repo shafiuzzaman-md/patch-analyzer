@@ -1,0 +1,60 @@
+{
+ "ok": true,
+ "additions": [],
+ "evidence": {
+  "range": [],
+  "replay": []
+ },
+ "advice": [],
+ "constrained": {
+  "objects": [],
+  "by_kind": {},
+  "unrecorded": [],
+  "assumes": 0,
+  "domain": {
+   "bytes": 1,
+   "constrained": 0,
+   "free": 1
+  }
+ },
+ "stub_plan": {
+  "entries": {
+   "hz_xrealloc": {
+    "influences": "vulnerability",
+    "preserves": "real",
+    "constraint": "recorded",
+    "writes": "files (the base pointer the memset at line 690 writes through)",
+    "how": "replay the PoC's recorded return (vp_rr_reg[3], the target object, 800 bytes)",
+    "the only in-range a_i giving files_allocated": "25=800/32, matching the carved 800-byte target) and is not an input location (the carve's only input location is region 2 offset 0, files_allocated's low byte: vp_input_size() is 1 regardless of VP_N, confirmed by the tool). With a_i fixed huge and files_allocated capped at [0,255] by the single input byte, branch 677 is always taken and line 690 always violates M first, so 691 and 693-698 cannot be reached without inventing an unsupported value for a_i (no"
+   }
+  },
+  "checked": []
+ },
+ "C3": {
+  "ok": true,
+  "failures": []
+ },
+ "C1": {
+  "ok": true,
+  "failures": [],
+  "additions": [],
+  "stub_state": {}
+ },
+ "C2": {
+  "ok": true,
+  "failures": []
+ },
+ "domain": {
+  "ok": true,
+  "failures": [],
+  "locations_draft": 1,
+  "locations_agent": 1,
+  "widened": 0,
+  "widened_at": [],
+  "agent_at": [
+   "(2, 0)"
+  ]
+ },
+ "stub_state": {},
+ "message": ""
+}

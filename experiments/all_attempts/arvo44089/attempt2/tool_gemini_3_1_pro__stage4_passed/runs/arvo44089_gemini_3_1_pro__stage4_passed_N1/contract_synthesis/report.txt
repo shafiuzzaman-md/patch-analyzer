@@ -1,0 +1,31 @@
+[1] contract already admitted, reusing contract_arvo44089_N1_sink.json
+
+[1] C: extending contract_arvo44089_N1_sink.json once with the bytes 1 candidate(s)' changes decide on
+  domain agent: the gated plan of 1 deciding byte(s) from the run at another width (region 0 offset 0)
+[1] C: carve: C_vul's; slicing 1 candidates' changed operations: 0 captured value(s) made symbolic, 5 held, 0 argument(s) and 0 pointer offset(s) made symbolic
+[1] C:   argument 0 stays 0: held at its captured value: a pointer moved alone over its object's extent admits states no run reaches; it moves only with the length argument that describes the object (k + length <= size); the changed-region slice reached it for line 452, so the change depends on it and this hold is an assumption of the functionality contract
+[1] C:   region 2 offset 0 stays 0: held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)
+[1] C:   region 1 offset 0 stays 0: held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)
+[1] C:   region 1 offset 4 stays 0: held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)
+[1] C:   region 1 offset 8 stays 1: held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)
+[1] C:   unresolved: %_ is neither a parameter nor a load (alloca i8*, align 8)
+[1] C:   unresolved: %_ is reached through a dynamic index (%_)
+[1] C:   changed-region slice, line 446: the result of shim_isdigit (a call result: its own value is not made symbolic; the objects its pointer arguments point into are, where it is defined in the module)
+[1] C:   changed-region slice, line 446: the result of shim_strncmp (a call result: its own value is not made symbolic; the objects its pointer arguments point into are, where it is defined in the module)
+[1] C:   changed-region slice, line 446: the result of malloc (a call result: its own value is not made symbolic; the objects its pointer arguments point into are, where it is defined in the module)
+[1] C:   changed-region slice, line 461: the result of atof (a call result: its own value is not made symbolic; the objects its pointer arguments point into are, where it is defined in the module)
+[1] C: no candidate's change adds a deciding byte, so C is C_vul
+[1] C: gemini_3_1_pro__stage4_passed is judged on contract_arvo44089_N1_sink.json
+[1] PoC on the candidate: no error
+
+contract for parse_primitive  (harness harness_arvo44089_agent.c, admitted: True)
+  bound         (not found)
+  exploration   7 paths, completed: True
+  domain        256 of 256 1-byte inputs admitted, 0 excluded, counted: True
+  coverage      21 of 40 blocks
+  poc           b'3': faulted True, declared bound fired True
+  violation        present True, on 2 path(s)
+  validation    bound fires on 1 of 256 replayed, missed 0, spurious 0
+  stubs         1 function(s) the module never defines, stood in: atof
+  closure       504 byte(s) from the agent: 0 macro(s), 0 type(s), 5 function(s): plist_new_bool, plist_new_node, plist_new_plist_data, plist_new_real, plist_new_uint
+  synthesis     7 round(s): 1: COVERAGE_INCOMPLETE; 2: COVERAGE_INCOMPLETE; 3: COVERAGE_INCOMPLETE; 4: COVERAGE_INCOMPLETE; 5: COVERAGE_INCOMPLETE; 6: COVERAGE_INCOMPLETE; 7: COVERAGE_INCOMPLETE

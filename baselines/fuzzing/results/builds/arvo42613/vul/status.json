@@ -1,0 +1,31 @@
+{
+ "task": "arvo42613",
+ "cand": "vul",
+ "rc": 0,
+ "seconds": 61,
+ "fuzzer": "gstoraster_fuzzer",
+ "apply": "none",
+ "compile_rc": "0",
+ "sha_before": "f2ea475844a840d47537716915240ef41fa9c5e1a3a22f341f8ec9fea136b19b",
+ "sha_after": "26cae6492b414b7d0cf21d8d7f597aef674c782e2a2abed8fedc4970a9ba0346",
+ "poc_rc": "1",
+ "engine": "libf",
+ "patch_source": "original diff",
+ "rebuilt": true,
+ "poc": {
+  "error": "==10974==ERROR: AddressSanitizer: global-buffer-overflow on address 0x00000199abf1 at pc 0x0000004bf3b6 bp 0x7ffe6837da60 sp 0x7ffe6837d208",
+  "summary": "SUMMARY: AddressSanitizer: global-buffer-overflow /src/llvm-project/compiler-rt/lib/asan/../sanitizer_common/sanitizer_common_interceptors.inc:860:7 in MemcmpInterceptorCommon(void*, int (*)(void const*, void const*, unsigned long), void const*, void const*, unsigned long)",
+  "top": {
+   "func": "ps_font_def_func",
+   "file": "pdf_fontps.c",
+   "line": 695
+  },
+  "F_depth": 0,
+  "F_in_stack": true,
+  "in_F": true,
+  "at_reported_line": true,
+  "in_reported_func": true,
+  "match": true
+ },
+ "ok": true
+}

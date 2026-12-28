@@ -1,0 +1,11 @@
+--- a/src/flb_strptime.c
++++ b/src/flb_strptime.c
+@@ -437,6 +437,8 @@
+ 		case 'G':	/* The year corresponding to the ISO week
+ 				 * number with century.
+ 				 */
++			if (!isdigit(*bp))
++				return (NULL);
+ 			do
+ 				bp++;
+ 			while (isdigit(*bp));

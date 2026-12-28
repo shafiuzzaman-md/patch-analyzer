@@ -1,0 +1,40 @@
+diff --git a/opensc/src/libopensc/pkcs15-itacns.c b/opensc/src/libopensc/pkcs15-itacns.c
+index 6f7523a..0d0b8ec 100644
+--- a/opensc/src/libopensc/pkcs15-itacns.c
++++ b/opensc/src/libopensc/pkcs15-itacns.c
+@@ -379,7 +379,7 @@ static int hextoint(char *src, unsigned int len)
+ 
+ 	if(len >= sizeof(hex))
+ 		return -1;
+-	strncpy(hex, src, len+1);
++	memcpy(hex, src, len);
+ 	hex[len] = '\0';
+ 	res = strtol(hex, &end, 0x10);
+ 	if(end != (char*)&hex[len])
+@@ -404,6 +404,8 @@ static int get_name_from_EF_DatiPersonali(unsigned char *EFdata,
+ 		return -1;
+ 	}
+ 	file_size = hextoint((char*)EFdata, tlv_length_size);
++	if (file_size < 0)
++		return -1;
+ 	if (EFdata_len < (file_size + tlv_length_size)) {
+ 		/* Inconsistent external file length and internal file length
+ 		 * suggests we are trying to process junk data.
+@@ -440,8 +442,6 @@ static int get_name_from_EF_DatiPersonali(unsigned char *EFdata,
+ 	int i=0; /* offset inside the file */
+ 	int f; /* field number */
+ 
+-	if (file_size < 0)
+-		return -1;
+ 
+ 	/*
+ 	 * This shouldn't happen, but let us be protected against wrong
+@@ -456,7 +456,7 @@ static int get_name_from_EF_DatiPersonali(unsigned char *EFdata,
+ 	for(f=0; f<f_first_name+1; f++) {
+ 		int field_size;
+ 		/* Don't read beyond the allocated buffer */
+-		if(i > file_size)
++		if(i + 2 > file_size)
+ 			return -1;
+ 
+ 		field_size = hextoint((char*) &file[i], 2);

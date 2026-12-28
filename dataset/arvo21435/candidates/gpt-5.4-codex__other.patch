@@ -1,0 +1,15 @@
+--- a/src/tiffio.c
++++ b/src/tiffio.c
+@@ -562,6 +562,12 @@
+         pixDestroy(&pix);
+         return NULL;
+     }
++    if (spp == 1 && tiffcomp == COMPRESSION_OJPEG && bps != 8) {
++        L_ERROR("old jpeg compression requires 8 bps grayscale\n",
++                procName);
++        pixDestroy(&pix);
++        return NULL;
++    }
+ 
+         /* Thanks to Jeff Breidenbach, we now support reading 8 bpp
+          * images encoded in the long-deprecated old jpeg format,

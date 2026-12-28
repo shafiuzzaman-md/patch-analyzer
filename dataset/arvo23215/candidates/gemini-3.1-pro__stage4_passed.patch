@@ -1,0 +1,29 @@
+--- a/opensc/src/libopensc/card-piv.c
++++ b/opensc/src/libopensc/card-piv.c
+@@ -1012,7 +1012,7 @@
+ 			priv->obj_cache[enumtag].obj_len,
+ 			0x53, &bodylen);
+ 
+-	if (body == NULL)
++	if (body == NULL || bodylen == 0)
+ 		LOG_FUNC_RETURN(card->ctx, SC_ERROR_OBJECT_NOT_VALID);
+ 
+ 	/* get the certificate out */
+@@ -1021,7 +1021,7 @@
+ 		tag = sc_asn1_find_tag(card->ctx, body, bodylen, 0x71, &taglen);
+ 		/* 800-72-1 not clear if this is 80 or 01 Sent comment to NIST for 800-72-2 */
+ 		/* 800-73-3 says it is 01, keep dual test so old cards still work */
+-		if (tag && (((*tag) & 0x80) || ((*tag) & 0x01)))
++		if (tag && taglen > 0 && (((*tag) & 0x80) || ((*tag) & 0x01)))
+ 			compressed = 1;
+ 
+ 		tag = sc_asn1_find_tag(card->ctx, body, bodylen, 0x70, &taglen);
+@@ -1111,7 +1111,7 @@
+ 		if (r >=0) {
+ 			/* an object with no data will be considered not found */
+ 			/* Discovery tag = 0x73, all others are 0x53 */
+-			if (!rbuf || rbuf[0] == 0x00 || ((rbuf[0]&0xDF) == 0x53 && rbuf[1] == 0x00)) {
++			if (!rbuf || rbuflen == 0 || rbuf[0] == 0x00 || ((rbuf[0]&0xDF) == 0x53 && rbuflen > 1 && rbuf[1] == 0x00)) {
+ 				r = SC_ERROR_FILE_NOT_FOUND;
+ 				goto err;
+ 			}

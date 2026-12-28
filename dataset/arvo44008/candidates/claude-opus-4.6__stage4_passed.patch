@@ -1,0 +1,35 @@
+--- a/leptonica/src/pix3.c
++++ b/leptonica/src/pix3.c
+@@ -3345,7 +3345,8 @@
+                   l_int32  *pcount)
+ {
+ l_int32    i, j, bx, by, bw, bh, w, h, wpl, pixval;
+-l_uint32  *data, *line;
++l_uint32  *data, *line;
++PIX       *pix1;
+
+     PROCNAME("pixCountArbInRect");
+
+@@ -3358,9 +3359,13 @@
+     if (factor < 1)
+         return ERROR_INT("sampling factor < 1", procName, 1);
+
+-    pixGetDimensions(pixs, &w, &h, NULL);
+-    data = pixGetData(pixs);
+-    wpl = pixGetWpl(pixs);
++    if (pixGetColormap(pixs))
++        pix1 = pixRemoveColormap(pixs, REMOVE_CMAP_TO_GRAYSCALE);
++    else
++        pix1 = pixClone(pixs);
++    pixGetDimensions(pix1, &w, &h, NULL);
++    data = pixGetData(pix1);
++    wpl = pixGetWpl(pix1);
+
+     if (!box) {
+         for (i = 0; i < h; i += factor) {
+@@ -3386,6 +3391,7 @@
+     if (factor > 1)  /* assume pixel color is randomly distributed */
+         *pcount = *pcount * factor * factor;
++    pixDestroy(&pix1);
+     return 0;
+ }

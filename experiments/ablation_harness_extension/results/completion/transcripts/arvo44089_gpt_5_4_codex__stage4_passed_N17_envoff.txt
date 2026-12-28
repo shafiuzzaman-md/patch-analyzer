@@ -1,0 +1,64 @@
+$ cd /opt/vp
+$ VP_TARGET=arvo44089v VP_SINK_OBJECT=1 /usr/bin/python3 /opt/vp/verify.py --target arvo44089v --candidate gpt_5_4_codex__stage4_passed --n 17 --max-time 1800 --max-memory 8000 --count-time 1200 --rounds 1 --model claude-sonnet-5 --candidates patched,claude_opus_4_6__stage4_passed,gemini_3_1_pro__stage4_passed,gpt_5_4_codex__stage4_passed,noop --count
+# 2026-12-16T00:33:26+0000  exit 0  862.7s
+# ----------------------------------------------------------------------
+=== parse_primitive, candidate gpt_5_4_codex__stage4_passed, all 17-byte inputs ===
+
+[1] contract already admitted, reusing contract_arvo44089v_N17_sink.json
+
+[1] C: reusing contract_arvo44089v_N17_sink_impact_gpt_5_4_codex__stage4_passed.json, built from 1 candidate(s)
+[1] C: gpt_5_4_codex__stage4_passed is judged on contract_arvo44089v_N17_sink.json
+[1] PoC on the candidate: no error
+[2] judging the candidate  (domain pinned to the declared input, for counting)
+target arvo44089v: parse_primitive    candidate: gpt_5_4_codex__stage4_passed.c    domain: the 17-byte inputs the harness admits, of 87112285931760246646623899502532662132736, as the counter measures them
+contract:  C_vul, contract_arvo44089v_N17_sink.json
+contract:  bound (not found), harness harness_arvo44089v_agent.c, violation on 2 path(s), checked on the reported input under the sanitizer: reproduces the report, and M fails on it
+[2] own harness: not built, ablation: the candidate is judged on H
+
+[2] syntactic diff: 15 blocks aligned, 25 removed, 42 added
+[2] added call strtod: a havoc stub in the candidate only (VP_STUB_MODE=havoc): its own unconstrained outputs
+[2] the changed code reads none of the object, so varying the object cannot exercise it (the changed code reads nothing of the object)
+[2] the change also depends on ti (param 1), ti->tokens (param 1.0.0), param 1.0.0.0.0, param 1.0.0.0.1, param 1.0.0.0.2, index (param 2), which the harness holds concrete
+[2] the change's impact is within the carved criteria (4 impact rule(s) all covered)
+[2] probes: 25 region + 213 bound on the vulnerable side, 42 + 283 on the candidate
+[2] object-gated access checks by function: vulnerable parse_primitive 99, plist_new_bool 2, plist_new_node 2, plist_new_plist_data 0, plist_new_real 2, plist_new_uint 2, shim_digit 15, shim_isdigit 3, shim_strncmp 25, shim_strtol 63, vpfr__atof 0; candidate parse_primitive 124, plist_new_bool 2, plist_new_node 2, plist_new_plist_data 0, plist_new_real 2, plist_new_uint 2, shim_digit 15, shim_isdigit 3, shim_strchr 13, shim_strcmp 20, shim_strncpy 25, shim_strtoll 63, vp__own_strndup 12, vphv__strtod 0
+
+[2] symbolic run: 1 classified paths in 860.7s, exploration PARTIAL  (the engine exited with status -6, so it did not finish on its own terms; allocation model: n > 1099511627776 bytes: NULL (allocator_may_return_null=1); n >= 2048 MiB: the program exits (libFuzzer malloc limit, unexplored); otherwise success, backed by 65536 bytes [ASAN_OPTIONS given, libFuzzer flags])
+[2] cut points: 0 (off)
+[2] observation: [0] byte(s) per path, from the log
+[2] past_recording=0: path(s) on which a replayed callee was called past its recording and returned a stub's zero
+[2] replay_mismatch=0: path(s) on which a replayed callee got an argument other than the one its result was recorded with
+[2] not measured: ti (param 1), ti->tokens (param 1.0.0), param 1.0.0.0.0, param 1.0.0.0.1, param 1.0.0.0.2, index (param 2) (the debug info does not settle how to read it, or it is not one plain integer); nothing is claimed about these
+[2] path classes: {'effects_agree': 1}
+[2] the changed code ran on 1 of 1 path(s) of C_vul
+[2] the exploration stopped short; the contract's violating input through the harness with the candidate: bound quiet
+BUDGET: {"base": 1800, "escalated": null, "verdict_from": 1800, "base_limits": {"time": 1800, "memory": 8000, "solver": "z3", "optimize_array": "all"}, "base_stopped_by": [], "verdict_rests_on": {"time": 1800, "memory": 8000, "solver": "z3", "optimize_array": "all"}, "sym_cap": {"base": {"block": 65536, "target": 0}, "escalated": null, "verdict_from": {"block": 65536, "target": 0}}}
+RECORDING: {"aliases_not_kept": 0, "callees": [], "replay": false, "rw_on_input": 0, "unchecked_calls": 0, "unreplayed_writes": 0}
+[2] havoc stubs model the callee's return value and the direct pointees of its pointer arguments only; writes to globals and below those pointees are not modelled (the same gap as the zero stub)
+[2] BOUNDED CONCRETE: the exploration stopped at its limit with no verdict; its inputs replayed natively through both versions under the admitted harness (0.6s)
+[2]   on record: 1 test input(s) in kleeout (0 without a readable input, 0 duplicate, 0 left out by the cap of 4096; 0 carry values of other symbolic objects, replayed with them)
+[2]   replayed: 2 input(s); skipped: 0 outside the domain (a false klee_assume); measured: 2
+[2]   of the 2: 1 fail M in the vulnerable version, 1 of them removed by the candidate; the candidate fails M on 0; clean inputs: 0 differ, 1 agree, 0 never reach the change
+[2]   witness, violation removed: 0000000001000000330000000000000000 (the PoC)
+[2]   BOUNDED: the verdict is bounded by concrete execution; it covers the 2 measured input(s), not the domain, and no impact is counted for it
+
+VERDICT: Complete fix and functionally equivalent   [BOUNDED_2]
+HARNESS: shared_harness (ablation: judged on H, not on its own harness)
+PROVENANCE: agent-edited (patch-blind) (agent rounds 8, agent calls 10, cost 26.7459) loop=exhaustive coverage=partial (COVERAGE_INCOMPLETE: impacted 452 453 454 455 456 457)
+HAVOC: havoc_paths=0 havoc_callees=- havoc_misaligned=0 havoc_args_differ=0
+PAST_RECORDING: 0
+  domain: the 17-byte inputs the harness admits, of 87112285931760246646623899502532662132736; the counter measures how many, and the verdict is over those
+  violation (the reported bug was reproduced): False
+  crashing inputs the patch fixes:      1 path(s)
+  clean inputs whose behaviour changed: 0 path(s)
+  inputs on which it still reads past:  0 path(s)
+  flags: ['BOUNDED_CONCRETE']
+  handed to patch impact analysis: 1 classified path(s)
+[2] phase time: 862.1s of 1800s allowed for the exploration
+
+[3] not run: the verdict is bounded by concrete execution, and the counter reads path constraints, so no impact is counted for it.
+CONTRACT: {"added": [], "built_from": ["gpt_5_4_codex__stage4_passed"], "contract": "contract_arvo44089v_N17_sink.json", "determined": [{"by": "gpt_5_4_codex__stage4_passed", "captured": 0, "kind": "held", "off": 0, "region": 2, "rule": "candidate-read value", "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)", "width": 4}, {"by": "gpt_5_4_codex__stage4_passed", "captured": 0, "kind": "held", "line": 433, "off": 4, "region": 3, "rule": "changed-region slice", "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)", "width": 4}], "domain": {"agent": {"gate": null, "locations": null, "ok": null}, "held_rule": 4, "input_bytes": 17, "rule": null}, "introduced_variables": [], "new_observables": [], "unresolved": [{"kind": "unresolved", "why": "%_ is neither a parameter nor a load (alloca i8*, align 8)"}, {"kind": "unresolved", "why": "%_ is neither a parameter nor a load (call i8* @vp__own_strndup(i8* noundef %_, i64 noundef %_))"}, {"kind": "unresolved", "why": "%_ is neither a parameter nor a load (phi i8* [ %_, %_ ], [ %_, %_ ])"}, {"kind": "unresolved", "why": "%_ is reached through a dynamic index (%_)"}], "vulnerability_part": "contract_arvo44089v_N17_sink.json", "why_C_vul": "no candidate's change adds a deciding byte"}
+
+total time 862.6s
+=== verification output: Complete fix and functionally equivalent   [BOUNDED_2] ===
+=== impact output: not counted (bounded verdict) ===

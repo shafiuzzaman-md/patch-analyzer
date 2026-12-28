@@ -1,0 +1,23 @@
+--- /src/opensc/src/libopensc/card-sc-hsm.c	2026-04-15 10:02:20.345990111 +0000
++++ /tmp/card-sc-hsm.c	2026-04-15 10:03:11.311381469 +0000
+@@ -904,6 +904,7 @@
+ 	u8 recvbuf[MAX_EXT_APDU_LENGTH];
+ 	sc_hsm_private_data_t *priv = (sc_hsm_private_data_t *) card->drv_data;
+ 	int r;
++	size_t len;
+ 
+ 	if (priv->noExtLength) {
+ 		sc_format_apdu(card, &apdu, SC_APDU_CASE_2, 0x58, 0, 0);
+@@ -924,9 +925,10 @@
+ 	}
+ 	LOG_TEST_RET(card->ctx, r, "ENUMERATE OBJECTS APDU transmit failed");
+ 
+-	memcpy(buf, recvbuf, buflen);
++	len = apdu.resplen < buflen ? apdu.resplen : buflen;
++	memcpy(buf, recvbuf, len);
+ 
+-	LOG_FUNC_RETURN(card->ctx, apdu.resplen);
++	LOG_FUNC_RETURN(card->ctx, len);
+ }
+ 
+ 

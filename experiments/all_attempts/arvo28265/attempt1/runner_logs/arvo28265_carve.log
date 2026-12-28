@@ -1,0 +1,28 @@
+target arvo28265: process_chunked_data  fault_line=293 is_write=False sink_arg=0
+  vul.ll: 330993 bytes (compiled in patch-verifier:symbolic-tools)
+  slice: ok (column 9)
+  capture: 0 rule(s) from F's callees' reads (Step 9), 4 from F's own reads on every path (Step 10)
+  capture: process_chunked_data(struct flb_http_client * c)
+  capture: criteria-directed (7 follow-rule(s)); off-criteria words left as a null frontier
+  capture: the probed project builds
+  capture: the PoC reached process_chunked_data; 1 call(s) before the fault
+  capture: run 1: 0s, 2 regions, 247 bytes
+  capture: the results' trees bounded to F's reads: 31 of 31 recorded byte(s) kept; as recorded: strstr
+  capture: recorded 3 call result(s) of 7 callee(s) after the carved entry
+
+== arvo28265 carve ==
+regions: 2, total bytes: 247
+  [0] arg c size=216 alloc=216 own=True ptrs=4 unres=6
+  [1] target c size=31 alloc=31 own=True ptrs=0 unres=0
+target_region: 1  object_size(report)=31
+target region alloc_size matches report object size: True
+fault_addr: 105759274697919 in_region=None
+args:
+  0 c ptr {'to_region': 0, 'to_off': 0}
+  capture: carved 2 region(s) into <run root>/stage/attempt1/targets_arvo28265/arvo28265/carve.json (target region 1); CarveProposer builds the harness from it
+
+=== CARVE SUMMARY ===
+regions=2 total_bytes=247 target_region=1 object_size(report)=31 n_rules=7
+  [0] arg size=216 alloc=216 ptrs=4 unres=6
+  [1] target size=31 alloc=31 ptrs=0 unres=0
+faulting={'fault_addr': '105759274697919', 'in_region': None, 'in_region_off': None} args=[{'index': 0, 'name': 'c', 'kind': 'ptr', 'to_region': 0, 'to_off': 0}]

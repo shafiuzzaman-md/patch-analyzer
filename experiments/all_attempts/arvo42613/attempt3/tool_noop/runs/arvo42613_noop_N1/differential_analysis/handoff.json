@@ -1,0 +1,129 @@
+{
+ "verdict": {
+  "verdict": "Incomplete fix",
+  "completeness": "EXHAUSTIVE",
+  "reason": "no crash was seen removed, so the violation stands as it is and is not refined into a behaviour change",
+  "counts": {
+   "candidate_violates_bound": 1,
+   "crash_removed": 0,
+   "effects_differ": 0,
+   "unexplained_difference": 0,
+   "effects_agree": 0,
+   "patch_not_reached": 1,
+   "regression": 0,
+   "vulnerable_not_run": 0
+  },
+  "witness": "test000002",
+  "flags": [
+   "RESTS_ON_CITED_SOURCE"
+  ]
+ },
+ "budget": {
+  "base": 1800,
+  "escalated": null,
+  "verdict_from": 1800,
+  "base_limits": {
+   "time": 1800,
+   "memory": 8000,
+   "solver": "z3",
+   "optimize_array": "all"
+  },
+  "base_stopped_by": [],
+  "verdict_rests_on": {
+   "time": 1800,
+   "memory": 8000,
+   "solver": "z3",
+   "optimize_array": "all"
+  },
+  "sym_cap": {
+   "base": {
+    "block": 65536,
+    "target": 0
+   },
+   "escalated": null,
+   "verdict_from": {
+    "block": 65536,
+    "target": 0
+   }
+  }
+ },
+ "harness": {
+  "harness": "own",
+  "equal": true,
+  "why": "the candidate's F is the program's own, so its PoC run is the vulnerable one"
+ },
+ "recording": {
+  "unreplayed_writes": 0,
+  "callees": [],
+  "unchecked_calls": 0,
+  "rw_on_input": 0,
+  "aliases_not_kept": 0,
+  "replay": true
+ },
+ "domain": 2,
+ "space": 256,
+ "region_bytes": {
+  "bytes": 1,
+  "whole": false,
+  "why": "the changed code reads nothing of the object",
+  "declared": 1,
+  "covered": true,
+  "reads_object": false
+ },
+ "change_covered": null,
+ "contract": {
+  "part": "C_vul",
+  "name": "contract_arvo42613_N1_sink.json",
+  "patch_exercised": false
+ },
+ "added_calls": {
+  "defined": [],
+  "exit": [],
+  "exit_local": [],
+  "agent_stub": [],
+  "unmodelled": []
+ },
+ "agent_stub": false,
+ "havoc": {
+  "paths": 0,
+  "keys": [
+   "pdf_ps_obj_has_type",
+   "pdf_ps_stack_count",
+   "shim_memcmp"
+  ],
+  "callees": [],
+  "misaligned": 0,
+  "args_differ": 0,
+  "added": [],
+  "rests_on_stubs": false,
+  "confirmed": false
+ },
+ "spec_split": {
+  "complete": true,
+  "excluded": [],
+  "violating": [
+   "(set-logic QF_AUFBV )\n(declare-fun vp_cov () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_input () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_mfail () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_rec () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(assert (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (=  (_ bv1 32) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (select  vp_input (_ bv8 32) ) ) ) ) ) (=  (_ bv1 8) (select  vp_mfail (_ bv0 32) ) ) ) (=  (_ bv256 32) (concat  (select  vp_rec (_ bv7 32) ) (concat  (select  vp_rec (_ bv6 32) ) (concat  (select  vp_rec (_ bv5 32) ) (select  vp_rec (_ bv4 32) ) ) ) ) ) ) (=  (_ bv76800 32) (concat  (select  vp_rec (_ bv11 32) ) (concat  (select  vp_rec (_ bv10 32) ) (concat  (select  vp_rec (_ bv9 32) ) (select  vp_rec (_ bv8 32) ) ) ) ) ) ) (=  (_ bv1448104497 32) (concat  (select  vp_rec (_ bv3 32) ) (concat  (select  vp_rec (_ bv2 32) ) (concat  (select  vp_rec (_ bv1 32) ) (select  vp_rec (_ bv0 32) ) ) ) ) ) ) (=  (_ bv13 8) (select  vp_cov (_ bv0 32) ) ) ) (=  (_ bv0 8) (select  vp_cov (_ bv1 32) ) ) ) (=  (_ bv68 8) (select  vp_cov (_ bv2 32) ) ) ) (=  (_ bv32 8) (select  vp_cov (_ bv3 32) ) ) ) (=  (_ bv34 8) (select  vp_cov (_ bv4 32) ) ) ) (=  (_ bv8 8) (select  vp_cov (_ bv5 32) ) ) ) (=  (_ bv0 8) (select  vp_cov (_ bv6 32) ) ) ) (=  (_ bv0 8) (select  vp_cov (_ bv7 32) ) ) ) (=  (_ bv16 8) (select  vp_cov (_ bv8 32) ) ) ) (=  (_ bv0 8) (select  vp_cov (_ bv9 32) ) ) ) (=  (_ bv0 8) (select  vp_cov (_ bv10 32) ) ) ) (=  (_ bv0 8) (select  vp_cov (_ bv11 32) ) ) ) (=  (_ bv0 8) (select  vp_cov (_ bv12 32) ) ) ) (=  (_ bv0 8) (select  vp_cov (_ bv13 32) ) ) ) (=  (_ bv64 8) (select  vp_cov (_ bv14 32) ) ) ) (=  (_ bv8 8) (select  vp_cov (_ bv15 32) ) ) ) (=  (_ bv0 8) (select  vp_cov (_ bv16 32) ) ) ) (=  (_ bv2 8) (select  vp_cov (_ bv17 32) ) ) ) (=  (_ bv0 8) (select  vp_cov (_ bv18 32) ) ) ) (=  (_ bv32 8) (select  vp_cov (_ bv19 32) ) ) ) (=  (_ bv16 8) (select  vp_cov (_ bv20 32) ) ) ) (=  (_ bv32 8) (select  vp_cov (_ bv21 32) ) ) ) (=  (_ bv64 8) (select  vp_cov (_ bv22 32) ) ) ) (=  (_ bv0 8) (select  vp_cov (_ bv23 32) ) ) ) (=  (_ bv64 8) (select  vp_cov (_ bv24 32) ) ) ) (=  (_ bv0 8) (select  vp_cov (_ bv25 32) ) ) ) (=  (_ bv64 8) (select  vp_cov (_ bv26 32) ) ) ) (=  (_ bv0 8) (select  vp_cov (_ bv27 32) ) ) ) (=  (_ bv0 8) (select  vp_cov (_ bv28 32) ) ) ) (=  (_ bv64 8) (select  vp_cov (_ bv29 32) ) ) ) (=  (_ bv0 8) (select  vp_cov (_ bv30 32) ) ) ) (=  (_ bv0 8) (select  vp_cov (_ bv31 32) ) ) ) (=  (_ bv0 8) (select  vp_cov (_ bv32 32) ) ) ) (=  (_ bv0 8) (select  vp_cov (_ bv33 32) ) ) ) (=  (_ bv16 8) (select  vp_cov (_ bv34 32) ) ) ) (=  (_ bv0 8) (select  vp_cov (_ bv35 32) ) ) ) (=  (_ bv16 8) (select  vp_cov (_ bv36 32) ) ) ) (=  (_ bv0 8) (select  vp_cov (_ bv37 32) ) ) ) (=  (_ bv0 8) (select  vp_cov (_ bv38 32) ) ) ) (=  (_ bv0 8) (select  vp_cov (_ bv39 32) ) ) ) (=  (_ bv0 8) (select  vp_cov (_ bv40 32) ) ) ) (=  (_ bv0 8) (select  vp_cov (_ bv41 32) ) ) ) (=  (_ bv4 8) (select  vp_cov (_ bv42 32) ) ) ) (=  (_ bv0 8) (select  vp_cov (_ bv43 32) ) ) ) (=  (_ bv255 8) (select  vp_cov (_ bv44 32) ) ) ) (=  (_ bv255 8) (select  vp_cov (_ bv45 32) ) ) ) (=  (_ bv191 8) (select  vp_cov (_ bv46 32) ) ) ) (=  (_ bv1 8) (select  vp_cov (_ bv47 32) ) ) ) )\n(check-sat)\n(exit)\n"
+  ],
+  "n_excluded": 0,
+  "n_violating": 1
+ },
+ "env_paths": [],
+ "cand_off_paths": [],
+ "capacity_aside_paths": [],
+ "paths": [
+  {
+   "ktest": "test000001",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000002",
+   "class": "candidate_violates_bound",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  }
+ ]
+}

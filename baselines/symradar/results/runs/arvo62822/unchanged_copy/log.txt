@@ -1,0 +1,63 @@
+task=arvo62822 script=sr_task8 image=n132/arvo:62822-vul clang=15 fuzzer=mruby_fuzzer F=unpack_bstr file=/src/mruby/mrbgems/mruby-pack/src/pack.c wd=/src labels=dev claude gemini gpt replay_flags=[--allocate-determ-size=2048 --istats-write-interval=1000000s --uncovered-update-interval=1000000s] run_flags=[--allocate-determ-size=2048 --istats-write-interval=1000000s] disk_cap_gb=30 start=2026-12-23T16:09:45Z
+clangdir=/w/clang12shim
+preload= fill=
+cleaned=1
+build_rc=0 build_s=15
+B_BUILT
+x86_stripped=1
+ir8 renamed=socketpair,send,recv,shutdown,getsockopt,setsockopt own=- cpuid=0 valgrind=0 fdzero=4 asm_left=0
+x86_left=0 defs=2595 target_defs=1 copies=0
+cxx_mangled=0
+B_OK
+== vul
+rc_filter=0 filter_s=2332 disk_gb=2 trace_emptied=0
+[meta-data] [state 0] [crashId 0] [patchId -1] [stateType 0] [isCrash false] [actuallyCrashed false] [use false] [exitLoc /src/mruby/mrbgems/mruby-pack/src/pack.c:940:34:233644] [exit ptr.err] 
+rc_snapshot=0 snapshot_s=2297 disk_gb=4 trace_emptied=0
+snapshot_ok
+{"status": "ok", "ids": {"1": "dev", "2": "claude", "3": "gpt"}, "n": 3, "void": false, "nargs": 6, "report": [{"label": "dev", "status": "eligible", "how": "git -p1", "line": 917}, {"label": "claude", "status": "eligible", "how": "git -p2", "line": 917}, {"label": "gemini", "status": "N1_OUTSIDE_F"}, {"label": "gpt", "status": "eligible", "how": "git -p1", "line": 917}]}
+ircheck 
+{"status": "ok", "ids": {"1": "dev", "2": "claude", "3": "gpt"}, "n": 3, "void": false, "nargs": 6, "report": [{"label": "dev", "status": "eligible", "how": "git -p1", "line": 917}, {"label": "claude", "status": "eligible", "how": "git -p2", "line": 917}, {"label": "gemini", "status": "N1_OUTSIDE_F"}, {"label": "gpt", "status": "eligible", "how": "git -p1", "line": 917}]}
+build_rc=0 build_s=8
+B_BUILT
+x86_stripped=1
+x86_left=0 defs=2601 target_defs=1 copies=4
+cxx_mangled=0
+B_OK
+== joint
+rc_filter=0 filter_s=5199 disk_gb=1 trace_emptied=0
+[meta-data] [state 2] [crashId 0] [patchId 1] [stateType 3] [isCrash false] [actuallyCrashed false] [use true] [exitLoc /root/projects/uni-klee/thirdparty/klee-uclibc/libc/stdlib/_atexit.c:336:2:14861] [exit exit] 
+[meta-data] [state 5] [crashId 0] [patchId 3] [stateType 3] [isCrash false] [actuallyCrashed false] [use true] [exitLoc /root/projects/uni-klee/thirdparty/klee-uclibc/libc/stdlib/_atexit.c:336:2:14861] [exit exit] 
+[meta-data] [state 4] [crashId 0] [patchId 2] [stateType 3] [isCrash false] [actuallyCrashed false] [use true] [exitLoc /root/projects/uni-klee/thirdparty/klee-uclibc/libc/stdlib/_atexit.c:336:2:14861] [exit exit] 
+[meta-data] [state 1] [crashId 0] [patchId 0] [stateType 2] [isCrash true] [actuallyCrashed true] [use true] [exitLoc /src/mruby/mrbgems/mruby-pack/src/pack.c:940:34:236719] [exit ptr.err] 
+[meta-data] [state 3] [crashId 0] [patchId 0] [stateType 3] [isCrash false] [actuallyCrashed true] [use true] [exitLoc /src/mruby/mrbgems/mruby-pack/src/pack.c:940:34:236719] [exit ptr.err] 
+rc_snapshot=0 snapshot_s=3250 disk_gb=2 trace_emptied=0
+snapshot_ok
+rc_run=0 run_s=43348 disk_gb=5 trace_emptied=0
+determ_full_run=2690760840
+run_halted=1
+[meta-data] [default] [correct 1] [all-patches 3] [sym-input 643] [is-correct False] [patches []]
+[meta-data] [remove-crash] [correct 1] [all-patches 3] [sym-input 0] [is-correct True] [patches [1, 2, 3]]
+[meta-data] [strict] [correct 1] [all-patches 3] [sym-input 643] [is-correct False] [patches []]
+[meta-data] [strict-remove-crash] [correct 1] [all-patches 3] [sym-input 0] [is-correct True] [patches [1, 2, 3]]
+{"status": "ok", "ids": {"1": "noop"}, "n": 1, "void": false, "nargs": 6, "report": []}
+build_rc=0 build_s=7
+B_BUILT
+x86_stripped=1
+x86_left=0 defs=2599 target_defs=1 copies=2
+B_OK
+== noop
+rc_filter=0 filter_s=6385 disk_gb=1 trace_emptied=0
+[meta-data] [state 2] [crashId 0] [patchId 1] [stateType 3] [isCrash false] [actuallyCrashed true] [use true] [exitLoc /src/mruby/pack.c.uk1:940:34:235841] [exit ptr.err] 
+[meta-data] [state 3] [crashId 0] [patchId 0] [stateType 3] [isCrash false] [actuallyCrashed true] [use true] [exitLoc /src/mruby/mrbgems/mruby-pack/src/pack.c:940:34:236106] [exit ptr.err] 
+[meta-data] [state 1] [crashId 0] [patchId 0] [stateType 2] [isCrash true] [actuallyCrashed true] [use true] [exitLoc /src/mruby/mrbgems/mruby-pack/src/pack.c:940:34:236106] [exit ptr.err] 
+rc_snapshot=0 snapshot_s=3179 disk_gb=2 trace_emptied=0
+snapshot_ok
+rc_run=0 run_s=43275 disk_gb=3 trace_emptied=0
+determ_full_run=2690760840
+run_halted=1
+[meta-data] [default] [correct 1] [all-patches 1] [sym-input 193] [is-correct False] [patches []]
+[meta-data] [remove-crash] [correct 1] [all-patches 1] [sym-input 0] [is-correct True] [patches [1]]
+[meta-data] [strict] [correct 1] [all-patches 1] [sym-input 193] [is-correct False] [patches []]
+[meta-data] [strict-remove-crash] [correct 1] [all-patches 1] [sym-input 0] [is-correct True] [patches [1]]
+noop_status=ok
+stage=DONE end=2026-12-24T22:34:31Z

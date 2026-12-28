@@ -1,0 +1,32 @@
+--- a/gas/dwarf2dbg.c
++++ b/gas/dwarf2dbg.c
+@@ -684,17 +684,26 @@
+   if (i >= files_allocated)
+     {
+       unsigned int old = files_allocated;
++      unsigned int new_allocated;
+ 
+-      files_allocated = i + 32;
++      if (i > (unsigned long) UINT_MAX - 32)
++	{
++	  as_bad (_("file number %lu is too big"), (unsigned long) i);
++	  return false;
++	}
++
++      new_allocated = i + 32;
+       /* Catch wraparound.  */
+-      if (files_allocated <= old)
++      if (new_allocated <= old)
+ 	{
+ 	  as_bad (_("file number %lu is too big"), (unsigned long) i);
+ 	  return false;
+ 	}
+ 
++      files_allocated = new_allocated;
+       files = XRESIZEVEC (struct file_entry, files, files_allocated);
+-      memset (files + old, 0, (i + 32 - old) * sizeof (struct file_entry));
++      memset (files + old, 0,
++	      (files_allocated - old) * sizeof (struct file_entry));
+     }
+ 
+   files[i].filename = file;

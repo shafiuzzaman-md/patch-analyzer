@@ -1,0 +1,1012 @@
+{
+  "function": "ssh_buffer_unpack_va",
+  "specification": {
+    "status": "UNKNOWN",
+    "reason": "no sink object: the access goes through o, which is neither a parameter, a global, a field nor a callee's result, and is not the stack object 'has_sign' the report names",
+    "stand_ins_on_slice": []
+  },
+  "bound_expression": "(not found)",
+  "harness": {
+    "name": "harness_arvo10486_impact_claude_opus_4_6__stage4_passed.c",
+    "digest": "40a73fb8a5fc7f8b"
+  },
+  "leaves": {
+    "parts": [
+      {
+        "kind": "arg",
+        "index": 2,
+        "byte": 0
+      },
+      {
+        "kind": "arg",
+        "index": 2,
+        "byte": 1
+      },
+      {
+        "kind": "arg",
+        "index": 2,
+        "byte": 2
+      },
+      {
+        "kind": "arg",
+        "index": 2,
+        "byte": 3
+      },
+      {
+        "kind": "region",
+        "region": 1,
+        "off": 8
+      },
+      {
+        "kind": "region",
+        "region": 1,
+        "off": 9
+      },
+      {
+        "kind": "region",
+        "region": 1,
+        "off": 10
+      },
+      {
+        "kind": "region",
+        "region": 1,
+        "off": 11
+      },
+      {
+        "kind": "region",
+        "region": 1,
+        "off": 12
+      },
+      {
+        "kind": "region",
+        "region": 1,
+        "off": 13
+      },
+      {
+        "kind": "region",
+        "region": 1,
+        "off": 14
+      },
+      {
+        "kind": "region",
+        "region": 1,
+        "off": 15
+      }
+    ],
+    "leaves": [],
+    "unresolved": [],
+    "rule": "domain agent (gate D1-D3, D5)"
+  },
+  "sources": {
+    "shim.h": "a31de9c4f2e86cb1",
+    "closure.h": "20c035d5f1e1a370",
+    "vul.c": "89809aee0bfbffe8"
+  },
+  "tool": {
+    "fingerprint": "fa52db77fd45dd58"
+  },
+  "knobs": {
+    "VP_RZ": 8,
+    "VP_MAX_TIME": "1800",
+    "VP_COUNT_TIME": "1200"
+  },
+  "spec": {
+    "name": "arvo10486.json",
+    "digest": "f754d406d4c8ca50"
+  },
+  "domain": {
+    "input_bytes": 12,
+    "paths": 10,
+    "exploration_completed": false,
+    "queries": 158065,
+    "reasons": [
+      "the harness stopped the run: invalid klee_assume call (provably false) at harness_arvo10486_impact_claude_opus_4_6__stage4_passed.c:331 in vp_harness_setup",
+      "run.stats reports 1 state(s) under TerminationUserError"
+    ],
+    "space": 20282409603651670423947251286016,
+    "inputs": null,
+    "excluded": null,
+    "excluded_listed": 0,
+    "excluded_file": "",
+    "assumes": true,
+    "counted": true,
+    "admission": "the harness evaluates a klee_assume and the domain is not enumerable (1 further object(s) are symbolic); its size is what the counter measures over the paths",
+    "exclusion_reasons": [],
+    "flags": [],
+    "by": "counting",
+    "dynamic": false,
+    "excluded_paths": 0,
+    "pinned": null,
+    "not_called": 0
+  },
+  "observation": {
+    "bytes": [
+      4,
+      21
+    ],
+    "source": "undo log write set"
+  },
+  "coverage": {
+    "blocks": 157,
+    "reached": 37,
+    "fraction": 0.236
+  },
+  "poc": {
+    "bytes": [
+      3,
+      0,
+      0,
+      0,
+      33,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "in_domain": true,
+    "faulted": true,
+    "declared": true,
+    "checks_in_function": 354,
+    "excluded_by_assume": false,
+    "excluded_unvalued": false,
+    "at_obj": true,
+    "fault_line": 1274
+  },
+  "violation": {
+    "present": true,
+    "paths": 6,
+    "witness": [
+      3,
+      0,
+      0,
+      0,
+      33,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "raw_paths": 6
+  },
+  "bound_validation": {
+    "checked": true,
+    "by": "sanitizer",
+    "sanitizer": {
+      "checked": true,
+      "reproduced": true,
+      "assertion_failed": true,
+      "want": {
+        "kind": "stack-buffer-overflow",
+        "function": "ssh_buffer_unpack_va",
+        "file": "buffer.c",
+        "line": 1274
+      },
+      "got": {
+        "kind": "use-after-poison",
+        "function": "ssh_buffer_unpack_va",
+        "file": "buffer.c",
+        "line": 1274
+      },
+      "exit": 1,
+      "report": "=================================================================\n==104==ERROR: AddressSanitizer: use-after-poison on address 0x603000000048 at pc 0x0000004e790b bp 0x7fff4564a450 sp 0x7fff4564a448\nREAD of size 8 at 0x603000000048 thread T0\n    #0 0x4e790a in ssh_buffer_unpack_va_vul /opt/vp/src-vul/libssh/src/buffer.c:1274:17\n    #1 0x50583a in ssh_buffer_unpack_va /opt/vp/work/impact_arvo10486_N12_claude_opus_4_6__stage4_passed_sink/spec/asan/replay.c:53:121\n    #2 0x4f648b in vp_harness_call /opt/vp/work/harness_arvo10486_impact_claude_opus_4_6__stage4_passed.c:346:28\n    #3 0x507c28 in vp_run /opt/vp/work/impact_arvo10486_N12_claude_opus_4_6__stage4_passed_sink/spec/asan/replay.c:366:9\n    #4 0x5069e4 in main /opt/vp/work/impact_arvo10486_N12_claude_opus_4_6__stage4_passed_sink/spec/asan/replay.c:412:5\n    #5 0x7f719bd4fd8f  (/lib/x86_64-linux-gnu/libc.so.6+0x29d8f) (BuildId: 6a6cb5a80fd5e5bb5bf3aeaa111add98e88843a5)\n    #6 0x7f719bd4fe3f in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x29e3f) (BuildId: 6a6cb5a80fd5e5bb5bf3aeaa111add98e88843a5)\n    #7 0x41c334 in _start (/opt/vp/work/impact_arvo10486_N12_claude_opus_4_6__stage4_passed_sink/spec/asan/replay+0x41c334) (BuildId: 869d4ea96683314fcc2503b801d66718d9152ae2)\n\n0x603000000048 is located 8 bytes inside of 17-byte region [0x603000000040,0x603000000051)\nallocated by thread T0 here:\n    #0 0x49f17e in __interceptor_malloc (/opt/vp/work/impact_arvo10486_N12_claude_opus_4_6__stage4_passed_sink/spec/asan/replay+0x49f17e) (BuildId: 869d4ea96683314fcc2503b801d66718d9152ae2)\n    #1 0x506d74 in vp_place /opt/vp/work/impact_arvo10486_N12_claude_opus_4_6__stage4_passed_sink/spec/asan/replay.c:192:30\n    #2 0x4f80f3 in vp_sink_object /opt/vp/runtime/vp_probes.c:273:48\n    #3 0x4efdba in vp_harness_setup /opt/vp/work/harness_arvo10486_impact_claude_opus_4_6__stage4_passed.c:218:46\n    #4 0x507970 in vp_run /opt/vp/work/impact_arvo10486_N12_claude_opus_4_6__stage4_passed_sink/spec/asan/replay.c:341:5\n    #5 0x5069e4 in main /opt/vp/work/impact_arvo10486_N12_claude_opus_4_6__stage4_passed_sink/spec/asan/replay.c:412:5\n    #6 0x7f719bd4fd8f  (/lib/x86_64-linux-gnu/libc.so.6+0x29d8f) (BuildId: 6a6cb5a80fd5e5bb5bf3aeaa111add98e88843a5)\n\nSUMMARY: AddressSanitizer: use-after-poison /opt/vp/src-vul/libssh/src/buffer.c:1274:17 in ssh_buffer_unpack_va_vul\nShadow bytes around the buggy address:\n  0x0c067fff7fb0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x0c067fff7fc0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x0c067fff7fd0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x0c067fff7fe0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x0c067fff7ff0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n=>0x0c067fff8000: fa fa 00 00 00 fa fa fa f7[01]f7 fa fa fa 00 00\n  0x0c067fff8010: 00 fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa\n  0x0c067fff8020: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa\n  0x0c067fff8030: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa\n  0x0c067fff8040: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa\n  0x0c067fff8050: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa\nShadow byte legend (one shadow byte represents 8 application bytes):\n  Addressable:           00\n  Partially addressable: 01 02 03 04 05 06 07 \n  Heap left redzone:       fa\n  Freed heap region:       fd\n  Stack left redzone:      f1\n  Stack mid redzone:       f2\n  Stack right redzone:     f3\n  Stack after return:      f5\n  Stack use after scope:   f8\n  Global redzone:          f9\n  Global init order:       f6\n  Poisoned by user:        f7\n  Container overflow:      fc\n  Array cookie:            ac\n  Intra object redzone:    bb\n  ASan internal:           fe\n  Left alloca redzone:     ca\n  Right alloca redzone:    cb\n==104==ABORTING\n",
+      "line_matches": true,
+      "wild": false
+    },
+    "scope": "the reported input under the sanitizer: reproduces the report, and M fails on it",
+    "replayed": 5,
+    "full": false,
+    "fires_on": 1,
+    "missed": 0,
+    "spurious": 0,
+    "first_missed": [],
+    "first_spurious": [],
+    "per_path_mismatch": 0,
+    "witness_replayed": 4,
+    "assumes": 24630,
+    "declared_span": 1,
+    "object_bytes": 12,
+    "excluded": 0,
+    "excluded_listed": 0,
+    "excluded_file": "",
+    "sampled": 4096
+  },
+  "harness_unsound": false,
+  "harness_unsound_why": {},
+  "admitted": true,
+  "sink_object": {
+    "enabled": true,
+    "rz": 8,
+    "input_bytes": 12,
+    "input_layout": "OWN",
+    "input_layout_why": "declared VP_INPUT_OWN",
+    "allocation_bytes": 17,
+    "base_off": 8,
+    "E_off": 9,
+    "E_is_object_end": true,
+    "decl_err": 0,
+    "decl_reason": "",
+    "other_symbolic": 1,
+    "declared": {
+      "bytes": 1,
+      "objects": 1
+    }
+  },
+  "checks_by_fn": {
+    "ssh_buffer_get_len": 5,
+    "ssh_buffer_get_data": 21,
+    "ssh_buffer_validate_length": 14,
+    "shim_memcpy": 15,
+    "ssh_buffer_get_u8": 4,
+    "ssh_buffer_get_u32": 4,
+    "ssh_buffer_get_u64": 4,
+    "ssh_buffer_get_ssh_string": 30,
+    "h_ntohl": 5,
+    "h_string_new": 29,
+    "h_string_data": 6,
+    "ssh_buffer_unpack_va": 354,
+    "h_ntohs": 3,
+    "h_explicit_bzero": 12,
+    "h_string_burn": 16,
+    "shim_strlen": 8
+  },
+  "escapes_v": [],
+  "stubs": [
+    "_ssh_log"
+  ],
+  "callbacks": {},
+  "harness_checks_by_fn": {
+    "vp_rr_region": 5,
+    "vp_rr_ret": 19,
+    "vp_rr_block": 13,
+    "vp_rr_left": 5,
+    "vp_rr_out": 19,
+    "vp_rr_fits": 44,
+    "vp_rr_put": 18,
+    "vp_harness_setup": 214,
+    "vp_harness_call": 4,
+    "vp_rr_kept": 51
+  },
+  "refusal": null,
+  "spec_split": {
+    "complete": true,
+    "excluded": [],
+    "violating": [
+      "(set-logic QF_AUFBV )\n(declare-fun vp_impact () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_input () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_mfail () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(assert (let ( (?B1 (concat  (select  vp_input (_ bv19 32) ) (concat  (select  vp_input (_ bv18 32) ) (concat  (select  vp_input (_ bv17 32) ) (concat  (select  vp_input (_ bv16 32) ) (concat  (select  vp_input (_ bv15 32) ) (concat  (select  vp_input (_ bv14 32) ) (concat  (select  vp_input (_ bv13 32) ) (select  vp_input (_ bv12 32) ) ) ) ) ) ) ) ) ) ) (and  (and  (and  (and  (and  (bvule  (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) ((_ extract 7  0)  (bvxor  (_ bv64 32) ((_ zero_extend 24)  (select  vp_impact (_ bv0 32) ) ) ) ) ) ) ) ) ) ) ) (_ bv64 64) ) (=  false (bvult  ?B1 (_ bv29 64) ) ) ) (=  false (bvult  ?B1 (_ bv33 64) ) ) ) (bvult  ?B1 (_ bv37 64) ) ) (=  (_ bv2 32) (concat  (select  vp_input (_ bv11 32) ) (concat  (select  vp_input (_ bv10 32) ) (concat  (select  vp_input (_ bv9 32) ) (select  vp_input (_ bv8 32) ) ) ) ) ) ) (=  (_ bv1 8) (select  vp_mfail (_ bv0 32) ) ) ) ) )\n(check-sat)\n(exit)\n",
+      "(set-logic QF_AUFBV )\n(declare-fun vp_impact () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_input () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_mfail () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(assert (let ( (?B1 (concat  (select  vp_input (_ bv19 32) ) (concat  (select  vp_input (_ bv18 32) ) (concat  (select  vp_input (_ bv17 32) ) (concat  (select  vp_input (_ bv16 32) ) (concat  (select  vp_input (_ bv15 32) ) (concat  (select  vp_input (_ bv14 32) ) (concat  (select  vp_input (_ bv13 32) ) (select  vp_input (_ bv12 32) ) ) ) ) ) ) ) ) ) (?B2 (concat  (select  vp_input (_ bv11 32) ) (concat  (select  vp_input (_ bv10 32) ) (concat  (select  vp_input (_ bv9 32) ) (select  vp_input (_ bv8 32) ) ) ) ) ) ) (and  (and  (and  (and  (and  (and  (and  (and  (bvsle  (_ bv1 32) ?B2 ) (bvsle  ?B2 (_ bv8 32) ) ) (bvule  (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) ((_ extract 7  0)  (bvxor  (_ bv64 32) ((_ zero_extend 24)  (select  vp_impact (_ bv0 32) ) ) ) ) ) ) ) ) ) ) ) (_ bv64 64) ) ) (=  false (bvult  ?B1 (_ bv29 64) ) ) ) (=  false (bvult  ?B1 (_ bv33 64) ) ) ) (=  false (bvslt  ?B2 (_ bv2 32) ) ) ) (bvult  ?B1 (_ bv37 64) ) ) (=  false (=  (_ bv2 32) ?B2 ) ) ) (=  (_ bv1 8) (select  vp_mfail (_ bv0 32) ) ) ) ) )\n(check-sat)\n(exit)\n",
+      "(set-logic QF_AUFBV )\n(declare-fun vp_impact () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_input () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_mfail () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(assert (let ( (?B1 (concat  (select  vp_input (_ bv19 32) ) (concat  (select  vp_input (_ bv18 32) ) (concat  (select  vp_input (_ bv17 32) ) (concat  (select  vp_input (_ bv16 32) ) (concat  (select  vp_input (_ bv15 32) ) (concat  (select  vp_input (_ bv14 32) ) (concat  (select  vp_input (_ bv13 32) ) (select  vp_input (_ bv12 32) ) ) ) ) ) ) ) ) ) ) (and  (and  (and  (and  (and  (and  (bvule  (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) ((_ extract 7  0)  (bvxor  (_ bv64 32) ((_ zero_extend 24)  (select  vp_impact (_ bv0 32) ) ) ) ) ) ) ) ) ) ) ) (_ bv64 64) ) (=  false (bvult  ?B1 (_ bv29 64) ) ) ) (=  false (bvult  ?B1 (_ bv33 64) ) ) ) (=  false (bvult  ?B1 (_ bv37 64) ) ) ) (bvult  ?B1 (_ bv3200171747 64) ) ) (=  (_ bv2 32) (concat  (select  vp_input (_ bv11 32) ) (concat  (select  vp_input (_ bv10 32) ) (concat  (select  vp_input (_ bv9 32) ) (select  vp_input (_ bv8 32) ) ) ) ) ) ) (=  (_ bv1 8) (select  vp_mfail (_ bv0 32) ) ) ) ) )\n(check-sat)\n(exit)\n",
+      "(set-logic QF_AUFBV )\n(declare-fun vp_impact () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_input () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_mfail () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(assert (let ( (?B1 (concat  (select  vp_input (_ bv19 32) ) (concat  (select  vp_input (_ bv18 32) ) (concat  (select  vp_input (_ bv17 32) ) (concat  (select  vp_input (_ bv16 32) ) (concat  (select  vp_input (_ bv15 32) ) (concat  (select  vp_input (_ bv14 32) ) (concat  (select  vp_input (_ bv13 32) ) (select  vp_input (_ bv12 32) ) ) ) ) ) ) ) ) ) (?B2 (concat  (select  vp_input (_ bv11 32) ) (concat  (select  vp_input (_ bv10 32) ) (concat  (select  vp_input (_ bv9 32) ) (select  vp_input (_ bv8 32) ) ) ) ) ) ) (and  (and  (and  (and  (and  (and  (and  (and  (and  (bvsle  (_ bv1 32) ?B2 ) (bvsle  ?B2 (_ bv8 32) ) ) (bvule  (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) ((_ extract 7  0)  (bvxor  (_ bv64 32) ((_ zero_extend 24)  (select  vp_impact (_ bv0 32) ) ) ) ) ) ) ) ) ) ) ) (_ bv64 64) ) ) (=  false (bvult  ?B1 (_ bv29 64) ) ) ) (=  false (bvult  ?B1 (_ bv33 64) ) ) ) (=  false (bvslt  ?B2 (_ bv2 32) ) ) ) (=  false (bvult  ?B1 (_ bv37 64) ) ) ) (bvult  ?B1 (_ bv3200171747 64) ) ) (=  false (=  (_ bv2 32) ?B2 ) ) ) (=  (_ bv1 8) (select  vp_mfail (_ bv0 32) ) ) ) ) )\n(check-sat)\n(exit)\n",
+      "(set-logic QF_AUFBV )\n(declare-fun vp_impact () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_input () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_mfail () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(assert (let ( (?B1 (concat  (select  vp_input (_ bv19 32) ) (concat  (select  vp_input (_ bv18 32) ) (concat  (select  vp_input (_ bv17 32) ) (concat  (select  vp_input (_ bv16 32) ) (concat  (select  vp_input (_ bv15 32) ) (concat  (select  vp_input (_ bv14 32) ) (concat  (select  vp_input (_ bv13 32) ) (select  vp_input (_ bv12 32) ) ) ) ) ) ) ) ) ) ) (and  (and  (and  (and  (and  (and  (bvule  (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) ((_ extract 7  0)  (bvxor  (_ bv64 32) ((_ zero_extend 24)  (select  vp_impact (_ bv0 32) ) ) ) ) ) ) ) ) ) ) ) (_ bv64 64) ) (=  false (bvult  ?B1 (_ bv29 64) ) ) ) (=  false (bvult  ?B1 (_ bv33 64) ) ) ) (=  false (bvult  ?B1 (_ bv37 64) ) ) ) (=  false (bvult  ?B1 (_ bv3200171747 64) ) ) ) (=  (_ bv2 32) (concat  (select  vp_input (_ bv11 32) ) (concat  (select  vp_input (_ bv10 32) ) (concat  (select  vp_input (_ bv9 32) ) (select  vp_input (_ bv8 32) ) ) ) ) ) ) (=  (_ bv1 8) (select  vp_mfail (_ bv0 32) ) ) ) ) )\n(check-sat)\n(exit)\n",
+      "(set-logic QF_AUFBV )\n(declare-fun vp_impact () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_input () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_mfail () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(assert (let ( (?B1 (concat  (select  vp_input (_ bv19 32) ) (concat  (select  vp_input (_ bv18 32) ) (concat  (select  vp_input (_ bv17 32) ) (concat  (select  vp_input (_ bv16 32) ) (concat  (select  vp_input (_ bv15 32) ) (concat  (select  vp_input (_ bv14 32) ) (concat  (select  vp_input (_ bv13 32) ) (select  vp_input (_ bv12 32) ) ) ) ) ) ) ) ) ) (?B2 (concat  (select  vp_input (_ bv11 32) ) (concat  (select  vp_input (_ bv10 32) ) (concat  (select  vp_input (_ bv9 32) ) (select  vp_input (_ bv8 32) ) ) ) ) ) ) (and  (and  (and  (and  (and  (and  (and  (and  (and  (bvsle  (_ bv1 32) ?B2 ) (bvsle  ?B2 (_ bv8 32) ) ) (bvule  (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) ((_ extract 7  0)  (bvxor  (_ bv64 32) ((_ zero_extend 24)  (select  vp_impact (_ bv0 32) ) ) ) ) ) ) ) ) ) ) ) (_ bv64 64) ) ) (=  false (bvult  ?B1 (_ bv29 64) ) ) ) (=  false (bvult  ?B1 (_ bv33 64) ) ) ) (=  false (bvslt  ?B2 (_ bv2 32) ) ) ) (=  false (bvult  ?B1 (_ bv37 64) ) ) ) (=  false (bvult  ?B1 (_ bv3200171747 64) ) ) ) (=  false (=  (_ bv2 32) ?B2 ) ) ) (=  (_ bv1 8) (select  vp_mfail (_ bv0 32) ) ) ) ) )\n(check-sat)\n(exit)\n"
+    ],
+    "n_excluded": 0,
+    "n_violating": 6
+  },
+  "path_partition": {
+    "paths": [
+      {
+        "stem": "test000002",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "010000000000000000000000",
+        "condition": {
+          "file": "test000002.smt2",
+          "bytes": 2789
+        },
+        "blocks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          11,
+          12,
+          13,
+          15,
+          70,
+          71,
+          74,
+          75,
+          76,
+          77,
+          87,
+          88,
+          89,
+          154,
+          155,
+          156
+        ]
+      },
+      {
+        "stem": "test000003",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "010000001d00000000000000",
+        "condition": {
+          "file": "test000003.smt2",
+          "bytes": 2801
+        },
+        "blocks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          11,
+          12,
+          13,
+          15,
+          28,
+          29,
+          31,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          77,
+          87,
+          88,
+          89,
+          90,
+          91,
+          96,
+          152,
+          153,
+          154,
+          155,
+          156
+        ]
+      },
+      {
+        "stem": "test000004",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "080000001d00000000000000",
+        "condition": {
+          "file": "test000004.smt2",
+          "bytes": 2890
+        },
+        "blocks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          11,
+          12,
+          13,
+          15,
+          28,
+          29,
+          31,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          87,
+          88,
+          89,
+          90,
+          91,
+          96,
+          152,
+          153,
+          154,
+          155,
+          156
+        ]
+      },
+      {
+        "stem": "test000005",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "010000003e00000000000000",
+        "condition": {
+          "file": "test000005.smt2",
+          "bytes": 2889
+        },
+        "blocks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          15,
+          28,
+          29,
+          31,
+          70,
+          72,
+          73,
+          156
+        ]
+      },
+      {
+        "stem": "test000006",
+        "violated": true,
+        "hit": true,
+        "eq": false,
+        "witness": "020000002400000000000000",
+        "condition": {
+          "file": "test000006.smt2",
+          "bytes": 1224
+        },
+        "blocks": null
+      },
+      {
+        "stem": "test000007",
+        "violated": true,
+        "hit": true,
+        "eq": false,
+        "witness": "080000002400000000000000",
+        "condition": {
+          "file": "test000007.smt2",
+          "bytes": 1358
+        },
+        "blocks": null
+      },
+      {
+        "stem": "test000008",
+        "violated": true,
+        "hit": true,
+        "eq": false,
+        "witness": "020000003e00000000000000",
+        "condition": {
+          "file": "test000008.smt2",
+          "bytes": 1278
+        },
+        "blocks": null
+      },
+      {
+        "stem": "test000009",
+        "violated": true,
+        "hit": true,
+        "eq": false,
+        "witness": "080000003e00000000000000",
+        "condition": {
+          "file": "test000009.smt2",
+          "bytes": 1412
+        },
+        "blocks": null
+      },
+      {
+        "stem": "test000010",
+        "violated": true,
+        "hit": true,
+        "eq": false,
+        "witness": "020000007f36981e2b782203",
+        "condition": {
+          "file": "test000010.smt2",
+          "bytes": 1290
+        },
+        "blocks": null
+      },
+      {
+        "stem": "test000011",
+        "violated": true,
+        "hit": true,
+        "eq": false,
+        "witness": "080000007f36981e2b782203",
+        "condition": {
+          "file": "test000011.smt2",
+          "bytes": 1424
+        },
+        "blocks": null
+      }
+    ],
+    "n": 10,
+    "kept": 10,
+    "dropped": 0,
+    "unreadable": 0,
+    "cap": 512,
+    "violating": 6,
+    "with_blocks": 4,
+    "complete": true,
+    "violating_not_kept": []
+  },
+  "exploration_budget": {
+    "base": 1800,
+    "escalated": null,
+    "verdict_from": 1800,
+    "base_limits": {
+      "time": 1800,
+      "memory": 8000,
+      "solver": "z3",
+      "optimize_array": "all"
+    },
+    "base_stopped_by": [],
+    "verdict_rests_on": {
+      "time": 1800,
+      "memory": 8000,
+      "solver": "z3",
+      "optimize_array": "all"
+    }
+  },
+  "impact_extension": {
+    "extends": "contract_arvo10486_N12_sink.json",
+    "extends_digest": "e9e8e60687d04719",
+    "candidates": {
+      "claude_opus_4_6__stage4_passed": {
+        "digest": "2f6f073bd9eb76cf",
+        "delta_blocks": [
+          91,
+          93,
+          94,
+          95,
+          97,
+          99,
+          100,
+          101,
+          103,
+          105,
+          106,
+          107,
+          109,
+          111,
+          112,
+          113
+        ],
+        "removed": [
+          91,
+          95,
+          97,
+          101,
+          103,
+          107,
+          109,
+          113
+        ],
+        "unchanged": false,
+        "needs": [
+          "param 0.0.0"
+        ],
+        "introduced": []
+      }
+    },
+    "held_rule": 4,
+    "carve": {
+      "carve": "C_vul's",
+      "why": "every impact rule is within C_vul's criteria"
+    },
+    "impact": {
+      "values": [
+        {
+          "region": 1,
+          "off": 16,
+          "width": 1,
+          "captured": 64,
+          "by": "claude_opus_4_6__stage4_passed",
+          "kind": "bounded",
+          "bound": 64,
+          "bound_why": "64 is the measured size of region 18 in bytes",
+          "rule": "changed-region slice",
+          "line": 1110
+        }
+      ],
+      "determined": [
+        {
+          "index": 1,
+          "captured": 0,
+          "kind": "held",
+          "why": "decides how F's va_list is read (va_list_held)",
+          "slice_rule": "changed-region slice",
+          "slice_line": 1239
+        },
+        {
+          "region": 0,
+          "off": 0,
+          "width": 0,
+          "captured": null,
+          "kind": "held",
+          "why": "decides how F's va_list is read (va_list_held)",
+          "slice_rule": "changed-region slice",
+          "slice_line": 1108
+        },
+        {
+          "region": 1,
+          "off": 0,
+          "width": 1,
+          "captured": 0,
+          "by": "claude_opus_4_6__stage4_passed",
+          "rule": "candidate-read value",
+          "kind": "held",
+          "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)"
+        },
+        {
+          "region": 1,
+          "off": 1,
+          "width": 1,
+          "captured": 0,
+          "by": "claude_opus_4_6__stage4_passed",
+          "rule": "changed-region slice",
+          "line": 1110,
+          "kind": "held",
+          "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)"
+        },
+        {
+          "region": 1,
+          "off": 2,
+          "width": 1,
+          "captured": 0,
+          "by": "claude_opus_4_6__stage4_passed",
+          "rule": "changed-region slice",
+          "line": 1110,
+          "kind": "held",
+          "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)"
+        },
+        {
+          "region": 1,
+          "off": 3,
+          "width": 1,
+          "captured": 0,
+          "by": "claude_opus_4_6__stage4_passed",
+          "rule": "changed-region slice",
+          "line": 1110,
+          "kind": "held",
+          "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)"
+        },
+        {
+          "region": 1,
+          "off": 4,
+          "width": 1,
+          "captured": 0,
+          "by": "claude_opus_4_6__stage4_passed",
+          "rule": "changed-region slice",
+          "line": 1110,
+          "kind": "held",
+          "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)"
+        },
+        {
+          "region": 1,
+          "off": 5,
+          "width": 1,
+          "captured": 0,
+          "by": "claude_opus_4_6__stage4_passed",
+          "rule": "changed-region slice",
+          "line": 1110,
+          "kind": "held",
+          "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)"
+        },
+        {
+          "region": 1,
+          "off": 6,
+          "width": 1,
+          "captured": 0,
+          "by": "claude_opus_4_6__stage4_passed",
+          "rule": "changed-region slice",
+          "line": 1110,
+          "kind": "held",
+          "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)"
+        },
+        {
+          "region": 1,
+          "off": 7,
+          "width": 1,
+          "captured": 0,
+          "by": "claude_opus_4_6__stage4_passed",
+          "rule": "changed-region slice",
+          "line": 1110,
+          "kind": "held",
+          "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)"
+        },
+        {
+          "region": 1,
+          "off": 17,
+          "width": 1,
+          "captured": 0,
+          "by": "claude_opus_4_6__stage4_passed",
+          "rule": "changed-region slice",
+          "line": 1110,
+          "kind": "held",
+          "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)"
+        },
+        {
+          "region": 1,
+          "off": 18,
+          "width": 1,
+          "captured": 0,
+          "by": "claude_opus_4_6__stage4_passed",
+          "rule": "changed-region slice",
+          "line": 1110,
+          "kind": "held",
+          "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)"
+        },
+        {
+          "region": 1,
+          "off": 19,
+          "width": 1,
+          "captured": 0,
+          "by": "claude_opus_4_6__stage4_passed",
+          "rule": "changed-region slice",
+          "line": 1110,
+          "kind": "held",
+          "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)"
+        },
+        {
+          "region": 1,
+          "off": 20,
+          "width": 1,
+          "captured": 0,
+          "by": "claude_opus_4_6__stage4_passed",
+          "rule": "changed-region slice",
+          "line": 1110,
+          "kind": "held",
+          "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)"
+        },
+        {
+          "region": 1,
+          "off": 21,
+          "width": 1,
+          "captured": 0,
+          "by": "claude_opus_4_6__stage4_passed",
+          "rule": "changed-region slice",
+          "line": 1110,
+          "kind": "held",
+          "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)"
+        },
+        {
+          "region": 1,
+          "off": 22,
+          "width": 1,
+          "captured": 0,
+          "by": "claude_opus_4_6__stage4_passed",
+          "rule": "changed-region slice",
+          "line": 1110,
+          "kind": "held",
+          "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)"
+        },
+        {
+          "region": 1,
+          "off": 23,
+          "width": 1,
+          "captured": 0,
+          "by": "claude_opus_4_6__stage4_passed",
+          "rule": "changed-region slice",
+          "line": 1110,
+          "kind": "held",
+          "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)"
+        },
+        {
+          "region": 1,
+          "off": 24,
+          "width": 1,
+          "captured": 28,
+          "by": "claude_opus_4_6__stage4_passed",
+          "rule": "changed-region slice",
+          "line": 1110,
+          "kind": "held",
+          "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)"
+        },
+        {
+          "region": 1,
+          "off": 25,
+          "width": 1,
+          "captured": 0,
+          "by": "claude_opus_4_6__stage4_passed",
+          "rule": "changed-region slice",
+          "line": 1110,
+          "kind": "held",
+          "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)"
+        },
+        {
+          "region": 1,
+          "off": 26,
+          "width": 1,
+          "captured": 0,
+          "by": "claude_opus_4_6__stage4_passed",
+          "rule": "changed-region slice",
+          "line": 1110,
+          "kind": "held",
+          "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)"
+        },
+        {
+          "region": 1,
+          "off": 27,
+          "width": 1,
+          "captured": 0,
+          "by": "claude_opus_4_6__stage4_passed",
+          "rule": "changed-region slice",
+          "line": 1110,
+          "kind": "held",
+          "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)"
+        },
+        {
+          "region": 1,
+          "off": 28,
+          "width": 1,
+          "captured": 0,
+          "by": "claude_opus_4_6__stage4_passed",
+          "rule": "changed-region slice",
+          "line": 1110,
+          "kind": "held",
+          "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)"
+        },
+        {
+          "region": 1,
+          "off": 29,
+          "width": 1,
+          "captured": 0,
+          "by": "claude_opus_4_6__stage4_passed",
+          "rule": "changed-region slice",
+          "line": 1110,
+          "kind": "held",
+          "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)"
+        },
+        {
+          "region": 1,
+          "off": 30,
+          "width": 1,
+          "captured": 0,
+          "by": "claude_opus_4_6__stage4_passed",
+          "rule": "changed-region slice",
+          "line": 1110,
+          "kind": "held",
+          "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)"
+        },
+        {
+          "region": 1,
+          "off": 31,
+          "width": 1,
+          "captured": 0,
+          "by": "claude_opus_4_6__stage4_passed",
+          "rule": "changed-region slice",
+          "line": 1110,
+          "kind": "held",
+          "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)"
+        }
+      ],
+      "origins": [
+        {
+          "kind": "captured",
+          "region": 1,
+          "off": 0,
+          "width": 1
+        },
+        {
+          "kind": "pointer",
+          "arg": 1,
+          "to_region": 0,
+          "to_off": 0,
+          "rule": "changed-region slice",
+          "line": 1239
+        },
+        {
+          "kind": "scan",
+          "region": 0,
+          "from": 0,
+          "rule": "changed-region slice",
+          "line": 1108
+        },
+        {
+          "kind": "argument",
+          "index": 2,
+          "captured": 3,
+          "width": 4,
+          "rule": "changed-region slice",
+          "line": 1110
+        },
+        {
+          "kind": "unresolved",
+          "why": "%_ is neither a parameter nor a load (phi i64* [ %_, %_ ], [ %_, %_ ])",
+          "rule": "changed-region slice",
+          "line": 1110
+        },
+        {
+          "kind": "call",
+          "name": "ssh_buffer_get_data",
+          "rule": "changed-region slice",
+          "line": 1110
+        },
+        {
+          "kind": "scan",
+          "region": 1,
+          "from": 0,
+          "rule": "changed-region slice",
+          "line": 1110
+        },
+        {
+          "kind": "call",
+          "name": "ssh_buffer_validate_length",
+          "rule": "changed-region slice",
+          "line": 1110
+        },
+        {
+          "kind": "call",
+          "name": "ssh_buffer_get_len",
+          "rule": "changed-region slice",
+          "line": 1110
+        },
+        {
+          "kind": "call",
+          "name": "h_ntohl",
+          "rule": "changed-region slice",
+          "line": 1110
+        },
+        {
+          "kind": "call",
+          "name": "ssh_buffer_get_u32",
+          "rule": "changed-region slice",
+          "line": 1110
+        },
+        {
+          "kind": "call",
+          "name": "ssh_buffer_get_u8",
+          "rule": "changed-region slice",
+          "line": 1110
+        },
+        {
+          "kind": "call",
+          "name": "ssh_buffer_get_u64",
+          "rule": "changed-region slice",
+          "line": 1110
+        },
+        {
+          "kind": "unresolved",
+          "why": "%_ is neither a parameter nor a load (phi i32* [ %_, %_ ], [ %_, %_ ])",
+          "rule": "changed-region slice",
+          "line": 1227
+        }
+      ],
+      "arguments": [],
+      "pointers": [],
+      "contract_arguments": [
+        2
+      ],
+      "introduced_variables": [
+        {
+          "name": "region 1 offset 16 (buffer)",
+          "rule": "changed-region slice",
+          "width": 1,
+          "captured": 64,
+          "by": "claude_opus_4_6__stage4_passed",
+          "range": "0..64",
+          "assume": "64 is the measured size of region 18 in bytes",
+          "line": 1110
+        }
+      ],
+      "introduced": [],
+      "introduced_symbolic": [],
+      "new_observables": []
+    },
+    "agent_parts": 13
+  }
+}

@@ -1,0 +1,21 @@
+stubval_DERIVE - arvo62911 N=4 2026-12-07T00:02:14+00:00 S=$RUNS_ROOT/tmp/stubval/scratch/derive_uy66_arvo62911.1796601734
+specification run for xmlDictFindEntry (arvo62911), domain = all 4-byte inputs
+harness: harness_arvo62911_agent.c  exploration budget 300s
+
+[exploration]      991 paths, 3321229 solver queries, exploration completed
+[precondition]     NOT COUNTED: the harness evaluates a klee_assume and the domain is too large to run through it in full; its size is what the counter measures over the paths
+[write set]        the call writes [4] byte(s), read off the undo log
+[coverage]         the domain reaches 14 of the function's 20 basic blocks (70%)
+[poc]              the reported crashing input b'aaaa' (found by the search through the harness): faults under the guard page: yes; the declared bound fires on it: yes; 60 check(s) inside the function
+[reachability]     the crash is reproduced; the symbolic run violates the bound on 9 path(s)
+[sink object]      engine-owned, 1064 byte(s): a redzone of 8, 1048 byte(s) at offset 8, the input elsewhere, a redzone of 8; declared E at offset 1056
+[bounds checks]    127 access check(s) over 3 function(s): xmlDictFindEntry 60, xmlStrQEqual 47, shim_memcmp 20
+
+[bound validation] the harness declares a span of 1048 byte(s) for an object of 4
+                   replayed the reported input under the sanitizer: reproduces the report, and M fails on it through both oracles
+                   the declared bound fires on 1 of them
+                   reads past the end that it misses:    0
+                   reads it flags that never went past:  0
+                   every path replayed on its own witness: 990 path(s), 0 disagreeing with the symbolic run
+
+contract ADMITTED, written to contract_arvo62911_N4_sink.json  (39.2s)

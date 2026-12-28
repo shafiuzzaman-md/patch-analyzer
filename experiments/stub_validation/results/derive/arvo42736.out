@@ -1,0 +1,22 @@
+stubval_DERIVE - arvo42736 N=2 2026-12-07T00:01:12+00:00 S=$RUNS_ROOT/tmp/stubval/scratch/derive_arvo42736.1796601672
+specification run for pdf_cmap_open_file (arvo42736), domain = all 2-byte inputs
+harness: harness_arvo42736_agent.c  exploration budget 300s
+
+[exploration]      26 paths, 21570173 solver queries, exploration PARTIAL  (16 state(s) where the request itself fails in the real run (libFuzzer's malloc limit exits the program): not explored; allocation model: n > 1099511627776 bytes: NULL (allocator_may_return_null=1); n >= 2048 MiB: the program
+[precondition]     all 65536 2-byte inputs admitted by the harness (no assume evaluated on any of the 0 witnesses or 0 sampled inputs, so nothing is excluded)
+[write set]        the call writes [0, 16] byte(s), read off the undo log
+[coverage]         the domain reaches 21 of the function's 22 basic blocks (96%)
+[poc]              the reported crashing input b'aa' (found by the search through the harness): faults under the guard page: yes; the declared bound fires on it: yes; 108 check(s) inside the function
+[reachability]     the crash is reproduced; the symbolic run violates the bound on 2 path(s)
+[sink object]      engine-owned, 4112 byte(s): a redzone of 8, 4096 byte(s) at offset 8, the input elsewhere, a redzone of 8; declared E at offset 4104
+[bounds checks]    1871 access check(s) over 35 function(s): cmap_endfbrange_func 246, cmap_def_func 246, general_endcidrange_func 179, pdfi_read_cmap 152, pdfi_free_cmap_contents 147, general_endcidchar_func 141, pdfi_make_gs_cmap 131, pdf_cmap_open_file 108, cmap_endcodespacerange_func 88, cmap_us
+[stubs]            17 function(s) the module calls and never defines, stood in by zero-returning stubs: pdfi_dict_from_obj, pdfi_dict_knownget, pdfi_stream_to_buffer, pdfi_pscript_stack_init, pdfi_pscript_interpret, pdfi_pscript_stack_finit, replace_cache_entry, gs_cmap_free, gs_cmap_adobe1_alloc, p
+
+[bound validation] the harness declares a span of 4096 byte(s) for an object of 2
+                   replayed the reported input under the sanitizer: reproduces the report, and M fails on it through both oracles
+                   the declared bound fires on 1 of them
+                   reads past the end that it misses:    0
+                   reads it flags that never went past:  0
+                   every path replayed on its own witness: 0 path(s), 0 disagreeing with the symbolic run
+
+contract ADMITTED, written to contract_arvo42736_N2_sink.json  (56.5s)

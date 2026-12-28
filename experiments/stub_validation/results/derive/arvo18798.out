@@ -1,0 +1,22 @@
+stubval_DERIVE - arvo18798 N=13 2026-12-06T22:58:33+00:00 S=$RUNS_ROOT/tmp/stubval/scratch/derive_arvo18798
+specification run for parse_sec_attr_44 (arvo18798), domain = all 13-byte inputs
+harness: harness_arvo18798_agent.c  exploration budget 300s
+
+[exploration]      6 paths, 247304 solver queries, exploration completed
+[precondition]     NOT COUNTED: the harness evaluates a klee_assume and the domain is too large to run through it in full; its size is what the counter measures over the paths
+[write set]        the call writes [0] byte(s), read off the undo log
+[coverage]         the domain reaches 22 of the function's 63 basic blocks (35%)
+[poc]              the reported crashing input b'\x08\x08\x08\x08\x08\x08\x08\x08\x08\x08\x08\x08\x08' (found by the search through the harness): faults under the guard page: yes; the declared bound fires on it: yes; 138 check(s) inside the function
+[reachability]     the crash is reproduced; the symbolic run violates the bound on 4 path(s)
+[sink object]      engine-owned, 24 byte(s): a redzone of 8, 8 byte(s) at offset 8, the input elsewhere, a redzone of 8; declared E at offset 16
+[bounds checks]    138 access check(s) over 1 function(s): parse_sec_attr_44 138
+[stubs]            1 function(s) the module calls and never defines, stood in by zero-returning stubs: sc_file_add_acl_entry
+
+[bound validation] the harness declares a span of 8 byte(s) for an object of 13
+                   replayed the reported input under the sanitizer: reproduces the report, and M fails on it through both oracles
+                   the declared bound fires on 1 of them
+                   reads past the end that it misses:    0
+                   reads it flags that never went past:  0
+                   every path replayed on its own witness: 2 path(s), 0 disagreeing with the symbolic run
+
+contract ADMITTED, written to contract_arvo18798_N13_sink.json  (12.0s)

@@ -1,0 +1,42 @@
+--- a/libyara/modules/pe.c
++++ b/libyara/modules/pe.c
+@@ -962,6 +962,7 @@
+ 
+   int64_t offset;
+   uint32_t i;
++  uint32_t number_of_names;
+   size_t remaining;
+ 
+   int num_exports = 0;
+@@ -992,8 +993,10 @@
+   if (offset < 0)
+     return NULL;
+ 
+-  if (yr_le32toh(exports->NumberOfFunctions) > MAX_PE_EXPORTS ||
+-      yr_le32toh(exports->NumberOfFunctions) * sizeof(DWORD) > pe->data_size - offset)
++  number_of_names = yr_le32toh(exports->NumberOfNames);
++
++  if (number_of_names > MAX_PE_EXPORTS ||
++      number_of_names * sizeof(DWORD) > pe->data_size - offset)
+     return NULL;
+ 
+   names = (DWORD*)(pe->data + offset);
+@@ -1003,12 +1006,15 @@
+   if (offset < 0)
+     return NULL;
+ 
++  if (number_of_names * sizeof(WORD) > pe->data_size - offset)
++    return NULL;
++
+   ordinals = (WORD*)(pe->data + offset);
+ 
+-  // Walk the number of functions, not the number of names as each exported
+-  // symbol has an ordinal value, but names are optional.
++  // AddressOfNames and AddressOfNameOrdinals are parallel arrays with
++  // NumberOfNames entries. Named exports are optional.
+ 
+-  for (i = 0; i < yr_le32toh(exports->NumberOfFunctions); i++)
++  for (i = 0; i < number_of_names; i++)
+   {
+     IMPORT_EXPORT_FUNCTION* exported_func;
+ 

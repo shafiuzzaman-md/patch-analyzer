@@ -1,0 +1,21 @@
+stubval_DERIVE - arvo31491 N=1 2026-12-06T23:02:37+00:00 S=$RUNS_ROOT/tmp/stubval/scratch/derive_arvo31491
+specification run for unescape_tag (arvo31491), domain = all 1-byte inputs
+harness: harness_arvo31491_agent.c  exploration budget 300s
+
+[exploration]      3 paths, 23321 solver queries, exploration completed
+[precondition]     all 256 1-byte inputs admitted by the harness (no assume evaluated on any of the 0 witnesses or 0 sampled inputs, so nothing is excluded)
+[write set]        the call writes [12, 13] byte(s), read off the undo log
+[coverage]         the domain reaches 12 of the function's 17 basic blocks (71%)
+[poc]              the reported crashing input b'\\' (found by the search through the harness): faults under the guard page: yes; the declared bound fires on it: yes; 34 check(s) inside the function
+[reachability]     the crash is reproduced; the symbolic run violates the bound on 1 path(s)
+[sink object]      engine-owned, 31 byte(s): a redzone of 8, 15 byte(s) at offset 8, the input elsewhere, a redzone of 8; declared E at offset 23
+[bounds checks]    34 access check(s) over 1 function(s): unescape_tag 34
+
+[bound validation] the harness declares a span of 15 byte(s) for an object of 1
+                   replayed the reported input under the sanitizer: reproduces the report, and M fails on it through both oracles
+                   the declared bound fires on 1 of them
+                   reads past the end that it misses:    0
+                   reads it flags that never went past:  0
+                   every path replayed on its own witness: 0 path(s), 0 disagreeing with the symbolic run
+
+contract ADMITTED, written to contract_arvo31491_N1_sink.json  (2.7s)

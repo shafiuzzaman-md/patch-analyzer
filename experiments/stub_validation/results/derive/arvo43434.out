@@ -1,0 +1,22 @@
+stubval_DERIVE - arvo43434 N=16 2026-12-06T23:15:50+00:00 S=$RUNS_ROOT/tmp/stubval/scratch/derive_arvo43434
+specification run for evax_bfd_print_dst (arvo43434), domain = all 16-byte inputs
+harness: harness_arvo43434_agent.c  exploration budget 300s
+
+[exploration]      5 paths, 37638868 solver queries, exploration completed
+[precondition]     all 340282366920938463463374607431768211456 16-byte inputs admitted by the harness (no assume evaluated on any of the 0 witnesses or 0 sampled inputs, so nothing is excluded)
+[write set]        the call writes [4, 9, 13, 22] byte(s), read off the undo log
+[coverage]         the domain reaches 11 of the function's 73 basic blocks (15%)
+[poc]              the reported crashing input b'\x08\x00\x04\x00\x00\x00\x00\x00\x00\x00\t\x00\x00\x00\x00\x00' (found by the search through the harness): faults under the guard page: yes; the declared bound fires on it: yes; 369 check(s) inside the function
+[reachability]     the crash is reproduced; the symbolic run violates the bound on 2 path(s)
+[sink object]      engine-owned, 21 byte(s): a redzone of 8, 5 byte(s) at offset 8, the input elsewhere, a redzone of 8; declared E at offset 13
+[bounds checks]    8393 access check(s) over 142 function(s): _bfd_vms_slurp_etir 479, evax_bfd_print_image 445, alpha_vms_write_exec 399, parse_module 387, _bfd_vms_write_etir 372, alpha_vms_build_fixups 371, evax_bfd_print_dst 369, alpha_vms_bfd_final_link 325, _bfd_vms_slurp_egsd 324, alpha_vms_s
+[stubs]            133 function(s) the module calls and never defines, stood in by zero-returning stubs: bfd_getl64, bfd_getl_signed_64, bfd_putl64, bfd_getl32, bfd_getl_signed_32, bfd_putl32, bfd_getl16, bfd_getl_signed_16, bfd_putl16, _bfd_dummy_target, _bfd_vms_lib_alpha_archive_p, _bfd_bool_bfd_
+
+[bound validation] the harness declares a span of 5 byte(s) for an object of 16
+                   replayed the reported input under the sanitizer: reproduces the report, and M fails on it through both oracles
+                   the declared bound fires on 1 of them
+                   reads past the end that it misses:    0
+                   reads it flags that never went past:  0
+                   every path replayed on its own witness: 0 path(s), 0 disagreeing with the symbolic run
+
+contract ADMITTED, written to contract_arvo43434_N16_sink.json  (149.0s)

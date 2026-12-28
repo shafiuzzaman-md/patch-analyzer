@@ -1,0 +1,76 @@
+{
+ "ok": true,
+ "additions": [],
+ "evidence": {
+  "range": [],
+  "replay": []
+ },
+ "advice": [],
+ "constrained": {
+  "objects": [],
+  "by_kind": {},
+  "unrecorded": [],
+  "assumes": 0,
+  "domain": {
+   "bytes": 9,
+   "constrained": 0,
+   "free": 9
+  }
+ },
+ "stub_plan": {
+  "entries": {
+   "gmtime_r": {
+    "influences": "none",
+    "preserves": "bypass",
+    "constraint": "none",
+    "writes": "nothing _flb_strptime reads on this harness's path",
+    "how": "never called here -- the carved fmt (\"%G%G...\") only drives the 'G' case twice, never case 's', so gmtime_r is unreachable for this domain"
+   },
+   "nl_langinfo": {
+    "influences": "none",
+    "preserves": "bypass",
+    "constraint": "none",
+    "writes": "nothing _flb_strptime reads on this harness's path",
+    "how": "never called here -- the carved fmt never selects 'c','X','x','A'/'a','B'/'b'/'h' or 'p', the only cases that call _ctloc/nl_langinfo"
+   },
+   "tzset": {
+    "influences": "none",
+    "preserves": "bypass",
+    "constraint": "none",
+    "writes": "nothing _flb_strptime reads on this harness's path",
+    "how": "never called here -- the carved fmt never selects case 'Z', the only case that calls tzset"
+   }
+  },
+  "checked": []
+ },
+ "C3": {
+  "ok": true,
+  "failures": []
+ },
+ "C1": {
+  "ok": true,
+  "failures": [],
+  "additions": [],
+  "stub_state": {}
+ },
+ "C2": {
+  "ok": true,
+  "failures": []
+ },
+ "domain": {
+  "ok": true,
+  "failures": [],
+  "locations_draft": 4,
+  "locations_agent": 4,
+  "widened": 0,
+  "widened_at": [],
+  "agent_at": [
+   "(0, 1)",
+   "(0, 2)",
+   "(0, 3)",
+   "(0, 4)"
+  ]
+ },
+ "stub_state": {},
+ "message": ""
+}

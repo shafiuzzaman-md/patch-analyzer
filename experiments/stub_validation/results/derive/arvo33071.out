@@ -1,0 +1,22 @@
+stubval_DERIVE - arvo33071 N=13 2026-12-06T23:03:13+00:00 S=$RUNS_ROOT/tmp/stubval/scratch/derive_arvo33071
+specification run for get_vlmeta_from_trailer (arvo33071), domain = all 13-byte inputs
+harness: harness_arvo33071_agent.c  exploration budget 300s
+
+[exploration]      193 paths, 1133425 solver queries, exploration completed
+[precondition]     NOT COUNTED: the harness evaluates a klee_assume and the domain is too large to run through it in full; its size is what the counter measures over the paths
+[write set]        the call writes [0, 2, 10] byte(s), read off the undo log
+[coverage]         the domain reaches 40 of the function's 40 basic blocks (100%)
+[poc]              the reported crashing input b'b\x00\x00\x00\xde\xab\x01\x00\x1d\x00\x00\x00\x00' (found by the search through the harness): faults under the guard page: yes; the declared bound fires on it: yes; 138 check(s) inside the function
+[reachability]     the crash is reproduced; the symbolic run violates the bound on 3 path(s)
+[sink object]      engine-owned, 218 byte(s): a redzone of 8, 202 byte(s) at offset 8, the input elsewhere, a redzone of 8; declared E at offset 210
+[bounds checks]    249 access check(s) over 5 function(s): get_vlmeta_from_trailer 138, endian_handler 83, shim_memcpy 15, h_malloc_exact 7, is_little_endian 6
+[stubs]            2 function(s) the module calls and never defines, stood in by zero-returning stubs: getenv, fprintf
+
+[bound validation] the harness declares a span of 202 byte(s) for an object of 13
+                   replayed the reported input under the sanitizer: reproduces the report, and M fails on it through both oracles
+                   the declared bound fires on 1 of them
+                   reads past the end that it misses:    0
+                   reads it flags that never went past:  0
+                   every path replayed on its own witness: 193 path(s), 0 disagreeing with the symbolic run
+
+contract ADMITTED, written to contract_arvo33071_N13_sink.json  (42.6s)

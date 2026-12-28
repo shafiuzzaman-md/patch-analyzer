@@ -1,0 +1,16 @@
+--- a/MapServer/mapfile.c
++++ b/MapServer/mapfile.c
+@@ -1195,6 +1195,13 @@
+         break;
+       case(MS_STRING):
+       case(MS_AUTO):
++        if( i >= MS_MAXPROJARGS ) {
++          p->numargs = i;
++          msSetError(MS_IDENTERR,
++                     "Too many projection arguments, maximum is %d. (line %d)",
++                     "loadProjection()", MS_MAXPROJARGS, msyylineno);
++          return(-1);
++        }
+         p->args[i] = msStrdup(msyystring_buffer);
+         p->automatic = MS_TRUE;
+         i++;

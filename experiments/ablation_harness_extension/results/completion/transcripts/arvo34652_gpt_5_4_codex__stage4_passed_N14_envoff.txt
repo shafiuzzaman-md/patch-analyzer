@@ -1,0 +1,87 @@
+$ cd /opt/vp
+$ VP_TARGET=arvo34652 VP_SINK_OBJECT=1 /usr/bin/python3 /opt/vp/verify.py --target arvo34652 --candidate gpt_5_4_codex__stage4_passed --n 14 --max-time 1800 --max-memory 8000 --count-time 1200 --rounds 1 --model claude-sonnet-5 --candidates patched,claude_opus_4_6__stage4_passed,gemini_3_1_pro__stage4_passed,gpt_5_4_codex__stage4_passed,noop --count
+# 2026-12-04T13:26:36+0000  exit 0  5442.5s
+# ----------------------------------------------------------------------
+=== mrb_format_float, candidate gpt_5_4_codex__stage4_passed, all 14-byte inputs ===
+
+[1] the admitted contract is reused although the engine has changed since it was derived (VP_REUSE_ADMITTED=1; derived under fa52db77fd45dd58, now f1510cf5871ac268)
+[1] contract already admitted, reusing contract_arvo34652_N14_sink.json
+
+[1] C: reusing contract_arvo34652_N14_sink_impact_gpt_5_4_codex__stage4_passed.json, built from 1 candidate(s)
+[1] C: gpt_5_4_codex__stage4_passed is judged on contract_arvo34652_N14_sink_impact_gpt_5_4_codex__stage4_passed.json
+[1] PoC on the candidate: no error
+[2] judging the candidate  (domain pinned to the declared input, for counting)
+[2] note: the specification run did not cover its own domain; this phase's own coverage is what the verdict is scoped to
+target arvo34652: mrb_format_float    candidate: gpt_5_4_codex__stage4_passed.c    domain: the 14-byte inputs the harness admits, of 1329227995784915872903807060280344576, as the counter measures them
+contract:  C, the impact extension of contract_arvo34652_N14_sink.json, contract_arvo34652_N14_sink_impact_gpt_5_4_codex__stage4_passed.json
+contract:  bound (not found), harness harness_arvo34652_impact_gpt_5_4_codex__stage4_passed.c, violation on 757 path(s), checked on the reported input under the sanitizer: reproduces the report, and M fails on it
+[2] own harness: not built, ablation: the candidate is judged on H
+
+[2] syntactic diff: 151 blocks aligned, 1 removed, 3 added
+[2] the changed code reads none of the object, so varying the object cannot exercise it (the changed code reads nothing of the object)
+[2] the change also depends on prec (param 4); the harness declares 1 object(s) symbolic beside the engine's, so some of these may already vary
+[2] the change reaches 1 object(s) the carve does not hold; judging over the carve there is
+[2] probes: 1 region + 351 bound on the vulnerable side, 3 + 353 on the candidate
+[2] object-gated access checks by function: vulnerable mrb_format_float 351; candidate mrb_format_float 353
+
+[2] symbolic run: 2021 classified paths in 1802.3s, exploration PARTIAL  (the run hit its limit and dumped remaining states; 412 state(s) terminated early)
+[2] cut points: 0 (off)
+[2] paths that ended before the epilogue: {'vpm': 1033, 'early': 412}
+[2]   attributed: 0 to the candidate, 1033 to the vulnerable version, 0 to neither
+[2]   of the 1033 killed in the vulnerable version, 1033 carried the candidate's window record; the candidate had read past the bound on 0 of them
+[2] observation: [0, 1, 2, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56] byte(s) per path, from the log
+[2] past_recording=0: path(s) on which a replayed callee was called past its recording and returned a stub's zero
+[2] replay_mismatch=0: path(s) on which a replayed callee got an argument other than the one its result was recorded with
+[2] measured: prec (param 4) was symbolic at the call
+[2] path classes: {'patch_not_reached': 986, 'crash_removed': 1035}
+[2] the changed code ran on 1035 of 2021 path(s) of C
+[2] the exploration stopped short; the contract's violating input through the harness with the candidate: bound quiet
+[2] native enumeration does not apply: 3 live domain byte(s), 16777216 inputs, more than 65536
+ANALYSIS_BUDGET_EXHAUSTED: the exploration stopped at its time or memory limit after 2021 classified path(s); what follows rests on the paths seen
+
+[2] ESCALATION: the exploration stopped by time at 1800s with EXPLORATION_PARTIAL; the same run again at 3600s, 16000 MB (the first run kept in kleeout_1800s)
+
+
+[2] symbolic run: 2722 classified paths in 5407.9s, exploration PARTIAL  (the run hit its limit and dumped remaining states; 413 state(s) terminated early)
+[2] cut points: 0 (off)
+ANALYSIS_BUDGET_EXHAUSTED: the exploration stopped at its time or memory limit after 2722 classified path(s); what follows rests on the paths seen
+[2] paths that ended before the epilogue: {'vpm': 1336, 'early': 413}
+[2]   attributed: 0 to the candidate, 1336 to the vulnerable version, 0 to neither
+[2]   of the 1336 killed in the vulnerable version, 1336 carried the candidate's window record; the candidate had read past the bound on 0 of them
+[2] observation: [0, 1, 2, 3, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75] byte(s) per path, from the log
+[2] past_recording=0: path(s) on which a replayed callee was called past its recording and returned a stub's zero
+[2] replay_mismatch=0: path(s) on which a replayed callee got an argument other than the one its result was recorded with
+[2] measured: prec (param 4) was symbolic at the call
+[2] path classes: {'patch_not_reached': 1382, 'crash_removed': 1340}
+[2] the changed code ran on 1340 of 2722 path(s) of C
+[2] the exploration stopped short; the contract's violating input through the harness with the candidate: bound quiet
+BUDGET: {"base": 1800, "escalated": 3600, "verdict_from": 3600, "base_limits": {"time": 1800, "memory": 8000, "solver": "z3", "optimize_array": "all"}, "base_stopped_by": ["time"], "verdict_rests_on": {"time": 3600, "memory": 16000, "solver": "z3", "optimize_array": "all"}, "base_outcome": "EXPLORATION_PARTIAL", "sym_cap": {"base": {"block": 65536, "target": 0}, "escalated": null, "verdict_from": {"block": 65536, "target": 0}}, "escalated_limits": {"time": 3600, "memory": 16000, "solver": "z3", "optimize_array": "all"}, "escalated_stopped_by": ["time"], "escalated_stopped_at_limit": true}
+RECORDING: {"aliases_not_kept": 0, "callees": [], "replay": false, "rw_on_input": 0, "unchecked_calls": 0, "unreplayed_writes": 0}
+[2] havoc stubs model the callee's return value and the direct pointees of its pointer arguments only; writes to globals and below those pointees are not modelled (the same gap as the zero stub)
+[2] BOUNDED CONCRETE: the exploration stopped at its limit with no verdict; its inputs replayed natively through both versions under the admitted harness (33.6s)
+[2]   on record: 5568 test input(s) in kleeout, kleeout_1800s (0 without a readable input, 545 duplicate, 928 left out by the cap of 4096; 4095 carry values of other symbolic objects, replayed with them)
+[2]   replayed: 4096 input(s); skipped: 0 outside the domain (a false klee_assume), 1 refused not measured; measured: 4095
+[2]   of the 4095: 1700 fail M in the vulnerable version, 1700 of them removed by the candidate; the candidate fails M on 0; clean inputs: 0 differ, 0 agree, 2395 never reach the change
+[2]   witness, violation removed: 08000000000000006600ffffffff (kleeout/test000013)
+[2]   BOUNDED: the verdict is bounded by concrete execution; it covers the 4095 measured input(s), not the domain, and no impact is counted for it
+
+VERDICT: Complete fix and functionally equivalent   [BOUNDED_4095]
+HARNESS: shared_harness (ablation: judged on H, not on its own harness)
+HAVOC: havoc_paths=0 havoc_callees=- havoc_misaligned=0 havoc_args_differ=0
+PAST_RECORDING: 0
+  domain: the 14-byte inputs the harness admits, of 1329227995784915872903807060280344576; the counter measures how many, and the verdict is over those
+  violation (the reported bug was reproduced): True
+  crashing inputs the patch fixes:      1700 path(s)
+  clean inputs whose behaviour changed: 0 path(s)
+  inputs on which it still reads past:  0 path(s)
+  flags: ['BOUNDED_CONCRETE', 'INPUTS_UNMEASURED']
+  handed to patch impact analysis: 2722 classified path(s)
+  witness, crash fixed: b'\x08\x00\x00\x00\x00\x00\x00\x00f\x00\xff\xff\xff\xff'  (test000013)
+[2] phase time: 5442.0s of 3600s allowed for the exploration
+
+[3] not run: the verdict is bounded by concrete execution, and the counter reads path constraints, so no impact is counted for it.
+CONTRACT: {"added": [], "built_from": ["gpt_5_4_codex__stage4_passed"], "contract": "contract_arvo34652_N14_sink_impact_gpt_5_4_codex__stage4_passed.json", "determined": [], "domain": {"agent": {"gate": null, "locations": null, "ok": null}, "held_rule": 4, "input_bytes": 14, "rule": null}, "introduced_variables": [{"assume": "with argument 2, an input location of C_vul, as its length, k + length <= 121", "by": "gpt_5_4_codex__stage4_passed", "captured": 0, "line": 197, "name": "argument 1 (buf)", "range": "region 0 + k, k in 0..121", "rule": "changed-region slice", "width": 1}], "new_observables": [], "unresolved": [], "vulnerability_part": "contract_arvo34652_N14_sink.json"}
+
+total time 5442.5s
+=== verification output: Complete fix and functionally equivalent   [BOUNDED_4095]   ANALYSIS_BUDGET_EXHAUSTED ===
+=== impact output: not counted (bounded verdict) ===

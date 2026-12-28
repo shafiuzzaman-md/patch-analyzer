@@ -1,0 +1,17 @@
+#include "vp_harness.h"
+int find_sep(const char *p, size_t n);
+#ifndef VP_N
+#define VP_N 3
+#endif
+#define VP_SLACK 8
+static char h_buf[VP_N + VP_SLACK];
+void vp_harness_setup(void)
+{
+	klee_make_symbolic(h_buf, sizeof h_buf, "nptr");
+#ifdef VP_ZERO_SLACK
+	for (unsigned i = VP_N; i < sizeof h_buf; i++) klee_assume(h_buf[i] == 0);
+#endif
+	vp_untrack_all();
+	vp_bound_set(h_buf, h_buf + VP_N);
+}
+int vp_harness_call(void) { return find_sep(h_buf, VP_N); }

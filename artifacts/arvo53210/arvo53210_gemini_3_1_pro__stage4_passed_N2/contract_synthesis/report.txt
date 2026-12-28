@@ -1,0 +1,45 @@
+[1] contract already admitted, reusing contract_arvo53210_N2_sink.json
+
+[1] C: extending contract_arvo53210_N2_sink.json once with the bytes 1 candidate(s)' changes decide on
+  relaxation: the PoC's values fail M natively through this harness 
+  relaxation step 1, the PoC path alone (every location held at its PoC value): the run did not happen: BuildError: clang-14 -O0 -DVP_N=20 -DVP_SINK_OBJECT=1
+/usr/bin/ld: /opt/vp/work/tmp/harness-85c7d1.o: in function `vp_extent_vec':
+harness.c:(.text+0x60be): undefined reference to `klee_is_symbolic'
+/
+  relaxation: no domain (the PoC path did not run: the run did not happen: BuildError: clang-14 -O0 -DVP_N=20 -DVP_SINK_OBJECT=1
+/usr/bin/ld: /opt/vp/work/tmp/harness-85c7d1.o: in function `vp_extent_vec':
+harness.c:(.text+0x60be): undefined reference to `klee_is_symbolic'
+/); the analysis's plan stands
+[1] C: carve: C_vul's, impact rules uncovered; slicing 1 candidates' changed operations: 0 captured value(s) made symbolic, 9 held, 0 argument(s) and 0 pointer offset(s) made symbolic
+[1] C:   region 0 offset 0 stays 0: held at its captured value: a pointer moved alone over its object's extent admits states no run reaches; it moves only with the length argument that describes the object (k + length <= size)
+[1] C:   region 1 offset 56 stays 0: held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)
+[1] C:   region 1 offset 57 stays 0: held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)
+[1] C:   region 1 offset 58 stays 0: held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)
+[1] C:   region 1 offset 59 stays 0: held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)
+[1] C:   region 1 offset 60 stays 0: held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)
+[1] C:   region 1 offset 61 stays 0: held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)
+[1] C:   region 1 offset 62 stays 0: held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)
+[1] C:   region 1 offset 63 stays 0: held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)
+[1] C:   changed-region slice, line 781: the result of shim_strchr (a call result: its own value is not made symbolic; the objects its pointer arguments point into are, where it is defined in the module)
+[1] C:   changed-region slice, line 781: unresolved: %_ is neither a parameter nor a load (phi i8* [ %_, %_ ], [ %_, %_ ], [ %_, %_ ])
+[1] C:   changed-region slice, line 781: the result of g_match_info_matches (a call result: its own value is not made symbolic; the objects its pointer arguments point into are, where it is defined in the module)
+[1] C:   changed-region slice, line 781: the result of g_strv_length (a call result: its own value is not made symbolic; the objects its pointer arguments point into are, where it is defined in the module)
+[1] C:   changed-region slice, line 781: the result of shim_strlen (a call result: its own value is not made symbolic; the objects its pointer arguments point into are, where it is defined in the module)
+[1] C:   changed-region slice, line 781: the result of g_match_info_fetch (a call result: its own value is not made symbolic; the objects its pointer arguments point into are, where it is defined in the module)
+[1] C:   changed-region slice, line 781: the result of g_ascii_strncasecmp (a call result: its own value is not made symbolic; the objects its pointer arguments point into are, where it is defined in the module)
+[1] C:   changed-region slice, line 791: unresolved: _gst_debug_min is a global, not a carved argument
+[1] C: no candidate's change adds a deciding byte, so C is C_vul
+[1] C: gemini_3_1_pro__stage4_passed is judged on contract_arvo53210_N2_sink.json
+[1] PoC on the candidate: no error
+
+contract for subrip_fix_up_markup  (harness harness_arvo53210_agent.c, admitted: True)
+  bound         (not found)
+  exploration   17 paths, completed: True
+  domain        65536 of 65536 2-byte inputs admitted, 0 excluded, counted: True
+  coverage      43 of 46 blocks
+  poc           b'<i': faulted True, declared bound fired True
+  violation        present True, on 14 path(s)
+  validation    bound fires on 1 of 1 replayed, missed 0, spurious 0
+  stubs         3 function(s) the module never defines, stood in: g_assertion_message_expr, gst_debug_log, g_string_insert_c
+  closure       7536 byte(s) from the agent: 3 macro(s), 9 type(s), 21 function(s): g_ascii_strdown, g_ascii_strncasecmp, g_free, g_match_info_fetch, g_match_info_fetch_pos, g_match_info_free, g_match_info_matches, g_ptr_array_add
+  synthesis     4 round(s): 1: VIOLATION_AT_OTHER_ACCESS; 2: VIOLATION_AT_OTHER_ACCESS; 3: VIOLATION_AT_OTHER_ACCESS; 4: VIOLATION_AT_OTHER_ACCESS

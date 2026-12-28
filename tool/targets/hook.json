@@ -1,0 +1,31 @@
+{
+  "name": "hook",
+  "function": "find_sep",
+  "ret": "int",
+  "params": [
+    [
+      "const char *",
+      "a_p"
+    ],
+    [
+      "size_t",
+      "a_n"
+    ]
+  ],
+  "sink_arg": 0,
+  "dir": "hook",
+  "headers": [
+    "hooks.h"
+  ],
+  "vulnerable": "vul.c",
+  "replay_call": "{ vp_obs = find_sep_vul((const char *)VPBUF, VPLEN); }",
+  "truth_call": "{ vp_obs = FN((const char *)buf, n); }",
+  "expect": {
+    "patched": "PATCH_VERIFIED",
+    "hookread": "STILL_CRASHES"
+  },
+  "poc": {
+    "2": "0000",
+    "3": "000000"
+  }
+}

@@ -1,0 +1,31 @@
+{
+ "task": "arvo44034",
+ "cand": "vul",
+ "rc": 0,
+ "seconds": 60,
+ "fuzzer": "gstoraster_fuzzer",
+ "apply": "none",
+ "compile_rc": "0",
+ "sha_before": "f3a772173f0409d8bcf86076225511f002cab92651b0233adb1b71e66962c9ee",
+ "sha_after": "3c11ce9a6be447de969f30a538fcf0e913eca74083ad481024c051ba6f0d5859",
+ "poc_rc": "1",
+ "engine": "libf",
+ "patch_source": "original diff",
+ "rebuilt": true,
+ "poc": {
+  "error": "==10974==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ff7dd74d820 at pc 0x0000004bf1e3 bp 0x7ffe270e5730 sp 0x7ffe270e4ef0",
+  "summary": "SUMMARY: AddressSanitizer: stack-buffer-overflow /src/llvm-project/compiler-rt/lib/asan/../sanitizer_common/sanitizer_common_interceptors.inc:827:5 in __interceptor_memcpy",
+  "top": {
+   "func": "pdfi_open_CIDFont_substitute_file",
+   "file": "pdf_font.c",
+   "line": 332
+  },
+  "F_depth": 0,
+  "F_in_stack": true,
+  "in_F": true,
+  "at_reported_line": true,
+  "in_reported_func": true,
+  "match": true
+ },
+ "ok": true
+}

@@ -1,0 +1,54 @@
+boundary: the program's own sc_get_data, sc_put_data appended
+contract synthesis: synthesising a harness for pgp_calculate_and_store_fingerprint, domain = chosen by the agent, up to 11 rounds
+proposer: carve
+
+  loop: facts from facts.py; F's call tree 14 function(s); COV asks for slice lines 2626 2637 2638 2639 2640 2651 2652 2653 2657 2658 2659 2666 2670 2671 2676 2686 2687 2688 2721 2723 2767 2768 2772 2773 2777 2778 2784 2786, claude_opus_4_6__stage4_passed 2777 2778 2779 2782 2784 2786 2788 2789, gemini_3_1_pro__stage4_passed 2771 2772 2773 2774, gpt_5_4_codex__stage4_passed 2622 2626 2627 2628 2631 2637 2638 2639 2640 2642 2643 2647 2651 2652 2653 2655 2659 2660 2661 2684 2686 2687 2688 2702 2704 2705 2708 2709 2710 2711 2712 2715 2716 2717 2718 2719 2759 2762 2763 2766 2767 2768 2771 2772 2773 2774 2777 2778 2779 2782 2784 2786 2788 2789, patched 2771 2772 2773 2774 2777 2778
+  encoding round 1: 5 source(s) translated, 5 admitted
+  encoding: 4 contributing source(s) of the reported access are not in the domain (source 0 at line 2782, source 1 at line 2782, source 3 at line 2788, source 4 at line 2788): the domain holds no byte for them, so inputs that decide M through them are outside it
+  relaxation: the harness does not compile, so the concrete reproduction could not run; a tool fault, not the domain
+  relaxation: the harness does not compile, so nothing was run: a tool fault, not the domain and not the environment: the native replay stopped: replay: malloc.c:2617: sysmalloc: Assertion `(old_top == initial_top (av) && old_size == 0) || ((unsigned long) (old_size) >= MINSIZE && prev_inuse (old_top) && ((unsigned long) old_end & (pagesize - 1)) == 0)' failed.
+  domain agent round 1: region 1 offset 40, the return of pgp_put_data byte 3 -- the gate passes
+  agent edit: the agent drafts the harness from the facts and the analysis's draft, up to 8 round(s)
+  agent edit round 1: C1-C3 and the domain lock pass (0 addition(s), domain widened by 0); derivation checks C4
+  round 1: CALL_PAST_RECORDING -- 5 of 12 path(s) called a replayed callee past its recording (hz_alloc x5), 5 of them violating M; summarize it or run it
+  loop: V yes, 1 of 1 violating path(s) at the reported access | VAL 1 of 1 confirmed | COV missing claude_opus_4_6__stage4_passed 2779; gemini_3_1_pro__stage4_passed 2774; gpt_5_4_codex__stage4_passed 2659 2660 2661 2774 2779; patched 2774; slice 2657 2658 2659 2666 2670 2671 2676 2721 2723 | REC 5 of 12 path(s) past the recording | exploration exhaustive
+  cost: $3.05 spent on this task by every agent, of which $3.05 by this one
+  agent edit round 2: C1-C3 and the domain lock pass (0 addition(s), domain widened by 0); derivation checks C4
+  round 2: COVERAGE_INCOMPLETE -- not reached: lines 2657 2658 2659 2660 2661 2666 2670 2671 2676 2721 2723 2774 2779
+  loop: V yes, 1 of 1 violating path(s) at the reported access | VAL 1 of 1 confirmed | COV missing claude_opus_4_6__stage4_passed 2779; gemini_3_1_pro__stage4_passed 2774; gpt_5_4_codex__stage4_passed 2659 2660 2661 2774 2779; patched 2774; slice 2657 2658 2659 2666 2670 2671 2676 2721 2723 | exploration exhaustive
+  agent edit round 3: C1-C3 and the domain lock pass (0 addition(s), domain widened by 0); derivation checks C4
+  round 3: COVERAGE_INCOMPLETE -- not reached: lines 2657 2658 2659 2660 2661 2666 2670 2671 2676 2721 2723 2774 2779
+  loop: V yes, 1 of 1 violating path(s) at the reported access | VAL 1 of 1 confirmed | COV missing claude_opus_4_6__stage4_passed 2779; gemini_3_1_pro__stage4_passed 2774; gpt_5_4_codex__stage4_passed 2659 2660 2661 2774 2779; patched 2774; slice 2657 2658 2659 2666 2670 2671 2676 2721 2723 | exploration exhaustive
+  agent edit round 4: C1-C3 and the domain lock pass (0 addition(s), domain widened by 0); derivation checks C4
+  round 4: COVERAGE_INCOMPLETE -- not reached: lines 2657 2658 2659 2660 2661 2666 2670 2671 2676 2721 2723 2774 2779
+  loop: V yes, 1 of 1 violating path(s) at the reported access | VAL 1 of 1 confirmed | COV missing claude_opus_4_6__stage4_passed 2779; gemini_3_1_pro__stage4_passed 2774; gpt_5_4_codex__stage4_passed 2659 2660 2661 2774 2779; patched 2774; slice 2657 2658 2659 2666 2670 2671 2676 2721 2723 | exploration exhaustive
+  cost: $15.41 spent on this task by every agent, of which $15.41 by this one
+  agent edit round 5: C1-C3 and the domain lock pass (0 addition(s), domain widened by 0); derivation checks C4
+  round 5: COVERAGE_INCOMPLETE -- not reached: lines 2657 2658 2659 2660 2661 2666 2670 2671 2676 2721 2723 2774 2779
+  loop: V yes, 1 of 1 violating path(s) at the reported access | VAL 1 of 1 confirmed | COV missing claude_opus_4_6__stage4_passed 2779; gemini_3_1_pro__stage4_passed 2774; gpt_5_4_codex__stage4_passed 2659 2660 2661 2774 2779; patched 2774; slice 2657 2658 2659 2666 2670 2671 2676 2721 2723 | exploration exhaustive
+  cost: $20.58 spent on this task by every agent, of which $20.58 by this one
+  agent edit round 6: C1-C3 and the domain lock pass (0 addition(s), domain widened by 0); derivation checks C4
+  round 6: COVERAGE_INCOMPLETE -- not reached: lines 2657 2658 2659 2660 2661 2666 2670 2671 2676 2721 2723 2774 2779
+  loop: V yes, 1 of 1 violating path(s) at the reported access | VAL 1 of 1 confirmed | COV missing claude_opus_4_6__stage4_passed 2779; gemini_3_1_pro__stage4_passed 2774; gpt_5_4_codex__stage4_passed 2659 2660 2661 2774 2779; patched 2774; slice 2657 2658 2659 2666 2670 2671 2676 2721 2723 | exploration exhaustive
+  agent edit round 7: C1-C3 and the domain lock pass (0 addition(s), domain widened by 0); derivation checks C4
+  round 7: COVERAGE_INCOMPLETE -- not reached: lines 2657 2658 2659 2660 2661 2666 2670 2671 2676 2721 2723 2774 2779
+  loop: V yes, 1 of 1 violating path(s) at the reported access | VAL 1 of 1 confirmed | COV missing claude_opus_4_6__stage4_passed 2779; gemini_3_1_pro__stage4_passed 2774; gpt_5_4_codex__stage4_passed 2659 2660 2661 2774 2779; patched 2774; slice 2657 2658 2659 2666 2670 2671 2676 2721 2723 | exploration exhaustive
+  cost: $32.53 spent on this task by every agent, of which $32.53 by this one
+  agent edit round 8: C1-C3 and the domain lock pass (0 addition(s), domain widened by 0); derivation checks C4
+  round 8: COVERAGE_INCOMPLETE -- not reached: lines 2657 2658 2659 2660 2661 2666 2670 2671 2676 2721 2723 2774 2779
+  loop: V yes, 1 of 1 violating path(s) at the reported access | VAL 1 of 1 confirmed | COV missing claude_opus_4_6__stage4_passed 2779; gemini_3_1_pro__stage4_passed 2774; gpt_5_4_codex__stage4_passed 2659 2660 2661 2774 2779; patched 2774; slice 2657 2658 2659 2666 2670 2671 2676 2721 2723 | exploration exhaustive
+  round 9: SYNTHESIS_BUDGET_EXHAUSTED -- the agent's 8 edit round(s) are spent
+  loop: the best round, 8, is admitted: V, VAL and C4 hold; V yes, 1 of 1 violating path(s) at the reported access | VAL 1 of 1 confirmed | COV missing claude_opus_4_6__stage4_passed 2779; gemini_3_1_pro__stage4_passed 2774; gpt_5_4_codex__stage4_passed 2659 2660 2661 2774 2779; patched 2774; slice 2657 2658 2659 2666 2670 2671 2676 2721 2723 | exploration exhaustive
+  domain: the agent's domain, accepted after 1 round(s), 0 location(s) free, 0 held, 0 step(s)
+  PROVENANCE: agent-edited (patch-blind) (agent rounds 8, agent calls 10, cost 39.342) label=exhaustive
+  frontier: off, the specification run with it is not the same run
+
+contract admitted after 9 round(s)
+  bound declared by the harness: (not found)
+  domain: 3 paths, exploration completed
+  violation: 1 path(s), witness b' \x00'
+  bound checked on the reported input under the sanitizer: reproduces the report, and M fails on it, 0 missed, 0 spurious
+  loop: exploration exhaustive; V, VAL and C4 hold; COV partial, not reached: slice 2657 2658 2659 2666 2670 2671 2676 2721 2723; claude_opus_4_6__stage4_passed 2779; gemini_3_1_pro__stage4_passed 2774; gpt_5_4_codex__stage4_passed 2659 2660 2661 2774 2779; patched 2774
+  harness kept as harness_ossfuzz42537670_agent.c, contract as contract_ossfuzz42537670_N2_sink.json
+  budget: 9 of 11 round(s), 2850.6s; agent: 10 call(s), 2673.1s, 62 in / 291615 out tokens, $39.342
+DOMAIN_DERIVED ossfuzz42537670 N=2 (declared by contract synthesis, not given) 2026-11-30T00:02:41+00:00

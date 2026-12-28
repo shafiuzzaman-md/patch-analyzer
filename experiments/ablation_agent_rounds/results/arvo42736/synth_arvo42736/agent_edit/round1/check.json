@@ -1,0 +1,196 @@
+{
+ "ok": true,
+ "additions": [],
+ "evidence": {
+  "range": [],
+  "replay": []
+ },
+ "advice": [],
+ "constrained": {
+  "objects": [
+   {
+    "object": "vp_s_obj",
+    "name": "vp_stub_stream_object",
+    "kind": "stub",
+    "constrained": false
+   }
+  ],
+  "by_kind": {
+   "stub": {
+    "n": 1,
+    "constrained": 0
+   }
+  },
+  "unrecorded": [],
+  "assumes": 0,
+  "domain": {
+   "bytes": 2,
+   "constrained": 0,
+   "free": 2
+  }
+ },
+ "stub_plan": {
+  "entries": {
+   "pdfi_open_resource_file": {
+    "influences": "functionality",
+    "preserves": "symbolic",
+    "constraint": "definition",
+    "writes": "*s (the stream pointer pdf_cmap_open_file reads at lines 645,646,647,650,655)",
+    "how": "never recorded (the PoC's own run crashes at line 642 before reaching line 643, so recorded_calls has no entry for it), so it is stubbed, not replayed: returns a fully symbolic int, matching pdf_file.c:1566-1631's two real outcomes (0 on success, a negative gs_note_error(...) code on failure) without picking either, and always sets *s to a freshly allocated object with symbolic content so the lines pdf_cmap_open_file reads it on next never dereference NULL."
+   },
+   "sfseek": {
+    "influences": "none",
+    "preserves": "bypass",
+    "constraint": "none",
+    "writes": "nothing pdf_cmap_open_file reads",
+    "how": "never recorded (same reason)"
+   },
+   "sftell": {
+    "influences": "functionality",
+    "preserves": "symbolic",
+    "constraint": "type",
+    "writes": "*buflen (line 646, which pdf_cmap_open_file reads at lines 648,650)",
+    "how": "never recorded (same reason)"
+   },
+   "sfread": {
+    "influences": "none",
+    "preserves": "bypass",
+    "constraint": "none",
+    "writes": "nothing pdf_cmap_open_file reads",
+    "how": "never recorded (same reason)"
+   },
+   "sfclose": {
+    "influences": "none",
+    "preserves": "bypass",
+    "constraint": "none",
+    "writes": "nothing pdf_cmap_open_file reads",
+    "how": "never recorded (same reason)",
+    "ignores its argument and returns 0 (pdf_cmap_open_file never reads sfclose's result at line 655). gs_alloc_bytes (line 648, via ctx->memory->procs.alloc_bytes, gsmemory.h:240-241): the carve resolves ctx->memory to region 5 (r1+48->r5+0) and its procs.alloc_bytes slot (region 5 offset 64, gsmemory.h:214-242: alloc_bytes is the 8th function pointer in gs_memory_procs_t, 7*8": "56 bytes into procs, which itself starts at gs_memory_s offset 8) to the real \"chunk_alloc_bytes\" by name"
+   }
+  },
+  "checked": [
+   {
+    "callee": "pdfi_open_resource_file",
+    "kind": "stub",
+    "influence": "functionality",
+    "evidence": [
+     "line 644: a branch",
+     "line 645: an argument of the call to sfseek",
+     "line 646: an argument of the call to sftell",
+     "line 646: a store to memory that outlives pdf_cmap_open_file"
+    ],
+    "plan": {
+     "influences": "functionality",
+     "preserves": "symbolic",
+     "constraint": "definition",
+     "writes": "*s (the stream pointer pdf_cmap_open_file reads at lines 645,646,647,650,655)",
+     "how": "never recorded (the PoC's own run crashes at line 642 before reaching line 643, so recorded_calls has no entry for it), so it is stubbed, not replayed: returns a fully symbolic int, matching pdf_file.c:1566-1631's two real outcomes (0 on success, a negative gs_note_error(...) code on failure) without picking either, and always sets *s to a freshly allocated object with symbolic content so the lines pdf_cmap_open_file reads it on next never dereference NULL."
+    },
+    "ok": true,
+    "failures": []
+   },
+   {
+    "callee": "sfclose",
+    "kind": "stub",
+    "influence": "none",
+    "evidence": [
+     "what the tool could not trace in pdf_cmap_open_file"
+    ],
+    "plan": {
+     "influences": "none",
+     "preserves": "bypass",
+     "constraint": "none",
+     "writes": "nothing pdf_cmap_open_file reads",
+     "how": "never recorded (same reason)",
+     "ignores its argument and returns 0 (pdf_cmap_open_file never reads sfclose's result at line 655). gs_alloc_bytes (line 648, via ctx->memory->procs.alloc_bytes, gsmemory.h:240-241): the carve resolves ctx->memory to region 5 (r1+48->r5+0) and its procs.alloc_bytes slot (region 5 offset 64, gsmemory.h:214-242: alloc_bytes is the 8th function pointer in gs_memory_procs_t, 7*8": "56 bytes into procs, which itself starts at gs_memory_s offset 8) to the real \"chunk_alloc_bytes\" by name"
+    },
+    "ok": true,
+    "failures": []
+   },
+   {
+    "callee": "sfread",
+    "kind": "stub",
+    "influence": "none",
+    "evidence": [
+     "what the tool could not trace in pdf_cmap_open_file"
+    ],
+    "plan": {
+     "influences": "none",
+     "preserves": "bypass",
+     "constraint": "none",
+     "writes": "nothing pdf_cmap_open_file reads",
+     "how": "never recorded (same reason)"
+    },
+    "ok": true,
+    "failures": []
+   },
+   {
+    "callee": "sfseek",
+    "kind": "stub",
+    "influence": "none",
+    "evidence": [
+     "what the tool could not trace in pdf_cmap_open_file"
+    ],
+    "plan": {
+     "influences": "none",
+     "preserves": "bypass",
+     "constraint": "none",
+     "writes": "nothing pdf_cmap_open_file reads",
+     "how": "never recorded (same reason)"
+    },
+    "ok": true,
+    "failures": []
+   },
+   {
+    "callee": "sftell",
+    "kind": "stub",
+    "influence": "functionality",
+    "evidence": [
+     "line 646: a store to memory that outlives pdf_cmap_open_file"
+    ],
+    "plan": {
+     "influences": "functionality",
+     "preserves": "symbolic",
+     "constraint": "type",
+     "writes": "*buflen (line 646, which pdf_cmap_open_file reads at lines 648,650)",
+     "how": "never recorded (same reason)"
+    },
+    "ok": true,
+    "failures": []
+   },
+   {
+    "callee": "vp_dummy_alloc_bytes",
+    "kind": "alloc",
+    "ok": true
+   }
+  ]
+ },
+ "C3": {
+  "ok": true,
+  "failures": []
+ },
+ "C1": {
+  "ok": true,
+  "failures": [],
+  "additions": [],
+  "stub_state": {}
+ },
+ "C2": {
+  "ok": true,
+  "failures": []
+ },
+ "domain": {
+  "ok": true,
+  "failures": [],
+  "locations_draft": 2,
+  "locations_agent": 2,
+  "widened": 0,
+  "widened_at": [],
+  "agent_at": [
+   "(2, 9)",
+   "(4, 43035)"
+  ]
+ },
+ "stub_state": {},
+ "message": ""
+}

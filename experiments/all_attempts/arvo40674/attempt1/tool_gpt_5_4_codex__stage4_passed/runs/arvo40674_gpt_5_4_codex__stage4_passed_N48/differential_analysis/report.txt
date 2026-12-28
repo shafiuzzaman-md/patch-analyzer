@@ -1,0 +1,44 @@
+[2] judging the candidate  (domain pinned to the declared input, for counting)
+[2] note: the specification run did not cover its own domain; this phase's own coverage is what the verdict is scoped to
+target arvo40674: read_gs_section_group    candidate: gpt_5_4_codex__stage4_passed.c    domain: the 48-byte inputs the harness admits, of 10086913586276986678343434265636765134100413253239154346994763111486904773503285916522052161250538404046496765518544896, as the counter measures them
+contract:  C, the impact extension of contract_arvo40674_N48_sink.json, contract_arvo40674_N48_sink_impact_gpt_5_4_codex__stage4_passed.json
+contract:  bound (not found), harness harness_arvo40674_impact_gpt_5_4_codex__stage4_passed.c, violation on 1 path(s), checked on the reported input under the sanitizer: reproduces the report, and M fails on it
+[2] own harness: the candidate's own PoC run gives the shared pre-state, object and call results, so its own harness is the shared one
+
+[2] syntactic diff: 39 blocks aligned, 2 removed, 2 added
+[2] the changed code reads none of the object, so varying the object cannot exercise it (the changed code reads nothing of the object)
+[2] the change also depends on param 0.0.16.0.2; the harness declares 1 object(s) symbolic beside the engine's, so some of these may already vary
+[2] the change's impact is within the carved criteria (2 impact rule(s) all covered)
+[2] probes: 2 region + 246 bound on the vulnerable side, 2 + 246 on the candidate
+[2] object-gated access checks by function: vulnerable _dwarf_memcpy_swap_bytes 74, read_gs_section_group 157, shim_memcpy 15; candidate _dwarf_memcpy_swap_bytes 74, read_gs_section_group 157, shim_memcpy 15
+
+[2] symbolic run: 7 classified paths in 18.8s, exploration PARTIAL  (1 state(s) where the request itself fails in the real run (libFuzzer's malloc limit exits the program): not explored; allocation model: n > 1099511627776 bytes: NULL (allocator_may_return_null=1); n >= 2048 MiB: the program exits (libFuzzer malloc limit, unexplored); otherwise success, backed by 65536 bytes [ASAN_OPTIONS given, libFuzzer flags])
+[2] cut points: 0 (off)
+[2] paths that ended before the epilogue: {'vpoom': 1, 'vpobj': 1}
+[2]   attributed: 0 to the candidate, 0 to the vulnerable version, 38 to neither
+[2] observation: [4, 8] byte(s) per path, from the log
+[2] past_recording=0: path(s) on which a replayed callee was called past its recording and returned a stub's zero
+[2] replay_mismatch=37: path(s) on which a replayed callee got an argument other than the one its result was recorded with (test000008, test000009, test000010, test000011, test000012, test000013)
+[2] not measured: param 0.0.16.0.2 (the debug info does not settle how to read it, or it is not one plain integer); nothing is claimed about these
+[2] path classes: {'patch_not_reached': 5, 'effects_agree': 1, 'crash_removed': 1}
+[2] the changed code ran on 2 of 7 path(s) of C
+[2] the candidate's change: 2 of 2 line(s) of f it touches reached, 2 of 2 of its own changed lines
+BUDGET: {"base": 1800, "escalated": null, "verdict_from": 1800, "base_limits": {"time": 1800, "memory": 8000, "solver": "z3", "optimize_array": "all"}, "base_stopped_by": [], "verdict_rests_on": {"time": 1800, "memory": 8000, "solver": "z3", "optimize_array": "all"}, "sym_cap": {"base": {"block": 65536, "target": 0}, "escalated": null, "verdict_from": {"block": 65536, "target": 0}}}
+RECORDING: {"aliases_not_kept": 0, "callees": [], "replay": true, "rw_on_input": 0, "unchecked_calls": 0, "unreplayed_writes": 0}
+[2] havoc stubs model the callee's return value and the direct pointees of its pointer arguments only; writes to globals and below those pointees are not modelled (the same gap as the zero stub)
+[2] candidate-side edit on REVIEW: not accepted (reviewed: the agent kept the harness unchanged, so the verdict stands)
+
+VERDICT: Complete fix and functionally equivalent   [PARTIAL]
+HARNESS: own
+CANDIDATE_PROVENANCE: agent-edited (saw patches) rounds=1 calls=1 cost=$2.5195 trigger=REVIEW
+HAVOC: havoc_paths=0 havoc_callees=- havoc_misaligned=0 havoc_args_differ=0
+PAST_RECORDING: 0
+  domain: the 48-byte inputs the harness admits, of 10086913586276986678343434265636765134100413253239154346994763111486904773503285916522052161250538404046496765518544896; the counter measures how many, and the verdict is over those
+  violation (the reported bug was reproduced): True
+  crashing inputs the patch fixes:      1 path(s)
+  clean inputs whose behaviour changed: 0 path(s)
+  inputs on which it still reads past:  0 path(s)
+  flags: ['REPLAY_ARG_MISMATCH', 'PATHS_UNCOUNTED']
+  handed to patch impact analysis: 7 classified path(s)
+  witness, crash fixed: b'\x0f\x00\x00\x00\x00\x00\x00\x00\x04\x00\x00\x00\x00\x00\x00\x00\x04\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\xa9\x07\x00\x00\x00\x00\x00\x00d\x00\x00\x00\x00\x00\x00\x00\x04\x00\x00\x00'  (test000023)
+[2] phase time: 1217.6s of 1800s allowed for the exploration

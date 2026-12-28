@@ -1,0 +1,32 @@
+{
+ "functions": {
+  "src/libopensc/card-sc-hsm.c:sc_hsm_list_files": {
+   "state": "split",
+   "n_cus": 1,
+   "n_valid": 1,
+   "compiles": true,
+   "dse_inputs": true,
+   "cmp": {
+    "equal": [
+     "sc_hsm_list_files(card, buf, buflen)",
+     "sc_transmit_apdu(card, &apdu)",
+     "-1107",
+     "apdu->resplen",
+     "0"
+    ],
+    "restricted": [],
+    "changed": [],
+    "lost": [],
+    "new": [
+     "-1303"
+    ],
+    "z3_error": []
+   },
+   "dse": "no_difference"
+  }
+ },
+ "notes": [],
+ "verdict": "safe",
+ "reason": "all 1 CUs safe",
+ "seconds": 46.1
+}

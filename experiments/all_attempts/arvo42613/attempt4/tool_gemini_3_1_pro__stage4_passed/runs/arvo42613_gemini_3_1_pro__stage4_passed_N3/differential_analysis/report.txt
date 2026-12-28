@@ -1,0 +1,45 @@
+[2] judging the candidate  (domain pinned to the declared input, for counting)
+target arvo42613: ps_font_def_func    candidate: gemini_3_1_pro__stage4_passed.c    domain: all 3-byte inputs
+contract:  C_vul, contract_arvo42613_N3_sink.json
+contract:  bound (not found), harness harness_arvo42613_agent.c, violation on 1 path(s), checked on the reported input under the sanitizer: reproduces the report, and M fails on it
+[2] own harness: from the candidate's own PoC run: 0 pre-state byte(s) of its own, its object 17 byte(s) (shared 17), its own call results
+[2] own harness: region(s) [7] carved only in the candidate's run, laid down by its view
+[2] own harness: the analysis boundary is extended for both versions by the definitions the candidate's own run reaches: gs_identity_transfer, gs_mapped_transfer, zfont_glyph_name (whole file(s) src-vul/ghostpdl/psi/zbfont.c); left outside (no address, a call through it ends the path): zpdfi_glyph_index (src-vul/ghostpdl/psi/zpdfops.c:939:5: error: use of undeclared identifier 'ref')
+
+[2] syntactic diff: 356 blocks aligned, 21 removed, 21 added
+[2] stubs: 47 function(s) the module calls and never defines, stood in by zero-returning stubs on both sides: ref_struct_reloc_ptrs, ref_struct_enum_ptrs, ref_struct_clear_marks, check_type_failed, gs_lib_ctx_get_interp_instance, gs_definefont, font_bbox_param, ialloc_set_space, dict_uid_param, gs_default_init_fstack, gs_no_define_font, zbase_make_font ...
+[2] own harness check: the PoC input through it with the candidate: bound quiet, guard page quiet; the candidate's PoC run: does not reproduce  -> agrees
+[2] the changed code reads none of the object, so varying the object cannot exercise it (the changed code reads nothing of the object)
+[2] the change also depends on s (param 1), s->cur (param 1.0.1), which the harness holds concrete
+[2] the change reaches 1 object(s) the carve does not hold; judging over the carve there is
+[2] probes: 21 region + 2547 bound on the vulnerable side, 21 + 2539 on the candidate
+[2] object-gated access checks by function: vulnerable build_FDArray_sub_font 19, build_gs_FDArray_font 34, build_gs_font 195, build_gs_font_procs 32, build_gs_outline_font 41, build_gs_primitive_font 65, build_gs_simple_font 69, build_gs_sub_font 124, build_proc_name_refs 36, clear_stack_oper_func 11, copy_font_name 17, define_gs_font 11, font_data_clear_marks 7, font_data_enum_ptrs 13, font_data_reloc_ptrs 7, font_with_same_UID_and_another_metrics 50, get_GlyphNames2Unicode 21, get_font_name 18, get_zfont_glyph_name 3, gs_font_map_glyph_by_dict 111, gs_font_map_glyph_to_unicode 93, gs_identity_transfer 3, gs_mapped_transfer 5, gsicc_create_getv2buffer 31, init_gs_simple_font 21, lookup_gs_simple_font_encoding 82, pdf_ps_free_array_contents 34, pdf_ps_make_null 6, pdf_ps_obj_has_type 5, pdf_ps_pop_oper_func 5, pdf_ps_stack_count 5, pdf_ps_stack_pop 46, pdfi_countdown_impl 8, pdfi_countup_impl 5, ps_font_def_func 1003, ps_pdf_null_oper_func 4, shim_memcmp 20, shim_memcpy 15, shim_memset 13, sub_font_params 103, vpfr__pdfi_array_alloc 0, vpfr__pdfi_array_put 0, vpfr__pdfi_create_Encoding 0, vpfr__pdfi_name_alloc 0, vpfr__pdfi_object_alloc 0, vpic.0 1, vpic.1 1, vpic.2 1, zbuildfont3 23, zfont_encode_char 44, zfont_glyph_name 30; candidate build_FDArray_sub_font 19, build_gs_FDArray_font 34, build_gs_font 195, build_gs_font_procs 32, build_gs_outline_font 41, build_gs_primitive_font 65, build_gs_simple_font 69, build_gs_sub_font 124, build_proc_name_refs 36, clear_stack_oper_func 11, copy_font_name 17, define_gs_font 11, font_data_clear_marks 7, font_data_enum_ptrs 13, font_data_reloc_ptrs 7, font_with_same_UID_and_another_metrics 50, get_GlyphNames2Unicode 21, get_font_name 18, get_zfont_glyph_name 3, gs_font_map_glyph_by_dict 111, gs_font_map_glyph_to_unicode 93, gs_identity_transfer 3, gs_mapped_transfer 5, gsicc_create_getv2buffer 31, init_gs_simple_font 21, lookup_gs_simple_font_encoding 82, pdf_ps_free_array_contents 34, pdf_ps_make_null 6, pdf_ps_obj_has_type 5, pdf_ps_oper_cmp 13, pdf_ps_pop_oper_func 5, pdf_ps_stack_count 5, pdf_ps_stack_pop 46, pdfi_countdown_impl 8, pdfi_countup_impl 5, ps_font_def_func 982, ps_pdf_null_oper_func 4, shim_memcmp 20, shim_memcpy 15, shim_memset 13, sub_font_params 103, vpfr__pdfi_array_alloc 0, vpfr__pdfi_array_put 0, vpfr__pdfi_create_Encoding 0, vpfr__pdfi_name_alloc 0, vpfr__pdfi_object_alloc 0, vpic.0 1, vpic.1 1, vpic.2 1, zbuildfont3 23, zfont_encode_char 44, zfont_glyph_name 30
+[2] bulk-memory writes redirected through the log: 22 / 22
+
+[2] symbolic run: 4 classified paths in 17.0s, exploration completed
+[2] cut points: 0 (off)
+[2] observation: [4, 28, 44] byte(s) per path, from the log
+[2] past_recording=0: path(s) on which a replayed callee was called past its recording and returned a stub's zero
+[2] replay_mismatch=0: path(s) on which a replayed callee got an argument other than the one its result was recorded with
+[2] not measured: s (param 1), s->cur (param 1.0.1) (the debug info does not settle how to read it, or it is not one plain integer); nothing is claimed about these
+[2] path classes: {'effects_agree': 3, 'crash_removed': 1}
+[2] the changed code ran on 4 of 4 path(s) of C_vul
+[2] the candidate's change: 21 of 21 line(s) of f it touches reached, 21 of 21 of its own changed lines
+BUDGET: {"base": 1800, "escalated": null, "verdict_from": 1800, "base_limits": {"time": 1800, "memory": 8000, "solver": "z3", "optimize_array": "all"}, "base_stopped_by": [], "verdict_rests_on": {"time": 1800, "memory": 8000, "solver": "z3", "optimize_array": "all"}, "sym_cap": {"base": {"block": 65536, "target": 0}, "escalated": null, "verdict_from": {"block": 65536, "target": 0}}}
+RECORDING: {"aliases_not_kept": 0, "callees": [], "replay": true, "rw_on_input": 0, "unchecked_calls": 0, "unreplayed_writes": 0}
+[2] havoc stubs model the callee's return value and the direct pointees of its pointer arguments only; writes to globals and below those pointees are not modelled (the same gap as the zero stub)
+[2] candidate-side edit on REVIEW: not accepted (reviewed: the agent kept the harness unchanged, so the verdict stands)
+
+VERDICT: Complete fix and functionally equivalent   [EXHAUSTIVE]
+HARNESS: own
+PROVENANCE: agent-edited (patch-blind) (agent rounds 5, agent calls 5, cost 27.2913) loop=exhaustive coverage=full
+CANDIDATE_PROVENANCE: agent-edited (saw patches) rounds=2 calls=2 cost=$5.2402 trigger=REVIEW
+HAVOC: havoc_paths=0 havoc_callees=- havoc_misaligned=0 havoc_args_differ=0
+PAST_RECORDING: 0
+  violation (the reported bug was reproduced): True
+  crashing inputs the patch fixes:      1 path(s)
+  clean inputs whose behaviour changed: 0 path(s)
+  inputs on which it still reads past:  0 path(s)
+  handed to patch impact analysis: 4 classified path(s)
+  witness, crash fixed: b'\x00\x00\x80'  (test000004)
+[2] phase time: 1234.5s of 1800s allowed for the exploration

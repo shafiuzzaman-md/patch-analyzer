@@ -1,0 +1,61 @@
+$ cd /opt/vp
+$ VP_TARGET=arvo33251 VP_SINK_OBJECT=1 /usr/bin/python3 /opt/vp/verify.py --target arvo33251 --candidate gemini_3_1_pro__stage4_passed --n 38 --max-time 1800 --max-memory 8000 --count-time 1200 --rounds 1 --model claude-sonnet-5 --candidates patched,claude_opus_4_6__stage4_passed,gemini_3_1_pro__stage4_passed,gpt_5_4_codex__stage4_passed,noop --count
+# 2026-12-04T11:58:31+0000  exit 2  1865.6s
+# ----------------------------------------------------------------------
+=== get_meta_from_header, candidate gemini_3_1_pro__stage4_passed, all 38-byte inputs ===
+
+[1] the admitted contract is reused although the engine has changed since it was derived (VP_REUSE_ADMITTED=1; derived under fa52db77fd45dd58, now f1510cf5871ac268)
+[1] contract already admitted, reusing contract_arvo33251_N38_sink.json
+
+[1] C: extending contract_arvo33251_N38_sink.json once with the bytes 1 candidate(s)' changes decide on
+[1] C: carve: C_vul's; slicing 1 candidates' changed operations: 0 captured value(s) made symbolic, 0 held, 0 argument(s) and 0 pointer offset(s) made symbolic
+[1] C:   argument 3: read by the change, an input location of C_vul; it stays as C_vul has it
+[1] C:   unresolved: %_ is neither a parameter nor a load (alloca i32, align 4)
+[1] C: no candidate's change adds a deciding byte, so C is C_vul
+[1] C: gemini_3_1_pro__stage4_passed is judged on contract_arvo33251_N38_sink.json
+[1] PoC on the candidate: no error
+[2] judging the candidate  (domain pinned to the declared input, for counting)
+[2] note: the specification run did not cover its own domain; this phase's own coverage is what the verdict is scoped to
+target arvo33251: get_meta_from_header    candidate: gemini_3_1_pro__stage4_passed.c    domain: the 38-byte inputs the harness admits, of 32592575621351777380295131014550050576823494298654980010178247189670100796213387298934358016, as the counter measures them
+contract:  C_vul, contract_arvo33251_N38_sink.json
+contract:  bound (not found), harness harness_arvo33251_agent.c, violation on 20 path(s), checked on the reported input under the sanitizer: reproduces the report, and M fails on it
+[2] own harness: not built, ablation: the candidate is judged on H
+
+[2] syntactic diff: 36 blocks aligned, 4 removed, 4 added
+[2] stubs: 2 function(s) the module calls and never defines, stood in by zero-returning stubs on both sides: getenv, fprintf
+[2] the changed code reads none of the object, so varying the object cannot exercise it (the changed code reads nothing of the object)
+[2] the change also depends on header_len (param 3), which the harness holds concrete
+[2] the change reaches 1 object(s) the carve does not hold; judging over the carve there is
+[2] probes: 4 region + 247 bound on the vulnerable side, 4 + 243 on the candidate
+[2] object-gated access checks by function: vulnerable endian_handler 83, get_meta_from_header 135, is_little_endian 6, shim_memcpy 15; candidate endian_handler 83, get_meta_from_header 131, is_little_endian 6, shim_memcpy 15
+
+[2] symbolic run: 9 classified paths in 1861.3s, exploration PARTIAL  (the engine did not stop at its time limit and was killed; the engine exited with status -9, so it did not finish on its own terms; allocation model: n > 1099511627776 bytes: NULL (allocator_may_return_null=1); n >= 2048 MiB: the program exits (libFuzzer malloc limit, unexplored); otherwise success, backed by 65536 bytes [ASAN_OPTIONS given, libFuzzer flags])
+[2] cut points: 0 (off)
+[2] observation: [0, 2, 10] byte(s) per path, from the log
+[2] past_recording=0: path(s) on which a replayed callee was called past its recording and returned a stub's zero
+[2] replay_mismatch=0: path(s) on which a replayed callee got an argument other than the one its result was recorded with
+[2] measured: header_len (param 3) was symbolic at the call
+[2] path classes: {'patch_not_reached': 7, 'unexplained_difference': 2}
+[2] the changed code ran on 0 of 9 path(s) of C_vul
+PATCH_NOT_EXERCISED: no path of contract_arvo33251_N38_sink.json ran a changed block of gemini_3_1_pro__stage4_passed.c
+[2] unprobed blocks of get_meta_from_header: none differ; every path over blocks the probes do not cover runs the same code in both versions, so the difference is in the pre-state or the environment's answers
+[2] native enumeration does not apply: 7 live domain byte(s), 72057594037927936 inputs, more than 65536
+ANALYSIS_BUDGET_EXHAUSTED: the exploration stopped at its time or memory limit after 9 classified path(s); what follows rests on the paths seen
+BUDGET: {"base": 1800, "escalated": null, "verdict_from": 1800, "base_limits": {"time": 1800, "memory": 8000, "solver": "z3", "optimize_array": "all"}, "base_stopped_by": ["time", "solver"], "verdict_rests_on": {"time": 1800, "memory": 8000, "solver": "z3", "optimize_array": "all"}, "sym_cap": {"base": {"block": 65536, "target": 0}, "escalated": null, "verdict_from": {"block": 65536, "target": 0}}}
+RECORDING: {"aliases_not_kept": 0, "callees": [], "replay": true, "rw_on_input": 0, "unchecked_calls": 0, "unreplayed_writes": 0}
+[2] havoc stubs model the callee's return value and the direct pointees of its pointer arguments only; writes to globals and below those pointees are not modelled (the same gap as the zero stub)
+
+NO VERDICT: MEASUREMENT_INCONSISTENT   [PARTIAL]
+HARNESS: shared_harness (ablation: judged on H, not on its own harness)
+PROVENANCE: agent-edited (patch-blind) (agent rounds 1, agent calls 3, cost 4.4118) loop=partial coverage=full partly exercised (BRANCH_OUTCOME_NOT_REACHED: 1180:no-true 1196:no-true)
+HAVOC: havoc_paths=0 havoc_callees=- havoc_misaligned=0 havoc_args_differ=0
+PAST_RECORDING: 0
+  the two versions differ on 2 path(s) where no changed block ran; witness test000008: input ad000000dea00000000000000000000000000000000000000000000000000000000000000000 (38 byte(s)), the vulnerable version returned 0xfffffffd and the candidate 0xfffffffd (4-byte return), a changed block ran in neither version, return equal, memory effects differ
+  The measurements contradict each other or the contract: the two versions differ, at the bound or in their effects, on a path where no changed block ran, or a crash was seen removed that the contract never recorded. The block diff, the observation capture, or a change the candidate made outside the diffed function is not what the experiment assumed, so the run cannot be read as a comparison of the two.
+  goes to: no further, since it is a fact about the candidate or the engine
+  the agent may see this: False
+
+[3] not run: differential analysis reached no verdict, so there is nothing to quantify.
+CONTRACT: {"added": [], "built_from": ["gemini_3_1_pro__stage4_passed"], "contract": "contract_arvo33251_N38_sink.json", "determined": [], "domain": {"agent": null, "held_rule": 4, "input_bytes": 38, "rule": null}, "introduced_variables": [], "new_observables": [], "status": "PATCH_NOT_EXERCISED", "unresolved": [{"kind": "unresolved", "why": "%_ is neither a parameter nor a load (alloca i32, align 4)"}], "vulnerability_part": "contract_arvo33251_N38_sink.json", "why_C_vul": "no candidate's change adds a deciding byte"}
+
+=== no verdict: MEASUREMENT_INCONSISTENT   (1865.5s) ===

@@ -1,0 +1,12 @@
+--- a/ghostpdl/pdf/pdf_cmap.c	2026-04-15 14:38:43.395682898 +0000
++++ b/ghostpdl/pdf/pdf_cmap.c	2026-04-15 14:38:43.397321934 +0000
+@@ -643,6 +643,9 @@
+     stream *s;
+     char fname[gp_file_name_sizeof];
+     const char *path_pfx = "CMap/";
++    if (cmap_name->size + strlen(path_pfx) >= gp_file_name_sizeof)
++        return gs_note_error(gs_error_limitcheck);
++
+     fname[0] = '\0';
+ 
+     strncat(fname, path_pfx, strlen(path_pfx));

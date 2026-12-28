@@ -1,0 +1,1814 @@
+{
+ "target": "arvo29769",
+ "candidate": "claude_opus_4_6__stage4_passed",
+ "N": 12,
+ "when": "2026-11-29T03:49:07+0000",
+ "vulnerability": {
+  "project": "libssh2",
+  "source_file": "src-vul/libssh2/src/kex.c",
+  "function": "ecdh_sha2_nistp",
+  "kind": "heap-buffer-overflow",
+  "access": "READ of size 25089",
+  "reported_at": 1773,
+  "object": "heap",
+  "object_bytes": 24,
+  "domain_derived": true,
+  "domain_rule": "the object read past is the input"
+ },
+ "harness": "harness_arvo29769_agent.c",
+ "synthesis": {
+  "rounds": 9,
+  "history": [
+   {
+    "round": 1,
+    "signal": "ENVIRONMENT_INCOMPLETE",
+    "detail": "2 path(s) fault through a null pointer off the target object: the environment leaves a location null where the program would fill it; model the call that fills it (a stub or a recorded result) so the path continues.\n  kex.c:2010 (2 path(s), address 56, in ecdh_sha2_nistp_vul): if(session->local.crypt->dtor) {; calls outside the analyzed code before it in F: LIBSSH2_FREE, LIBSSH2_ALLOC, _libssh2_er",
+    "harness": "94352153b3e27b6f",
+    "inputs": "4c3fc64fb916ef1f",
+    "seconds": 1843.4,
+    "paths": 4,
+    "budget": {
+     "base": 1800,
+     "escalated": null,
+     "verdict_from": 1800,
+     "base_limits": {
+      "time": 1800,
+      "memory": 8000,
+      "solver": "z3",
+      "optimize_array": "all"
+     },
+     "base_stopped_by": [],
+     "verdict_rests_on": {
+      "time": 1800,
+      "memory": 8000,
+      "solver": "z3",
+      "optimize_array": "all"
+     },
+     "sym_cap": {
+      "base": {
+       "block": 65536,
+       "target": 0
+      },
+      "escalated": null,
+      "verdict_from": {
+       "block": 65536,
+       "target": 0
+      }
+     }
+    },
+    "agent": {
+     "calls": 1,
+     "input_tokens": 70,
+     "output_tokens": 160958,
+     "cache_read_tokens": 5163555,
+     "cost_usd": 3.5568,
+     "seconds": 1658.1,
+     "model": "claude-sonnet-5",
+     "cost_unknown_calls": 0
+    },
+    "loop": "V yes, 2 of 2 violating path(s) at the reported access | VAL 2 of 2 confirmed | COV missing gemini_3_1_pro__stage4_passed 1774 1808 1864 1865 1866 1873 1874 1876 1877 1880 1881 1883 1884 1885 1888 1889 1890; gpt_5_4_codex__stage4_passed 1774 1808 1864 1865 1866 1873 1874 1876 1877 1880 1881 1883 1884 1885 1888 1889 1890; patched 1774 1808 1864 1865 1866 1873 1874 1876 1877 1880 1881 1883 1884 1885 1888 1889 1890 | ENV 2 null-pointer path(s) | exploration exhaustive",
+    "agent_round": true
+   },
+   {
+    "round": 2,
+    "signal": "HARNESS_CHECK_FAILED",
+    "detail": "DOMAIN: region 1 offset 280 (frontier word) has no PoC value and is set to a concrete value; keep it symbolic (a frontier pointer may point to a fresh object whose contents are symbolic); DOMAIN: region 1 offset 296 (frontier word) has no PoC value and is set to a concrete value; keep it symbolic (a frontier pointer may point to a fresh object whose contents are symbolic); DOMAIN: region 1 offset ",
+    "harness": null,
+    "seconds": 425.6,
+    "paths": 0,
+    "agent": {
+     "calls": 1,
+     "input_tokens": 6,
+     "output_tokens": 43936,
+     "cache_read_tokens": 835634,
+     "cost_usd": 4.5221,
+     "seconds": 422.0,
+     "model": "claude-sonnet-5",
+     "cost_unknown_calls": 0
+    },
+    "agent_round": true
+   },
+   {
+    "round": 3,
+    "signal": "HARNESS_CHECK_FAILED",
+    "detail": "DOMAIN: region 1 offset 280 (frontier word) has no PoC value and is set to a concrete value; keep it symbolic (a frontier pointer may point to a fresh object whose contents are symbolic); DOMAIN: region 1 offset 296 (frontier word) has no PoC value and is set to a concrete value; keep it symbolic (a frontier pointer may point to a fresh object whose contents are symbolic); DOMAIN: region 1 offset ",
+    "harness": null,
+    "seconds": 495.3,
+    "paths": 0,
+    "agent": {
+     "calls": 1,
+     "input_tokens": 8,
+     "output_tokens": 51372,
+     "cache_read_tokens": 1525224,
+     "cost_usd": 5.7597,
+     "seconds": 491.4,
+     "model": "claude-sonnet-5",
+     "cost_unknown_calls": 0
+    },
+    "agent_round": true
+   },
+   {
+    "round": 4,
+    "signal": "ENVIRONMENT_INCOMPLETE",
+    "detail": "2 path(s) fault through a null pointer off the target object: the environment leaves a location null where the program would fill it; model the call that fills it (a stub or a recorded result) so the path continues.\n  kex.c:2010 (2 path(s), address 56, in ecdh_sha2_nistp_vul): if(session->local.crypt->dtor) {; calls outside the analyzed code before it in F: LIBSSH2_FREE, LIBSSH2_ALLOC, _libssh2_er",
+    "harness": "58fd0c9fa99d06e8",
+    "inputs": "0ca974575d354299",
+    "seconds": 331.6,
+    "paths": 4,
+    "budget": {
+     "base": 1800,
+     "escalated": null,
+     "verdict_from": 1800,
+     "base_limits": {
+      "time": 1800,
+      "memory": 8000,
+      "solver": "z3",
+      "optimize_array": "all"
+     },
+     "base_stopped_by": [],
+     "verdict_rests_on": {
+      "time": 1800,
+      "memory": 8000,
+      "solver": "z3",
+      "optimize_array": "all"
+     },
+     "sym_cap": {
+      "base": {
+       "block": 65536,
+       "target": 0
+      },
+      "escalated": null,
+      "verdict_from": {
+       "block": 65536,
+       "target": 0
+      }
+     }
+    },
+    "agent": {
+     "calls": 1,
+     "input_tokens": 6,
+     "output_tokens": 30215,
+     "cache_read_tokens": 1430293,
+     "cost_usd": 6.6749,
+     "seconds": 312.4,
+     "model": "claude-sonnet-5",
+     "cost_unknown_calls": 0
+    },
+    "loop": "V yes, 2 of 2 violating path(s) at the reported access | VAL 2 of 2 confirmed | COV missing gemini_3_1_pro__stage4_passed 1774 1808 1864 1865 1866 1873 1874 1876 1877 1880 1881 1883 1884 1885 1888 1889 1890; gpt_5_4_codex__stage4_passed 1774 1808 1864 1865 1866 1873 1874 1876 1877 1880 1881 1883 1884 1885 1888 1889 1890; patched 1774 1808 1864 1865 1866 1873 1874 1876 1877 1880 1881 1883 1884 1885 1888 1889 1890 | ENV 2 null-pointer path(s) | exploration exhaustive",
+    "agent_round": true
+   },
+   {
+    "round": 5,
+    "signal": "ENVIRONMENT_INCOMPLETE",
+    "detail": "2 path(s) fault through a null pointer off the target object: the environment leaves a location null where the program would fill it; model the call that fills it (a stub or a recorded result) so the path continues.\n  kex.c:2010 (2 path(s), address 56, in ecdh_sha2_nistp_vul): if(session->local.crypt->dtor) {; calls outside the analyzed code before it in F: LIBSSH2_FREE, LIBSSH2_ALLOC, _libssh2_er",
+    "harness": "76c454169d91f91d",
+    "inputs": "92ebfc0168105437",
+    "seconds": 160.3,
+    "paths": 4,
+    "budget": {
+     "base": 1800,
+     "escalated": null,
+     "verdict_from": 1800,
+     "base_limits": {
+      "time": 1800,
+      "memory": 8000,
+      "solver": "z3",
+      "optimize_array": "all"
+     },
+     "base_stopped_by": [],
+     "verdict_rests_on": {
+      "time": 1800,
+      "memory": 8000,
+      "solver": "z3",
+      "optimize_array": "all"
+     },
+     "sym_cap": {
+      "base": {
+       "block": 65536,
+       "target": 0
+      },
+      "escalated": null,
+      "verdict_from": {
+       "block": 65536,
+       "target": 0
+      }
+     }
+    },
+    "agent": {
+     "calls": 1,
+     "input_tokens": 2,
+     "output_tokens": 14400,
+     "cache_read_tokens": 513546,
+     "cost_usd": 7.1346,
+     "seconds": 136.7,
+     "model": "claude-sonnet-5",
+     "cost_unknown_calls": 0
+    },
+    "loop": "V yes, 2 of 2 violating path(s) at the reported access | VAL 2 of 2 confirmed | COV missing gemini_3_1_pro__stage4_passed 1774 1808 1864 1865 1866 1873 1874 1876 1877 1880 1881 1883 1884 1885 1888 1889 1890; gpt_5_4_codex__stage4_passed 1774 1808 1864 1865 1866 1873 1874 1876 1877 1880 1881 1883 1884 1885 1888 1889 1890; patched 1774 1808 1864 1865 1866 1873 1874 1876 1877 1880 1881 1883 1884 1885 1888 1889 1890 | ENV 2 null-pointer path(s) | exploration exhaustive",
+    "agent_round": true
+   },
+   {
+    "round": 6,
+    "signal": "ENVIRONMENT_INCOMPLETE",
+    "detail": "2 path(s) fault through a null pointer off the target object: the environment leaves a location null where the program would fill it; model the call that fills it (a stub or a recorded result) so the path continues.\n  kex.c:2010 (2 path(s), address 56, in ecdh_sha2_nistp_vul): if(session->local.crypt->dtor) {; calls outside the analyzed code before it in F: LIBSSH2_FREE, LIBSSH2_ALLOC, _libssh2_er",
+    "harness": "7ec1e34678092ed6",
+    "inputs": "955ba7c67a5904e1",
+    "seconds": 146.4,
+    "paths": 4,
+    "budget": {
+     "base": 1800,
+     "escalated": null,
+     "verdict_from": 1800,
+     "base_limits": {
+      "time": 1800,
+      "memory": 8000,
+      "solver": "z3",
+      "optimize_array": "all"
+     },
+     "base_stopped_by": [],
+     "verdict_rests_on": {
+      "time": 1800,
+      "memory": 8000,
+      "solver": "z3",
+      "optimize_array": "all"
+     },
+     "sym_cap": {
+      "base": {
+       "block": 65536,
+       "target": 0
+      },
+      "escalated": null,
+      "verdict_from": {
+       "block": 65536,
+       "target": 0
+      }
+     }
+    },
+    "agent": {
+     "calls": 1,
+     "input_tokens": 2,
+     "output_tokens": 14040,
+     "cache_read_tokens": 566780,
+     "cost_usd": 7.6237,
+     "seconds": 131.9,
+     "model": "claude-sonnet-5",
+     "cost_unknown_calls": 0
+    },
+    "loop": "V yes, 2 of 2 violating path(s) at the reported access | VAL 2 of 2 confirmed | COV missing gemini_3_1_pro__stage4_passed 1774 1808 1864 1865 1866 1873 1874 1876 1877 1880 1881 1883 1884 1885 1888 1889 1890; gpt_5_4_codex__stage4_passed 1774 1808 1864 1865 1866 1873 1874 1876 1877 1880 1881 1883 1884 1885 1888 1889 1890; patched 1774 1808 1864 1865 1866 1873 1874 1876 1877 1880 1881 1883 1884 1885 1888 1889 1890 | ENV 2 null-pointer path(s) | exploration exhaustive",
+    "agent_round": true
+   },
+   {
+    "round": 7,
+    "signal": "ENVIRONMENT_INCOMPLETE",
+    "detail": "2 path(s) fault through a null pointer off the target object: the environment leaves a location null where the program would fill it; model the call that fills it (a stub or a recorded result) so the path continues.\n  kex.c:2010 (2 path(s), address 56, in ecdh_sha2_nistp_vul): if(session->local.crypt->dtor) {; calls outside the analyzed code before it in F: LIBSSH2_FREE, LIBSSH2_ALLOC, _libssh2_er",
+    "harness": "75dc3d6eee7fef53",
+    "inputs": "06977da3ced6deab",
+    "seconds": 245.0,
+    "paths": 4,
+    "budget": {
+     "base": 1800,
+     "escalated": null,
+     "verdict_from": 1800,
+     "base_limits": {
+      "time": 1800,
+      "memory": 8000,
+      "solver": "z3",
+      "optimize_array": "all"
+     },
+     "base_stopped_by": [],
+     "verdict_rests_on": {
+      "time": 1800,
+      "memory": 8000,
+      "solver": "z3",
+      "optimize_array": "all"
+     },
+     "sym_cap": {
+      "base": {
+       "block": 65536,
+       "target": 0
+      },
+      "escalated": null,
+      "verdict_from": {
+       "block": 65536,
+       "target": 0
+      }
+     }
+    },
+    "agent": {
+     "calls": 1,
+     "input_tokens": 10,
+     "output_tokens": 23158,
+     "cache_read_tokens": 3388208,
+     "cost_usd": 8.8411,
+     "seconds": 230.7,
+     "model": "claude-sonnet-5",
+     "cost_unknown_calls": 0
+    },
+    "loop": "V yes, 2 of 2 violating path(s) at the reported access | VAL 2 of 2 confirmed | COV missing gemini_3_1_pro__stage4_passed 1774 1808 1864 1865 1866 1873 1874 1876 1877 1880 1881 1883 1884 1885 1888 1889 1890; gpt_5_4_codex__stage4_passed 1774 1808 1864 1865 1866 1873 1874 1876 1877 1880 1881 1883 1884 1885 1888 1889 1890; patched 1774 1808 1864 1865 1866 1873 1874 1876 1877 1880 1881 1883 1884 1885 1888 1889 1890 | ENV 2 null-pointer path(s) | exploration exhaustive",
+    "agent_round": true
+   },
+   {
+    "round": 8,
+    "signal": "ENVIRONMENT_INCOMPLETE",
+    "detail": "2 path(s) fault through a null pointer off the target object: the environment leaves a location null where the program would fill it; model the call that fills it (a stub or a recorded result) so the path continues.\n  kex.c:2010 (2 path(s), address 56, in ecdh_sha2_nistp_vul): if(session->local.crypt->dtor) {; calls outside the analyzed code before it in F: LIBSSH2_FREE, LIBSSH2_ALLOC, _libssh2_er",
+    "harness": "84bbbd0d6872c43b",
+    "inputs": "b726180da97bef27",
+    "seconds": 212.9,
+    "paths": 4,
+    "budget": {
+     "base": 1800,
+     "escalated": null,
+     "verdict_from": 1800,
+     "base_limits": {
+      "time": 1800,
+      "memory": 8000,
+      "solver": "z3",
+      "optimize_array": "all"
+     },
+     "base_stopped_by": [],
+     "verdict_rests_on": {
+      "time": 1800,
+      "memory": 8000,
+      "solver": "z3",
+      "optimize_array": "all"
+     },
+     "sym_cap": {
+      "base": {
+       "block": 65536,
+       "target": 0
+      },
+      "escalated": null,
+      "verdict_from": {
+       "block": 65536,
+       "target": 0
+      }
+     }
+    },
+    "agent": {
+     "calls": 1,
+     "input_tokens": 4,
+     "output_tokens": 20720,
+     "cache_read_tokens": 1459205,
+     "cost_usd": 9.6141,
+     "seconds": 199.5,
+     "model": "claude-sonnet-5",
+     "cost_unknown_calls": 0
+    },
+    "loop": "V yes, 2 of 2 violating path(s) at the reported access | VAL 2 of 2 confirmed | COV missing gemini_3_1_pro__stage4_passed 1774 1808 1864 1865 1866 1873 1874 1876 1877 1880 1881 1883 1884 1885 1888 1889 1890; gpt_5_4_codex__stage4_passed 1774 1808 1864 1865 1866 1873 1874 1876 1877 1880 1881 1883 1884 1885 1888 1889 1890; patched 1774 1808 1864 1865 1866 1873 1874 1876 1877 1880 1881 1883 1884 1885 1888 1889 1890 | ENV 2 null-pointer path(s) | exploration exhaustive",
+    "agent_round": true
+   },
+   {
+    "round": 9,
+    "signal": "SYNTHESIS_BUDGET_EXHAUSTED",
+    "detail": "the agent's 8 edit round(s) are spent",
+    "harness": null,
+    "seconds": 0.0,
+    "paths": 0,
+    "agent": {
+     "calls": 0,
+     "input_tokens": null,
+     "output_tokens": null,
+     "cache_read_tokens": null,
+     "cost_usd": null,
+     "seconds": 0.0,
+     "model": null,
+     "cost_unknown_calls": 0
+    },
+    "agent_round": true
+   }
+  ],
+  "budget": {
+   "rounds": 11,
+   "max_time": 1800,
+   "max_memory": 8000,
+   "escalated_time": 3600,
+   "escalated_memory": 16000
+  },
+  "seconds": 3860.5,
+  "agent": "carve",
+  "model": "claude-sonnet-5",
+  "usage": {
+   "calls": 8,
+   "input_tokens": 108,
+   "output_tokens": 358799,
+   "cache_read_tokens": 14882445,
+   "cost_usd": 53.7271,
+   "seconds": 3582.7,
+   "model": "claude-sonnet-5",
+   "cost_unknown_calls": 0
+  },
+  "transcript": [
+   {
+    "round": 1,
+    "signal": "AGENT_DRAFTS",
+    "question": "edit",
+    "prompt_bytes": 71771,
+    "got_code": true,
+    "reply_tail": "pointer\" error (inconsistently attributed to kex.c:1764 vs kex.c:1977) before coverage ever reaches kex.c:1766/1773, even on the idle/created branch where the resolved `session->alloc`/`session->free` pointers should already be valid \u2014 this needs investigation in a follow-up round with fresh budget."
+   },
+   {
+    "round": 2,
+    "signal": "ENVIRONMENT_INCOMPLETE",
+    "question": "edit",
+    "prompt_bytes": 95552,
+    "got_code": true,
+    "reply_tail": "`check_harness`'s own quick pass showed a partial (non-exhaustive) run that happened not to re-find the violation within its short budget; this is consistent with budget variance rather than a logic regression, since nothing on the violating idle/created\u21921773 path touches these newly-filled offsets."
+   },
+   {
+    "round": 3,
+    "signal": "HARNESS_CHECK_FAILED",
+    "question": "edit",
+    "prompt_bytes": 98950,
+    "got_code": true,
+    "reply_tail": "ake_symbolic`'d local arrays (never a chosen concrete address, never a `klee_assume`), which avoids both the null-pointer fault and the disallowed-constraint rejection from round 2, while leaving the violating idle/created\u21921773 path (region 0 held at its carved, overflow-triggering bytes) untouched."
+   },
+   {
+    "round": 4,
+    "signal": "HARNESS_CHECK_FAILED",
+    "question": "edit",
+    "prompt_bytes": 99358,
+    "got_code": true,
+    "reply_tail": "d by the DOMAIN census with an identical message regardless of mechanism \u2014 filed above as a suspected tool defect, since the symbolic run shows these paths die from an unresolvable pointer before the solver ever needs to fork on the value, which looks like what the census is actually (mis)keying on."
+   },
+   {
+    "round": 5,
+    "signal": "ENVIRONMENT_INCOMPLETE",
+    "question": "edit",
+    "prompt_bytes": 98461,
+    "got_code": true,
+    "reply_tail": "he carve could not resolve. Every rules-compliant way to widen those words to \"a fresh object whose contents are symbolic\" was rejected identically by the DOMAIN census regardless of mechanism, which I've filed as a tool defect; per \"keep to what the checks allow,\" I'm not working around it further."
+   },
+   {
+    "round": 6,
+    "signal": "ENVIRONMENT_INCOMPLETE",
+    "question": "edit",
+    "prompt_bytes": 99357,
+    "got_code": true,
+    "reply_tail": "ed access), VAL (2/2 confirmed), C4, and COV (6/6 slice lines) all pass, with the sole outstanding issue being `ENVIRONMENT_INCOMPLETE` on an unrelated NEWKEYS-setup path that every rules-compliant widening attempt could not clear past the DOMAIN census \u2014 documented above and filed as a tool defect."
+   },
+   {
+    "round": 7,
+    "signal": "ENVIRONMENT_INCOMPLETE",
+    "question": "edit",
+    "prompt_bytes": 100220,
+    "got_code": true,
+    "reply_tail": " loop's prior exhaustive runs; the sole open item, `ENVIRONMENT_INCOMPLETE` on an unrelated NEWKEYS-setup path, is now corroborated by `run_widening`'s own D1 gate as structurally unadmittable for a pointer/code word \u2014 filed as a tool defect, with no rules-compliant harness-side action left to take."
+   },
+   {
+    "round": 8,
+    "signal": "ENVIRONMENT_INCOMPLETE",
+    "question": "edit",
+    "prompt_bytes": 100738,
+    "got_code": true,
+    "reply_tail": "e state \u2014 V (2/2 at the reported access), VAL (2/2 confirmed), C4, and COV (6/6 slice lines) \u2014 with `ENVIRONMENT_INCOMPLETE` on an unrelated path now confirmed unsatisfiable by five independent encodings plus `run_widening`'s own D1 gate, filed as a tool defect with no remaining harness-side action."
+   }
+  ],
+  "callee_rules_dropped": 0,
+  "callee_rules_dropped_why": {},
+  "draft_validation": null,
+  "session": {
+   "continued": true,
+   "resets": []
+  },
+  "agent_edit": {
+   "rounds": 8,
+   "log": [
+    {
+     "round": 1,
+     "ok": true,
+     "message": "",
+     "tool_calls": {
+      "by_kind": {
+       "static": 8,
+       "build": 1,
+       "check_harness": 3,
+       "concrete": 2,
+       "report_tool_defect": 1
+      },
+      "check_harness": [
+       "BUILD: ok. the engine's object is 40 bytes, the 12-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: C1: region 4 offset 8 is 0x00 at F's entry, the carve has 0x10\nNO-TOUCH, NO INVENTED VALUE, BOUND (the loop's own checks): pass\nDERIVATION (the round's own d",
+       "BUILD: ok. the engine's object is 40 bytes, the 12-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: pass\nNO-TOUCH, NO INVENTED VALUE, BOUND (the loop's own checks): pass\nDERIVATION (the round's own diagnosis): None: \nSYMBOLIC (V, COV, BRANCH, ENV):\nBUILD: o",
+       "BUILD: ok. the engine's object is 40 bytes, the 12-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: pass\nNO-TOUCH, NO INVENTED VALUE, BOUND (the loop's own checks): pass\nDERIVATION (the round's own diagnosis): None: \nSYMBOLIC (V, COV, BRANCH, ENV):\nBUILD: o"
+      ]
+     }
+    },
+    {
+     "round": 2,
+     "ok": false,
+     "message": "DOMAIN: region 1 offset 280 (frontier word) has no PoC value and is set to a concrete value; keep it symbolic (a frontier pointer may point to a fresh object whose contents are symbolic); DOMAIN: region 1 offset 296 (frontier word) has no PoC value and is set to a concrete value; keep it symbolic (a frontier pointer may point to a fresh object whose contents are symbolic); DOMAIN: region 1 offset ",
+     "tool_calls": {
+      "by_kind": {
+       "check_harness": 1,
+       "symbolic": 1
+      },
+      "check_harness": [
+       "BUILD: ok. the engine's object is 40 bytes, the 12-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: pass\nNO-TOUCH, NO INVENTED VALUE, BOUND (the loop's own checks): DOMAIN: region 1 offset 280 (frontier word) has no PoC value and is set to a concrete value;"
+      ]
+     }
+    },
+    {
+     "round": 3,
+     "ok": false,
+     "message": "DOMAIN: region 1 offset 280 (frontier word) has no PoC value and is set to a concrete value; keep it symbolic (a frontier pointer may point to a fresh object whose contents are symbolic); DOMAIN: region 1 offset 296 (frontier word) has no PoC value and is set to a concrete value; keep it symbolic (a frontier pointer may point to a fresh object whose contents are symbolic); DOMAIN: region 1 offset ",
+     "tool_calls": {
+      "by_kind": {
+       "check_harness": 3
+      },
+      "check_harness": [
+       "BUILD: ok. the engine's object is 40 bytes, the 12-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: DOMAIN: klee_assume with no evidence from the vulnerable version (klee_assume(vp_fw == (uintptr_t)vp_fe0), klee_assume(vp_fw == (uintptr_t)vp_fe1), klee_assu",
+       "BUILD: ok. the engine's object is 40 bytes, the 12-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: pass\nNO-TOUCH, NO INVENTED VALUE, BOUND (the loop's own checks): DOMAIN: region 1 offset 280 (frontier word) has no PoC value and is set to a concrete value;",
+       "BUILD: ok. the engine's object is 40 bytes, the 12-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: pass\nNO-TOUCH, NO INVENTED VALUE, BOUND (the loop's own checks): DOMAIN: region 1 offset 280 (frontier word) has no PoC value and is set to a concrete value;"
+      ]
+     }
+    },
+    {
+     "round": 4,
+     "ok": true,
+     "message": "",
+     "tool_calls": {
+      "by_kind": {
+       "check_harness": 1,
+       "report_tool_defect": 1
+      },
+      "check_harness": [
+       "BUILD: ok. the engine's object is 40 bytes, the 12-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: pass\nNO-TOUCH, NO INVENTED VALUE, BOUND (the loop's own checks): DOMAIN: region 1 offset 280 (frontier word) has no PoC value and is set to a concrete value;"
+      ]
+     }
+    },
+    {
+     "round": 5,
+     "ok": true,
+     "message": "",
+     "tool_calls": {
+      "by_kind": {},
+      "check_harness": []
+     }
+    },
+    {
+     "round": 6,
+     "ok": true,
+     "message": "",
+     "tool_calls": {
+      "by_kind": {},
+      "check_harness": []
+     }
+    },
+    {
+     "round": 7,
+     "ok": true,
+     "message": "",
+     "tool_calls": {
+      "by_kind": {
+       "symbolic": 1,
+       "report_tool_defect": 2,
+       "check_harness": 1
+      },
+      "check_harness": [
+       "BUILD: ok. the engine's object is 40 bytes, the 12-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: pass\nNO-TOUCH, NO INVENTED VALUE, BOUND (the loop's own checks): pass\nDERIVATION (the round's own diagnosis): None: \nSYMBOLIC (V, COV, BRANCH, ENV):\nBUILD: o"
+      ]
+     }
+    },
+    {
+     "round": 8,
+     "ok": true,
+     "message": "",
+     "tool_calls": {
+      "by_kind": {
+       "check_harness": 1
+      },
+      "check_harness": [
+       "BUILD: ok. the engine's object is 40 bytes, the 12-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: pass\nNO-TOUCH, NO INVENTED VALUE, BOUND (the loop's own checks): DOMAIN: region 1 offset 280 (frontier word) has no PoC value and is set to a concrete value;"
+      ]
+     }
+    }
+   ]
+  },
+  "harness": "harness_arvo29769_agent.c",
+  "contract": "contract_arvo29769_N12_sink.json",
+  "loop_end": "SYNTHESIS_BUDGET_EXHAUSTED",
+  "closure": "closure_arvo29769_agent.h",
+  "provenance": {
+   "kind": "agent-edited (patch-blind)",
+   "agent_rounds": 8,
+   "agent_calls": 8,
+   "cost_usd": 53.7271,
+   "checks_log": [
+    {
+     "round": 1,
+     "ok": true,
+     "message": "",
+     "tool_calls": {
+      "by_kind": {
+       "static": 8,
+       "build": 1,
+       "check_harness": 3,
+       "concrete": 2,
+       "report_tool_defect": 1
+      },
+      "check_harness": [
+       "BUILD: ok. the engine's object is 40 bytes, the 12-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: C1: region 4 offset 8 is 0x00 at F's entry, the carve has 0x10\nNO-TOUCH, NO INVENTED VALUE, BOUND (the loop's own checks): pass\nDERIVATION (the round's own d",
+       "BUILD: ok. the engine's object is 40 bytes, the 12-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: pass\nNO-TOUCH, NO INVENTED VALUE, BOUND (the loop's own checks): pass\nDERIVATION (the round's own diagnosis): None: \nSYMBOLIC (V, COV, BRANCH, ENV):\nBUILD: o",
+       "BUILD: ok. the engine's object is 40 bytes, the 12-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: pass\nNO-TOUCH, NO INVENTED VALUE, BOUND (the loop's own checks): pass\nDERIVATION (the round's own diagnosis): None: \nSYMBOLIC (V, COV, BRANCH, ENV):\nBUILD: o"
+      ]
+     }
+    },
+    {
+     "round": 2,
+     "ok": false,
+     "message": "DOMAIN: region 1 offset 280 (frontier word) has no PoC value and is set to a concrete value; keep it symbolic (a frontier pointer may point to a fresh object whose contents are symbolic); DOMAIN: region 1 offset 296 (frontier word) has no PoC value and is set to a concrete value; keep it symbolic (a frontier pointer may point to a fresh object whose contents are symbolic); DOMAIN: region 1 offset ",
+     "tool_calls": {
+      "by_kind": {
+       "check_harness": 1,
+       "symbolic": 1
+      },
+      "check_harness": [
+       "BUILD: ok. the engine's object is 40 bytes, the 12-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: pass\nNO-TOUCH, NO INVENTED VALUE, BOUND (the loop's own checks): DOMAIN: region 1 offset 280 (frontier word) has no PoC value and is set to a concrete value;"
+      ]
+     }
+    },
+    {
+     "round": 3,
+     "ok": false,
+     "message": "DOMAIN: region 1 offset 280 (frontier word) has no PoC value and is set to a concrete value; keep it symbolic (a frontier pointer may point to a fresh object whose contents are symbolic); DOMAIN: region 1 offset 296 (frontier word) has no PoC value and is set to a concrete value; keep it symbolic (a frontier pointer may point to a fresh object whose contents are symbolic); DOMAIN: region 1 offset ",
+     "tool_calls": {
+      "by_kind": {
+       "check_harness": 3
+      },
+      "check_harness": [
+       "BUILD: ok. the engine's object is 40 bytes, the 12-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: DOMAIN: klee_assume with no evidence from the vulnerable version (klee_assume(vp_fw == (uintptr_t)vp_fe0), klee_assume(vp_fw == (uintptr_t)vp_fe1), klee_assu",
+       "BUILD: ok. the engine's object is 40 bytes, the 12-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: pass\nNO-TOUCH, NO INVENTED VALUE, BOUND (the loop's own checks): DOMAIN: region 1 offset 280 (frontier word) has no PoC value and is set to a concrete value;",
+       "BUILD: ok. the engine's object is 40 bytes, the 12-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: pass\nNO-TOUCH, NO INVENTED VALUE, BOUND (the loop's own checks): DOMAIN: region 1 offset 280 (frontier word) has no PoC value and is set to a concrete value;"
+      ]
+     }
+    },
+    {
+     "round": 4,
+     "ok": true,
+     "message": "",
+     "tool_calls": {
+      "by_kind": {
+       "check_harness": 1,
+       "report_tool_defect": 1
+      },
+      "check_harness": [
+       "BUILD: ok. the engine's object is 40 bytes, the 12-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: pass\nNO-TOUCH, NO INVENTED VALUE, BOUND (the loop's own checks): DOMAIN: region 1 offset 280 (frontier word) has no PoC value and is set to a concrete value;"
+      ]
+     }
+    },
+    {
+     "round": 5,
+     "ok": true,
+     "message": "",
+     "tool_calls": {
+      "by_kind": {},
+      "check_harness": []
+     }
+    },
+    {
+     "round": 6,
+     "ok": true,
+     "message": "",
+     "tool_calls": {
+      "by_kind": {},
+      "check_harness": []
+     }
+    },
+    {
+     "round": 7,
+     "ok": true,
+     "message": "",
+     "tool_calls": {
+      "by_kind": {
+       "symbolic": 1,
+       "report_tool_defect": 2,
+       "check_harness": 1
+      },
+      "check_harness": [
+       "BUILD: ok. the engine's object is 40 bytes, the 12-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: pass\nNO-TOUCH, NO INVENTED VALUE, BOUND (the loop's own checks): pass\nDERIVATION (the round's own diagnosis): None: \nSYMBOLIC (V, COV, BRANCH, ENV):\nBUILD: o"
+      ]
+     }
+    },
+    {
+     "round": 8,
+     "ok": true,
+     "message": "",
+     "tool_calls": {
+      "by_kind": {
+       "check_harness": 1
+      },
+      "check_harness": [
+       "BUILD: ok. the engine's object is 40 bytes, the 12-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: pass\nNO-TOUCH, NO INVENTED VALUE, BOUND (the loop's own checks): DOMAIN: region 1 offset 280 (frontier word) has no PoC value and is set to a concrete value;"
+      ]
+     }
+    }
+   ],
+   "questions": [
+    {
+     "id": "FAITHFUL-1",
+     "question": "Is F's entry state the one the PoC run had?",
+     "check": "C1",
+     "where": "harness_check.check (compare_state, off harness_check.run_native)",
+     "how": "concrete",
+     "answer": null,
+     "established": false
+    },
+    {
+     "id": "FAITHFUL-2",
+     "question": "Does every replayed call return what the PoC run's call returned?",
+     "check": "C2",
+     "where": "harness_check.check (compare_calls)",
+     "how": "concrete",
+     "answer": null,
+     "established": false
+    },
+    {
+     "id": "FAITHFUL-3",
+     "question": "What may a call the PoC run never made return?",
+     "check": "C2 stub rules, Evidence",
+     "where": "harness_check.stub_constraint_check, evidence.py",
+     "how": "static",
+     "answer": null,
+     "established": false
+    },
+    {
+     "id": "FAITHFUL-4",
+     "question": "Is any state F reads left unset?",
+     "check": null,
+     "where": "envfault.py finds a near-null fault off the object, which is one symptom, not the question",
+     "how": "assumed",
+     "answer": null,
+     "established": false,
+     "assumption": true
+    },
+    {
+     "id": "FAITHFUL-5",
+     "question": "Does the PoC fail M concretely from this entry state?",
+     "check": "C4, D3",
+     "where": "contract.crash_witness, domain_gate D3 (the probe)",
+     "how": "concrete",
+     "answer": null,
+     "established": false
+    },
+    {
+     "id": "PRECISE-1",
+     "question": "Is the object M checks the one the report names at the access?",
+     "check": "D1, sink_object",
+     "where": "domain_gate D1, contract.sink_object",
+     "how": "static",
+     "answer": null,
+     "established": false
+    },
+    {
+     "id": "PRECISE-2",
+     "question": "Which entry locations contribute to the access?",
+     "check": "the slice",
+     "where": "slice/leaves (contract['leaves'], loop scope)",
+     "how": "static",
+     "answer": null,
+     "established": false
+    },
+    {
+     "id": "PRECISE-3",
+     "question": "What does each byte mean: its width, order and signedness?",
+     "check": "the encoding's PoC round trip",
+     "where": "widen.check_encoding",
+     "how": "concrete",
+     "answer": null,
+     "established": false
+    },
+    {
+     "id": "PRECISE-4",
+     "question": "Does every symbolic location carry a constraint, so none is free over its type?",
+     "check": "the symbolic census",
+     "where": "harness_check.symbolic_census: every symbolic location by kind, which carry a constraint, and any introduced object with none. A free domain byte is the domain's extent and a stub's output is unconstrained by design, so the answer is the census rather than one assertion",
+     "how": "static",
+     "answer": null,
+     "established": false
+    },
+    {
+     "id": "PRECISE-5",
+     "question": "Does the domain separate, some input failing M and some keeping it?",
+     "check": "D5, the relaxation's separation",
+     "where": "domain_gate D5 (concrete), widen.path_counts/run (symbolic)",
+     "how": "concrete",
+     "answer": null,
+     "established": false
+    },
+    {
+     "id": "PRECISE-6",
+     "question": "Is the PoC inside the domain?",
+     "check": "D2, D3",
+     "where": "domain_gate D2 and D3",
+     "how": "concrete",
+     "answer": null,
+     "established": false
+    },
+    {
+     "id": "REQUIRED-1",
+     "question": "Does every symbolic location decide M or change how far the checked accesses reach?",
+     "check": "the held-decider report",
+     "where": "widen (held deciders), loop RED",
+     "how": "symbolic",
+     "answer": null,
+     "established": false
+    },
+    {
+     "id": "REQUIRED-2",
+     "question": "Which contributing sources are not in the domain, and what does that cost?",
+     "check": "the recorded assumption",
+     "where": "widen.encode (a source left out becomes an assumption)",
+     "how": "assumed",
+     "answer": null,
+     "established": false
+    },
+    {
+     "id": "REQUIRED-3",
+     "question": "Is any bound or assumption narrower than its evidence supports?",
+     "check": "D4, the narrowing report, the discharge",
+     "where": "domain_gate D4, widen.discharge (PROVED, NOT_FOUND, REFUTED, DISCHARGE_FAILED)",
+     "how": "symbolic",
+     "answer": null,
+     "established": false
+    },
+    {
+     "id": "SYMBOLIC-1",
+     "question": "Does the symbolic run reach the access and fail M?",
+     "check": "V",
+     "where": "loop criteria V",
+     "how": "symbolic",
+     "answer": null,
+     "established": false
+    },
+    {
+     "id": "SYMBOLIC-2",
+     "question": "Does the exploration complete, and if not what share of the domain does it cover?",
+     "check": "COV, the exhaustive or partial label",
+     "where": "loop criteria COV and label",
+     "how": "symbolic",
+     "answer": null,
+     "established": false
+    }
+   ],
+   "questions_summary": "0 of 16 questions answered; 1 of the 16 rest on an assumption, because no check in the tool settles them",
+   "domain": {
+    "source": "iterative relaxation from the PoC (widen.py)",
+    "by": "not recorded",
+    "held": 0,
+    "released": 0,
+    "separates": false,
+    "steps": 2,
+    "agent_rounds": 0
+   },
+   "round": 8,
+   "checks": {
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "pass",
+    "domain": "pass (widened by 0)",
+    "C4": "derivation"
+   },
+   "additions": [],
+   "concrete_additions": 0,
+   "agent_stubs": [],
+   "draft": "harness_arvo29769_draft.c",
+   "diff": "harness_arvo29769_agent.diff",
+   "loop": {
+    "label": "exhaustive",
+    "criteria": {
+     "V": true,
+     "VAL": {
+      "replayed": 2,
+      "confirmed": 2,
+      "capped": false
+     },
+     "COV": false
+    },
+    "coverage": {
+     "slice_missing": [],
+     "impacted_missing": {
+      "patched": [
+       1774,
+       1808,
+       1864,
+       1865,
+       1866,
+       1873,
+       1874,
+       1876,
+       1877,
+       1880,
+       1881,
+       1883,
+       1884,
+       1885,
+       1888,
+       1889,
+       1890
+      ],
+      "gemini_3_1_pro__stage4_passed": [
+       1774,
+       1808,
+       1864,
+       1865,
+       1866,
+       1873,
+       1874,
+       1876,
+       1877,
+       1880,
+       1881,
+       1883,
+       1884,
+       1885,
+       1888,
+       1889,
+       1890
+      ],
+      "gpt_5_4_codex__stage4_passed": [
+       1774,
+       1808,
+       1864,
+       1865,
+       1866,
+       1873,
+       1874,
+       1876,
+       1877,
+       1880,
+       1881,
+       1883,
+       1884,
+       1885,
+       1888,
+       1889,
+       1890
+      ]
+     },
+     "branch_partial": {},
+     "env_null": 2
+    },
+    "admitted_round": 8,
+    "E": {
+     "t_explore": null,
+     "bounds": null,
+     "symbolic_added": [],
+     "stubs": [],
+     "replay_drops": [],
+     "additions": [],
+     "kept_at_poc": [
+      {
+       "region": 0,
+       "bytes": 24,
+       "symbolic": 0,
+       "kept_at_poc_values": 24,
+       "on": {
+        "slice": true,
+        "patches": {
+         "patched": true,
+         "claude_opus_4_6__stage4_passed": true,
+         "gemini_3_1_pro__stage4_passed": true,
+         "gpt_5_4_codex__stage4_passed": true
+        }
+       },
+       "kept_on": [
+        [
+         1,
+         2
+        ],
+        [
+         5,
+         6
+        ]
+       ]
+      },
+      {
+       "region": 1,
+       "bytes": 54816,
+       "symbolic": 4,
+       "kept_at_poc_values": 54812,
+       "on": {
+        "slice": true,
+        "patches": {
+         "patched": true,
+         "claude_opus_4_6__stage4_passed": true,
+         "gemini_3_1_pro__stage4_passed": true,
+         "gpt_5_4_codex__stage4_passed": true
+        }
+       },
+       "kept_on": [
+        [
+         8,
+         16
+        ],
+        [
+         160,
+         168
+        ],
+        [
+         176,
+         188
+        ],
+        [
+         52664,
+         52665
+        ],
+        [
+         52688,
+         52696
+        ],
+        [
+         52712,
+         52720
+        ]
+       ]
+      },
+      {
+       "region": 2,
+       "bytes": 8,
+       "symbolic": 0,
+       "kept_at_poc_values": 8,
+       "on": {
+        "slice": "unknown",
+        "patches": {
+         "patched": "unknown",
+         "claude_opus_4_6__stage4_passed": "unknown",
+         "gemini_3_1_pro__stage4_passed": "unknown",
+         "gpt_5_4_codex__stage4_passed": "unknown"
+        }
+       },
+       "kept_on": [
+        [
+         0,
+         8
+        ]
+       ]
+      },
+      {
+       "region": 3,
+       "bytes": 8,
+       "symbolic": 0,
+       "kept_at_poc_values": 8,
+       "on": {
+        "slice": "unknown",
+        "patches": {
+         "patched": true,
+         "claude_opus_4_6__stage4_passed": "unknown",
+         "gemini_3_1_pro__stage4_passed": true,
+         "gpt_5_4_codex__stage4_passed": true
+        }
+       },
+       "kept_on": [
+        [
+         0,
+         1
+        ]
+       ]
+      },
+      {
+       "region": 4,
+       "bytes": 72,
+       "symbolic": 0,
+       "kept_at_poc_values": 72,
+       "on": {
+        "slice": "unknown",
+        "patches": {
+         "patched": true,
+         "claude_opus_4_6__stage4_passed": "unknown",
+         "gemini_3_1_pro__stage4_passed": true,
+         "gpt_5_4_codex__stage4_passed": true
+        }
+       },
+       "kept_on": [
+        [
+         16,
+         24
+        ]
+       ]
+      },
+      {
+       "region": 5,
+       "bytes": 5,
+       "symbolic": 0,
+       "kept_at_poc_values": 5,
+       "on": {
+        "slice": "unknown",
+        "patches": {
+         "patched": "unknown",
+         "claude_opus_4_6__stage4_passed": "unknown",
+         "gemini_3_1_pro__stage4_passed": "unknown",
+         "gpt_5_4_codex__stage4_passed": "unknown"
+        }
+       },
+       "kept_on": [
+        [
+         0,
+         5
+        ]
+       ]
+      },
+      {
+       "region": 6,
+       "bytes": 40,
+       "symbolic": 0,
+       "kept_at_poc_values": 40,
+       "on": {
+        "slice": "unknown",
+        "patches": {
+         "patched": "unknown",
+         "claude_opus_4_6__stage4_passed": "unknown",
+         "gemini_3_1_pro__stage4_passed": "unknown",
+         "gpt_5_4_codex__stage4_passed": "unknown"
+        }
+       },
+       "kept_on": [
+        [
+         0,
+         40
+        ]
+       ]
+      },
+      {
+       "region": 7,
+       "bytes": 40,
+       "symbolic": 0,
+       "kept_at_poc_values": 40,
+       "on": {
+        "slice": "unknown",
+        "patches": {
+         "patched": "unknown",
+         "claude_opus_4_6__stage4_passed": "unknown",
+         "gemini_3_1_pro__stage4_passed": "unknown",
+         "gpt_5_4_codex__stage4_passed": "unknown"
+        }
+       },
+       "kept_on": [
+        [
+         0,
+         40
+        ]
+       ]
+      }
+     ],
+     "symbolic_at": [
+      "('arg', 3)",
+      "(1, 52504)",
+      "(1, 52505)",
+      "(1, 52506)",
+      "(1, 52507)"
+     ]
+    },
+    "edits": [
+     {
+      "round": 1,
+      "kinds": [],
+      "outcome": "ENVIRONMENT_INCOMPLETE",
+      "criteria": "V yes, 2 of 2 violating path(s) at the reported access | VAL 2 of 2 confirmed | COV missing gemini_3_1_pro__stage4_passed 1774 1808 1864 1865 1866 1873 1874 1876 1877 1880 1881 1883 1884 1885 1888 1889 1890; gpt_5_4_codex__stage4_passed 1774 1808 1864 1865 1866 1873 1874 1876 1877 1880 1881 1883 1884 1885 1888 1889 1890; patched 1774 1808 1864 1865 1866 1873 1874 1876 1877 1880 1881 1883 1884 1885 1888 1889 1890 | ENV 2 null-pointer path(s) | exploration exhaustive",
+      "feedback": "round1/loop_feedback.json",
+      "t": null
+     },
+     {
+      "round": 2,
+      "kinds": [
+       {
+        "kind": "addition",
+        "at": [
+         {
+          "region": 1,
+          "off": 280,
+          "kind": "frontier word",
+          "symbolic": false
+         },
+         {
+          "region": 1,
+          "off": 296,
+          "kind": "frontier word",
+          "symbolic": false
+         },
+         {
+          "region": 1,
+          "off": 336,
+          "kind": "frontier word",
+          "symbolic": false
+         },
+         {
+          "region": 1,
+          "off": 392,
+          "kind": "frontier word",
+          "symbolic": false
+         },
+         {
+          "region": 1,
+          "off": 408,
+          "kind": "frontier word",
+          "symbolic": false
+         },
+         {
+          "region": 1,
+          "off": 448,
+          "kind": "frontier word",
+          "symbolic": false
+         }
+        ]
+       }
+      ],
+      "outcome": "HARNESS_CHECK_FAILED",
+      "criteria": null,
+      "feedback": null,
+      "t": null
+     },
+     {
+      "round": 3,
+      "kinds": [
+       {
+        "kind": "addition",
+        "at": [
+         {
+          "region": 1,
+          "off": 280,
+          "kind": "frontier word",
+          "symbolic": false
+         },
+         {
+          "region": 1,
+          "off": 296,
+          "kind": "frontier word",
+          "symbolic": false
+         },
+         {
+          "region": 1,
+          "off": 336,
+          "kind": "frontier word",
+          "symbolic": false
+         },
+         {
+          "region": 1,
+          "off": 392,
+          "kind": "frontier word",
+          "symbolic": false
+         },
+         {
+          "region": 1,
+          "off": 408,
+          "kind": "frontier word",
+          "symbolic": false
+         },
+         {
+          "region": 1,
+          "off": 448,
+          "kind": "frontier word",
+          "symbolic": false
+         }
+        ]
+       }
+      ],
+      "outcome": "HARNESS_CHECK_FAILED",
+      "criteria": null,
+      "feedback": null,
+      "t": null
+     },
+     {
+      "round": 4,
+      "kinds": [],
+      "outcome": "ENVIRONMENT_INCOMPLETE",
+      "criteria": "V yes, 2 of 2 violating path(s) at the reported access | VAL 2 of 2 confirmed | COV missing gemini_3_1_pro__stage4_passed 1774 1808 1864 1865 1866 1873 1874 1876 1877 1880 1881 1883 1884 1885 1888 1889 1890; gpt_5_4_codex__stage4_passed 1774 1808 1864 1865 1866 1873 1874 1876 1877 1880 1881 1883 1884 1885 1888 1889 1890; patched 1774 1808 1864 1865 1866 1873 1874 1876 1877 1880 1881 1883 1884 1885 1888 1889 1890 | ENV 2 null-pointer path(s) | exploration exhaustive",
+      "feedback": "round4/loop_feedback.json",
+      "t": null
+     },
+     {
+      "round": 5,
+      "kinds": [],
+      "outcome": "ENVIRONMENT_INCOMPLETE",
+      "criteria": "V yes, 2 of 2 violating path(s) at the reported access | VAL 2 of 2 confirmed | COV missing gemini_3_1_pro__stage4_passed 1774 1808 1864 1865 1866 1873 1874 1876 1877 1880 1881 1883 1884 1885 1888 1889 1890; gpt_5_4_codex__stage4_passed 1774 1808 1864 1865 1866 1873 1874 1876 1877 1880 1881 1883 1884 1885 1888 1889 1890; patched 1774 1808 1864 1865 1866 1873 1874 1876 1877 1880 1881 1883 1884 1885 1888 1889 1890 | ENV 2 null-pointer path(s) | exploration exhaustive",
+      "feedback": "round5/loop_feedback.json",
+      "t": null
+     },
+     {
+      "round": 6,
+      "kinds": [],
+      "outcome": "ENVIRONMENT_INCOMPLETE",
+      "criteria": "V yes, 2 of 2 violating path(s) at the reported access | VAL 2 of 2 confirmed | COV missing gemini_3_1_pro__stage4_passed 1774 1808 1864 1865 1866 1873 1874 1876 1877 1880 1881 1883 1884 1885 1888 1889 1890; gpt_5_4_codex__stage4_passed 1774 1808 1864 1865 1866 1873 1874 1876 1877 1880 1881 1883 1884 1885 1888 1889 1890; patched 1774 1808 1864 1865 1866 1873 1874 1876 1877 1880 1881 1883 1884 1885 1888 1889 1890 | ENV 2 null-pointer path(s) | exploration exhaustive",
+      "feedback": "round6/loop_feedback.json",
+      "t": null
+     },
+     {
+      "round": 7,
+      "kinds": [],
+      "outcome": "ENVIRONMENT_INCOMPLETE",
+      "criteria": "V yes, 2 of 2 violating path(s) at the reported access | VAL 2 of 2 confirmed | COV missing gemini_3_1_pro__stage4_passed 1774 1808 1864 1865 1866 1873 1874 1876 1877 1880 1881 1883 1884 1885 1888 1889 1890; gpt_5_4_codex__stage4_passed 1774 1808 1864 1865 1866 1873 1874 1876 1877 1880 1881 1883 1884 1885 1888 1889 1890; patched 1774 1808 1864 1865 1866 1873 1874 1876 1877 1880 1881 1883 1884 1885 1888 1889 1890 | ENV 2 null-pointer path(s) | exploration exhaustive",
+      "feedback": "round7/loop_feedback.json",
+      "t": null
+     },
+     {
+      "round": 8,
+      "kinds": [],
+      "outcome": "ENVIRONMENT_INCOMPLETE",
+      "criteria": "V yes, 2 of 2 violating path(s) at the reported access | VAL 2 of 2 confirmed | COV missing gemini_3_1_pro__stage4_passed 1774 1808 1864 1865 1866 1873 1874 1876 1877 1880 1881 1883 1884 1885 1888 1889 1890; gpt_5_4_codex__stage4_passed 1774 1808 1864 1865 1866 1873 1874 1876 1877 1880 1881 1883 1884 1885 1888 1889 1890; patched 1774 1808 1864 1865 1866 1873 1874 1876 1877 1880 1881 1883 1884 1885 1888 1889 1890 | ENV 2 null-pointer path(s) | exploration exhaustive",
+      "feedback": "round8/loop_feedback.json",
+      "t": null
+     }
+    ],
+    "facts": "facts.py",
+    "feedback": "klee_feedback.py"
+   }
+  }
+ },
+ "budgets": {
+  "rounds": 1,
+  "max_time": 1800,
+  "max_memory": 8000,
+  "count_time": 1200
+ },
+ "knobs": {
+  "VP_RZ": 8,
+  "VP_MAX_TIME": "1800",
+  "VP_COUNT_TIME": "1200"
+ },
+ "input_layout": {
+  "input_layout": "OWN",
+  "input_layout_why": "declared VP_INPUT_OWN"
+ },
+ "phase_seconds": {
+  "contract_synthesis": 3860.5,
+  "differential_analysis": 80.0,
+  "patch_impact_analysis": 0.4
+ },
+ "agent": {
+  "kind": "carve",
+  "model": "claude-sonnet-5",
+  "calls": 8,
+  "input_tokens": 108,
+  "output_tokens": 358799,
+  "cache_read_tokens": 14882445,
+  "cost_usd": 53.7271,
+  "seconds": 3582.7,
+  "cost_unknown_calls": 0
+ },
+ "command": "/usr/bin/python3 /opt/vp/verify.py --target arvo29769 --candidate claude_opus_4_6__stage4_passed --n 12 --max-time 1800 --max-memory 8000 --count-time 1200 --rounds 1 --model claude-sonnet-5 --candidates patched,claude_opus_4_6__stage4_passed,gemini_3_1_pro__stage4_passed,gpt_5_4_codex__stage4_passed,noop --count",
+ "exit": 0,
+ "seconds": 88.0,
+ "environment": {
+  "image": "patch-verifier:symbolic",
+  "host": "ubuntu",
+  "tool": {
+   "dirty_paths": 1,
+   "mounted": true
+  }
+ },
+ "result": {
+  "verdict": "Complete fix and functionally equivalent",
+  "completeness": "EXHAUSTIVE",
+  "harness": "own",
+  "provenance": "agent-edited (patch-blind) (agent rounds 8, agent calls 8, cost 53.7271) loop=exhaustive coverage=full",
+  "candidate_provenance": "agent-edited (saw patches) rounds=1 calls=1 cost=$0.217 trigger=REVIEW",
+  "budget": {
+   "base": 1800,
+   "escalated": null,
+   "verdict_from": 1800,
+   "base_limits": {
+    "time": 1800,
+    "memory": 8000,
+    "solver": "z3",
+    "optimize_array": "all"
+   },
+   "base_stopped_by": [],
+   "verdict_rests_on": {
+    "time": 1800,
+    "memory": 8000,
+    "solver": "z3",
+    "optimize_array": "all"
+   },
+   "sym_cap": {
+    "base": {
+     "block": 65536,
+     "target": 0
+    },
+    "escalated": null,
+    "verdict_from": {
+     "block": 65536,
+     "target": 0
+    }
+   }
+  }
+ },
+ "impact": {
+  "status": "EXACT",
+  "cells": {
+   "removed": 40,
+   "remaining": 0,
+   "introduced": 0,
+   "divergent": 0,
+   "equivalent": 107374182320,
+   "trivially_equivalent": 0,
+   "environment_incomplete": 40,
+   "candidate_off_object": 0,
+   "total": 107374182400,
+   "domain": 107374182400,
+   "uncounted": 0,
+   "equivalent_pct": 100.0,
+   "v_pct": 0.0,
+   "vul_share_pct": 0.0,
+   "removed_pct": 0.0,
+   "remaining_pct": 0.0
+  }
+ },
+ "contract": {
+  "added": [],
+  "built_from": [
+   "claude_opus_4_6__stage4_passed"
+  ],
+  "contract": "contract_arvo29769_N12_sink.json",
+  "determined": [
+   {
+    "by": "claude_opus_4_6__stage4_passed",
+    "captured": 0,
+    "index": 0,
+    "kind": "held",
+    "to_region": 1,
+    "why": "held at its captured value: a pointer moved alone over its object's extent admits states no run reaches; it moves only with the length argument that describes the object (k + length <= size)"
+   },
+   {
+    "by": "claude_opus_4_6__stage4_passed",
+    "captured": 52504,
+    "index": 7,
+    "kind": "held",
+    "to_region": 1,
+    "why": "held at its captured value: a pointer moved alone over its object's extent admits states no run reaches; it moves only with the length argument that describes the object (k + length <= size)"
+   },
+   {
+    "by": "claude_opus_4_6__stage4_passed",
+    "captured": 0,
+    "kind": "held",
+    "off": 184,
+    "region": 1,
+    "rule": "candidate-read value",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 4
+   },
+   {
+    "by": "claude_opus_4_6__stage4_passed",
+    "captured": 0,
+    "kind": "held",
+    "off": 144,
+    "region": 1,
+    "rule": "candidate-read value",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 4
+   },
+   {
+    "by": "claude_opus_4_6__stage4_passed",
+    "captured": 0,
+    "kind": "held",
+    "line": 1760,
+    "off": 1,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "claude_opus_4_6__stage4_passed",
+    "captured": 0,
+    "kind": "held",
+    "line": 1760,
+    "off": 2,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "claude_opus_4_6__stage4_passed",
+    "captured": 98,
+    "kind": "held",
+    "line": 1760,
+    "off": 3,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "claude_opus_4_6__stage4_passed",
+    "captured": 1,
+    "kind": "held",
+    "line": 1760,
+    "off": 4,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "claude_opus_4_6__stage4_passed",
+    "captured": 171,
+    "kind": "held",
+    "line": 1760,
+    "off": 5,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "claude_opus_4_6__stage4_passed",
+    "captured": 255,
+    "kind": "held",
+    "line": 1760,
+    "off": 6,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "claude_opus_4_6__stage4_passed",
+    "captured": 228,
+    "kind": "held",
+    "line": 1760,
+    "off": 7,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "claude_opus_4_6__stage4_passed",
+    "captured": 0,
+    "kind": "held",
+    "line": 1760,
+    "off": 8,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "claude_opus_4_6__stage4_passed",
+    "captured": 2,
+    "kind": "held",
+    "line": 1760,
+    "off": 9,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "claude_opus_4_6__stage4_passed",
+    "captured": 4,
+    "kind": "held",
+    "line": 1760,
+    "off": 10,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "claude_opus_4_6__stage4_passed",
+    "captured": 1,
+    "kind": "held",
+    "line": 1760,
+    "off": 11,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "claude_opus_4_6__stage4_passed",
+    "captured": 83,
+    "kind": "held",
+    "line": 1760,
+    "off": 12,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "claude_opus_4_6__stage4_passed",
+    "captured": 72,
+    "kind": "held",
+    "line": 1760,
+    "off": 13,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "claude_opus_4_6__stage4_passed",
+    "captured": 45,
+    "kind": "held",
+    "line": 1760,
+    "off": 14,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "claude_opus_4_6__stage4_passed",
+    "captured": 10,
+    "kind": "held",
+    "line": 1760,
+    "off": 15,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "claude_opus_4_6__stage4_passed",
+    "captured": 0,
+    "kind": "held",
+    "line": 1760,
+    "off": 16,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "claude_opus_4_6__stage4_passed",
+    "captured": 114,
+    "kind": "held",
+    "line": 1760,
+    "off": 17,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "claude_opus_4_6__stage4_passed",
+    "captured": 115,
+    "kind": "held",
+    "line": 1760,
+    "off": 18,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "claude_opus_4_6__stage4_passed",
+    "captured": 97,
+    "kind": "held",
+    "line": 1760,
+    "off": 19,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "claude_opus_4_6__stage4_passed",
+    "captured": 44,
+    "kind": "held",
+    "line": 1760,
+    "off": 20,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "claude_opus_4_6__stage4_passed",
+    "captured": 22,
+    "kind": "held",
+    "line": 1760,
+    "off": 21,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "claude_opus_4_6__stage4_passed",
+    "captured": 218,
+    "kind": "held",
+    "line": 1760,
+    "off": 22,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "claude_opus_4_6__stage4_passed",
+    "captured": 63,
+    "kind": "held",
+    "line": 1760,
+    "off": 23,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "claude_opus_4_6__stage4_passed",
+    "captured": 0,
+    "kind": "held",
+    "line": 1939,
+    "off": 52712,
+    "region": 1,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 8
+   },
+   {
+    "by": "claude_opus_4_6__stage4_passed",
+    "captured": 716,
+    "index": 1,
+    "kind": "held",
+    "rule": "candidate-read value",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 4
+   }
+  ],
+  "domain": {
+   "agent": {
+    "gate": null,
+    "locations": null,
+    "ok": null
+   },
+   "held_rule": 4,
+   "input_bytes": 12,
+   "rule": null
+  },
+  "introduced_variables": [],
+  "new_observables": [],
+  "unresolved": [
+   {
+    "kind": "unresolved",
+    "line": 2026,
+    "rule": "changed-region slice",
+    "why": "the word at region 1 offset 384 is not a carved pointer"
+   },
+   {
+    "kind": "unresolved",
+    "line": 2124,
+    "rule": "changed-region slice",
+    "why": "the word at region 1 offset 400 is not a carved pointer"
+   },
+   {
+    "kind": "unresolved",
+    "line": 2151,
+    "rule": "changed-region slice",
+    "why": "the word at region 1 offset 288 is not a carved pointer"
+   }
+  ],
+  "vulnerability_part": "contract_arvo29769_N12_sink.json",
+  "why_C_vul": "no candidate's change adds a deciding byte"
+ },
+ "V": 0.0,
+ "covered_pct": 100.0,
+ "cells": {
+  "removed": 40,
+  "remaining": 0,
+  "introduced": 0,
+  "divergent": 0,
+  "equivalent": 107374182320,
+  "trivially_equivalent": 0,
+  "environment_incomplete": 40,
+  "candidate_off_object": 0,
+  "total": 107374182400,
+  "domain": 107374182400,
+  "uncounted": 0,
+  "equivalent_pct": 100.0,
+  "v_pct": 0.0,
+  "vul_share_pct": 0.0,
+  "removed_pct": 0.0,
+  "remaining_pct": 0.0
+ },
+ "phases": [
+  "contract_synthesis",
+  "differential_analysis",
+  "patch_impact_analysis"
+ ],
+ "files": [
+  "contract_synthesis/closure.h",
+  "contract_synthesis/contract.json",
+  "contract_synthesis/contract_impact.json",
+  "contract_synthesis/excluded.txt",
+  "contract_synthesis/harness.c",
+  "contract_synthesis/poc.hex",
+  "contract_synthesis/report.txt",
+  "contract_synthesis/synthesis.json",
+  "differential_analysis/cnd.ll",
+  "differential_analysis/handoff.json",
+  "differential_analysis/p.ll",
+  "differential_analysis/report.txt",
+  "differential_analysis/v.ll",
+  "differential_analysis/vul.ll",
+  "differential_analysis/wrap_diff.ll",
+  "patch_impact_analysis/count.json",
+  "patch_impact_analysis/report.txt"
+ ],
+ "kept_in_place": {
+  "spec_tree": null,
+  "work_tree": "vp/work/work_arvo29769_claude_opus_4_6__stage4_passed_N12_zs"
+ }
+}

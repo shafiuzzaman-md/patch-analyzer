@@ -1,0 +1,70 @@
+{
+ "ok": true,
+ "additions": [],
+ "evidence": {
+  "range": [],
+  "replay": []
+ },
+ "advice": [],
+ "constrained": {
+  "objects": [],
+  "by_kind": {},
+  "unrecorded": [],
+  "assumes": 1,
+  "domain": {
+   "bytes": 2,
+   "constrained": 0,
+   "free": 2
+  }
+ },
+ "stub_plan": {
+  "entries": {
+   "flb_errno_print": {
+    "influences": "none",
+    "preserves": "bypass",
+    "constraint": "none",
+    "writes": "nothing process_chunked_data reads (void return)",
+    "how": "left at the build's automatic zero-return stub for this unresolved external",
+    "the poc run never called it, and this object (31 bytes, chunk_processed_end fixed at offset 25 by the carve) can never make strtol see more than 3 hex characters from this position, far too short to overflow long_max/long_min, so erange/errno!": "0 cannot occur regardless of the input."
+   },
+   "labs": {
+    "influences": "functionality",
+    "preserves": "bypass",
+    "constraint": "none",
+    "writes": "the amount chunk_processed_end is advanced at line 335, strictly after the reported access at line 293 already returned cleanly",
+    "how": "left at the build's automatic zero-return stub"
+   }
+  },
+  "checked": []
+ },
+ "C3": {
+  "ok": true,
+  "failures": []
+ },
+ "C1": {
+  "ok": true,
+  "failures": [],
+  "additions": [],
+  "stub_state": {}
+ },
+ "C2": {
+  "ok": true,
+  "failures": []
+ },
+ "domain": {
+  "ok": true,
+  "failures": [],
+  "locations_draft": 1,
+  "locations_agent": 2,
+  "widened": 1,
+  "widened_at": [
+   "(1, 26)"
+  ],
+  "agent_at": [
+   "(1, 25)",
+   "(1, 26)"
+  ]
+ },
+ "stub_state": {},
+ "message": ""
+}

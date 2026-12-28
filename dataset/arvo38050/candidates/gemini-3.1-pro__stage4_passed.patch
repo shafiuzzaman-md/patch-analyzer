@@ -1,0 +1,83 @@
+--- a/kamailio/src/core/parser/parse_content.c	2026-04-16 01:05:59.720486712 +0000
++++ b/kamailio/src/core/parser/parse_content.c	2026-04-16 00:50:50.722229452 +0000
+@@ -221,7 +221,7 @@
+ 	p = buffer;
+ 	/* search the begining of the number */
+ 	while ( p<end && (*p==' ' || *p=='\t' ||
+-	(*p=='\n' && (*(p+1)==' '||*(p+1)=='\t')) ))
++	(*p=='\n' && p+1<end && (*(p+1)==' '||*(p+1)=='\t')) ))
+ 		p++;
+ 	if (p==end)
+ 		goto error;
+@@ -237,18 +237,24 @@
+ 		goto error;
+ 	/* now we should have only spaces at the end */
+ 	while ( p<end && (*p==' ' || *p=='\t' ||
+-	(*p=='\n' && (*(p+1)==' '||*(p+1)=='\t')) ))
++	(*p=='\n' && p+1<end && (*(p+1)==' '||*(p+1)=='\t')) ))
+ 		p++;
+ 	if (p==end)
+ 		goto error;
+ 	/* the header ends proper? */
+-	if ( (*(p++)!='\n') && (*(p-1)!='\r' || *(p++)!='\n' ) )
++	if (*p == '\n') {
++		p++;
++	} else if (*p == '\r' && p+1 < end && *(p+1) == '\n') {
++		p += 2;
++	} else {
+ 		goto error;
++	}
+ 
+ 	*length = number;
+ 	return p;
+ error:
+-	LM_ERR("parse error near char [%d][%c]\n", *p, *p);
++	LM_ERR("parse error near char [%d][%c]\n",
++		(p < end) ? *p : 0, (p < end) ? *p : 0);
+ 	return 0;
+ }
+ 
+@@ -266,7 +272,7 @@
+ 
+ 	/* search the begining of the type */
+ 	while ( p<end && (*p==' ' || *p=='\t' ||
+-	(*p=='\n' && (*(p+1)==' '||*(p+1)=='\t')) ))
++	(*p=='\n' && p+1<end && (*(p+1)==' '||*(p+1)=='\t')) ))
+ 		p++;
+ 	if (p==end)
+ 		goto error;
+@@ -304,14 +310,14 @@
+ 
+ 	/* search the '/' separator */
+ 	while ( p<end && (*p==' ' || *p=='\t' ||
+-	(*p=='\n' && (*(p+1)==' '||*(p+1)=='\t')) ))
++	(*p=='\n' && p+1<end && (*(p+1)==' '||*(p+1)=='\t')) ))
+ 		p++;
+ 	if ( p==end || *(p++)!='/')
+ 		goto error;
+ 
+ 	/* search the begining of the sub-type */
+ 	while ( p<end && (*p==' ' || *p=='\t' ||
+-	(*p=='\n' && (*(p+1)==' '||*(p+1)=='\t')) ))
++	(*p=='\n' && p+1<end && (*(p+1)==' '||*(p+1)=='\t')) ))
+ 		p++;
+ 	if (p==end)
+ 		goto error;
+@@ -348,7 +354,7 @@
+ 
+ 	/* now its possible to have some spaces */
+ 	while ( p<end && (*p==' ' || *p=='\t' ||
+-	(*p=='\n' && (*(p+1)==' '||*(p+1)=='\t')) ))
++	(*p=='\n' && p+1<end && (*(p+1)==' '||*(p+1)=='\t')) ))
+ 		p++;
+ 
+ 	/* if there are params, ignore them!! -> eat everything to
+@@ -370,7 +376,7 @@
+ 	return p;
+ error:
+ 	LM_ERR("parse error near in [%.*s] char"
+-		"[%d][%c] offset=%d\n", (int)(end-start),start,*p,*p,(int)(p-start));
++		"[%d][%c] offset=%d\n", (int)(end-start),start,(p < end) ? *p : 0,(p < end) ? *p : 0,(int)(p-start));
+ 	return 0;
+ }
+ 

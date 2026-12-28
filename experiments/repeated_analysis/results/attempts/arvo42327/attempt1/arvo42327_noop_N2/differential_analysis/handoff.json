@@ -1,0 +1,478 @@
+{
+ "verdict": {
+  "verdict": "Incomplete fix",
+  "completeness": "EXHAUSTIVE",
+  "reason": "no crash was seen removed, so the violation stands as it is and is not refined into a behaviour change",
+  "counts": {
+   "candidate_violates_bound": 1,
+   "crash_removed": 0,
+   "effects_differ": 0,
+   "unexplained_difference": 0,
+   "effects_agree": 0,
+   "patch_not_reached": 51,
+   "regression": 0,
+   "vulnerable_not_run": 1
+  },
+  "witness": "test000016",
+  "flags": [
+   "VULNERABLE_NOT_RUN",
+   "VULNERABLE_ON_WITNESS"
+  ]
+ },
+ "budget": {
+  "base": 1800,
+  "escalated": null,
+  "verdict_from": 1800,
+  "base_limits": {
+   "time": 1800,
+   "memory": 8000,
+   "solver": "z3",
+   "optimize_array": "all"
+  },
+  "base_stopped_by": [],
+  "verdict_rests_on": {
+   "time": 1800,
+   "memory": 8000,
+   "solver": "z3",
+   "optimize_array": "all"
+  },
+  "sym_cap": {
+   "base": {
+    "block": 65536,
+    "target": 0
+   },
+   "escalated": null,
+   "verdict_from": {
+    "block": 65536,
+    "target": 0
+   }
+  }
+ },
+ "harness": {
+  "harness": "own",
+  "equal": true,
+  "why": "the candidate's F is the program's own, so its PoC run is the vulnerable one"
+ },
+ "recording": {
+  "unreplayed_writes": 0,
+  "callees": [],
+  "unchecked_calls": 0,
+  "rw_on_input": 0,
+  "aliases_not_kept": 0,
+  "replay": false
+ },
+ "domain": 65536,
+ "space": 65536,
+ "region_bytes": {
+  "bytes": 1,
+  "whole": false,
+  "why": "the changed code reads nothing of the object",
+  "declared": 2,
+  "covered": true,
+  "reads_object": false
+ },
+ "change_covered": null,
+ "contract": {
+  "part": "C_vul",
+  "name": "contract_arvo42327_N2_sink.json",
+  "patch_exercised": true
+ },
+ "added_calls": {
+  "defined": [],
+  "exit": [],
+  "exit_local": [],
+  "agent_stub": [],
+  "unmodelled": []
+ },
+ "agent_stub": false,
+ "havoc": {
+  "paths": 10,
+  "keys": [
+   "hs:pdfi_name_is"
+  ],
+  "callees": [],
+  "misaligned": 0,
+  "args_differ": 0,
+  "added": [],
+  "rests_on_stubs": false,
+  "confirmed": false
+ },
+ "spec_split": {
+  "complete": true,
+  "excluded": [],
+  "violating": [
+   "(set-logic QF_AUFBV )\n(declare-fun vp_input () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(assert (let ( (?B1 (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (select  vp_input (_ bv9 32) ) (select  vp_input (_ bv8 32) ) ) ) ) ) ) ) ) ) ) (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (=  false (=  (_ bv0 64) ?B1 ) ) (=  false (=  (_ bv1 64) ?B1 ) ) ) (=  false (=  (_ bv2 64) ?B1 ) ) ) (=  false (=  (_ bv3 64) ?B1 ) ) ) (=  false (=  (_ bv4 64) ?B1 ) ) ) (=  false (=  (_ bv5 64) ?B1 ) ) ) (=  false (=  (_ bv6 64) ?B1 ) ) ) (=  false (=  (_ bv7 64) ?B1 ) ) ) (=  false (=  (_ bv8 64) ?B1 ) ) ) (=  false (=  (_ bv9 64) ?B1 ) ) ) (=  false (=  (_ bv10 64) ?B1 ) ) ) (=  false (=  (_ bv11 64) ?B1 ) ) ) (=  false (=  (_ bv12 64) ?B1 ) ) ) (=  false (=  (_ bv13 64) ?B1 ) ) ) (=  false (=  (_ bv14 64) ?B1 ) ) ) (=  false (=  (_ bv15 64) ?B1 ) ) ) (=  false (=  (_ bv16 64) ?B1 ) ) ) (=  false (=  (_ bv17 64) ?B1 ) ) ) (=  false (=  (_ bv18 64) ?B1 ) ) ) (=  false (=  (_ bv19 64) ?B1 ) ) ) (=  false (=  (_ bv20 64) ?B1 ) ) ) (=  false (=  (_ bv21 64) ?B1 ) ) ) (=  false (=  (_ bv22 64) ?B1 ) ) ) (=  false (=  (_ bv23 64) ?B1 ) ) ) (=  false (=  (_ bv24 64) ?B1 ) ) ) (=  false (=  (_ bv25 64) ?B1 ) ) ) (=  false (=  (_ bv26 64) ?B1 ) ) ) (=  false (=  (_ bv27 64) ?B1 ) ) ) (=  false (=  (_ bv28 64) ?B1 ) ) ) (=  false (=  (_ bv29 64) ?B1 ) ) ) (=  false (=  (_ bv30 64) ?B1 ) ) ) (=  false (=  (_ bv31 64) ?B1 ) ) ) (=  false (=  (_ bv32 64) ?B1 ) ) ) (=  false (=  (_ bv33 64) ?B1 ) ) ) (=  false (=  (_ bv34 64) ?B1 ) ) ) (=  false (=  (_ bv35 64) ?B1 ) ) ) (=  false (=  (_ bv36 64) ?B1 ) ) ) (=  false (=  (_ bv37 64) ?B1 ) ) ) (=  false (=  (_ bv38 64) ?B1 ) ) ) (=  false (=  (_ bv39 64) ?B1 ) ) ) (=  false (=  (_ bv40 64) ?B1 ) ) ) (=  false (=  (_ bv41 64) ?B1 ) ) ) (=  false (=  (_ bv42 64) ?B1 ) ) ) (=  false (=  (_ bv43 64) ?B1 ) ) ) (=  false (=  (_ bv44 64) ?B1 ) ) ) (=  false (=  (_ bv45 64) ?B1 ) ) ) ) )\n(check-sat)\n(exit)\n"
+  ],
+  "n_excluded": 0,
+  "n_violating": 1
+ },
+ "env_paths": [],
+ "cand_off_paths": [],
+ "capacity_aside_paths": [],
+ "paths": [
+  {
+   "ktest": "test000001",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000002",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000003",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000004",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000005",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000006",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000007",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000008",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000009",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000010",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000011",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000012",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000013",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000014",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000015",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000016",
+   "class": "candidate_violates_bound",
+   "regression": false,
+   "v_ran": false,
+   "viol_w": true
+  },
+  {
+   "ktest": "test000017",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000018",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000019",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000020",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000021",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000022",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000023",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000024",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000025",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000026",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000027",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000028",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000029",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000030",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000031",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000032",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000033",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000034",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000035",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000036",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000037",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000038",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000039",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000040",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000041",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000042",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000043",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000044",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000045",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000046",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000047",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000048",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000049",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000050",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000051",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000052",
+   "class": "patch_not_reached",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  }
+ ]
+}

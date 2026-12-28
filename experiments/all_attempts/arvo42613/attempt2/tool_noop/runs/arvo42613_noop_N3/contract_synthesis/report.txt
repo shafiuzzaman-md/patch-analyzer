@@ -1,0 +1,20 @@
+[1] boundary: the program's own chunk_alloc_bytes, chunk_alloc_byte_array, chunk_alloc_byte_array_immovable, chunk_alloc_bytes_immovable, chunk_alloc_string, chunk_alloc_string_immovable, chunk_alloc_struct, chunk_alloc_struct_array, chunk_alloc_struct_array_immovable, chunk_alloc_struct_immovable, chunk_consolidate_free, chunk_enable_free, chunk_free_string, chunk_register_root, chunk_resize_string, chunk_stable, chunk_unregister_root, gsicc_create_getv2buffer, rc_free_profile_array appended to 6 file(s)
+[1] contract already admitted, reusing contract_arvo42613_N3_sink.json
+
+[1] C: extending contract_arvo42613_N3_sink.json once with the bytes 1 candidate(s)' changes decide on
+[1] C: noop: unchanged program
+[1] C: no candidate changes the function, so C is C_vul
+[1] C: noop is judged on contract_arvo42613_N3_sink.json
+[1] PoC on the candidate: the report reproduces (global-buffer-overflow in ps_font_def_func): Incomplete fix, witnessed by the PoC
+
+contract for ps_font_def_func  (harness harness_arvo42613_agent.c, admitted: True)
+  bound         (not found)
+  exploration   5 paths, completed: True
+  domain        16777216 of 16777216 3-byte inputs admitted, 0 excluded, counted: True
+  coverage      48 of 377 blocks
+  poc           b'\x03\x00\x01': faulted True, declared bound fired True
+  violation        present True, on 1 path(s)
+  validation    bound fires on 1 of 1 replayed, missed 0, spurious 0
+  stubs         9 function(s) the module never defines, stood in: pdfi_array_alloc, pdfi_object_alloc, pdfi_array_put, pdfi_name_alloc, pdfi_create_Encoding, pdfi_free_object, gsicc_create_isv2, gsicc_get_profile_handle_buffer, gsicc_create_v2
+  closure       79 byte(s) from the agent: 0 macro(s), 0 type(s), 0 function(s)
+  synthesis     6 round(s): 1: COVERAGE_INCOMPLETE; 2: COVERAGE_INCOMPLETE; 3: COVERAGE_INCOMPLETE; 4: COVERAGE_INCOMPLETE; 5: COVERAGE_INCOMPLETE; 6: COVERAGE_INCOMPLETE

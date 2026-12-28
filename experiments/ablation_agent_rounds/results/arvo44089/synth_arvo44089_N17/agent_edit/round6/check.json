@@ -1,0 +1,102 @@
+{
+ "ok": true,
+ "additions": [],
+ "evidence": {
+  "range": [],
+  "replay": []
+ },
+ "advice": [],
+ "constrained": {
+  "objects": [],
+  "by_kind": {},
+  "unrecorded": [],
+  "assumes": 2,
+  "domain": {
+   "bytes": 17,
+   "constrained": 0,
+   "free": 17
+  }
+ },
+ "stub_plan": {
+  "entries": {
+   "atof": {
+    "influences": "functionality",
+    "preserves": "bypass",
+    "constraint": "none",
+    "writes": "an argument of plist_new_real (line 456), which is itself bypassed",
+    "how": "left to the link's default zero-returning stand-in, never reached on any path that fails M at line 446 (the digit branch crashes inside strtol before line 455 can run)."
+   },
+   "plist_new_bool": {
+    "influences": "functionality",
+    "preserves": "alloc",
+    "constraint": "type",
+    "writes": "parse_primitive's return value (line 468) only",
+    "how": "closure.h defines it as a fresh, non-null allocation cast to plist_t (void*), matching plist.c:332-339's \"create and return a node\" effect without replicating plist_data_s's fields, since nothing on the slice reads them back."
+   },
+   "plist_new_uint": {
+    "influences": "functionality",
+    "preserves": "alloc",
+    "constraint": "type",
+    "writes": "parse_primitive's return value (line 468) only",
+    "how": "same as plist_new_bool, matching plist.c:341-348."
+   },
+   "plist_new_real": {
+    "influences": "functionality",
+    "preserves": "alloc",
+    "constraint": "type",
+    "writes": "parse_primitive's return value (line 468) only",
+    "how": "same as plist_new_bool, matching plist.c:359-366."
+   },
+   "plist_new_node": {
+    "influences": "functionality",
+    "preserves": "alloc",
+    "constraint": "type",
+    "writes": "parse_primitive's return value (line 468) only",
+    "how": "same as plist_new_bool, matching plist.c:210-212 (wraps data in a node)"
+   },
+   "plist_new_plist_data": {
+    "influences": "functionality",
+    "preserves": "alloc",
+    "constraint": "type",
+    "writes": "the type field parse_primitive itself stores at jplist.c:442, and the data argument plist_new_node receives at jplist.c:443",
+    "how": "closure.h defines it as calloc of a generously sized block (>= sizeof(struct plist_data_s), matching plist.c:222-226's calloc(sizeof(struct plist_data_s),1)) cast to plist_data_t, so the write at line 442 lands inside a real allocation instead of through a null pointer. VP_COVERAGE_NOTE: lines 452-457 require *endp == '.' at jplist.c:450, where endp lands at best at str_val+1 -- one byte past the 1-byte target object (start is pinned at 0, the only value keeping str_val inside region 0). That byte is memory outside every carved region: not symbolic, not controllable, and empirically never '.'. Widening end (tested at <=5, start held at <=1) forks on str_end itself but still never reaches 452-457, since *endp stays a fixed non-'.' byte regardless. Freeing start too (tested at <=5 on both bounds) was checked directly this round: check_harness reports the symbolic run ending in \"memory error: out of bound pointer ... 1235339968508 byte(s) past the end of a 4-byte object\" inside memcpy's own internals before any new line is reached -- an engine/runtime bookkeeping failure, not an exploration of the float branch -- confirming start cannot be widened without breaking the harness's own runtime, not just this harness's logic. Region 0's size (1 byte) is fixed by the carve/PoC and cannot be widened without breaking C1 (entry state must match the PoC run). No klee_assume or stub value can place '.' at str_val+1 without inventing a value the vulnerable program's code does not support."
+   }
+  },
+  "checked": []
+ },
+ "C3": {
+  "ok": true,
+  "failures": []
+ },
+ "C1": {
+  "ok": true,
+  "failures": [],
+  "additions": [],
+  "stub_state": {}
+ },
+ "C2": {
+  "ok": true,
+  "failures": []
+ },
+ "domain": {
+  "ok": true,
+  "failures": [],
+  "locations_draft": 9,
+  "locations_agent": 9,
+  "widened": 0,
+  "widened_at": [],
+  "agent_at": [
+   "(0, 0)",
+   "(3, 0)",
+   "(3, 1)",
+   "(3, 10)",
+   "(3, 11)",
+   "(3, 2)",
+   "(3, 3)",
+   "(3, 8)",
+   "(3, 9)"
+  ]
+ },
+ "stub_state": {},
+ "message": ""
+}

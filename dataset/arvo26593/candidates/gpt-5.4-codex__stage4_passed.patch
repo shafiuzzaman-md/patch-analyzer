@@ -1,0 +1,22 @@
+--- a/src/flb_utils.c
++++ b/src/flb_utils.c
+@@ -467,10 +467,18 @@
+ 
+ int flb_utils_time_to_seconds(const char *time)
+ {
+-    int len;
++    size_t len;
+     size_t val;
+ 
++    if (!time) {
++        return 0;
++    }
++
+     len = strlen(time);
++    if (len == 0) {
++        return 0;
++    }
++
+     val = atoi(time);
+ 
+     /* String time to seconds */

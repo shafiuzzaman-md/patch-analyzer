@@ -1,0 +1,34 @@
+{
+ "functions": {
+  "lib/lookup.c:idn2_to_ascii_4i": {
+   "state": "split",
+   "n_cus": 1,
+   "n_valid": 1,
+   "compiles": true,
+   "dse_inputs": true,
+   "cmp": {
+    "equal": [
+     "idn2_lookup_u8(input_u8, &output_u8, flags)",
+     "-209",
+     "_idn2_label_test(19803, p, _idn2_u8_to_u32_nfc(src, (S64 # strchrnul(((const char *)src), 46)) - (S64 # u32_to_u8(input_u32, (S64 # inlen) + (I # 1), 0, &length)), &p, &plen, (S64 # flags) & (I # 1)))",
+     "_idn2_punycode_encode(_idn2_u8_to_u32_nfc(src, (S64 # strchrnul(((const char *)src), 46)) - (S64 # u32_to_u8(input_u32, (S64 # inlen) + (I # 1), 0, &length)), &p, &plen, (S64 # flags) & (I # 1)), p, &tmpl, ((char *)dst) + 4)",
+     "-100",
+     "0",
+     "_idn2_u8_to_u32_nfc(src, (S64 # strchrnul(((const char *)src), 46)) - (S64 # u32_to_u8(input_u32, (S64 # inlen) + (I # 1), 0, &length)), &p, &plen, (S64 # flags) & (I # 1))",
+     "-205",
+     "-206"
+    ],
+    "restricted": [],
+    "changed": [],
+    "lost": [],
+    "new": [],
+    "z3_error": []
+   },
+   "dse": "no_difference"
+  }
+ },
+ "notes": [],
+ "verdict": "safe",
+ "reason": "all 1 CUs safe",
+ "seconds": 57.3
+}

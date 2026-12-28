@@ -1,0 +1,33 @@
+target arvo59070: Classifier_read  fault_line=102 is_write=False sink_arg=1
+  vul.ll: 38737 bytes (compiled in patch-verifier:symbolic-tools)
+  slice: ok (column 9)
+  capture: 0 rule(s) from F's callees' reads (Step 9), 1 from F's own reads on every path (Step 10)
+  capture: Classifier_read(Classifier * out, const uint8_t * * ptr, size_t * size)
+  capture: criteria-directed (6 follow-rule(s)); off-criteria words left as a null frontier
+  capture: the probed project builds
+  capture: the PoC reached Classifier_read; 3 call(s) before the fault
+  capture: run 1: 0s, 4 regions, 389 bytes
+  capture: the results' trees bounded to F's reads: 130 of 130 recorded byte(s) kept; as recorded: internal_exr_alloc
+  capture: recorded 1 call result(s) of 3 callee(s) after the carved entry
+
+== arvo59070 carve ==
+regions: 4, total bytes: 389
+  [0] target ptr size=8 alloc=None own=False ptrs=1 unres=0
+  [1] arg out size=24 alloc=None own=False ptrs=0 unres=0
+  [2] arg size size=8 alloc=None own=False ptrs=0 unres=0
+  [3] path ptr size=349 alloc=349 own=True ptrs=0 unres=0
+target_region: None  object_size(report)=129
+fault_addr: 139716108885361 in_region=None
+args:
+  1 ptr ptr {'to_region': 0, 'to_off': 0}
+  0 out ptr {'to_region': 1, 'to_off': 0}
+  2 size ptr {'to_region': 2, 'to_off': 0}
+  capture: carved 4 region(s) into <run root>/stage/attempt1/targets_arvo59070/arvo59070/carve.json (target region None); CarveProposer builds the harness from it
+
+=== CARVE SUMMARY ===
+regions=4 total_bytes=389 target_region=None object_size(report)=129 n_rules=6
+  [0] target size=8 alloc=None ptrs=1 unres=0
+  [1] arg size=24 alloc=None ptrs=0 unres=0
+  [2] arg size=8 alloc=None ptrs=0 unres=0
+  [3] path size=349 alloc=349 ptrs=0 unres=0
+faulting={'fault_addr': '139716108885361', 'in_region': None, 'in_region_off': None} args=[{'index': 1, 'name': 'ptr', 'kind': 'ptr', 'to_region': 0, 'to_off': 0}, {'index': 0, 'name': 'out', 'kind': 'ptr', 'to_region': 1, 'to_off': 0}, {'index': 2, 'name': 'size', 'kind': 'ptr', 'to_region': 2, 'to_off': 0}]

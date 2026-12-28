@@ -1,0 +1,18 @@
+[1] the admitted contract is reused although the engine has changed since it was derived (VP_REUSE_ADMITTED=1; derived under fa52db77fd45dd58, now f1510cf5871ac268)
+[1] contract already admitted, reusing contract_arvo3848_N8_sink.json
+
+[1] C: reusing contract_arvo3848_N8_sink_impact_patched.json, built from 1 candidate(s)
+[1] C: patched is judged on contract_arvo3848_N8_sink.json
+[1] PoC on the candidate: no error
+
+contract for wide_string_fits_in_pe  (harness harness_arvo3848_agent.c, admitted: True)
+  bound         (not found)
+  exploration   140 paths, completed: False
+  domain        None of 18446744073709551616 8-byte inputs admitted, None excluded, counted: True
+  coverage      7 of 8 blocks
+  poc           b'\xa2\x07\x00\x00\x00\x00\x00\x00': faulted True, declared bound fired True
+  violation        present True, on 20 path(s)
+  validation    bound fires on 1 of 141 replayed, missed 0, spurious 0
+  stubs         21 function(s) the module never defines, stood in: yr_object_create, fprintf, calculate_checksum, yr_object_function_create, rich_version, rich_version_toolid, rich_toolid, rich_toolid_version, section_index_name, section_index_addr, exports, exports_ordinal
+  closure       933 byte(s) from the agent: 2 macro(s), 0 type(s), 0 function(s)
+  synthesis     2 round(s): 1: DOMAIN_ALL_CRASHING; 2: ADMITTED

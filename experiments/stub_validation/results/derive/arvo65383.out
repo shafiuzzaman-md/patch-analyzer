@@ -1,0 +1,22 @@
+stubval_DERIVE - arvo65383v N=2 2026-12-15T23:32:35+00:00 S=$RUNS_ROOT/tmp/vc3/stubval/scratch/derive_fv05_arvo65383v
+specification run for cram_encode_aux (arvo65383v), domain = all 2-byte inputs
+harness: harness_arvo65383v_agent.c  exploration budget 300s
+
+[exploration]      25 paths, 164380803 solver queries, exploration completed
+[precondition]     all 65536 2-byte inputs admitted by the harness (no assume evaluated on any of the 0 witnesses or 0 sampled inputs, so nothing is excluded)
+[write set]        the call writes [35, 134, 162] byte(s), read off the undo log
+[coverage]         the domain reaches 75 of the function's 217 basic blocks (35%)
+[poc]              the reported crashing input b'RB' (found by the search through the harness): faults under the guard page: yes; the declared bound fires on it: yes; 574 check(s) inside the function
+[reachability]     the crash is reproduced; the symbolic run violates the bound on 4 path(s)
+[sink object]      engine-owned, 23 byte(s): a redzone of 8, 7 byte(s) at offset 8, the input elsewhere, a redzone of 8; declared E at offset 15
+[bounds checks]    2208 access check(s) over 30 function(s): cram_encode_aux 574, ltf8_decode_crc 229, kh_resize_m_tagmap 196, kh_resize_m_metrics 196, kh_resize_m_s2i 196, kh_put_m_tagmap 145, kh_put_m_metrics 145, kh_put_m_s2i 145, itf8_decode_crc 99, bam_aux2i_end 48, shim_strncasecmp 32, block_r
+[stubs]            15 function(s) the module calls and never defines, stood in by zero-returning stubs: sam_hrecs_find_rg, hts_log, pthread_mutex_lock, pthread_mutex_unlock, cram_new_metrics, cram_encoder_init, cram_stats_add, cram_stats_encoding, cram_new_block, string_ndup, hgetc, hread ...
+
+[bound validation] the harness declares a span of 7 byte(s) for an object of 2
+                   replayed the reported input under the sanitizer: reproduces the report, and M fails on it through both oracles
+                   the declared bound fires on 1 of them
+                   reads past the end that it misses:    0
+                   reads it flags that never went past:  0
+                   every path replayed on its own witness: 0 path(s), 0 disagreeing with the symbolic run
+
+contract ADMITTED, written to contract_arvo65383v_N2_sink.json  (153.8s)

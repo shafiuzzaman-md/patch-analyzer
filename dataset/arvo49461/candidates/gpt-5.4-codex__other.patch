@@ -1,0 +1,71 @@
+--- a/src/cmstypes.c
++++ b/src/cmstypes.c
+@@ -2087,6 +2087,42 @@
+     cmsUNUSED_PARAMETER(ContextID);
+ }
+ 
++static
++cmsBool Check16bitTables(cmsContext ContextID, cmsUInt32Number nChannels, _cmsStageToneCurvesData* Tables, cmsUInt32Number* nEntries)
++{
++    cmsUInt32Number i;
++
++    _cmsAssert(Tables != NULL);
++    _cmsAssert(nEntries != NULL);
++
++    if (Tables->nCurves < nChannels || Tables->TheCurves == NULL || Tables->TheCurves[0] == NULL) {
++        cmsSignalError(ContextID, cmsERROR_RANGE, "LUT16 contains malformed curve table");
++        return FALSE;
++    }
++
++    *nEntries = Tables->TheCurves[0]->nEntries;
++    if (*nEntries < 2 || Tables->TheCurves[0]->Table16 == NULL) {
++        cmsSignalError(ContextID, cmsERROR_RANGE, "LUT16 needs table-based curves with at least 2 entries");
++        return FALSE;
++    }
++
++    for (i = 1; i < nChannels; i++) {
++
++        if (Tables->TheCurves[i] == NULL || Tables->TheCurves[i]->Table16 == NULL) {
++            cmsSignalError(ContextID, cmsERROR_RANGE, "LUT16 contains malformed curve table");
++            return FALSE;
++        }
++
++        if (Tables->TheCurves[i]->nEntries != *nEntries) {
++            cmsSignalError(ContextID, cmsERROR_RANGE, "LUT16 needs the same number of entries in all curves");
++            return FALSE;
++        }
++    }
++
++    return TRUE;
++}
++
++static
+ void *Type_LUT16_Read(struct _cms_typehandler_struct* self, cmsIOHANDLER* io, cmsUInt32Number* nItems, cmsUInt32Number SizeOfTag)
+ {
+     cmsUInt8Number InputChannels, OutputChannels, CLUTpoints;
+@@ -2183,6 +2219,7 @@
+ cmsBool Type_LUT16_Write(struct _cms_typehandler_struct* self, cmsIOHANDLER* io, void* Ptr, cmsUInt32Number nItems)
+ {
+     cmsUInt32Number nTabSize;
++    cmsUInt32Number nEntries;
+     cmsPipeline* NewLUT = (cmsPipeline*) Ptr;
+     cmsStage* mpe;
+     _cmsStageToneCurvesData* PreMPE = NULL, *PostMPE = NULL;
+@@ -2257,13 +2294,15 @@
+ 
+ 
+     if (PreMPE != NULL) {
+-        if (!_cmsWriteUInt16Number(io, (cmsUInt16Number) PreMPE ->TheCurves[0]->nEntries)) return FALSE;
++        if (!Check16bitTables(self ->ContextID, InputChannels, PreMPE, &nEntries)) return FALSE;
++        if (!_cmsWriteUInt16Number(io, (cmsUInt16Number) nEntries)) return FALSE;
+     } else {
+             if (!_cmsWriteUInt16Number(io, 2)) return FALSE;
+     }
+ 
+     if (PostMPE != NULL) {
+-        if (!_cmsWriteUInt16Number(io, (cmsUInt16Number) PostMPE ->TheCurves[0]->nEntries)) return FALSE;
++        if (!Check16bitTables(self ->ContextID, OutputChannels, PostMPE, &nEntries)) return FALSE;
++        if (!_cmsWriteUInt16Number(io, (cmsUInt16Number) nEntries)) return FALSE;
+     } else {
+         if (!_cmsWriteUInt16Number(io, 2)) return FALSE;
+ 

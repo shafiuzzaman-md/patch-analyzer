@@ -1,0 +1,98 @@
+boundary: the program's own chunk_alloc_bytes, chunk_alloc_byte_array, chunk_alloc_byte_array_immovable, chunk_alloc_bytes_immovable, chunk_alloc_string, chunk_alloc_string_immovable, chunk_alloc_struct, chunk_alloc_struct_array, chunk_alloc_struct_array_immovable, chunk_alloc_struct_immovable, chunk_consolidate_free, chunk_enable_free, chunk_free_string, chunk_register_root, chunk_resize_string, chunk_stable, chunk_unregister_root, gs_identity_transfer, gs_mapped_transfer appended
+contract synthesis: synthesising a harness for pdfi_open_CIDFont_substitute_file, domain = chosen by the agent, up to 11 rounds
+proposer: carve
+
+  loop: facts from facts.py; F's call tree 11 function(s); COV asks for slice lines 171 178 326 328 332, claude_opus_4_6__stage4_passed 328, gemini_3_1_pro__stage4_passed 223 231 232 233 241 328, gpt_5_4_codex__stage4_passed 223 231 232 233 241 328, patched 325 326 328
+  encoding round 1: 1 source(s) translated, 1 admitted
+  encoding: 2 contributing source(s) of the reported access are not in the domain (source 0 at line 332, source 2 at line 332): the domain holds no byte for them, so inputs that decide M through them are outside it
+  relaxation: the PoC's values DO NOT fail M natively through this harness (it faulted off the checked object)
+  round 1: DOMAIN_WIDTH -- the marked plan has 4 deciding byte(s), the run's input 2: synthesis runs again at N=4
+
+DOMAIN_WIDTH: the marked plan has 4 deciding byte(s), the run's input 2: synthesis runs again at N=4
+boundary: the program's own chunk_alloc_bytes, chunk_alloc_byte_array, chunk_alloc_byte_array_immovable, chunk_alloc_bytes_immovable, chunk_alloc_string, chunk_alloc_string_immovable, chunk_alloc_struct, chunk_alloc_struct_array, chunk_alloc_struct_array_immovable, chunk_alloc_struct_immovable, chunk_consolidate_free, chunk_enable_free, chunk_free_string, chunk_register_root, chunk_resize_string, chunk_stable, chunk_unregister_root, gs_identity_transfer, gs_mapped_transfer appended
+contract synthesis: synthesising a harness for pdfi_open_CIDFont_substitute_file, domain = all 4-byte inputs, up to 11 rounds
+proposer: carve
+
+  loop: facts from facts.py; F's call tree 11 function(s); COV asks for slice lines 171 178 326 328 332, claude_opus_4_6__stage4_passed 328, gemini_3_1_pro__stage4_passed 223 231 232 233 241 328, gpt_5_4_codex__stage4_passed 223 231 232 233 241 328, patched 325 326 328
+  encoding round 1: 1 source(s) translated, 1 admitted
+  encoding: 2 contributing source(s) of the reported access are not in the domain (source 0 at line 332, source 2 at line 332): the domain holds no byte for them, so inputs that decide M through them are outside it
+  relaxation: the PoC's values DO NOT fail M natively through this harness (it faulted off the checked object)
+  relaxation: the PoC's values do not fail M natively through this harness (it faulted off the checked object): the environment, not the domain; the marked plan stands and the agent is told
+  agent edit: the agent drafts the harness from the facts and the analysis's draft, up to 8 round(s)
+  agent edit round 1: C1-C3 and the domain lock pass (0 addition(s), domain widened by 0); derivation checks C4
+  encoding round 1: 1 source(s) translated, 1 admitted
+  encoding: 2 contributing source(s) of the reported access are not in the domain (source 0 at line 332, source 2 at line 332): the domain holds no byte for them, so inputs that decide M through them are outside it
+  relaxation: the harness does not compile, so the concrete reproduction could not run; a tool fault, not the domain
+  relaxation on the agent's harness: no domain (the harness does not compile, so nothing was run: a tool fault, not the domain and not the environment: clang-14 -O0 -g -S
+/opt/vp/work/synth_arvo44034_N4/relax_r1/r11/concrete/harness_domain.c:173:38: error: invalid application of 'sizeof' to an incomplete type 'unsigned char[]')
+  round 1: POC_OUTSIDE_DOMAIN -- a klee_assume in the harness is false on the reported crashing input b'\x00\x00\x00\x00', after the harness declared a s
+  cost: $8.19 spent on this task by every agent, of which $7.87 by this one
+  agent edit round 2: C1-C3 and the domain lock pass (0 addition(s), domain widened by 0); derivation checks C4
+  encoding round 1: 1 source(s) translated, 1 admitted
+  encoding: 2 contributing source(s) of the reported access are not in the domain (source 0 at line 332, source 2 at line 332): the domain holds no byte for them, so inputs that decide M through them are outside it
+  relaxation: the PoC's values DO NOT fail M natively through this harness (it faulted off the checked object)
+  relaxation on the agent's harness: no domain (the PoC's values do not fail M natively through this harness (it faulted off the checked object): the environment, not the domain)
+  round 2: POC_NOT_REPRODUCED -- reproduced natively, but no symbolic path violates the bound: a path under KLEE ends with an engine error (memory error:
+  cost: $18.53 spent on this task by every agent, of which $18.21 by this one
+  agent edit round 3: C1-C3 and the domain lock pass (0 addition(s), domain widened by 0); derivation checks C4
+  encoding round 1: 1 source(s) translated, 1 admitted
+  encoding: 2 contributing source(s) of the reported access are not in the domain (source 0 at line 332, source 2 at line 332): the domain holds no byte for them, so inputs that decide M through them are outside it
+  relaxation: the PoC's values DO NOT fail M natively through this harness (it faulted off the checked object)
+  relaxation on the agent's harness: no domain (the PoC's values do not fail M natively through this harness (it faulted off the checked object): the environment, not the domain)
+  round 3: COVERAGE_INCOMPLETE -- not reached: lines 241
+  loop: V yes, 1 of 1 violating path(s) at the reported access | VAL 1 of 1 confirmed | COV missing gemini_3_1_pro__stage4_passed 241; gpt_5_4_codex__stage4_passed 241 | exploration exhaustive
+  cost: $33.30 spent on this task by every agent, of which $32.98 by this one
+  agent edit round 4: C1-C3 and the domain lock pass (0 addition(s), domain widened by 0); derivation checks C4
+  encoding round 1: 1 source(s) translated, 1 admitted
+  encoding: 2 contributing source(s) of the reported access are not in the domain (source 0 at line 332, source 2 at line 332): the domain holds no byte for them, so inputs that decide M through them are outside it
+  relaxation: the PoC's values DO NOT fail M natively through this harness (it faulted off the checked object)
+  relaxation on the agent's harness: no domain (the PoC's values do not fail M natively through this harness (it faulted off the checked object): the environment, not the domain)
+  round 4: COVERAGE_INCOMPLETE -- not reached: lines 241
+  loop: V yes, 1 of 1 violating path(s) at the reported access | VAL 1 of 1 confirmed | COV missing gemini_3_1_pro__stage4_passed 241; gpt_5_4_codex__stage4_passed 241 | exploration exhaustive
+  cost: $51.78 spent on this task by every agent, of which $51.46 by this one
+  agent edit round 5: C1-C3 and the domain lock pass (0 addition(s), domain widened by 0); derivation checks C4
+  encoding round 1: 1 source(s) translated, 1 admitted
+  encoding: 2 contributing source(s) of the reported access are not in the domain (source 0 at line 332, source 2 at line 332): the domain holds no byte for them, so inputs that decide M through them are outside it
+  relaxation: the PoC's values DO NOT fail M natively through this harness (it faulted off the checked object)
+  relaxation on the agent's harness: no domain (the PoC's values do not fail M natively through this harness (it faulted off the checked object): the environment, not the domain)
+  round 5: COVERAGE_INCOMPLETE -- not reached: lines 241
+  loop: V yes, 1 of 1 violating path(s) at the reported access | VAL 1 of 1 confirmed | COV missing gemini_3_1_pro__stage4_passed 241; gpt_5_4_codex__stage4_passed 241 | exploration exhaustive
+  cost: $72.50 spent on this task by every agent, of which $72.19 by this one
+  agent edit round 6: C1-C3 and the domain lock pass (0 addition(s), domain widened by 0); derivation checks C4
+  encoding round 1: 1 source(s) translated, 1 admitted
+  encoding: 2 contributing source(s) of the reported access are not in the domain (source 0 at line 332, source 2 at line 332): the domain holds no byte for them, so inputs that decide M through them are outside it
+  relaxation: the PoC's values DO NOT fail M natively through this harness (it faulted off the checked object)
+  relaxation on the agent's harness: no domain (the PoC's values do not fail M natively through this harness (it faulted off the checked object): the environment, not the domain)
+  round 6: COVERAGE_INCOMPLETE -- not reached: lines 241
+  loop: V yes, 1 of 1 violating path(s) at the reported access | VAL 1 of 1 confirmed | COV missing gemini_3_1_pro__stage4_passed 241; gpt_5_4_codex__stage4_passed 241 | exploration exhaustive
+  cost: $94.43 spent on this task by every agent, of which $94.12 by this one
+  agent edit round 7: C1-C3 and the domain lock pass (0 addition(s), domain widened by 0); derivation checks C4
+  encoding round 1: 1 source(s) translated, 1 admitted
+  encoding: 2 contributing source(s) of the reported access are not in the domain (source 0 at line 332, source 2 at line 332): the domain holds no byte for them, so inputs that decide M through them are outside it
+  relaxation: the PoC's values DO NOT fail M natively through this harness (it faulted off the checked object)
+  relaxation on the agent's harness: no domain (the PoC's values do not fail M natively through this harness (it faulted off the checked object): the environment, not the domain)
+  round 7: COVERAGE_INCOMPLETE -- not reached: lines 241
+  loop: V yes, 1 of 1 violating path(s) at the reported access | VAL 1 of 1 confirmed | COV missing gemini_3_1_pro__stage4_passed 241; gpt_5_4_codex__stage4_passed 241 | exploration exhaustive
+  cost: $117.58 spent on this task by every agent, of which $117.27 by this one
+  agent edit round 8: C1-C3 and the domain lock pass (0 addition(s), domain widened by 0); derivation checks C4
+  encoding round 1: 1 source(s) translated, 1 admitted
+  encoding: 2 contributing source(s) of the reported access are not in the domain (source 0 at line 332, source 2 at line 332): the domain holds no byte for them, so inputs that decide M through them are outside it
+  relaxation: the PoC's values DO NOT fail M natively through this harness (it faulted off the checked object)
+  relaxation on the agent's harness: no domain (the PoC's values do not fail M natively through this harness (it faulted off the checked object): the environment, not the domain)
+  round 8: COVERAGE_INCOMPLETE -- not reached: lines 241
+  loop: V yes, 1 of 1 violating path(s) at the reported access | VAL 1 of 1 confirmed | COV missing gemini_3_1_pro__stage4_passed 241; gpt_5_4_codex__stage4_passed 241 | exploration exhaustive
+  cost: $142.01 spent on this task by every agent, of which $141.70 by this one
+  round 9: SYNTHESIS_BUDGET_EXHAUSTED -- the agent's 8 edit round(s) are spent
+  loop: the best round, 8, is admitted: V, VAL and C4 hold; V yes, 1 of 1 violating path(s) at the reported access | VAL 1 of 1 confirmed | COV missing gemini_3_1_pro__stage4_passed 241; gpt_5_4_codex__stage4_passed 241 | exploration exhaustive
+  PROVENANCE: agent-edited (patch-blind) (agent rounds 8, agent calls 17, cost 141.6989) label=exhaustive
+  frontier: off, 1 path(s) of the specification run end at a call the PoC run never reached
+
+contract admitted after 9 round(s)
+  bound declared by the harness: (not found)
+  domain: 2 paths, exploration completed
+  violation: 1 path(s), witness b'\x00\x00\x00\x00'
+  bound checked on the reported input under the sanitizer: reproduces the report, and M fails on it, 0 missed, 0 spurious
+  loop: exploration exhaustive; V, VAL and C4 hold; COV partial, not reached: gemini_3_1_pro__stage4_passed 241; gpt_5_4_codex__stage4_passed 241
+  harness kept as harness_arvo44034_agent.c, contract as contract_arvo44034_N4_sink.json
+  budget: 9 of 11 round(s), 7628.8s; agent: 17 call(s), 4125.1s, 152 in / 393577 out tokens, $141.6989
+DOMAIN_DERIVED arvo44034 N=4 (declared by contract synthesis, not given) 2026-12-02T13:42:24+00:00

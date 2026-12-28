@@ -1,0 +1,26 @@
+stubval_DERIVE - arvo46679 N=12 2026-12-06T23:17:37+00:00 S=$RUNS_ROOT/tmp/stubval/scratch/derive_arvo46679
+harness: harness_arvo46679_agent.c  exploration budget 300s
+
+  native enumeration does not apply: no PoC of the domain's length (12 byte(s)) to hold the dead bytes at
+[exploration]      0 paths, 0 solver queries, exploration PARTIAL  (not run: the reported crashing input was not reproduced)
+[precondition]     NOT COUNTED: not counted
+[write set]        the call writes [] byte(s), read off the undo log
+[coverage]         the domain reaches 0 of the function's 0 basic blocks (0%)
+[poc]              the reported crashing input b'-GoID9999999' (found by the search through the harness): not an input of this domain
+[reachability]     NOT reproduced; the symbolic run violates the bound on 0 path(s)
+[sink object]      engine-owned, 1030 byte(s): a redzone of 8, 1014 byte(s) at offset 8, the input elsewhere, a redzone of 8; declared E at offset 1022
+[bounds checks]    72 access check(s) over 2 function(s): sc_hsm_list_files 57, shim_memcpy 15
+[stubs]            4 function(s) the module calls and never defines, stood in by zero-returning stubs: sc_format_apdu, sc_do_log, sc_strerror, sc_do_log_color
+
+[bound validation] the harness declares a span of 1014 byte(s) for an object of 12
+                   replayed not checked: the crash was not reproduced through both oracles
+                   the declared bound fires on 0 of them
+                   reads past the end that it misses:    0
+                   reads it flags that never went past:  0
+                   every path replayed on its own witness: 0 path(s), 0 disagreeing with the symbolic run
+
+contract REJECTED, written to contract_arvo46679_N12_sink.json  (306.5s)
+
+  refused: POC_OUTSIDE_DOMAIN  (a klee_assume in the harness is false on the reported crashing input b'-GoID9999999')
+  The reported crashing input is not an input of the declared domain: its length is not the length the harness declares, or a klee_assume in the harness is false on it. The domain must contain the input that crashed, or the specification is about a different program run.
+  POC_OUTSIDE_DOMAIN: a klee_assume in the harness is false on the reported crashing input, so the domain does not contain the crash.

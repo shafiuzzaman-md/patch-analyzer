@@ -1,0 +1,38 @@
+--- a/pcre2/src/pcre2_fuzzsupport.c
++++ b/pcre2/src/pcre2_fuzzsupport.c
+@@ -295,7 +295,7 @@
+ backslash, and end it before the end so that the next character can be checked
+ for an opening brace. */
+ 
+-for (size_t i = 1; i < size - 2; i++)
++for (size_t i = 1; i + 2 < size; i++)
+   {
+   size_t j;
+ 
+@@ -314,7 +314,7 @@
+     while (wdata[i+1] == ' ' || wdata[i+1] == '\t')
+       {
+       i++;
+-      if (i >= size - 1) goto END_QSCAN;
++      if (i + 1 >= size) goto END_QSCAN;
+       }
+ 
+     /* Scan for a number ending in brace or comma in the first iteration,
+@@ -325,7 +325,7 @@
+       if (wdata[j] == ' ' || wdata[j] == '\t')
+         {
+         do j++; while (j < size && (wdata[j] == ' ' || wdata[j] == '\t'));
+-        if (wdata[j] != '}' && wdata[j] != ',') goto OUTERLOOP;
++        if (j >= size || (wdata[j] != '}' && wdata[j] != ',')) goto OUTERLOOP;
+         }
+       if (wdata[j] == '}' || (ii == 0 && wdata[j] == ',')) break;
+       if (wdata[j] < '0' || wdata[j] > '9') goto OUTERLOOP;
+@@ -335,7 +335,7 @@
+     /* Hit ',' or '}' or read 6 digits. Six digits is a number > 65536 which is
+     the maximum quantifier. Leave such numbers alone. */
+ 
+-    if (j >= i + 7 || q > 65535) goto OUTERLOOP;
++    if (j >= size || j >= i + 7 || q > 65535) goto OUTERLOOP;
+ 
+     /* Limit the quantifier size to 10 */
+ 

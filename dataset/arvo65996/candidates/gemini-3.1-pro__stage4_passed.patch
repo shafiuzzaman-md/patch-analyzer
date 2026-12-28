@@ -1,0 +1,29 @@
+diff --git a/mruby/src/string.c b/mruby/src/string.c
+--- a/mruby/src/string.c
++++ b/mruby/src/string.c
+@@ -466,10 +466,12 @@ mrb_memsearch_qs(const unsigned char *xs, mrb_int m, const unsigned char *ys, mr
+     qstable[*x] = xe - x;
+ 
+   /* Searching */
+-  for (; y + m <= ys + n; y += qstable[y[m]]) {
+-    if (*xs == *y && memcmp(xs, y, m) == 0)
+-      return (mrb_int)(y - ys);
+-  }
++  for (; y + m <= ys + n;) {
++    if (*xs == *y && memcmp(xs, y, m) == 0)
++      return (mrb_int)(y - ys);
++    if (y + m >= ys + n) break;
++    y += qstable[y[m]];
++  }
+   return -1;
+ }
+ 
+@@ -499,7 +501,7 @@ mrb_memsearch(const void *x0, mrb_int m, const void *y0, mrb_int n)
+     const unsigned char *ye = ys+n-m+1;
+ 
+     for (;;) {
+-      y = (const unsigned char*)memchr(y, x[0], (size_t)(ye-ys));
++      y = (const unsigned char*)memchr(y, x[0], (size_t)(ye-y));
+       if (y == NULL) return -1;
+       if (memcmp(x, y, m) == 0) {
+         return (mrb_int)(y - ys);

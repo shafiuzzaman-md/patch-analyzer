@@ -1,0 +1,18 @@
+--- a/libidn2/lib/lookup.c
++++ b/libidn2/lib/lookup.c
+@@ -617,7 +617,14 @@
+        * least 63 characters plus the terminating zero.
+        */
+       if (output)
+-	strcpy (output, (const char *) output_u8);
++	{
++	  if (strlen ((const char *) output_u8) > IDN2_LABEL_MAX_LENGTH)
++	    {
++	      free (output_u8);
++	      return IDN2_TOO_BIG_DOMAIN;
++	    }
++	  strcpy (output, (const char *) output_u8);
++	}
+ 
+       free(output_u8);
+     }

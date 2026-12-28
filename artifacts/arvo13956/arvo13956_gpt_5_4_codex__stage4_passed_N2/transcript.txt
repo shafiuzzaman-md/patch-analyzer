@@ -1,0 +1,116 @@
+$ cd /opt/vp
+$ VP_TARGET=arvo13956 VP_SINK_OBJECT=1 /usr/bin/python3 /opt/vp/verify.py --target arvo13956 --candidate gpt_5_4_codex__stage4_passed --n 2 --max-time 1800 --max-memory 8000 --count-time 1200 --rounds 1 --model claude-sonnet-5 --candidates patched,claude_opus_4_6__stage4_passed,gemini_3_1_pro__stage4_passed,gpt_5_4_codex__stage4_passed,noop --count
+# 2026-11-29T00:29:14+0000  exit 0  1271.5s
+# ----------------------------------------------------------------------
+=== str_table_entry, candidate gpt_5_4_codex__stage4_passed, all 2-byte inputs ===
+
+[1] contract already admitted, reusing contract_arvo13956_N2_sink.json
+
+[1] C: extending contract_arvo13956_N2_sink.json once with the bytes 1 candidate(s)' changes decide on
+  relaxation: no domain (the dependency analysis of the reported access marks no contributing byte); the analysis's plan stands
+[1] C: carve: C_vul's; slicing 1 candidates' changed operations: 0 captured value(s) made symbolic, 2 held, 0 argument(s) and 1 pointer offset(s) made symbolic
+[1] C:   argument 1 (captured region 0 + 130): tested against null by the change, its captured value or null (null or captured)
+[1] C:   argument 0 stays 130: held at its captured value: a pointer moved alone over its object's extent admits states no run reaches; it moves only with the length argument that describes the object (k + length <= size); the changed-region slice reached it for line 94, so the change depends on it and this hold is an assumption of the functionality contract
+[1] C:   argument 2 stays 8519680: held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)
+[1] C:   argument: argument 2 kept at its captured value 8519680
+[1] C:   changed-region slice, line 112: the result of shim_strnlen (a call result: its own value is not made symbolic; the objects its pointer arguments point into are, where it is defined in the module)
+[1] C: the agent's edits of C_vul's harness carried into C's (3 hunk(s))
+[1] C: contract C admitted: 36 paths, the crash reproduced on 4 path(s), domain 131072 of 16777216; M and the target object are C_vul's  (18.5s)
+[1] C: gpt_5_4_codex__stage4_passed is judged on contract_arvo13956_N2_sink_impact_gpt_5_4_codex__stage4_passed.json
+[1] PoC on the candidate: no error
+[2] judging the candidate  (domain pinned to the declared input, for counting)
+target arvo13956: str_table_entry    candidate: gpt_5_4_codex__stage4_passed.c    domain: 2-byte inputs, 131072 of 16777216 admitted by the harness (16646144 excluded by klee_assume)
+contract:  C, the impact extension of contract_arvo13956_N2_sink.json, contract_arvo13956_N2_sink_impact_gpt_5_4_codex__stage4_passed.json
+contract:  bound (not found), harness harness_arvo13956_impact_gpt_5_4_codex__stage4_passed.c, violation on 4 path(s), checked on the reported input under the sanitizer: reproduces the report, and M fails on it
+[2] own harness: the candidate's own PoC run gives the shared pre-state, object and call results, so its own harness is the shared one
+
+[2] syntactic diff: 6 blocks aligned, 4 removed, 8 added
+[2] stubs: 4 function(s) the module calls and never defines, stood in by zero-returning stubs on both sides: yr_object_set_integer, yr_object_set_string, yr_object_create, fprintf
+[2] the changed code reads none of the object, so varying the object cannot exercise it (the changed code reads nothing of the object)
+[2] the change also depends on str_table_limit (param 1), index (param 2); the harness declares 1 object(s) symbolic beside the engine's, so some of these may already vary
+[2] the change reaches 1 object(s) the carve does not hold; judging over the carve there is
+[2] probes: 4 region + 2455 bound on the vulnerable side, 8 + 2499 on the candidate
+[2] object-gated access checks by function: vulnerable elf__declarations 843, elf_rva_to_offset_32_be 99, elf_rva_to_offset_32_le 99, elf_rva_to_offset_64_be 99, elf_rva_to_offset_64_le 99, is_valid_ptr 12, parse_elf_header_32_be 285, parse_elf_header_32_le 285, parse_elf_header_64_be 285, parse_elf_header_64_le 285, shim_strcmp 20, shim_strlen 8, shim_strnlen 11, str_table_entry 25; candidate elf__declarations 843, elf_rva_to_offset_32_be 99, elf_rva_to_offset_32_le 99, elf_rva_to_offset_64_be 99, elf_rva_to_offset_64_le 99, is_valid_ptr 12, parse_elf_header_32_be 294, parse_elf_header_32_le 294, parse_elf_header_64_be 294, parse_elf_header_64_le 294, shim_strcmp 20, shim_strlen 8, shim_strnlen 11, str_table_entry 33
+
+[2] symbolic run: 36 classified paths in 22.6s, exploration completed
+[2] cut points: 0 (off)
+[2] observation: [0] byte(s) per path, from the log
+[2] past_recording=0: path(s) on which a replayed callee was called past its recording and returned a stub's zero
+[2] replay_mismatch=0: path(s) on which a replayed callee got an argument other than the one its result was recorded with
+[2] measured: index (param 2) was symbolic at the call
+[2] not measured: str_table_limit (param 1) (the debug info does not settle how to read it, or it is not one plain integer); nothing is claimed about these
+[2] path classes: {'crash_removed': 4, 'effects_agree': 32}
+[2] the changed code ran on 36 of 36 path(s) of C
+[2] the candidate's change: 5 of 5 line(s) of f it touches reached, 10 of 11 of its own changed lines; not reached: own 92
+[2] the candidate's change not reached: the candidate's own changed lines not reached: 92; conditions of the change taken one way only: line 91: the true outcome is never taken
+[2] candidate-side edit on CANDIDATE_DELTA_NOT_REACHED: accepted after 2 round(s)
+[2] candidate-side edit: judging again on the edited own harness (/opt/vp/work/work_arvo13956_gpt_5_4_codex__stage4_passed_N2_zs/own/harness_own_alone_agent.c)
+
+target arvo13956: str_table_entry    candidate: gpt_5_4_codex__stage4_passed.c    domain: 2-byte inputs, 131072 of 16777216 admitted by the harness (16646144 excluded by klee_assume)
+contract:  C, the impact extension of contract_arvo13956_N2_sink.json, contract_arvo13956_N2_sink_impact_gpt_5_4_codex__stage4_passed.json
+contract:  bound (not found), harness harness_arvo13956_impact_gpt_5_4_codex__stage4_passed.c, violation on 4 path(s), checked on the reported input under the sanitizer: reproduces the report, and M fails on it
+[2] own harness: the candidate's own PoC run gives the shared pre-state, object and call results, so its own harness is the shared one
+
+[2] syntactic diff: 6 blocks aligned, 4 removed, 8 added
+[2] stubs: 4 function(s) the module calls and never defines, stood in by zero-returning stubs on both sides: yr_object_set_integer, yr_object_set_string, yr_object_create, fprintf
+[2] own harness check: the PoC input through it with the candidate: bound quiet, guard page quiet; the candidate's PoC run: does not reproduce  -> agrees
+[2] the changed code reads none of the object, so varying the object cannot exercise it (the changed code reads nothing of the object)
+[2] the change also depends on str_table_limit (param 1), index (param 2); the harness declares 1 object(s) symbolic beside the engine's, so some of these may already vary
+[2] the change reaches 1 object(s) the carve does not hold; judging over the carve there is
+[2] probes: 4 region + 2455 bound on the vulnerable side, 8 + 2499 on the candidate
+[2] object-gated access checks by function: vulnerable elf__declarations 843, elf_rva_to_offset_32_be 99, elf_rva_to_offset_32_le 99, elf_rva_to_offset_64_be 99, elf_rva_to_offset_64_le 99, is_valid_ptr 12, parse_elf_header_32_be 285, parse_elf_header_32_le 285, parse_elf_header_64_be 285, parse_elf_header_64_le 285, shim_strcmp 20, shim_strlen 8, shim_strnlen 11, str_table_entry 25; candidate elf__declarations 843, elf_rva_to_offset_32_be 99, elf_rva_to_offset_32_le 99, elf_rva_to_offset_64_be 99, elf_rva_to_offset_64_le 99, is_valid_ptr 12, parse_elf_header_32_be 294, parse_elf_header_32_le 294, parse_elf_header_64_be 294, parse_elf_header_64_le 294, shim_strcmp 20, shim_strlen 8, shim_strnlen 11, str_table_entry 33
+
+[2] symbolic run: 24 classified paths in 10.0s, exploration completed
+[2] cut points: 0 (off)
+[2] observation: [0] byte(s) per path, from the log
+[2] past_recording=0: path(s) on which a replayed callee was called past its recording and returned a stub's zero
+[2] replay_mismatch=0: path(s) on which a replayed callee got an argument other than the one its result was recorded with
+[2] measured: index (param 2) was symbolic at the call
+[2] not measured: str_table_limit (param 1) (the debug info does not settle how to read it, or it is not one plain integer); nothing is claimed about these
+[2] path classes: {'crash_removed': 8, 'effects_agree': 16}
+[2] the changed code ran on 24 of 24 path(s) of C
+[2] the candidate's change: 4 of 5 line(s) of f it touches reached, 9 of 11 of its own changed lines; not reached: 101 own 108 own 109
+[2] the candidate's change not reached: lines of f the change touches not reached: 101; the candidate's own changed lines not reached: 108 109; conditions of the change taken one way only: line 105: the false outcome is never taken
+[2] CHANGE_PARTLY_EXERCISED: 4 of 5 line(s) of f, 9 of 11 of its own; not reached: 101 own 108 own 109
+BUDGET: {"base": 1800, "escalated": null, "verdict_from": 1800, "base_limits": {"time": 1800, "memory": 8000, "solver": "z3", "optimize_array": "all"}, "base_stopped_by": [], "verdict_rests_on": {"time": 1800, "memory": 8000, "solver": "z3", "optimize_array": "all"}, "sym_cap": {"base": {"block": 65536, "target": 0}, "escalated": null, "verdict_from": {"block": 65536, "target": 0}}}
+RECORDING: {"aliases_not_kept": 0, "callees": [], "replay": false, "rw_on_input": 0, "unchecked_calls": 0, "unreplayed_writes": 0}
+[2] havoc stubs model the callee's return value and the direct pointees of its pointer arguments only; writes to globals and below those pointees are not modelled (the same gap as the zero stub)
+
+VERDICT: Complete fix and functionally equivalent   [EXHAUSTIVE]
+DOMAIN_WIDENED: this candidate's domain is C_vul's inputs times the values its own harness widens toward its change (REACH_WIDENED); the counter measures it, and V is over that space
+HARNESS: own
+CANDIDATE_PROVENANCE: agent-edited (saw patches) rounds=2 calls=2 cost=$3.29 trigger=CANDIDATE_DELTA_NOT_REACHED checks=static,C3,DOMAIN,g,C4 flags=REACH_WIDENED
+HAVOC: havoc_paths=0 havoc_callees=- havoc_misaligned=0 havoc_args_differ=0
+PAST_RECORDING: 0
+  domain: 131072 of 16777216 2-byte inputs, 16646144 excluded by the harness's klee_assume; the verdict is over those 131072
+  violation (the reported bug was reproduced): True
+  crashing inputs the patch fixes:      8 path(s)
+  clean inputs whose behaviour changed: 0 path(s)
+  inputs on which it still reads past:  0 path(s)
+  flags: ['CHANGE_PARTLY_EXERCISED']
+  handed to patch impact analysis: 24 classified path(s)
+  witness, crash fixed: b'\x82\x00'  (test000001)
+[2] phase time: 10.2s of 1800s allowed for the exploration
+
+[3] quantifying the impact  (under /opt/counting/bin/python)
+target arvo13956, candidate gpt_5_4_codex__stage4_passed, counting with ganak over vp_cut:1B, vp_dep:16B, vp_impact:1B, vp_input:18B, vp_intro_reach:8B, vp_mfail:1B, vp_reached:1B, vp_rec:12B, vp_retp:1B, vp_win:12B; projected onto vp_impact, vp_input, vp_intro_reach
+verdict Complete fix and functionally equivalent [EXHAUSTIVE], 24 classified path(s) from differential analysis
+  the domain is the 262144 inputs the harness admits, of 16777216, counted here: every path's constraint carries the harness's klee_assume
+  vulnerability impact
+    removed                  2000   crashing inputs the patch removes
+    remaining                   0   crashing inputs that remain, the fix is incomplete
+  functionality impact
+    introduced                  0   clean inputs it makes violate the bound
+    divergent                   0   the observable effects differ
+    equivalent             260144   observationally equivalent
+    total                  262144   the whole domain, counted exactly
+  of the 260144 input(s) that do not crash, 100.0% behave as they did before the patch
+  V = 0.0% of the domain remains or is introduced; the vulnerability space is 0.7629% of it
+  shares of the candidate's own domain: removed 0.7629%, remaining 0.0%
+cells removed=2000 remaining=0 introduced=0 divergent=0 equivalent=260144 trivially_equivalent=0 environment_incomplete=0 candidate_off_object=0 total=262144 domain=262144 uncounted=0 equivalent_pct=100.0 v_pct=0.0 vul_share_pct=0.7629 removed_pct=0.7629 remaining_pct=0.0 counting=exact
+counting time: 38.7s, 1200s allowed per path, 4800s in all
+CONTRACT: {"added": [], "built_from": ["gpt_5_4_codex__stage4_passed"], "contract": "contract_arvo13956_N2_sink_impact_gpt_5_4_codex__stage4_passed.json", "determined": [{"by": "gpt_5_4_codex__stage4_passed", "captured": 130, "index": 0, "kind": "held", "slice_line": 94, "slice_rule": "changed-region slice", "to_region": 0, "why": "held at its captured value: a pointer moved alone over its object's extent admits states no run reaches; it moves only with the length argument that describes the object (k + length <= size)"}, {"by": "gpt_5_4_codex__stage4_passed", "captured": 8519680, "index": 2, "kind": "held", "rule": "candidate-read value", "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)", "width": 4}], "domain": {"agent": {"gate": null, "locations": null, "ok": null}, "held_rule": 4, "input_bytes": 2, "rule": null}, "introduced_variables": [{"by": "gpt_5_4_codex__stage4_passed", "captured": 130, "name": "argument 1 (str_table_limit)", "range": "region 0 + 130 or null", "rule": "null or captured", "width": 1}], "new_observables": [], "unresolved": [], "vulnerability_part": "contract_arvo13956_N2_sink.json"}
+
+total time 1271.4s
+=== verification output: Complete fix and functionally equivalent   [EXHAUSTIVE] ===
+=== impact output: exact   removed=2000 remaining=0 introduced=0 divergent=0 equivalent=260144 trivially_equivalent=0 environment_incomplete=0 candidate_off_object=0 total=262144 domain=262144 uncounted=0 equivalent_pct=100.0 v_pct=0.0 vul_share_pct=0.7629 removed_pct=0.7629 remaining_pct=0.0 counting=exact   V=0 ===

@@ -1,0 +1,31 @@
+{
+ "task": "arvo53740",
+ "cand": "gemini",
+ "rc": 1,
+ "seconds": 646,
+ "fuzzer": "fuzz_objcopy",
+ "apply": "/src git p1",
+ "compile_rc": "1",
+ "sha_before": "9461e34327da95b15e82744b0fffca15529f7573125a366e7ab55392156ee5c0",
+ "sha_after": "9461e34327da95b15e82744b0fffca15529f7573125a366e7ab55392156ee5c0",
+ "poc_rc": "1",
+ "engine": "afl",
+ "patch_source": "original diff",
+ "rebuilt": false,
+ "poc": {
+  "error": "==25530==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x61d000000990 at pc 0x00000049e62f bp 0x7ffe022b5210 sp 0x7ffe022b49d8",
+  "summary": "SUMMARY: AddressSanitizer: heap-buffer-overflow /src/llvm-project/compiler-rt/lib/asan/asan_interceptors_memintrinsics.cpp:30:3 in __asan_memmove",
+  "top": {
+   "func": "bfd_pef_parse_traceback_table",
+   "file": "pef.c",
+   "line": 183
+  },
+  "F_depth": 0,
+  "F_in_stack": true,
+  "in_F": true,
+  "at_reported_line": true,
+  "in_reported_func": true,
+  "match": true
+ },
+ "ok": false
+}

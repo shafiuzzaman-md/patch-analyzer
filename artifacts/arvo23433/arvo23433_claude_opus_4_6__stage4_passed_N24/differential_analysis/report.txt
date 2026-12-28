@@ -1,0 +1,53 @@
+[2] judging the candidate  (domain pinned to the declared input, for counting)
+[2] note: the specification run did not cover its own domain; this phase's own coverage is what the verdict is scoped to
+target arvo23433: findNextBorderPixel    candidate: claude_opus_4_6__stage4_passed.c    domain: the 24-byte inputs the harness admits, of 6277101735386680763835789423207666416102355444464034512896, as the counter measures them
+contract:  C_vul, contract_arvo23433_N24_sink.json
+contract:  bound (not found), harness harness_arvo23433_agent.c, violation on 289 path(s), checked on the reported input under the sanitizer: reproduces the report, and M fails on it
+[2] own harness: the candidate's own PoC run gives the shared pre-state, object and call results, so its own harness is the shared one
+
+[2] syntactic diff: 7 blocks aligned, 1 removed, 6 added
+[2] stubs: 21 function(s) the module calls and never defines, stood in by zero-returning stubs on both sides: pixGetDepth, returnErrorPtr, pixClone, boxaCreate, ptaCreate, ptaaCreate, lept_stderr, pixDestroy, boxaDestroy, ptaDestroy, ptaaDestroy, numaaDestroy ...
+[2] the changed code reads none of the object, so varying the object cannot exercise it (the changed code reads nothing of the object)
+[2] the change also depends on w (param 0), h (param 1), wpl (param 3), px (param 4), py (param 5), which the harness holds concrete
+[2] the change reaches 7 object(s) the carve does not hold; judging over the carve there is
+[2] probes: 1 region + 208 bound on the vulnerable side, 6 + 214 on the candidate
+[2] object-gated access checks by function: vulnerable ccbCreate 36, ccbDestroy 38, findNextBorderPixel 50, pixGetOuterBorder 84; candidate ccbCreate 36, ccbDestroy 38, findNextBorderPixel 56, pixGetOuterBorder 84
+
+[2] symbolic run: 439 classified paths in 1827.4s, exploration PARTIAL  (the run hit its limit and dumped remaining states; 1195 state(s) terminated early)
+[2] cut points: 0 (off)
+[2] paths that ended before the epilogue: {'ptr': 32, 'vpm': 87, 'early': 1195}
+[2]   attributed: 0 to the candidate, 87 to the vulnerable version, 32 to neither
+[2]   of the 87 killed in the vulnerable version, 87 carried the candidate's window record; the candidate had read past the bound on 0 of them
+[2] observation: [0, 12] byte(s) per path, from the log
+[2] past_recording=0: path(s) on which a replayed callee was called past its recording and returned a stub's zero
+[2] replay_mismatch=0: path(s) on which a replayed callee got an argument other than the one its result was recorded with
+[2] measured: wpl (param 3), px (param 4), py (param 5) was symbolic at the call
+[2] measured: w (param 0), h (param 1) was concrete at the call
+[2] DOMAIN BLIND: 2 of the change's dependencies were concrete at the call, so this comparison could not see the change on them
+[2] path classes: {'effects_agree': 44, 'crash_removed': 155, 'effects_differ': 240}
+[2] the changed code ran on 439 of 439 path(s) of C_vul
+[2] native enumeration does not apply: 4 live domain byte(s), 4294967296 inputs, more than 65536
+ANALYSIS_BUDGET_EXHAUSTED: the exploration stopped at its time or memory limit after 439 classified path(s); what follows rests on the paths seen
+[2] the candidate's change: 2 of 2 line(s) of f it touches reached, 2 of 2 of its own changed lines
+BUDGET: {"base": 1800, "escalated": null, "verdict_from": 1800, "base_limits": {"time": 1800, "memory": 8000, "solver": "z3", "optimize_array": "all"}, "base_stopped_by": ["time"], "verdict_rests_on": {"time": 1800, "memory": 8000, "solver": "z3", "optimize_array": "all"}, "sym_cap": {"base": {"block": 65536, "target": 0}, "escalated": null, "verdict_from": {"block": 65536, "target": 0}}}
+RECORDING: {"aliases_not_kept": 0, "callees": [], "replay": false, "rw_on_input": 0, "unchecked_calls": 0, "unreplayed_writes": 0}
+[2] havoc stubs model the callee's return value and the direct pointees of its pointer arguments only; writes to globals and below those pointees are not modelled (the same gap as the zero stub)
+[2] RESTS_ON_CITED_SOURCE: wpl at src-vul/leptonica/src/ccbord.c:945, src-vul/leptonica/src/ccbord.c:957, src-vul/leptonica/src/ccbord.c:1032, src-vul/leptonica/src/ccbord.c:1042; px at src-vul/leptonica/src/ccbord.c:945, src-vul/leptonica/src/ccbord.c:957, src-vul/leptonica/src/ccbord.c:1032, src-vul/leptonica/src/ccbord.c:1042; py at src-vul/leptonica/src/ccbord.c:945, src-vul/leptonica/src/ccbord.c:957, src-vul/leptonica
+[2] candidate-side edit on REVIEW: not accepted (reviewed: the agent kept the harness unchanged, so the verdict stands)
+
+VERDICT: Complete fix but functionality differs   [PARTIAL]
+HARNESS: own
+PROVENANCE: agent-edited (patch-blind) (agent rounds 2, agent calls 2, cost 2.6095) loop=partial coverage=full
+CANDIDATE_PROVENANCE: agent-edited (saw patches) rounds=1 calls=1 cost=$0.3149 trigger=REVIEW
+HAVOC: havoc_paths=0 havoc_callees=- havoc_misaligned=0 havoc_args_differ=0
+PAST_RECORDING: 0
+  domain: the 24-byte inputs the harness admits, of 6277101735386680763835789423207666416102355444464034512896; the counter measures how many, and the verdict is over those
+  violation (the reported bug was reproduced): True
+  crashing inputs the patch fixes:      155 path(s)
+  clean inputs whose behaviour changed: 240 path(s)
+  inputs on which it still reads past:  0 path(s)
+  flags: ['DOMAIN_BLIND', 'PATHS_UNCOUNTED', 'RESTS_ON_CITED_SOURCE']
+  handed to patch impact analysis: 439 classified path(s)
+  witness, crash fixed: b'\x00\x00\x00\x00\x00\x80\x00@\x00\x00\x00\x00\x10\x00\x00\x00\x00\x00\x00\x00\xff\xff\xff\xff'  (test000010)
+  witness, behaviour changed: b'\x00\x00\x00\x00\x01\x00\x00\x80\x00\x00\x00\x00\x01\x00\x00\x00\x01\x00\x00\x00\xff\xff\xff\xff'  (test000017)
+[2] phase time: 2029.4s of 1800s allowed for the exploration

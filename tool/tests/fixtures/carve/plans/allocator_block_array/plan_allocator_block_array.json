@@ -1,0 +1,58 @@
+{
+ "plan": {
+  "layout": "OWN",
+  "n": 2,
+  "assume": {
+   "base_off": 47608,
+   "stride": 40,
+   "field_off": 32,
+   "acc_width": 8,
+   "size": 65584,
+   "rz": 24,
+   "limit": 449,
+   "violating_admitted": [
+    449
+   ],
+   "idx_region": 0,
+   "idx_off": 48624,
+   "idx_width": 8,
+   "split": true
+  },
+  "oracle": {
+   "status": "UNKNOWN",
+   "n": null,
+   "rule": null,
+   "reason": "the index is read through entry, memory apart from the 65584-byte object, and the slice does not say how many of its bytes the crash needs"
+  },
+  "decide_region": 0,
+  "decide_off": 48624,
+  "decide_len": 8,
+  "index": {
+   "region": 0,
+   "off": 48624,
+   "width": 8,
+   "carved_value": 762,
+   "array_base_off": 47608,
+   "stride": 40,
+   "field_off": 32,
+   "access_width": 8
+  },
+  "reason": "index: 2 symbolic byte(s) at region 0 offset 48624 (an i64 field); array at object offset 47608, stride 40, field 32; assume idx <= 449",
+  "rz": 24
+ },
+ "domain": {
+  "status": "UNKNOWN",
+  "reason": "the index is read through entry, memory apart from the 65584-byte object, and the slice does not say how many of its bytes the crash needs",
+  "index": "param",
+  "driven_by": [
+   {
+    "kind": "param",
+    "index": 4,
+    "name": "entry",
+    "ssa": "%4"
+   }
+  ],
+  "sink_is_input": false
+ },
+ "env_status": "UNKNOWN"
+}

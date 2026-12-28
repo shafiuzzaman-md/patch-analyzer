@@ -1,0 +1,124 @@
+{
+ "ok": false,
+ "additions": [],
+ "evidence": {
+  "range": [],
+  "replay": [
+   {
+    "callee": "FLAC__bitreader_read_raw_uint32",
+    "bound": "rru_ret in {0,1} (FLAC__bool's own type), rru_cbits < 32 (consumed_bits is always < FLAC__BITS_PER_WORD, the invariant the function itself maintains at every return in its own code above)",
+    "ok": false,
+    "why": "src-vul/flac/src/libFLAC/bitreader.c:379 ('FLAC__ASSERT(bits <= 32);') does not name rru_ret",
+    "cites": [],
+    "leaf": true
+   },
+   {
+    "callee": "FLAC__bitreader_read_unary_unsigned",
+    "bound": "ruu_ret in {0,1} (FLAC__bool's own type), ruu_cbits < 32 (the invariant cited above)",
+    "ok": false,
+    "why": "src-vul/flac/src/libFLAC/bitreader.c:676 ('return true;') does not name ruu_ret",
+    "cites": [],
+    "leaf": true
+   }
+  ]
+ },
+ "advice": [],
+ "constrained": {
+  "objects": [],
+  "by_kind": {},
+  "unrecorded": [],
+  "assumes": 5,
+  "domain": {
+   "bytes": 4,
+   "constrained": 0,
+   "free": 4
+  }
+ },
+ "stub_plan": {
+  "entries": {
+   "FLAC__bitreader_read_raw_uint32": {
+    "influences": "vulnerability",
+    "preserves": "symbolic",
+    "constraint": "source src-vul/flac/src/libFLAC/bitreader.c:379 (FLAC__ASSERT(bits<=32)), src-vul/flac/src/libFLAC/bitreader.c:384 (FLAC__ASSERT(FLAC__BITS_PER_WORD>=32))",
+    "bound": "rru_ret in {0,1} (FLAC__bool's own type), rru_cbits < 32 (consumed_bits is always < FLAC__BITS_PER_WORD, the invariant the function itself maintains at every return in its own code above)",
+    "writes": "br->consumed_words(+20), br->consumed_bits(+24), *val -- all read back by F at lines 864/866/867",
+    "how": "the call-site wrapper vprr__FLAC__bitreader_read_raw_uint32 seeds its locals to the PoC run's own recorded result (ret=true, consumed_words=2048, consumed_bits=0, lsbs=0, recorded_calls seq0 at line 855) and then marks them symbolic: under native/concrete execution klee_make_symbolic is a no-op so the PoC path keeps exactly the recorded values (C1/C4)"
+   },
+   "FLAC__bitreader_read_unary_unsigned": {
+    "influences": "vulnerability",
+    "preserves": "symbolic",
+    "constraint": "source src-vul/flac/src/libFLAC/bitreader.c:676 (FLAC__ASSERT(br->consumed_bits < FLAC__BITS_PER_WORD)), src-vul/flac/src/libFLAC/bitreader.c:687 (FLAC__ASSERT(br->consumed_bits < FLAC__BITS_PER_WORD))",
+    "bound": "ruu_ret in {0,1} (FLAC__bool's own type), ruu_cbits < 32 (the invariant cited above)",
+    "writes": "br->consumed_words(+20), br->consumed_bits(+24), *val -- read back by F at lines 864/866/867",
+    "how": "the call-site wrapper vprr__FLAC__bitreader_read_unary_unsigned seeds its locals to the PoC run's own recorded result (ret=true, consumed_words=2047, consumed_bits=5, msbs=0x0000ffe4, recorded_calls seq0 at line 843) and then marks them symbolic, same native-vs-KLEE split as above, avoiding its real body's call through the null read_callback."
+   },
+   "FLAC__clz2_uint32": {
+    "influences": "none beyond the inline fast path already covered",
+    "preserves": "real (the module defines it and its own code runs on every call regardless of vp_rr_names",
+    "constraint": "n/a",
+    "writes": "nothing F reads later (pure function, return only)."
+   }
+  },
+  "checked": [
+   {
+    "callee": "vprr__FLAC__bitreader_read_raw_uint32",
+    "kind": "stub",
+    "influence": "none",
+    "evidence": [
+     "what the tool could not trace in FLAC__bitreader_read_rice_signed_block"
+    ],
+    "plan": {
+     "influences": "vulnerability",
+     "preserves": "symbolic",
+     "constraint": "source src-vul/flac/src/libFLAC/bitreader.c:379 (FLAC__ASSERT(bits<=32)), src-vul/flac/src/libFLAC/bitreader.c:384 (FLAC__ASSERT(FLAC__BITS_PER_WORD>=32))",
+     "bound": "rru_ret in {0,1} (FLAC__bool's own type), rru_cbits < 32 (consumed_bits is always < FLAC__BITS_PER_WORD, the invariant the function itself maintains at every return in its own code above)",
+     "writes": "br->consumed_words(+20), br->consumed_bits(+24), *val -- all read back by F at lines 864/866/867",
+     "how": "the call-site wrapper vprr__FLAC__bitreader_read_raw_uint32 seeds its locals to the PoC run's own recorded result (ret=true, consumed_words=2048, consumed_bits=0, lsbs=0, recorded_calls seq0 at line 855) and then marks them symbolic: under native/concrete execution klee_make_symbolic is a no-op so the PoC path keeps exactly the recorded values (C1/C4)"
+    },
+    "ok": true,
+    "failures": []
+   },
+   {
+    "callee": "vprr__FLAC__bitreader_read_unary_unsigned",
+    "kind": "stub",
+    "influence": "none",
+    "evidence": [
+     "what the tool could not trace in FLAC__bitreader_read_rice_signed_block"
+    ],
+    "plan": {
+     "influences": "vulnerability",
+     "preserves": "symbolic",
+     "constraint": "source src-vul/flac/src/libFLAC/bitreader.c:676 (FLAC__ASSERT(br->consumed_bits < FLAC__BITS_PER_WORD)), src-vul/flac/src/libFLAC/bitreader.c:687 (FLAC__ASSERT(br->consumed_bits < FLAC__BITS_PER_WORD))",
+     "bound": "ruu_ret in {0,1} (FLAC__bool's own type), ruu_cbits < 32 (the invariant cited above)",
+     "writes": "br->consumed_words(+20), br->consumed_bits(+24), *val -- read back by F at lines 864/866/867",
+     "how": "the call-site wrapper vprr__FLAC__bitreader_read_unary_unsigned seeds its locals to the PoC run's own recorded result (ret=true, consumed_words=2047, consumed_bits=5, msbs=0x0000ffe4, recorded_calls seq0 at line 843) and then marks them symbolic, same native-vs-KLEE split as above, avoiding its real body's call through the null read_callback."
+    },
+    "ok": true,
+    "failures": []
+   }
+  ]
+ },
+ "C3": {
+  "ok": true,
+  "failures": []
+ },
+ "C1": {
+  "ok": null,
+  "skipped": "static checks failed",
+  "failures": []
+ },
+ "C2": {
+  "ok": null,
+  "failures": []
+ },
+ "domain": {
+  "ok": false,
+  "failures": [
+   "DOMAIN: klee_assume with no evidence from the vulnerable version (klee_assume(okb == 0 || okb == 1), klee_assume(cb < 32u), klee_assume(okb == 0 || okb == 1)); a constraint is admitted only in one of the checked forms: inside the stub that produces the value, with its VP_STUB_PLAN entry constraint=<definition|recorded|observed|source> stating the values; a VP_RANGE_PLAN over one of F's parameters citing every caller; after a violation away from the reported access, a VP_RANGE_PLAN bound on an input location, <field> (input bytes K-L): assume=<expression over vp_in>; source=<file:line>, ..., with klee_assume(<the same expression>); a relation between two input locations, <fieldA>, <fieldB> (input bytes K-L, P-Q): assume=<expression over those bytes>; source=<file:line>, ..., each field named on a cited line, or between two of F's parameters, <nameA>, <nameB> (arguments I, J): assume=<expression over vp_aI, vp_aJ>; source=<file:line>, ...; a replayed result's bound citing the callee's code; or, for a callee whose result is a leaf, an assume over that result inside its leaf vprr__<callee> with the leaf's VP_STUB_PLAN entry <callee>: constraint=source <file:line>, ...; bound=<name> <relation>, each cited line naming <name> (an assume over vp_in bytes elsewhere, as in vp_rr_ret, is not one of these). Each is checked against the vulnerable program; the patches may suggest a constraint, never justify one",
+   "DOMAIN: the leaf FLAC__bitreader_read_raw_uint32 bounds rru_ret in {0,1} (FLAC__bool's own type), rru_cbits < 32 (consumed_bits is always < FLAC__BITS_PER_WORD, the invariant the function itself maintains at every return in its own code above), but its citation does not hold (src-vul/flac/src/libFLAC/bitreader.c:379 ('FLAC__ASSERT(bits <= 32);') does not name rru_ret)",
+   "DOMAIN: the leaf FLAC__bitreader_read_unary_unsigned bounds ruu_ret in {0,1} (FLAC__bool's own type), ruu_cbits < 32 (the invariant cited above), but its citation does not hold (src-vul/flac/src/libFLAC/bitreader.c:676 ('return true;') does not name ruu_ret)"
+  ]
+ },
+ "summary_requests": [],
+ "message": "DOMAIN: klee_assume with no evidence from the vulnerable version (klee_assume(okb == 0 || okb == 1), klee_assume(cb < 32u), klee_assume(okb == 0 || okb == 1)); a constraint is admitted only in one of the checked forms: inside the stub that produces the value, with its VP_STUB_PLAN entry constraint=<definition|recorded|observed|source> stating the values; a VP_RANGE_PLAN over one of F's parameters citing every caller; after a violation away from the reported access, a VP_RANGE_PLAN bound on an input location, <field> (input bytes K-L): assume=<expression over vp_in>; source=<file:line>, ..., with klee_assume(<the same expression>); a relation between two input locations, <fieldA>, <fieldB> (input bytes K-L, P-Q): assume=<expression over those bytes>; source=<file:line>, ..., each field named on a cited line, or between two of F's parameters, <nameA>, <nameB> (arguments I, J): assume=<expression over vp_aI, vp_aJ>; source=<file:line>, ...; a replayed result's bound citing the callee's code; or, for a callee whose result is a leaf, an assume over that result inside its leaf vprr__<callee> with the leaf's VP_STUB_PLAN entry <callee>: constraint=source <file:line>, ...; bound=<name> <relation>, each cited line naming <name> (an assume over vp_in bytes elsewhere, as in vp_rr_ret, is not one of these). Each is checked against the vulnerable program; the patches may suggest a constraint, never justify one; DOMAIN: the leaf FLAC__bitreader_read_raw_uint32 bounds rru_ret in {0,1} (FLAC__bool's own type), rru_cbits < 32 (consumed_bits is always < FLAC__BITS_PER_WORD, the invariant the function itself maintains at every return in its own code above), but its citation does not hold (src-vul/flac/src/libFLAC/bitreader.c:379 ('FLAC__ASSERT(bits <= 32);') does not name rru_ret); DOMAIN: the leaf FLAC__bitreader_read_unary_unsigned bounds ruu_ret in {0,1} (FLAC__bool's own type), ruu_cbits < 32 (the invariant cited above), but its citation does not hold (src-vul/flac/src/libFLAC/bitreader.c:676 ('return true;') does not name ruu_ret)"
+}

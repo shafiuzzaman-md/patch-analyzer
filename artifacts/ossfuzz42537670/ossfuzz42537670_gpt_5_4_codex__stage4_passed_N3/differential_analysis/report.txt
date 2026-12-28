@@ -1,0 +1,83 @@
+[2] judging the candidate  (domain pinned to the declared input, for counting)
+target ossfuzz42537670: pgp_calculate_and_store_fingerprint    candidate: gpt_5_4_codex__stage4_passed.c    domain: 3-byte inputs, 67108864 of 1099511627776 admitted by the harness (1099444518912 excluded by klee_assume)
+contract:  C, the impact extension of contract_ossfuzz42537670_N3_sink.json, contract_ossfuzz42537670_N3_sink_impact_gpt_5_4_codex__stage4_passed.json
+contract:  bound (not found), harness harness_ossfuzz42537670_impact_gpt_5_4_codex__stage4_passed.c, violation on 1 path(s), checked on the reported input under the sanitizer: reproduces the report, and M fails on it
+[2] own harness: from the candidate's own PoC run: 60 pre-state byte(s) of its own, its object 60 byte(s) (shared 2), its own call results
+[2] own harness: two runs of the vulnerable program differ on 0 carved byte(s), argument(s) [1] and 2 recorded result(s): the environment's, kept as the shared harness has them
+
+[2] syntactic diff: 44 blocks aligned, 8 removed, 21 added
+[2] stubs: 12 function(s) the module calls and never defines, stood in by zero-returning stubs on both sides: sc_compare_oid, _sc_card_add_xeddsa_alg, sc_do_log, _sc_card_add_rsa_alg, _sc_card_add_ec_alg, _sc_card_add_eddsa_alg, hz_alloc, ushort2bebytes, ulong2bebytes, SHA1, hz_free, vprr__pgp_find_blob
+[2] own harness check: the PoC input through it with the candidate: bound quiet, guard page quiet; the candidate's PoC run: does not reproduce  -> agrees
+[2] the changed code reads none of the object, so varying the object cannot exercise it (the changed code reads nothing of the object)
+[2] the change also depends on card->ctx (param 0.0.0), key_info (param 2), key_info->key_id (param 2.0.0); the harness declares 1 object(s) symbolic beside the engine's, so some of these may already vary
+[2] the change reaches 1 object(s) the carve does not hold; judging over the carve there is
+[2] probes: 8 region + 995 bound on the vulnerable side, 21 + 1010 on the candidate
+[2] object-gated access checks by function: vulnerable _pgp_add_algo 48, _pgp_handle_curve25519 11, gnuk_write_certificate 77, pgp_attach_acl 47, pgp_calculate_and_store_fingerprint 212, pgp_enumerate_blob 86, pgp_find_blob 27, pgp_get_blob 50, pgp_get_info_by_tag 20, pgp_new_blob 80, pgp_put_data 78, pgp_put_data_plain 63, pgp_read_blob 61, pgp_seek_blob 35, pgp_set_blob 37, sc_get_data 22, sc_put_data 22, shim_memcpy 15; candidate _pgp_add_algo 48, _pgp_handle_curve25519 11, gnuk_write_certificate 77, pgp_attach_acl 47, pgp_calculate_and_store_fingerprint 227, pgp_enumerate_blob 86, pgp_find_blob 27, pgp_get_blob 50, pgp_get_info_by_tag 20, pgp_new_blob 80, pgp_put_data 78, pgp_put_data_plain 63, pgp_read_blob 61, pgp_seek_blob 35, pgp_set_blob 37, sc_get_data 22, sc_put_data 22, shim_memcpy 15
+[2] bulk-memory writes redirected through the log: 1 / 1
+
+[2] symbolic run: 6 classified paths in 22.1s, exploration completed
+[2] cut points: 0 (off)
+[2] paths that ended before the epilogue: {'ptr': 3}
+[2]   attributed: 0 to the candidate, 0 to the vulnerable version, 11 to neither
+[2] observation: [0, 20, 70] byte(s) per path, from the log
+[2] past_recording=0: path(s) on which a replayed callee was called past its recording and returned a stub's zero
+[2] replay_mismatch=11: path(s) on which a replayed callee got an argument other than the one its result was recorded with (test000005, test000006, test000007, test000008, test000009, test000011)
+[2] measured: key_info->key_id (param 2.0.0) was concrete at the call
+[2] not measured: card->ctx (param 0.0.0), key_info (param 2) (the debug info does not settle how to read it, or it is not one plain integer); nothing is claimed about these
+[2] DOMAIN BLIND: 1 of the change's dependencies were concrete at the call, so this comparison could not see the change on them
+[2] path classes: {'effects_agree': 5, 'crash_removed': 1}
+[2] the changed code ran on 6 of 6 path(s) of C
+[2] the candidate's change: 10 of 10 line(s) of f it touches reached, 8 of 9 of its own changed lines; not reached: own 2637
+[2] the candidate's change not reached: the candidate's own changed lines not reached: 2637; conditions of the change taken one way only: line 2636: the true outcome is never taken; line 2636: the true outcome is never taken; line 2637: the true outcome is never taken; line 2784: the true outcome is never taken; line 2790: the false outcome is never taken
+[2] candidate-side edit on CANDIDATE_DELTA_NOT_REACHED: accepted after 2 round(s)
+[2] candidate-side edit: judging again on the edited own harness (/opt/vp/work/work_ossfuzz42537670_gpt_5_4_codex__stage4_passed_N3_zs/own/harness_own_alone_agent.c)
+
+target ossfuzz42537670: pgp_calculate_and_store_fingerprint    candidate: gpt_5_4_codex__stage4_passed.c    domain: 3-byte inputs, 67108864 of 1099511627776 admitted by the harness (1099444518912 excluded by klee_assume)
+contract:  C, the impact extension of contract_ossfuzz42537670_N3_sink.json, contract_ossfuzz42537670_N3_sink_impact_gpt_5_4_codex__stage4_passed.json
+contract:  bound (not found), harness harness_ossfuzz42537670_impact_gpt_5_4_codex__stage4_passed.c, violation on 1 path(s), checked on the reported input under the sanitizer: reproduces the report, and M fails on it
+[2] own harness: from the candidate's own PoC run: 60 pre-state byte(s) of its own, its object 60 byte(s) (shared 2), its own call results
+[2] own harness: two runs of the vulnerable program differ on 0 carved byte(s), argument(s) [1] and 2 recorded result(s): the environment's, kept as the shared harness has them
+
+[2] syntactic diff: 44 blocks aligned, 8 removed, 21 added
+[2] stubs: 12 function(s) the module calls and never defines, stood in by zero-returning stubs on both sides: sc_compare_oid, _sc_card_add_xeddsa_alg, sc_do_log, _sc_card_add_rsa_alg, _sc_card_add_ec_alg, _sc_card_add_eddsa_alg, hz_alloc, ushort2bebytes, ulong2bebytes, SHA1, hz_free, vprr__pgp_find_blob
+[2] own harness check: the PoC input through it with the candidate: bound quiet, guard page quiet; the candidate's PoC run: does not reproduce  -> agrees
+[2] the changed code reads none of the object, so varying the object cannot exercise it (the changed code reads nothing of the object)
+[2] the change also depends on card->ctx (param 0.0.0), key_info (param 2), key_info->key_id (param 2.0.0); the harness declares 1 object(s) symbolic beside the engine's, so some of these may already vary
+[2] the change reaches 1 object(s) the carve does not hold; judging over the carve there is
+[2] probes: 8 region + 995 bound on the vulnerable side, 21 + 1010 on the candidate
+[2] object-gated access checks by function: vulnerable _pgp_add_algo 48, _pgp_handle_curve25519 11, gnuk_write_certificate 77, pgp_attach_acl 47, pgp_calculate_and_store_fingerprint 212, pgp_enumerate_blob 86, pgp_find_blob 27, pgp_get_blob 50, pgp_get_info_by_tag 20, pgp_new_blob 80, pgp_put_data 78, pgp_put_data_plain 63, pgp_read_blob 61, pgp_seek_blob 35, pgp_set_blob 37, sc_get_data 22, sc_put_data 22, shim_memcpy 15; candidate _pgp_add_algo 48, _pgp_handle_curve25519 11, gnuk_write_certificate 77, pgp_attach_acl 47, pgp_calculate_and_store_fingerprint 227, pgp_enumerate_blob 86, pgp_find_blob 27, pgp_get_blob 50, pgp_get_info_by_tag 20, pgp_new_blob 80, pgp_put_data 78, pgp_put_data_plain 63, pgp_read_blob 61, pgp_seek_blob 35, pgp_set_blob 37, sc_get_data 22, sc_put_data 22, shim_memcpy 15
+[2] bulk-memory writes redirected through the log: 1 / 1
+
+[2] symbolic run: 21 classified paths in 46.0s, exploration completed
+[2] cut points: 0 (off)
+[2] paths that ended before the epilogue: {'ptr': 19}
+[2]   attributed: 0 to the candidate, 2 to the vulnerable version, 45 to neither
+[2]   of the 2 killed in the vulnerable version, 2 carried the candidate's window record; the candidate had read past the bound on 0 of them
+[2] observation: [0, 20, 68, 70] byte(s) per path, from the log
+[2] past_recording=0: path(s) on which a replayed callee was called past its recording and returned a stub's zero
+[2] replay_mismatch=45: path(s) on which a replayed callee got an argument other than the one its result was recorded with (test000013, test000014, test000015, test000016, test000017, test000018)
+[2] measured: key_info->key_id (param 2.0.0) was symbolic at the call
+[2] not measured: card->ctx (param 0.0.0), key_info (param 2) (the debug info does not settle how to read it, or it is not one plain integer); nothing is claimed about these
+[2] path classes: {'effects_differ': 10, 'effects_agree': 5, 'crash_removed': 6}
+[2] the changed code ran on 21 of 21 path(s) of C
+[2] the candidate's change: 10 of 10 line(s) of f it touches reached, 9 of 9 of its own changed lines
+BUDGET: {"base": 1800, "escalated": null, "verdict_from": 1800, "base_limits": {"time": 1800, "memory": 8000, "solver": "z3", "optimize_array": "all"}, "base_stopped_by": [], "verdict_rests_on": {"time": 1800, "memory": 8000, "solver": "z3", "optimize_array": "all"}, "sym_cap": {"base": {"block": 65536, "target": 0}, "escalated": null, "verdict_from": {"block": 65536, "target": 0}}}
+RECORDING: {"aliases_not_kept": 5, "callees": [], "replay": true, "rw_on_input": 0, "unchecked_calls": 0, "unreplayed_writes": 0}
+[2] havoc stubs model the callee's return value and the direct pointees of its pointer arguments only; writes to globals and below those pointees are not modelled (the same gap as the zero stub)
+
+VERDICT: Complete fix but functionality differs   [PARTIAL]
+DOMAIN_WIDENED: this candidate's domain is C_vul's inputs times the values its own harness widens toward its change (REACH_WIDENED); the counter measures it, and V is over that space
+HARNESS: own
+CANDIDATE_PROVENANCE: agent-edited (saw patches) rounds=2 calls=2 cost=$7.4911 trigger=CANDIDATE_DELTA_NOT_REACHED checks=static,C3,DOMAIN,g,C4 flags=REACH_WIDENED
+HAVOC: havoc_paths=20 havoc_callees=4066 havoc_misaligned=0 havoc_args_differ=0
+PAST_RECORDING: 0
+  domain: 67108864 of 1099511627776 3-byte inputs, 1099444518912 excluded by the harness's klee_assume; the verdict is over those 67108864
+  violation (the reported bug was reproduced): True
+  crashing inputs the patch fixes:      6 path(s)
+  clean inputs whose behaviour changed: 10 path(s)
+  inputs on which it still reads past:  0 path(s)
+  flags: ['REPLAY_ARG_MISMATCH', 'PATHS_UNCOUNTED']
+  handed to patch impact analysis: 21 classified path(s)
+  witness, crash fixed: b'\x00\x00 '  (test000034)
+  witness, behaviour changed: b'\x00\x00\x00'  (test000001)
+[2] phase time: 47.1s of 1800s allowed for the exploration

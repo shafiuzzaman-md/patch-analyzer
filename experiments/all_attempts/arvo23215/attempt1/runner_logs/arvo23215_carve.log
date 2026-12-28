@@ -1,0 +1,31 @@
+target arvo23215: piv_cache_internal_data  fault_line=1064 is_write=False sink_arg=0
+  vul.ll: 196449 bytes (compiled in patch-verifier:symbolic-tools)
+  slice: ok (column 17)
+  capture: piv_cache_internal_data(sc_card_t * card, int enumtag)
+  capture: criteria-directed (3 follow-rule(s)); off-criteria words left as a null frontier
+  capture: the probed project builds
+  capture: the PoC reached piv_cache_internal_data; 1 call(s) before the fault
+  capture: run 1: 0s, 2 regions, 3832 bytes
+  capture: the reported object is a block F got from a callee ({'name': 'closure_sc_asn1_find_tag', 'seq': 0}), region 2
+  capture: the results' trees bounded to F's reads: 602 of 602 recorded byte(s) kept; as recorded: closure_sc_asn1_find_tag
+  capture: recorded 2 call result(s) of 4 callee(s) after the carved entry
+
+== arvo23215 carve ==
+regions: 3, total bytes: 4434
+  [0] target card size=1392 alloc=1392 own=True ptrs=1 unres=6
+  [1] path card size=2440 alloc=2440 own=True ptrs=1 unres=2
+  [2] target size=602 alloc=602 own=True ptrs=0 unres=0
+target_region: 2  object_size(report)=602
+target region alloc_size matches report object size: True
+fault_addr: 107064944759258 in_region=None
+args:
+  0 card ptr {'to_region': 0, 'to_off': 0}
+  1 enumtag int {'value': 2}
+  capture: carved 3 region(s) into <run root>/stage/attempt1/targets_arvo23215/arvo23215/carve.json (target region 2); CarveProposer builds the harness from it
+
+=== CARVE SUMMARY ===
+regions=3 total_bytes=4434 target_region=2 object_size(report)=602 n_rules=3
+  [0] target size=1392 alloc=1392 ptrs=1 unres=6
+  [1] path size=2440 alloc=2440 ptrs=1 unres=2
+  [2] target size=602 alloc=602 ptrs=0 unres=0
+faulting={'fault_addr': '107064944759258', 'in_region': None, 'in_region_off': None} args=[{'index': 0, 'name': 'card', 'kind': 'ptr', 'to_region': 0, 'to_off': 0}, {'index': 1, 'name': 'enumtag', 'kind': 'int', 'value': 2}]

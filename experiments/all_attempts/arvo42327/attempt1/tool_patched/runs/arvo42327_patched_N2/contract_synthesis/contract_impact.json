@@ -1,0 +1,3596 @@
+{
+  "function": "pdfi_deref_compressed",
+  "specification": {
+    "stand_ins_on_slice": [],
+    "status": "READY",
+    "function": "pdfi_deref_compressed",
+    "bound": {
+      "object": {
+        "kind": "field",
+        "of": {
+          "kind": "param",
+          "index": 0,
+          "name": "ctx"
+        }
+      },
+      "size": 1840,
+      "predicate": "0 <= off && off + 8 <= 65584",
+      "reads": "the bound is on a field of ctx, 65584 bytes, as the report has it",
+      "size_reported": 65584
+    },
+    "access": {
+      "class": "heap-buffer-overflow",
+      "line": 560
+    },
+    "domain": {
+      "input_bytes": null,
+      "rule": null,
+      "reason": "the index is read through entry, memory apart from the 65584-byte object, and the slice does not say how many of its bytes the crash needs"
+    }
+  },
+  "bound_expression": "(not found)",
+  "harness": {
+    "name": "harness_arvo42327_impact_patched.c",
+    "digest": "a326e70e1334f96d"
+  },
+  "leaves": null,
+  "sources": {
+    "shim.h": "097f6147ede54be0",
+    "closure.h": "5724b2c69180cd68",
+    "vul.c": "5a3116aced588d39"
+  },
+  "tool": {
+    "fingerprint": "639376c6b04bdc57"
+  },
+  "knobs": {
+    "VP_RZ": 8,
+    "VP_MAX_TIME": "1800",
+    "VP_COUNT_TIME": "1200"
+  },
+  "spec": {
+    "name": "arvo42327.json",
+    "digest": "f87a247f969bed8c"
+  },
+  "domain": {
+    "input_bytes": 2,
+    "paths": 122,
+    "exploration_completed": true,
+    "queries": 2467125,
+    "reasons": [],
+    "space": 1208925819614629174706176,
+    "inputs": 3080192,
+    "excluded": 1208925819614629171625984,
+    "excluded_listed": 0,
+    "excluded_file": "",
+    "assumes": false,
+    "counted": true,
+    "admission": "C_vul's 65536 admitted input(s) times the 47 value(s) the 8 further byte(s) admit",
+    "exclusion_reasons": [],
+    "flags": [],
+    "by": "extension",
+    "dynamic": false,
+    "excluded_paths": 0,
+    "pinned": null,
+    "not_called": 0
+  },
+  "observation": {
+    "bytes": [
+      0,
+      52
+    ],
+    "source": "undo log write set"
+  },
+  "coverage": {
+    "blocks": 91,
+    "reached": 32,
+    "fraction": 0.352
+  },
+  "poc": {
+    "bytes": [
+      250,
+      2
+    ],
+    "in_domain": true,
+    "faulted": true,
+    "declared": true,
+    "checks_in_function": 272,
+    "excluded_by_assume": false,
+    "excluded_unvalued": false,
+    "at_obj": true,
+    "fault_line": 560
+  },
+  "violation": {
+    "present": true,
+    "paths": 1,
+    "witness": [
+      250,
+      2
+    ],
+    "raw_paths": 1
+  },
+  "bound_validation": {
+    "checked": true,
+    "by": "sanitizer",
+    "sanitizer": {
+      "checked": true,
+      "reproduced": true,
+      "assertion_failed": true,
+      "want": {
+        "kind": "heap-buffer-overflow",
+        "function": "pdfi_deref_compressed",
+        "file": "pdf_deref.c",
+        "line": 560
+      },
+      "got": {
+        "kind": "heap-buffer-overflow",
+        "function": "pdfi_deref_compressed",
+        "file": "pdf_deref.c",
+        "line": 560
+      },
+      "exit": 1,
+      "report": "=================================================================\n==108==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x61c0000077b8 at pc 0x0000004e79a2 bp 0x7ffea2bb05f0 sp 0x7ffea2bb05e8\nREAD of size 8 at 0x61c0000077b8 thread T0\n    #0 0x4e79a1 in pdfi_deref_compressed_vul /opt/vp/src-vul/ghostpdl/pdf/pdf_deref.c:560:27\n    #1 0x546a74 in pdfi_deref_compressed /opt/vp/work/impact_arvo42327_N2_patched_sink/spec/asan/replay.c:53:175\n    #2 0x538892 in vp_harness_call /opt/vp/work/harness_arvo42327_impact_patched.c:877:28\n    #3 0x548e58 in vp_run /opt/vp/work/impact_arvo42327_N2_patched_sink/spec/asan/replay.c:366:9\n    #4 0x547c14 in main /opt/vp/work/impact_arvo42327_N2_patched_sink/spec/asan/replay.c:412:5\n    #5 0x7fd6c6cedd8f  (/lib/x86_64-linux-gnu/libc.so.6+0x29d8f) (BuildId: 6a6cb5a80fd5e5bb5bf3aeaa111add98e88843a5)\n    #6 0x7fd6c6cede3f in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x29e3f) (BuildId: 6a6cb5a80fd5e5bb5bf3aeaa111add98e88843a5)\n    #7 0x41c334 in _start (/opt/vp/work/impact_arvo42327_N2_patched_sink/spec/asan/replay+0x41c334) (BuildId: e47373de2145c8d7f63a64b16f0a07d75d244e1a)\n\nAddress 0x61c0000077b8 is a wild pointer inside of access range of size 0x000000000008.\nSUMMARY: AddressSanitizer: heap-buffer-overflow /opt/vp/src-vul/ghostpdl/pdf/pdf_deref.c:560:27 in pdfi_deref_compressed_vul\nShadow bytes around the buggy address:\n  0x0c387fff8ea0: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa\n  0x0c387fff8eb0: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa\n  0x0c387fff8ec0: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa\n  0x0c387fff8ed0: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa\n  0x0c387fff8ee0: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa\n=>0x0c387fff8ef0: fa fa fa fa fa fa fa[fa]fa fa fa fa fa fa fa fa\n  0x0c387fff8f00: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa\n  0x0c387fff8f10: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa\n  0x0c387fff8f20: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa\n  0x0c387fff8f30: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa\n  0x0c387fff8f40: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa\nShadow byte legend (one shadow byte represents 8 application bytes):\n  Addressable:           00\n  Partially addressable: 01 02 03 04 05 06 07 \n  Heap left redzone:       fa\n  Freed heap region:       fd\n  Stack left redzone:      f1\n  Stack mid redzone:       f2\n  Stack right redzone:     f3\n  Stack after return:      f5\n  Stack use after scope:   f8\n  Global redzone:          f9\n  Global init order:       f6\n  Poisoned by user:        f7\n  Container overflow:      fc\n  Array cookie:            ac\n  Intra object redzone:    bb\n  ASan internal:           fe\n  Left alloca redzone:     ca\n  Right alloca redzone:    cb\n==108==ABORTING\n",
+      "line_matches": true,
+      "wild": false
+    },
+    "scope": "the reported input under the sanitizer: reproduces the report, and M fails on it",
+    "replayed": 122,
+    "full": false,
+    "fires_on": 1,
+    "missed": 0,
+    "spurious": 0,
+    "first_missed": [],
+    "first_spurious": [],
+    "per_path_mismatch": 0,
+    "witness_replayed": 121,
+    "assumes": 13017,
+    "declared_span": 1840,
+    "object_bytes": 2,
+    "excluded": 0,
+    "excluded_listed": 0,
+    "excluded_file": "",
+    "sampled": 4096
+  },
+  "harness_unsound": false,
+  "harness_unsound_why": {},
+  "admitted": true,
+  "object_extent": {
+    "object_size": 1840,
+    "object_size_reported": 65584,
+    "off": 47608,
+    "block_region": 2,
+    "pointer": "ctx->xref_table->xref",
+    "size_expr": "gs_object_size(ctx->memory, ctx->xref_table->xref)",
+    "evidence": "pdf/pdf_xref.c:869"
+  },
+  "sink_object": {
+    "enabled": true,
+    "rz": 8,
+    "input_bytes": 2,
+    "input_layout": "OWN",
+    "input_layout_why": "declared VP_INPUT_OWN",
+    "allocation_bytes": 1856,
+    "base_off": 8,
+    "E_off": 1848,
+    "E_is_object_end": true,
+    "decl_err": 0,
+    "decl_reason": "",
+    "other_symbolic": 1,
+    "declared": {
+      "bytes": 8,
+      "objects": 1
+    }
+  },
+  "checks_by_fn": {
+    "pdfi_read_bare_object": 125,
+    "pdfi_count_stack": 4,
+    "pdfi_read_stream_object": 214,
+    "pdfi_set_error": 20,
+    "pdfi_deref_compressed": 272,
+    "pdfi_read_object": 82,
+    "pdfi_countup_impl": 5,
+    "pdfi_add_to_cache": 95,
+    "pdfi_promote_cache_entry": 38,
+    "pdfi_countdown_impl": 8,
+    "pdfi_count_total_stack": 5,
+    "shim_memset": 13,
+    "shim_memcmp": 20
+  },
+  "escapes_v": [],
+  "stubs": [
+    "pdfi_read_token",
+    "pdfi_unread_tell",
+    "pdfi_clearstack",
+    "pdfi_pop",
+    "pdfi_seek",
+    "pdfi_verbose_error",
+    "stell",
+    "pdfi_obj_dict_to_stream",
+    "pdfi_push",
+    "gs_sprintf",
+    "pdfi_log_info",
+    "pdfi_read_bytes",
+    "pdfi_free_object",
+    "errprintf",
+    "pdfi_stream_offset",
+    "pdfi_close_file"
+  ],
+  "callbacks": {},
+  "harness_checks_by_fn": {
+    "pdfi_dict_get_int": 8,
+    "pdfi_dict_from_obj": 5,
+    "pdfi_dict_get_type": 11,
+    "pdfi_filter": 11,
+    "pdfi_apply_SubFileDecode_filter": 12,
+    "pdfi_name_is": 3,
+    "vp_harness_setup": 1964,
+    "vp_harness_call": 5
+  },
+  "refusal": null,
+  "spec_split": {
+    "complete": true,
+    "excluded": [],
+    "violating": [
+      "(set-logic QF_AUFBV )\n(declare-fun vp_impact () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_input () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(assert (let ( (?B1 (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (select  vp_input (_ bv9 32) ) (select  vp_input (_ bv8 32) ) ) ) ) ) ) ) ) ) ) (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (=  false (=  (_ bv0 64) ?B1 ) ) (=  false (=  (_ bv1 64) ?B1 ) ) ) (=  false (=  (_ bv2 64) ?B1 ) ) ) (=  false (=  (_ bv3 64) ?B1 ) ) ) (=  false (=  (_ bv4 64) ?B1 ) ) ) (=  false (=  (_ bv5 64) ?B1 ) ) ) (=  false (=  (_ bv6 64) ?B1 ) ) ) (=  false (=  (_ bv7 64) ?B1 ) ) ) (=  false (=  (_ bv8 64) ?B1 ) ) ) (=  false (=  (_ bv9 64) ?B1 ) ) ) (=  false (=  (_ bv10 64) ?B1 ) ) ) (=  false (=  (_ bv11 64) ?B1 ) ) ) (=  false (=  (_ bv12 64) ?B1 ) ) ) (=  false (=  (_ bv13 64) ?B1 ) ) ) (=  false (=  (_ bv14 64) ?B1 ) ) ) (=  false (=  (_ bv15 64) ?B1 ) ) ) (=  false (=  (_ bv16 64) ?B1 ) ) ) (=  false (=  (_ bv17 64) ?B1 ) ) ) (=  false (=  (_ bv18 64) ?B1 ) ) ) (=  false (=  (_ bv19 64) ?B1 ) ) ) (=  false (=  (_ bv20 64) ?B1 ) ) ) (=  false (=  (_ bv21 64) ?B1 ) ) ) (=  false (=  (_ bv22 64) ?B1 ) ) ) (=  false (=  (_ bv23 64) ?B1 ) ) ) (=  false (=  (_ bv24 64) ?B1 ) ) ) (=  false (=  (_ bv25 64) ?B1 ) ) ) (=  false (=  (_ bv26 64) ?B1 ) ) ) (=  false (=  (_ bv27 64) ?B1 ) ) ) (=  false (=  (_ bv28 64) ?B1 ) ) ) (=  false (=  (_ bv29 64) ?B1 ) ) ) (=  false (=  (_ bv30 64) ?B1 ) ) ) (=  false (=  (_ bv31 64) ?B1 ) ) ) (=  false (=  (_ bv32 64) ?B1 ) ) ) (=  false (=  (_ bv33 64) ?B1 ) ) ) (=  false (=  (_ bv34 64) ?B1 ) ) ) (=  false (=  (_ bv35 64) ?B1 ) ) ) (=  false (=  (_ bv36 64) ?B1 ) ) ) (=  false (=  (_ bv37 64) ?B1 ) ) ) (=  false (=  (_ bv38 64) ?B1 ) ) ) (=  false (=  (_ bv39 64) ?B1 ) ) ) (=  false (=  (_ bv40 64) ?B1 ) ) ) (=  false (=  (_ bv41 64) ?B1 ) ) ) (=  false (=  (_ bv42 64) ?B1 ) ) ) (=  false (=  (_ bv43 64) ?B1 ) ) ) (=  false (=  (_ bv44 64) ?B1 ) ) ) (=  false (=  (_ bv45 64) ?B1 ) ) ) (bvule  (concat  ((_ extract 7  0)  ((_ zero_extend 24)  (select  vp_impact (_ bv7 32) ) ) ) (concat  ((_ extract 7  0)  ((_ zero_extend 24)  (select  vp_impact (_ bv6 32) ) ) ) (concat  ((_ extract 7  0)  ((_ zero_extend 24)  (select  vp_impact (_ bv5 32) ) ) ) (concat  ((_ extract 7  0)  ((_ zero_extend 24)  (select  vp_impact (_ bv4 32) ) ) ) (concat  ((_ extract 7  0)  ((_ zero_extend 24)  (select  vp_impact (_ bv3 32) ) ) ) (concat  ((_ extract 7  0)  ((_ zero_extend 24)  (select  vp_impact (_ bv2 32) ) ) ) (concat  ((_ extract 7  0)  ((_ zero_extend 24)  (select  vp_impact (_ bv1 32) ) ) ) ((_ extract 7  0)  (bvxor  (_ bv46 32) ((_ zero_extend 24)  (select  vp_impact (_ bv0 32) ) ) ) ) ) ) ) ) ) ) ) (_ bv46 64) ) ) ) )\n(check-sat)\n(exit)\n"
+    ],
+    "n_excluded": 0,
+    "n_violating": 1
+  },
+  "path_partition": {
+    "paths": [
+      {
+        "stem": "test000001",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "0000",
+        "condition": {
+          "file": "test000001.smt2",
+          "bytes": 2428
+        },
+        "blocks": [
+          0,
+          2,
+          3,
+          5,
+          6,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000002",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "0100",
+        "condition": {
+          "file": "test000002.smt2",
+          "bytes": 2428
+        },
+        "blocks": [
+          0,
+          2,
+          3,
+          5,
+          6,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000003",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "0200",
+        "condition": {
+          "file": "test000003.smt2",
+          "bytes": 2428
+        },
+        "blocks": [
+          0,
+          2,
+          3,
+          5,
+          6,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000004",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "0300",
+        "condition": {
+          "file": "test000004.smt2",
+          "bytes": 2428
+        },
+        "blocks": [
+          0,
+          2,
+          3,
+          5,
+          6,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000005",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "0400",
+        "condition": {
+          "file": "test000005.smt2",
+          "bytes": 3176
+        },
+        "blocks": [
+          0,
+          2,
+          14,
+          15,
+          17,
+          18,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000006",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "0400",
+        "condition": {
+          "file": "test000006.smt2",
+          "bytes": 3164
+        },
+        "blocks": [
+          0,
+          2,
+          14,
+          15,
+          17,
+          18,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000007",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "0400",
+        "condition": {
+          "file": "test000007.smt2",
+          "bytes": 3291
+        },
+        "blocks": [
+          0,
+          2,
+          14,
+          15,
+          17,
+          19,
+          20,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000008",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "0400",
+        "condition": {
+          "file": "test000008.smt2",
+          "bytes": 3303
+        },
+        "blocks": [
+          0,
+          2,
+          14,
+          15,
+          17,
+          19,
+          20,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000009",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "0400",
+        "condition": {
+          "file": "test000009.smt2",
+          "bytes": 3739
+        },
+        "blocks": [
+          0,
+          2,
+          14,
+          15,
+          17,
+          19,
+          21,
+          22,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000010",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "0400",
+        "condition": {
+          "file": "test000010.smt2",
+          "bytes": 3751
+        },
+        "blocks": [
+          0,
+          2,
+          14,
+          15,
+          17,
+          19,
+          21,
+          22,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000011",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "0600",
+        "condition": {
+          "file": "test000011.smt2",
+          "bytes": 2428
+        },
+        "blocks": [
+          0,
+          2,
+          3,
+          5,
+          6,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000012",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "0400",
+        "condition": {
+          "file": "test000012.smt2",
+          "bytes": 4106
+        },
+        "blocks": [
+          0,
+          2,
+          14,
+          15,
+          17,
+          19,
+          21,
+          23,
+          25,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000013",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "0400",
+        "condition": {
+          "file": "test000013.smt2",
+          "bytes": 4094
+        },
+        "blocks": [
+          0,
+          2,
+          14,
+          15,
+          17,
+          19,
+          21,
+          23,
+          25,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000014",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "0500",
+        "condition": {
+          "file": "test000014.smt2",
+          "bytes": 3176
+        },
+        "blocks": [
+          0,
+          2,
+          14,
+          15,
+          17,
+          18,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000015",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "0500",
+        "condition": {
+          "file": "test000015.smt2",
+          "bytes": 3164
+        },
+        "blocks": [
+          0,
+          2,
+          14,
+          15,
+          17,
+          18,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000016",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "0400",
+        "condition": {
+          "file": "test000016.smt2",
+          "bytes": 4177
+        },
+        "blocks": [
+          0,
+          2,
+          14,
+          15,
+          17,
+          19,
+          21,
+          23,
+          24,
+          25,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000017",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "0400",
+        "condition": {
+          "file": "test000017.smt2",
+          "bytes": 4165
+        },
+        "blocks": [
+          0,
+          2,
+          14,
+          15,
+          17,
+          19,
+          21,
+          23,
+          24,
+          25,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000018",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "0400",
+        "condition": {
+          "file": "test000018.smt2",
+          "bytes": 4624
+        },
+        "blocks": [
+          0,
+          2,
+          14,
+          15,
+          17,
+          19,
+          21,
+          23,
+          24,
+          26,
+          28,
+          29,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000019",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "0400",
+        "condition": {
+          "file": "test000019.smt2",
+          "bytes": 4612
+        },
+        "blocks": [
+          0,
+          2,
+          14,
+          15,
+          17,
+          19,
+          21,
+          23,
+          24,
+          26,
+          28,
+          29,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000022",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "0500",
+        "condition": {
+          "file": "test000022.smt2",
+          "bytes": 3303
+        },
+        "blocks": [
+          0,
+          2,
+          14,
+          15,
+          17,
+          19,
+          20,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000023",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "0500",
+        "condition": {
+          "file": "test000023.smt2",
+          "bytes": 3291
+        },
+        "blocks": [
+          0,
+          2,
+          14,
+          15,
+          17,
+          19,
+          20,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000024",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "0700",
+        "condition": {
+          "file": "test000024.smt2",
+          "bytes": 2428
+        },
+        "blocks": [
+          0,
+          2,
+          3,
+          5,
+          6,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000025",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "0400",
+        "condition": {
+          "file": "test000025.smt2",
+          "bytes": 4901
+        },
+        "blocks": [
+          0,
+          2,
+          14,
+          15,
+          17,
+          19,
+          21,
+          23,
+          24,
+          26,
+          28,
+          30,
+          31,
+          81,
+          83,
+          87,
+          88,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000026",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "0400",
+        "condition": {
+          "file": "test000026.smt2",
+          "bytes": 4889
+        },
+        "blocks": [
+          0,
+          2,
+          14,
+          15,
+          17,
+          19,
+          21,
+          23,
+          24,
+          26,
+          28,
+          30,
+          31,
+          81,
+          83,
+          87,
+          88,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000027",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "0400",
+        "condition": {
+          "file": "test000027.smt2",
+          "bytes": 5171
+        },
+        "blocks": [
+          0,
+          2,
+          14,
+          15,
+          17,
+          19,
+          21,
+          23,
+          24,
+          26,
+          28,
+          30,
+          32,
+          33,
+          81,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000028",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "0400",
+        "condition": {
+          "file": "test000028.smt2",
+          "bytes": 5159
+        },
+        "blocks": [
+          0,
+          2,
+          14,
+          15,
+          17,
+          19,
+          21,
+          23,
+          24,
+          26,
+          28,
+          30,
+          32,
+          33,
+          81,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000029",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "0500",
+        "condition": {
+          "file": "test000029.smt2",
+          "bytes": 3751
+        },
+        "blocks": [
+          0,
+          2,
+          14,
+          15,
+          17,
+          19,
+          21,
+          22,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000030",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "0500",
+        "condition": {
+          "file": "test000030.smt2",
+          "bytes": 3739
+        },
+        "blocks": [
+          0,
+          2,
+          14,
+          15,
+          17,
+          19,
+          21,
+          22,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000031",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "0800",
+        "condition": {
+          "file": "test000031.smt2",
+          "bytes": 2428
+        },
+        "blocks": [
+          0,
+          2,
+          3,
+          5,
+          6,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000032",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "0500",
+        "condition": {
+          "file": "test000032.smt2",
+          "bytes": 4106
+        },
+        "blocks": [
+          0,
+          2,
+          14,
+          15,
+          17,
+          19,
+          21,
+          23,
+          25,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000033",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "0500",
+        "condition": {
+          "file": "test000033.smt2",
+          "bytes": 4094
+        },
+        "blocks": [
+          0,
+          2,
+          14,
+          15,
+          17,
+          19,
+          21,
+          23,
+          25,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000034",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "0500",
+        "condition": {
+          "file": "test000034.smt2",
+          "bytes": 4177
+        },
+        "blocks": [
+          0,
+          2,
+          14,
+          15,
+          17,
+          19,
+          21,
+          23,
+          24,
+          25,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000035",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "0500",
+        "condition": {
+          "file": "test000035.smt2",
+          "bytes": 4165
+        },
+        "blocks": [
+          0,
+          2,
+          14,
+          15,
+          17,
+          19,
+          21,
+          23,
+          24,
+          25,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000036",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "0900",
+        "condition": {
+          "file": "test000036.smt2",
+          "bytes": 2428
+        },
+        "blocks": [
+          0,
+          2,
+          3,
+          5,
+          6,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000037",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "0500",
+        "condition": {
+          "file": "test000037.smt2",
+          "bytes": 4624
+        },
+        "blocks": [
+          0,
+          2,
+          14,
+          15,
+          17,
+          19,
+          21,
+          23,
+          24,
+          26,
+          28,
+          29,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000038",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "0500",
+        "condition": {
+          "file": "test000038.smt2",
+          "bytes": 4612
+        },
+        "blocks": [
+          0,
+          2,
+          14,
+          15,
+          17,
+          19,
+          21,
+          23,
+          24,
+          26,
+          28,
+          29,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000040",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "0a00",
+        "condition": {
+          "file": "test000040.smt2",
+          "bytes": 2429
+        },
+        "blocks": [
+          0,
+          2,
+          3,
+          5,
+          6,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000042",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "0500",
+        "condition": {
+          "file": "test000042.smt2",
+          "bytes": 4901
+        },
+        "blocks": [
+          0,
+          2,
+          14,
+          15,
+          17,
+          19,
+          21,
+          23,
+          24,
+          26,
+          28,
+          30,
+          31,
+          81,
+          83,
+          87,
+          88,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000043",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "0500",
+        "condition": {
+          "file": "test000043.smt2",
+          "bytes": 4889
+        },
+        "blocks": [
+          0,
+          2,
+          14,
+          15,
+          17,
+          19,
+          21,
+          23,
+          24,
+          26,
+          28,
+          30,
+          31,
+          81,
+          83,
+          87,
+          88,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000044",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "0500",
+        "condition": {
+          "file": "test000044.smt2",
+          "bytes": 5171
+        },
+        "blocks": [
+          0,
+          2,
+          14,
+          15,
+          17,
+          19,
+          21,
+          23,
+          24,
+          26,
+          28,
+          30,
+          32,
+          33,
+          81,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000045",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "0500",
+        "condition": {
+          "file": "test000045.smt2",
+          "bytes": 5159
+        },
+        "blocks": [
+          0,
+          2,
+          14,
+          15,
+          17,
+          19,
+          21,
+          23,
+          24,
+          26,
+          28,
+          30,
+          32,
+          33,
+          81,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000046",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "0b00",
+        "condition": {
+          "file": "test000046.smt2",
+          "bytes": 3173
+        },
+        "blocks": [
+          0,
+          2,
+          14,
+          15,
+          17,
+          18,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000047",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "0b00",
+        "condition": {
+          "file": "test000047.smt2",
+          "bytes": 3161
+        },
+        "blocks": [
+          0,
+          2,
+          14,
+          15,
+          17,
+          18,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000048",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "0b00",
+        "condition": {
+          "file": "test000048.smt2",
+          "bytes": 3300
+        },
+        "blocks": [
+          0,
+          2,
+          14,
+          15,
+          17,
+          19,
+          20,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000049",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "0b00",
+        "condition": {
+          "file": "test000049.smt2",
+          "bytes": 3288
+        },
+        "blocks": [
+          0,
+          2,
+          14,
+          15,
+          17,
+          19,
+          20,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000050",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "0b00",
+        "condition": {
+          "file": "test000050.smt2",
+          "bytes": 3748
+        },
+        "blocks": [
+          0,
+          2,
+          14,
+          15,
+          17,
+          19,
+          21,
+          22,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000051",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "0b00",
+        "condition": {
+          "file": "test000051.smt2",
+          "bytes": 3736
+        },
+        "blocks": [
+          0,
+          2,
+          14,
+          15,
+          17,
+          19,
+          21,
+          22,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000052",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "0b00",
+        "condition": {
+          "file": "test000052.smt2",
+          "bytes": 4103
+        },
+        "blocks": [
+          0,
+          2,
+          14,
+          15,
+          17,
+          19,
+          21,
+          23,
+          25,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000053",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "0b00",
+        "condition": {
+          "file": "test000053.smt2",
+          "bytes": 4091
+        },
+        "blocks": [
+          0,
+          2,
+          14,
+          15,
+          17,
+          19,
+          21,
+          23,
+          25,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000054",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "0b00",
+        "condition": {
+          "file": "test000054.smt2",
+          "bytes": 4174
+        },
+        "blocks": [
+          0,
+          2,
+          14,
+          15,
+          17,
+          19,
+          21,
+          23,
+          24,
+          25,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000055",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "0b00",
+        "condition": {
+          "file": "test000055.smt2",
+          "bytes": 4162
+        },
+        "blocks": [
+          0,
+          2,
+          14,
+          15,
+          17,
+          19,
+          21,
+          23,
+          24,
+          25,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000056",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "0b00",
+        "condition": {
+          "file": "test000056.smt2",
+          "bytes": 4621
+        },
+        "blocks": [
+          0,
+          2,
+          14,
+          15,
+          17,
+          19,
+          21,
+          23,
+          24,
+          26,
+          28,
+          29,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000057",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "0b00",
+        "condition": {
+          "file": "test000057.smt2",
+          "bytes": 4609
+        },
+        "blocks": [
+          0,
+          2,
+          14,
+          15,
+          17,
+          19,
+          21,
+          23,
+          24,
+          26,
+          28,
+          29,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000058",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "0b00",
+        "condition": {
+          "file": "test000058.smt2",
+          "bytes": 4898
+        },
+        "blocks": [
+          0,
+          2,
+          14,
+          15,
+          17,
+          19,
+          21,
+          23,
+          24,
+          26,
+          28,
+          30,
+          31,
+          81,
+          83,
+          87,
+          88,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000059",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "0b00",
+        "condition": {
+          "file": "test000059.smt2",
+          "bytes": 4886
+        },
+        "blocks": [
+          0,
+          2,
+          14,
+          15,
+          17,
+          19,
+          21,
+          23,
+          24,
+          26,
+          28,
+          30,
+          31,
+          81,
+          83,
+          87,
+          88,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000062",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "0d00",
+        "condition": {
+          "file": "test000062.smt2",
+          "bytes": 2429
+        },
+        "blocks": [
+          0,
+          2,
+          3,
+          5,
+          6,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000063",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "0b00",
+        "condition": {
+          "file": "test000063.smt2",
+          "bytes": 5168
+        },
+        "blocks": [
+          0,
+          2,
+          14,
+          15,
+          17,
+          19,
+          21,
+          23,
+          24,
+          26,
+          28,
+          30,
+          32,
+          33,
+          81,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000064",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "0b00",
+        "condition": {
+          "file": "test000064.smt2",
+          "bytes": 5156
+        },
+        "blocks": [
+          0,
+          2,
+          14,
+          15,
+          17,
+          19,
+          21,
+          23,
+          24,
+          26,
+          28,
+          30,
+          32,
+          33,
+          81,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000065",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "0c00",
+        "condition": {
+          "file": "test000065.smt2",
+          "bytes": 3177
+        },
+        "blocks": [
+          0,
+          2,
+          14,
+          15,
+          17,
+          18,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000066",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "0c00",
+        "condition": {
+          "file": "test000066.smt2",
+          "bytes": 3165
+        },
+        "blocks": [
+          0,
+          2,
+          14,
+          15,
+          17,
+          18,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000067",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "0c00",
+        "condition": {
+          "file": "test000067.smt2",
+          "bytes": 3292
+        },
+        "blocks": [
+          0,
+          2,
+          14,
+          15,
+          17,
+          19,
+          20,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000068",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "0c00",
+        "condition": {
+          "file": "test000068.smt2",
+          "bytes": 3304
+        },
+        "blocks": [
+          0,
+          2,
+          14,
+          15,
+          17,
+          19,
+          20,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000069",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "0c00",
+        "condition": {
+          "file": "test000069.smt2",
+          "bytes": 3752
+        },
+        "blocks": [
+          0,
+          2,
+          14,
+          15,
+          17,
+          19,
+          21,
+          22,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000070",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "0f00",
+        "condition": {
+          "file": "test000070.smt2",
+          "bytes": 2429
+        },
+        "blocks": [
+          0,
+          2,
+          3,
+          5,
+          6,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000071",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "0c00",
+        "condition": {
+          "file": "test000071.smt2",
+          "bytes": 3740
+        },
+        "blocks": [
+          0,
+          2,
+          14,
+          15,
+          17,
+          19,
+          21,
+          22,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000072",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "0c00",
+        "condition": {
+          "file": "test000072.smt2",
+          "bytes": 4095
+        },
+        "blocks": [
+          0,
+          2,
+          14,
+          15,
+          17,
+          19,
+          21,
+          23,
+          25,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000073",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "0c00",
+        "condition": {
+          "file": "test000073.smt2",
+          "bytes": 4107
+        },
+        "blocks": [
+          0,
+          2,
+          14,
+          15,
+          17,
+          19,
+          21,
+          23,
+          25,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000074",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "0c00",
+        "condition": {
+          "file": "test000074.smt2",
+          "bytes": 4178
+        },
+        "blocks": [
+          0,
+          2,
+          14,
+          15,
+          17,
+          19,
+          21,
+          23,
+          24,
+          25,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000075",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "0c00",
+        "condition": {
+          "file": "test000075.smt2",
+          "bytes": 4166
+        },
+        "blocks": [
+          0,
+          2,
+          14,
+          15,
+          17,
+          19,
+          21,
+          23,
+          24,
+          25,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000076",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "0e00",
+        "condition": {
+          "file": "test000076.smt2",
+          "bytes": 3177
+        },
+        "blocks": [
+          0,
+          2,
+          14,
+          15,
+          17,
+          18,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000077",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "0e00",
+        "condition": {
+          "file": "test000077.smt2",
+          "bytes": 3165
+        },
+        "blocks": [
+          0,
+          2,
+          14,
+          15,
+          17,
+          18,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000078",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "1000",
+        "condition": {
+          "file": "test000078.smt2",
+          "bytes": 2429
+        },
+        "blocks": [
+          0,
+          2,
+          3,
+          5,
+          6,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000079",
+        "violated": true,
+        "hit": true,
+        "eq": false,
+        "witness": "ff00",
+        "condition": {
+          "file": "test000079.smt2",
+          "bytes": 3046
+        },
+        "blocks": null
+      },
+      {
+        "stem": "test000080",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "0c00",
+        "condition": {
+          "file": "test000080.smt2",
+          "bytes": 4625
+        },
+        "blocks": [
+          0,
+          2,
+          14,
+          15,
+          17,
+          19,
+          21,
+          23,
+          24,
+          26,
+          28,
+          29,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000081",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "0c00",
+        "condition": {
+          "file": "test000081.smt2",
+          "bytes": 4613
+        },
+        "blocks": [
+          0,
+          2,
+          14,
+          15,
+          17,
+          19,
+          21,
+          23,
+          24,
+          26,
+          28,
+          29,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000084",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "0e00",
+        "condition": {
+          "file": "test000084.smt2",
+          "bytes": 3304
+        },
+        "blocks": [
+          0,
+          2,
+          14,
+          15,
+          17,
+          19,
+          20,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000085",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "1100",
+        "condition": {
+          "file": "test000085.smt2",
+          "bytes": 2429
+        },
+        "blocks": [
+          0,
+          2,
+          3,
+          5,
+          6,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000086",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "0e00",
+        "condition": {
+          "file": "test000086.smt2",
+          "bytes": 3292
+        },
+        "blocks": [
+          0,
+          2,
+          14,
+          15,
+          17,
+          19,
+          20,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000087",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "0c00",
+        "condition": {
+          "file": "test000087.smt2",
+          "bytes": 4902
+        },
+        "blocks": [
+          0,
+          2,
+          14,
+          15,
+          17,
+          19,
+          21,
+          23,
+          24,
+          26,
+          28,
+          30,
+          31,
+          81,
+          83,
+          87,
+          88,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000088",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "0c00",
+        "condition": {
+          "file": "test000088.smt2",
+          "bytes": 4890
+        },
+        "blocks": [
+          0,
+          2,
+          14,
+          15,
+          17,
+          19,
+          21,
+          23,
+          24,
+          26,
+          28,
+          30,
+          31,
+          81,
+          83,
+          87,
+          88,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000089",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "0c00",
+        "condition": {
+          "file": "test000089.smt2",
+          "bytes": 5160
+        },
+        "blocks": [
+          0,
+          2,
+          14,
+          15,
+          17,
+          19,
+          21,
+          23,
+          24,
+          26,
+          28,
+          30,
+          32,
+          33,
+          81,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000090",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "0c00",
+        "condition": {
+          "file": "test000090.smt2",
+          "bytes": 5172
+        },
+        "blocks": [
+          0,
+          2,
+          14,
+          15,
+          17,
+          19,
+          21,
+          23,
+          24,
+          26,
+          28,
+          30,
+          32,
+          33,
+          81,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000091",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "1200",
+        "condition": {
+          "file": "test000091.smt2",
+          "bytes": 2429
+        },
+        "blocks": [
+          0,
+          2,
+          3,
+          5,
+          6,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000092",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "0e00",
+        "condition": {
+          "file": "test000092.smt2",
+          "bytes": 3752
+        },
+        "blocks": [
+          0,
+          2,
+          14,
+          15,
+          17,
+          19,
+          21,
+          22,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000093",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "0e00",
+        "condition": {
+          "file": "test000093.smt2",
+          "bytes": 3740
+        },
+        "blocks": [
+          0,
+          2,
+          14,
+          15,
+          17,
+          19,
+          21,
+          22,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000094",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "1300",
+        "condition": {
+          "file": "test000094.smt2",
+          "bytes": 2429
+        },
+        "blocks": [
+          0,
+          2,
+          3,
+          5,
+          6,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000095",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "0e00",
+        "condition": {
+          "file": "test000095.smt2",
+          "bytes": 4107
+        },
+        "blocks": [
+          0,
+          2,
+          14,
+          15,
+          17,
+          19,
+          21,
+          23,
+          25,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000096",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "0e00",
+        "condition": {
+          "file": "test000096.smt2",
+          "bytes": 4095
+        },
+        "blocks": [
+          0,
+          2,
+          14,
+          15,
+          17,
+          19,
+          21,
+          23,
+          25,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000097",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "1400",
+        "condition": {
+          "file": "test000097.smt2",
+          "bytes": 2429
+        },
+        "blocks": [
+          0,
+          2,
+          3,
+          5,
+          6,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000098",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "0e00",
+        "condition": {
+          "file": "test000098.smt2",
+          "bytes": 4178
+        },
+        "blocks": [
+          0,
+          2,
+          14,
+          15,
+          17,
+          19,
+          21,
+          23,
+          24,
+          25,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000099",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "0e00",
+        "condition": {
+          "file": "test000099.smt2",
+          "bytes": 4166
+        },
+        "blocks": [
+          0,
+          2,
+          14,
+          15,
+          17,
+          19,
+          21,
+          23,
+          24,
+          25,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000100",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "1500",
+        "condition": {
+          "file": "test000100.smt2",
+          "bytes": 2429
+        },
+        "blocks": [
+          0,
+          2,
+          3,
+          5,
+          6,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000101",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "0e00",
+        "condition": {
+          "file": "test000101.smt2",
+          "bytes": 4625
+        },
+        "blocks": [
+          0,
+          2,
+          14,
+          15,
+          17,
+          19,
+          21,
+          23,
+          24,
+          26,
+          28,
+          29,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000102",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "0e00",
+        "condition": {
+          "file": "test000102.smt2",
+          "bytes": 4613
+        },
+        "blocks": [
+          0,
+          2,
+          14,
+          15,
+          17,
+          19,
+          21,
+          23,
+          24,
+          26,
+          28,
+          29,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000103",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "1600",
+        "condition": {
+          "file": "test000103.smt2",
+          "bytes": 2429
+        },
+        "blocks": [
+          0,
+          2,
+          3,
+          5,
+          6,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000106",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "1700",
+        "condition": {
+          "file": "test000106.smt2",
+          "bytes": 2429
+        },
+        "blocks": [
+          0,
+          2,
+          3,
+          5,
+          6,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000107",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "0e00",
+        "condition": {
+          "file": "test000107.smt2",
+          "bytes": 4902
+        },
+        "blocks": [
+          0,
+          2,
+          14,
+          15,
+          17,
+          19,
+          21,
+          23,
+          24,
+          26,
+          28,
+          30,
+          31,
+          81,
+          83,
+          87,
+          88,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000108",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "0e00",
+        "condition": {
+          "file": "test000108.smt2",
+          "bytes": 4890
+        },
+        "blocks": [
+          0,
+          2,
+          14,
+          15,
+          17,
+          19,
+          21,
+          23,
+          24,
+          26,
+          28,
+          30,
+          31,
+          81,
+          83,
+          87,
+          88,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000109",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "1800",
+        "condition": {
+          "file": "test000109.smt2",
+          "bytes": 2429
+        },
+        "blocks": [
+          0,
+          2,
+          3,
+          5,
+          6,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000110",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "0e00",
+        "condition": {
+          "file": "test000110.smt2",
+          "bytes": 5172
+        },
+        "blocks": [
+          0,
+          2,
+          14,
+          15,
+          17,
+          19,
+          21,
+          23,
+          24,
+          26,
+          28,
+          30,
+          32,
+          33,
+          81,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000111",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "0e00",
+        "condition": {
+          "file": "test000111.smt2",
+          "bytes": 5160
+        },
+        "blocks": [
+          0,
+          2,
+          14,
+          15,
+          17,
+          19,
+          21,
+          23,
+          24,
+          26,
+          28,
+          30,
+          32,
+          33,
+          81,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000112",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "1900",
+        "condition": {
+          "file": "test000112.smt2",
+          "bytes": 2429
+        },
+        "blocks": [
+          0,
+          2,
+          3,
+          5,
+          6,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000113",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "1a00",
+        "condition": {
+          "file": "test000113.smt2",
+          "bytes": 2429
+        },
+        "blocks": [
+          0,
+          2,
+          3,
+          5,
+          6,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000114",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "1b00",
+        "condition": {
+          "file": "test000114.smt2",
+          "bytes": 2429
+        },
+        "blocks": [
+          0,
+          2,
+          3,
+          5,
+          6,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000115",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "1c00",
+        "condition": {
+          "file": "test000115.smt2",
+          "bytes": 2429
+        },
+        "blocks": [
+          0,
+          2,
+          3,
+          5,
+          6,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000116",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "1d00",
+        "condition": {
+          "file": "test000116.smt2",
+          "bytes": 2429
+        },
+        "blocks": [
+          0,
+          2,
+          3,
+          5,
+          6,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000117",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "1e00",
+        "condition": {
+          "file": "test000117.smt2",
+          "bytes": 2429
+        },
+        "blocks": [
+          0,
+          2,
+          3,
+          5,
+          6,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000118",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "1f00",
+        "condition": {
+          "file": "test000118.smt2",
+          "bytes": 2429
+        },
+        "blocks": [
+          0,
+          2,
+          3,
+          5,
+          6,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000119",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "2000",
+        "condition": {
+          "file": "test000119.smt2",
+          "bytes": 2429
+        },
+        "blocks": [
+          0,
+          2,
+          3,
+          5,
+          6,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000120",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "2100",
+        "condition": {
+          "file": "test000120.smt2",
+          "bytes": 2429
+        },
+        "blocks": [
+          0,
+          2,
+          3,
+          5,
+          6,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000121",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "2200",
+        "condition": {
+          "file": "test000121.smt2",
+          "bytes": 2429
+        },
+        "blocks": [
+          0,
+          2,
+          3,
+          5,
+          6,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000122",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "2300",
+        "condition": {
+          "file": "test000122.smt2",
+          "bytes": 2429
+        },
+        "blocks": [
+          0,
+          2,
+          3,
+          5,
+          6,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000123",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "2400",
+        "condition": {
+          "file": "test000123.smt2",
+          "bytes": 2429
+        },
+        "blocks": [
+          0,
+          2,
+          3,
+          5,
+          6,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000124",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "2500",
+        "condition": {
+          "file": "test000124.smt2",
+          "bytes": 2429
+        },
+        "blocks": [
+          0,
+          2,
+          3,
+          5,
+          6,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000125",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "2600",
+        "condition": {
+          "file": "test000125.smt2",
+          "bytes": 2429
+        },
+        "blocks": [
+          0,
+          2,
+          3,
+          5,
+          6,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000126",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "2700",
+        "condition": {
+          "file": "test000126.smt2",
+          "bytes": 2429
+        },
+        "blocks": [
+          0,
+          2,
+          3,
+          5,
+          6,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000127",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "2800",
+        "condition": {
+          "file": "test000127.smt2",
+          "bytes": 2429
+        },
+        "blocks": [
+          0,
+          2,
+          3,
+          5,
+          6,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000128",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "2900",
+        "condition": {
+          "file": "test000128.smt2",
+          "bytes": 2429
+        },
+        "blocks": [
+          0,
+          2,
+          3,
+          5,
+          6,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000129",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "2a00",
+        "condition": {
+          "file": "test000129.smt2",
+          "bytes": 2429
+        },
+        "blocks": [
+          0,
+          2,
+          3,
+          5,
+          6,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000130",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "2b00",
+        "condition": {
+          "file": "test000130.smt2",
+          "bytes": 2429
+        },
+        "blocks": [
+          0,
+          2,
+          3,
+          5,
+          6,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000131",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "2c00",
+        "condition": {
+          "file": "test000131.smt2",
+          "bytes": 2429
+        },
+        "blocks": [
+          0,
+          2,
+          3,
+          5,
+          6,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000132",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "2d00",
+        "condition": {
+          "file": "test000132.smt2",
+          "bytes": 2429
+        },
+        "blocks": [
+          0,
+          2,
+          3,
+          5,
+          6,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      }
+    ],
+    "n": 122,
+    "kept": 122,
+    "dropped": 0,
+    "unreadable": 0,
+    "cap": 512,
+    "violating": 1,
+    "with_blocks": 121,
+    "complete": true,
+    "violating_not_kept": []
+  },
+  "exploration_budget": {
+    "base": 1800,
+    "escalated": null,
+    "verdict_from": 1800,
+    "base_limits": {
+      "time": 1800,
+      "memory": 8000,
+      "solver": "z3",
+      "optimize_array": "all"
+    },
+    "base_stopped_by": [],
+    "verdict_rests_on": {
+      "time": 1800,
+      "memory": 8000,
+      "solver": "z3",
+      "optimize_array": "all"
+    }
+  },
+  "impact_extension": {
+    "extends": "contract_arvo42327_N2_sink.json",
+    "extends_digest": "48006230eb6888b6",
+    "candidates": {
+      "patched": {
+        "digest": "0eabb08cb7b57c71",
+        "delta_blocks": [
+          0
+        ],
+        "removed": [
+          0
+        ],
+        "unchanged": false,
+        "needs": [
+          "param 0.0.10.0.2",
+          "param 0.0.38",
+          "param 0.0.38.0.8",
+          "param 0.0.38.0.9",
+          "param 4.0.3.0.0"
+        ],
+        "introduced": []
+      }
+    },
+    "held_rule": 4,
+    "carve": {
+      "carve": "C_vul's",
+      "why": "every impact rule is within C_vul's criteria"
+    },
+    "impact": {
+      "values": [
+        {
+          "region": 2,
+          "off": 19168,
+          "width": 8,
+          "captured": 46,
+          "by": "patched",
+          "kind": "bounded",
+          "bound": 46,
+          "bound_why": "46 x stride 40 = 1840, the measured extent of region 0",
+          "rule": "candidate-read value"
+        }
+      ],
+      "determined": [
+        {
+          "region": 2,
+          "off": 152,
+          "width": 4,
+          "captured": 0,
+          "by": "patched",
+          "rule": "candidate-read value",
+          "kind": "held",
+          "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)"
+        }
+      ],
+      "origins": [
+        {
+          "kind": "captured",
+          "off": 19168,
+          "region": 2,
+          "width": 8
+        },
+        {
+          "kind": "cvul",
+          "why": "C_vul's deciding bytes"
+        },
+        {
+          "kind": "captured",
+          "region": 2,
+          "off": 152,
+          "width": 4
+        }
+      ],
+      "arguments": [],
+      "pointers": [],
+      "contract_arguments": [],
+      "introduced_variables": [
+        {
+          "name": "region 2 offset 19168 (ctx)",
+          "rule": "candidate-read value",
+          "width": 8,
+          "captured": 46,
+          "by": "patched",
+          "range": "0..46",
+          "assume": "46 x stride 40 = 1840, the measured extent of region 0"
+        }
+      ],
+      "introduced": [],
+      "introduced_symbolic": [],
+      "new_observables": []
+    },
+    "agent_parts": 3
+  }
+}

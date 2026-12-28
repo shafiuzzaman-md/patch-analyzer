@@ -1,0 +1,33 @@
+target arvo51011: gs_type1_piece_codes  fault_line=548 is_write=False sink_arg=0
+  vul.ll: 664196 bytes (compiled in patch-verifier:symbolic-tools)
+  slice: ok (column 25)
+  capture: gs_type1_piece_codes(gs_font_type1 * pfont, const gs_glyph_data_t * pgd, gs_char * chars)
+  capture: criteria-directed (5 follow-rule(s)); off-criteria words left as a null frontier
+  capture: the probed project builds
+  capture: the PoC reached gs_type1_piece_codes; 1431 call(s) before the fault
+  capture: run 1: 0s, 4 regions, 131232 bytes
+  capture: 2 call site(s) through a function pointer, 0 call(s) recorded to 0 target(s); 2 indirect site(s) not recorded
+  capture: recorded 0 call result(s) of 0 callee(s) after the carved entry
+
+== arvo51011 carve ==
+regions: 4, total bytes: 131232
+  [0] target pfont size=65584 alloc=65584 own=True ptrs=26 unres=765
+  [1] arg chars size=16 alloc=None own=False ptrs=0 unres=0
+  [2] arg pgd size=48 alloc=None own=False ptrs=2 unres=2
+  [3] path pgd size=65584 alloc=65584 own=True ptrs=239 unres=1221
+target_region: 0  object_size(report)=65584
+target region alloc_size matches report object size: True
+fault_addr: 140498286545596 in_region=None
+args:
+  0 pfont ptr {'to_region': 0, 'to_off': 17496}
+  2 chars ptr {'to_region': 1, 'to_off': 0}
+  1 pgd ptr {'to_region': 2, 'to_off': 0}
+  capture: carved 4 region(s) into <run root>/stage/attempt2/targets_arvo51011/arvo51011/carve.json (target region 0); CarveProposer builds the harness from it
+
+=== CARVE SUMMARY ===
+regions=4 total_bytes=131232 target_region=0 object_size(report)=65584 n_rules=5
+  [0] target size=65584 alloc=65584 ptrs=26 unres=765
+  [1] arg size=16 alloc=None ptrs=0 unres=0
+  [2] arg size=48 alloc=None ptrs=2 unres=2
+  [3] path size=65584 alloc=65584 ptrs=239 unres=1221
+faulting={'fault_addr': '140498286545596', 'in_region': None, 'in_region_off': None} args=[{'index': 0, 'name': 'pfont', 'kind': 'ptr', 'to_region': 0, 'to_off': 17496}, {'index': 2, 'name': 'chars', 'kind': 'ptr', 'to_region': 1, 'to_off': 0}, {'index': 1, 'name': 'pgd', 'kind': 'ptr', 'to_region': 2, 'to_off': 0}]

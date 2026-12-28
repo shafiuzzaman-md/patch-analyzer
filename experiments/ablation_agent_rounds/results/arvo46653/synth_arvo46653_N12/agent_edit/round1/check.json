@@ -1,0 +1,68 @@
+{
+ "ok": true,
+ "additions": [],
+ "evidence": {
+  "range": [],
+  "replay": []
+ },
+ "advice": [],
+ "constrained": {
+  "objects": [],
+  "by_kind": {},
+  "unrecorded": [],
+  "assumes": 0,
+  "domain": {
+   "bytes": 12,
+   "constrained": 0,
+   "free": 12
+  }
+ },
+ "stub_plan": {
+  "entries": {
+   "sc_select_file": {
+    "influences": "vulnerability",
+    "preserves": "real",
+    "constraint": "observed",
+    "writes": "nothing (the real callee leaves *parent unset on this error, and sc_pkcs15init_delete_by_path never uses parent past this point since LOG_TEST_RET returns early at line 612)",
+    "how": "the loop's own derivation check ran the program's real sc_select_file in this carved environment and found it returns SC_ERROR_INVALID_ARGUMENTS (-1300) for this call regardless of the witness (the carve's card object lacks a working driver hookup, so the real callee cannot run here at all)"
+   }
+  },
+  "checked": []
+ },
+ "C3": {
+  "ok": true,
+  "failures": []
+ },
+ "C1": {
+  "ok": true,
+  "failures": [],
+  "additions": [],
+  "stub_state": {}
+ },
+ "C2": {
+  "ok": true,
+  "failures": []
+ },
+ "domain": {
+  "ok": true,
+  "failures": [],
+  "locations_draft": 10,
+  "locations_agent": 10,
+  "widened": 0,
+  "widened_at": [],
+  "agent_at": [
+   "('out', 3, 0, 2, 0)",
+   "('out', 3, 1, 2, 0)",
+   "(0, 16)",
+   "(0, 17)",
+   "(0, 18)",
+   "(0, 19)",
+   "(0, 20)",
+   "(0, 21)",
+   "(0, 22)",
+   "(0, 23)"
+  ]
+ },
+ "stub_state": {},
+ "message": ""
+}

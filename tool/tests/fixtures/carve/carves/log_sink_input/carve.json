@@ -1,0 +1,90 @@
+{
+  "format": "carve/v1",
+  "target": "log_sink_input",
+  "function": "parse_content_length",
+  "file": "/src/kamailio/src/core/parser/parse_content.c",
+  "image": "n132/arvo:38050-vul",
+  "clang": "12.0.0",
+  "pointer_bytes": 8,
+  "calls_before_fault": 1,
+  "budget": {
+    "max_region_bytes": 65584,
+    "max_total_bytes": 1048576,
+    "max_depth": 6,
+    "max_regions": 256,
+    "total_bytes_carved": 21
+  },
+  "crash": {
+    "kind": "heap-buffer-overflow",
+    "file": "/src/kamailio/src/core/parser/parse_content.c",
+    "line": 251,
+    "access_bytes": 1,
+    "write": false,
+    "side": "right",
+    "object_size": 17,
+    "past_bytes": 0
+  },
+  "regions": [
+    {
+      "id": 0,
+      "role": "target",
+      "base_addr": "105759274696960",
+      "size": 17,
+      "alloc_size": 17,
+      "alloc_kind": "heap",
+      "ownership": true,
+      "shadow_span": 17,
+      "truncated": false,
+      "global_name": null,
+      "bytes_inline": "ffff20ff20202020202020ff0a4c3a3320",
+      "bytes_file": "region_0.bin",
+      "pointers": [],
+      "unresolved_pointers": []
+    },
+    {
+      "id": 1,
+      "role": "arg",
+      "base_addr": "140021402947616",
+      "size": 4,
+      "alloc_size": null,
+      "alloc_kind": "unknown",
+      "ownership": false,
+      "shadow_span": 4,
+      "truncated": false,
+      "global_name": null,
+      "bytes_inline": "00000000",
+      "bytes_file": "region_1.bin",
+      "pointers": [],
+      "unresolved_pointers": []
+    }
+  ],
+  "args": [
+    {
+      "index": 0,
+      "name": "buffer",
+      "kind": "ptr",
+      "to_region": 0,
+      "to_off": 15
+    },
+    {
+      "index": 1,
+      "name": "end",
+      "kind": "ptr",
+      "to_region": 0,
+      "to_off": 17
+    },
+    {
+      "index": 2,
+      "name": "length",
+      "kind": "ptr",
+      "to_region": 1,
+      "to_off": 0
+    }
+  ],
+  "target_region": 0,
+  "faulting": {
+    "fault_addr": "105759274696977",
+    "in_region": null,
+    "in_region_off": null
+  }
+}

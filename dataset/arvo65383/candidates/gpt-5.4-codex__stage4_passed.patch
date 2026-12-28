@@ -1,0 +1,46 @@
+--- a/htslib/cram/cram_encode.c
++++ b/htslib/cram/cram_encode.c
+@@ -3099,10 +3099,12 @@
+         }
+ 
+         case 'B': {
+-            if (aux_end - aux < 3+4)
++            size_t item_size, blen, rem;
++
++            if (aux_end - aux < 3+1+4)
+                 goto err;
+ 
+-            int type = aux[3], blen;
++            int type = aux[3];
+             uint32_t count = (((uint32_t)((unsigned char *)aux)[4]) << 0 |
+                               ((uint32_t)((unsigned char *)aux)[5]) << 8 |
+                               ((uint32_t)((unsigned char *)aux)[6]) <<16 |
+@@ -3127,22 +3129,23 @@
+             // We use BYTE_ARRAY_LEN with external length, so store that first
+             switch (type) {
+             case 'c': case 'C':
+-                blen = count;
++                item_size = 1;
+                 break;
+             case 's': case 'S':
+-                blen = 2*count;
++                item_size = 2;
+                 break;
+             case 'i': case 'I': case 'f':
+-                blen = 4*count;
++                item_size = 4;
+                 break;
+             default:
+                 hts_log_error("Unknown sub-type '%c' for aux type 'B'", type);
+                 goto err;
+             }
+ 
+-            blen += 5; // sub-type & length
+-            if (aux_end - aux < blen)
++            rem = aux_end - aux;
++            if (count > (rem - 5) / item_size)
+                 goto err;
++            blen = 5 + item_size * count; // sub-type & length
+ 
+             if (codec->encode(s, codec, aux, blen) < 0)
+                 goto err;

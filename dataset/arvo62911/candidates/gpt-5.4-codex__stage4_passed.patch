@@ -1,0 +1,35 @@
+diff --git a/dict.c b/dict.c
+--- a/dict.c
++++ b/dict.c
+@@ -512,6 +512,21 @@
+  * the location where a new entry should be inserted.
+  */
+ ATTRIBUTE_NO_SANITIZE_INTEGER
++static int
++xmlDictNameEqual(const xmlChar *dictName, const xmlChar *name, int len) {
++    int i;
++
++    for (i = 0; i < len; i++) {
++        if (dictName[i] != name[i])
++            return(0);
++        if (dictName[i] == 0)
++            return(0);
++    }
++
++    return(dictName[len] == 0);
++}
++
++ATTRIBUTE_NO_SANITIZE_INTEGER
+ static xmlDictEntry *
+ xmlDictFindEntry(const xmlDict *dict, const xmlChar *prefix,
+                  const xmlChar *name, int len, unsigned hashValue,
+@@ -538,8 +553,7 @@
+                     /*
+                      * name is not necessarily null-terminated.
+                      */
+-                    if ((memcmp(entry->name, name, len) == 0) &&
+-                        (entry->name[len] == 0)) {
++                    if (xmlDictNameEqual(entry->name, name, len)) {
+                         found = 1;
+                         break;
+                     }

@@ -1,0 +1,18 @@
+[1] the admitted contract is reused although the engine has changed since it was derived (VP_REUSE_ADMITTED=1; derived under 0c0844a426ad5fe5, now 7a1a54fcda6f7612)
+[1] contract already admitted, reusing contract_arvo30800_N10_sink.json
+
+[1] C: reusing contract_arvo30800_N10_sink_impact_patched.json, built from 1 candidate(s)
+[1] C: patched is judged on contract_arvo30800_N10_sink.json
+[1] PoC on the candidate: no error
+
+contract for iasecc_process_fci  (harness harness_arvo30800_agent.c, admitted: True)
+  bound         (not found)
+  exploration   125 paths, completed: False
+  domain        None of 1208925819614629174706176 10-byte inputs admitted, None excluded, counted: True
+  coverage      32 of 46 blocks
+  poc           b'\x01\x00\x00\x00\x00\x00\x00\x00\x00\x00': faulted True, declared bound fired True
+  violation        present True, on 35 path(s)
+  validation    bound fires on 1 of 126 replayed, missed 0, spurious 0
+  stubs         7 function(s) the module never defines, stood in: sc_do_log, sc_dump_hex, sc_file_add_acl_entry, sc_format_apdu, sc_transmit_apdu, sc_check_sw, iasecc_se_parse
+  closure       7069 byte(s) from the agent: 26 macro(s), 0 type(s), 5 function(s): closure_iso_process_fci, closure_sc_asn1_find_tag, closure_sc_asn1_read_tag, if, while
+  synthesis     9 round(s): 1: CALL_PAST_RECORDING; 2: HARNESS_CHECK_FAILED; 3: COVERAGE_INCOMPLETE; 4: COVERAGE_INCOMPLETE; 5: COVERAGE_INCOMPLETE; 6: COVERAGE_INCOMPLETE; 7: COVERAGE_INCOMPLETE; 8: COVERAGE_INCOMPLETE; 9: SYNTHESIS_BUDGET_EXHAUSTED

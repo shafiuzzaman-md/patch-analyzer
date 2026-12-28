@@ -1,0 +1,25 @@
+target arvo25885: hextoint  fault_line=389 is_write=False sink_arg=0
+  vul.ll: 49189 bytes (compiled in patch-verifier:symbolic-tools)
+  slice: ok (column 2)
+  capture: hextoint(char * src, unsigned int len)
+  capture: criteria-directed (2 follow-rule(s)); off-criteria words left as a null frontier
+  capture: the probed project builds
+  capture: the PoC reached hextoint; 1 call(s) before the fault
+  capture: run 1: 0s, 1 regions, 6 bytes
+  capture: recorded 0 call result(s) of 2 callee(s) after the carved entry
+
+== arvo25885 carve ==
+regions: 1, total bytes: 6
+  [0] target src size=6 alloc=6 own=True ptrs=0 unres=0
+target_region: 0  object_size(report)=6
+target region alloc_size matches report object size: True
+fault_addr: 105690555221526 in_region=None
+args:
+  0 src ptr {'to_region': 0, 'to_off': 0}
+  1 len int {'value': 6}
+  capture: carved 1 region(s) into <run root>/stage/attempt1/targets_arvo25885/arvo25885/carve.json (target region 0); CarveProposer builds the harness from it
+
+=== CARVE SUMMARY ===
+regions=1 total_bytes=6 target_region=0 object_size(report)=6 n_rules=2
+  [0] target size=6 alloc=6 ptrs=0 unres=0
+faulting={'fault_addr': '105690555221526', 'in_region': None, 'in_region_off': None} args=[{'index': 0, 'name': 'src', 'kind': 'ptr', 'to_region': 0, 'to_off': 0}, {'index': 1, 'name': 'len', 'kind': 'int', 'value': 6}]

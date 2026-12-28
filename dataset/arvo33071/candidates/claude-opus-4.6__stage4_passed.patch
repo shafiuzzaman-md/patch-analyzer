@@ -1,0 +1,23 @@
+--- a/c-blosc2/blosc/frame.c
++++ b/c-blosc2/blosc/frame.c
+@@ -1359,7 +1359,7 @@ int get_vlmeta_from_trailer(blosc2_frame_s* frame, blosc2_schunk* schunk,
+     }
+     from_big(&offset, idxp, sizeof(offset));
+     idxp += 4;
+-    if (offset < 0 || offset >= trailer_len) {
++    if (offset < 0 || offset + 5 > trailer_len) {
+       // Offset is less than zero or exceeds trailer length
+       return BLOSC2_ERROR_DATA;
+     }
+@@ -1378,6 +1378,11 @@ int get_vlmeta_from_trailer(blosc2_frame_s* frame, blosc2_schunk* schunk,
+     if (content_len < 0) {
+       return BLOSC2_ERROR_DATA;
+     }
++    // Validate that content data is fully within the trailer buffer
++    if (offset + 5 + content_len > trailer_len) {
++      return BLOSC2_ERROR_READ_BUFFER;
++    }
++
+     metalayer->content_len = content_len;
+
+     // Finally, read the content

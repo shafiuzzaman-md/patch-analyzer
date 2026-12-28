@@ -1,0 +1,14 @@
+diff --git a/snmplib/read_config.c b/snmplib/read_config.c
+--- a/snmplib/read_config.c
++++ b/snmplib/read_config.c
+@@ -829,6 +829,10 @@
+ 
+             linelen += strlen(line + linelen);
+ 
++            if (linelen == 0) {
++                break;
++            }
++
+             if (line[linelen - 1] == '\n') {
+               line[linelen - 1] = '\0';
+               break;

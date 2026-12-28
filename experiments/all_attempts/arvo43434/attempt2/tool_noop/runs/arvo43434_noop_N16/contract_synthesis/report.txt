@@ -1,0 +1,20 @@
+[1] boundary: the program's own bfd_section_hash_newfunc, bfd_hash_allocate, bfd_hash_newfunc appended to 6 file(s)
+[1] contract already admitted, reusing contract_arvo43434_N16_sink.json
+
+[1] C: extending contract_arvo43434_N16_sink.json once with the bytes 1 candidate(s)' changes decide on
+[1] C: noop: unchanged program
+[1] C: no candidate changes the function, so C is C_vul
+[1] C: noop is judged on contract_arvo43434_N16_sink.json
+[1] PoC on the candidate: the report reproduces (heap-buffer-overflow in evax_bfd_print_dst): Incomplete fix, witnessed by the PoC
+
+contract for evax_bfd_print_dst  (harness harness_arvo43434_agent.c, admitted: True)
+  bound         (not found)
+  exploration   5 paths, completed: True
+  domain        340282366920938463463374607431768211456 of 340282366920938463463374607431768211456 16-byte inputs admitted, 0 excluded, counted: True
+  coverage      11 of 73 blocks
+  poc           b'\x08\x00\x04\x00\x00\x00\x00\x00\x00\x00\x00\xb2\x00\x00\x00\x00': faulted True, declared bound fired True
+  violation        present True, on 2 path(s)
+  validation    bound fires on 1 of 1 replayed, missed 0, spurious 0
+  stubs         133 function(s) the module never defines, stood in: bfd_getl64, bfd_getl_signed_64, bfd_putl64, bfd_getl32, bfd_getl_signed_32, bfd_putl32, bfd_getl16, bfd_getl_signed_16, bfd_putl16, _bfd_dummy_target, _bfd_vms_lib_alpha_archive_p, _bfd_bool_bfd_false_error
+  closure       79 byte(s) from the agent: 0 macro(s), 0 type(s), 0 function(s)
+  synthesis     2 round(s): 1: CALL_PAST_RECORDING; 2: ADMITTED

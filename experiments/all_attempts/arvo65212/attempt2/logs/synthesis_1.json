@@ -1,0 +1,1084 @@
+{
+ "rounds": 9,
+ "history": [
+  {
+   "round": 1,
+   "signal": "CALL_PAST_RECORDING",
+   "detail": "91753 of 93647 path(s) called a replayed callee past its recording (shim_strncmp x91753), 3 of them violating M; summarize it or run its own code, as the CALL SUMMARY block asks",
+   "harness": "62eabb0d768f180b",
+   "inputs": "f309b6dd0b078bdb",
+   "seconds": 3858.0,
+   "paths": 51176,
+   "budget": {
+    "base": 1800,
+    "escalated": null,
+    "verdict_from": 1800,
+    "base_limits": {
+     "time": 1800,
+     "memory": 8000,
+     "solver": "z3",
+     "optimize_array": "all"
+    },
+    "base_stopped_by": [
+     "time"
+    ],
+    "verdict_rests_on": {
+     "time": 1800,
+     "memory": 8000,
+     "solver": "z3",
+     "optimize_array": "all"
+    },
+    "sym_cap": {
+     "base": {
+      "block": 65536,
+      "target": 0
+     },
+     "escalated": null,
+     "verdict_from": {
+      "block": 65536,
+      "target": 0
+     }
+    }
+   },
+   "agent": {
+    "calls": 3,
+    "input_tokens": 16,
+    "output_tokens": 72811,
+    "cache_read_tokens": 491423,
+    "cost_usd": 2.6614,
+    "seconds": 1986.6,
+    "model": "claude-sonnet-5",
+    "cost_unknown_calls": 0
+   },
+   "loop": "V yes, 3 of 3 violating path(s) at the reported access | VAL 3 of 3 confirmed | COV complete | REC 91753 of 93647 path(s) past the recording | exploration partial",
+   "agent_round": true
+  },
+  {
+   "round": 2,
+   "signal": "HARNESS_CHECK_FAILED",
+   "detail": "C2: shim_strncmp was named for a summary in round 1 because the run called it past its recording, and vp_rr_ret still returns the stub's zero past the recording; keep the recorded calls replayed and model the calls past the recording (a summary, a symbolic result under its evidence, or its own code); the request stands (CALL SUMMARY) and this harness is refused before any other check",
+   "harness": null,
+   "seconds": 1443.1,
+   "paths": 0,
+   "agent": {
+    "calls": 1,
+    "input_tokens": 12,
+    "output_tokens": 40085,
+    "cache_read_tokens": 999330,
+    "cost_usd": 2.1901,
+    "seconds": 1441.8,
+    "model": "claude-sonnet-5",
+    "cost_unknown_calls": 0
+   },
+   "agent_round": true
+  },
+  {
+   "round": 3,
+   "signal": "EXPLORATION_PARTIAL",
+   "detail": "M fails on no path the symbolic run reached before it stopped: the engine did not stop at its time limit and was killed; 15010 state(s) terminated early; the engine exited with status -9, so it did not finish on its own terms",
+   "harness": "f7927d9c26e6f382",
+   "inputs": "c49408cf6234399d",
+   "seconds": 7018.0,
+   "paths": 69667,
+   "budget": {
+    "base": 1800,
+    "escalated": 3600,
+    "verdict_from": 3600,
+    "base_limits": {
+     "time": 1800,
+     "memory": 8000,
+     "solver": "z3",
+     "optimize_array": "all"
+    },
+    "base_stopped_by": [
+     "time",
+     "solver"
+    ],
+    "verdict_rests_on": {
+     "time": 3600,
+     "memory": 16000,
+     "solver": "z3",
+     "optimize_array": "all",
+     "solver_note": "STP asked for, not available: Not compiled with STP support; ERROR: Failed to create core solver"
+    },
+    "sym_cap": {
+     "base": {
+      "block": 65536,
+      "target": 0
+     },
+     "escalated": null,
+     "verdict_from": {
+      "block": 65536,
+      "target": 0
+     }
+    },
+    "base_outcome": "EXPLORATION_PARTIAL",
+    "base_detail": "M fails on no path the symbolic run reached before it stopped: the engine did not stop at its time limit and was killed; 18704 state(s) terminated early; the engine exited with status -9, so it did no",
+    "base_seconds": 3331.6,
+    "base_paths": 34804,
+    "escalated_limits": {
+     "time": 3600,
+     "memory": 16000,
+     "solver": "z3",
+     "optimize_array": "all",
+     "solver_note": "STP asked for, not available: Not compiled with STP support; ERROR: Failed to create core solver"
+    },
+    "escalated_stopped_by": [
+     "time",
+     "solver"
+    ],
+    "escalated_stopped_at_limit": true
+   },
+   "agent": {
+    "calls": 2,
+    "input_tokens": 8,
+    "output_tokens": 29400,
+    "cache_read_tokens": 953506,
+    "cost_usd": 5.8528,
+    "seconds": 1189.0,
+    "model": "claude-sonnet-5",
+    "cost_unknown_calls": 0
+   },
+   "loop": null,
+   "agent_round": true
+  },
+  {
+   "round": 4,
+   "signal": "EXPLORATION_PARTIAL",
+   "detail": "M fails on no path the symbolic run reached before it stopped: the run hit its limit and dumped remaining states; 62092 state(s) terminated early",
+   "harness": "97a3e9f29aa7632a",
+   "inputs": "8e9ce580f6b5efaa",
+   "seconds": 3381.6,
+   "paths": 37270,
+   "budget": {
+    "base": 1800,
+    "escalated": null,
+    "verdict_from": 1800,
+    "base_limits": {
+     "time": 1800,
+     "memory": 8000,
+     "solver": "z3",
+     "optimize_array": "all"
+    },
+    "base_stopped_by": [
+     "time"
+    ],
+    "verdict_rests_on": {
+     "time": 1800,
+     "memory": 8000,
+     "solver": "z3",
+     "optimize_array": "all"
+    },
+    "sym_cap": {
+     "base": {
+      "block": 65536,
+      "target": 0
+     },
+     "escalated": null,
+     "verdict_from": {
+      "block": 65536,
+      "target": 0
+     }
+    }
+   },
+   "agent": {
+    "calls": 2,
+    "input_tokens": 10,
+    "output_tokens": 42620,
+    "cache_read_tokens": 1350548,
+    "cost_usd": 10.1305,
+    "seconds": 1457.2,
+    "model": "claude-sonnet-5",
+    "cost_unknown_calls": 0
+   },
+   "loop": null,
+   "agent_round": true
+  },
+  {
+   "round": 5,
+   "signal": "EXPLORATION_PARTIAL",
+   "detail": "M fails on no path the symbolic run reached before it stopped: the run hit its limit and dumped remaining states; 66040 state(s) terminated early",
+   "harness": "97a3e9f29aa7632a",
+   "inputs": "8e9ce580f6b5efaa",
+   "seconds": 2078.3,
+   "paths": 40327,
+   "budget": {
+    "base": 1800,
+    "escalated": null,
+    "verdict_from": 1800,
+    "base_limits": {
+     "time": 1800,
+     "memory": 8000,
+     "solver": "z3",
+     "optimize_array": "all"
+    },
+    "base_stopped_by": [
+     "time"
+    ],
+    "verdict_rests_on": {
+     "time": 1800,
+     "memory": 8000,
+     "solver": "z3",
+     "optimize_array": "all"
+    },
+    "sym_cap": {
+     "base": {
+      "block": 65536,
+      "target": 0
+     },
+     "escalated": null,
+     "verdict_from": {
+      "block": 65536,
+      "target": 0
+     }
+    }
+   },
+   "agent": {
+    "calls": 2,
+    "input_tokens": 4,
+    "output_tokens": 18186,
+    "cache_read_tokens": 776134,
+    "cost_usd": 11.2408,
+    "seconds": 177.7,
+    "model": "claude-sonnet-5",
+    "cost_unknown_calls": 0
+   },
+   "loop": null,
+   "agent_round": true
+  },
+  {
+   "round": 6,
+   "signal": "EXPLORATION_PARTIAL",
+   "detail": "M fails on no path the symbolic run reached before it stopped: the run hit its limit and dumped remaining states; 61856 state(s) terminated early",
+   "harness": "97a3e9f29aa7632a",
+   "inputs": "8e9ce580f6b5efaa",
+   "seconds": 2015.8,
+   "paths": 37131,
+   "budget": {
+    "base": 1800,
+    "escalated": null,
+    "verdict_from": 1800,
+    "base_limits": {
+     "time": 1800,
+     "memory": 8000,
+     "solver": "z3",
+     "optimize_array": "all"
+    },
+    "base_stopped_by": [
+     "time"
+    ],
+    "verdict_rests_on": {
+     "time": 1800,
+     "memory": 8000,
+     "solver": "z3",
+     "optimize_array": "all"
+    },
+    "sym_cap": {
+     "base": {
+      "block": 65536,
+      "target": 0
+     },
+     "escalated": null,
+     "verdict_from": {
+      "block": 65536,
+      "target": 0
+     }
+    }
+   },
+   "agent": {
+    "calls": 2,
+    "input_tokens": 4,
+    "output_tokens": 14187,
+    "cache_read_tokens": 895409,
+    "cost_usd": 12.3332,
+    "seconds": 132.9,
+    "model": "claude-sonnet-5",
+    "cost_unknown_calls": 0
+   },
+   "loop": null,
+   "agent_round": true
+  },
+  {
+   "round": 7,
+   "signal": "EXPLORATION_PARTIAL",
+   "detail": "M fails on no path the symbolic run reached before it stopped: the run hit its limit and dumped remaining states; 62412 state(s) terminated early",
+   "harness": "97a3e9f29aa7632a",
+   "inputs": "8e9ce580f6b5efaa",
+   "seconds": 1978.5,
+   "paths": 37662,
+   "budget": {
+    "base": 1800,
+    "escalated": null,
+    "verdict_from": 1800,
+    "base_limits": {
+     "time": 1800,
+     "memory": 8000,
+     "solver": "z3",
+     "optimize_array": "all"
+    },
+    "base_stopped_by": [
+     "time"
+    ],
+    "verdict_rests_on": {
+     "time": 1800,
+     "memory": 8000,
+     "solver": "z3",
+     "optimize_array": "all"
+    },
+    "sym_cap": {
+     "base": {
+      "block": 65536,
+      "target": 0
+     },
+     "escalated": null,
+     "verdict_from": {
+      "block": 65536,
+      "target": 0
+     }
+    }
+   },
+   "agent": {
+    "calls": 2,
+    "input_tokens": 4,
+    "output_tokens": 10864,
+    "cache_read_tokens": 1006887,
+    "cost_usd": 13.3743,
+    "seconds": 93.3,
+    "model": "claude-sonnet-5",
+    "cost_unknown_calls": 0
+   },
+   "loop": null,
+   "agent_round": true
+  },
+  {
+   "round": 8,
+   "signal": "EXPLORATION_PARTIAL",
+   "detail": "M fails on no path the symbolic run reached before it stopped: the run hit its limit and dumped remaining states; 62479 state(s) terminated early",
+   "harness": "97a3e9f29aa7632a",
+   "inputs": "8e9ce580f6b5efaa",
+   "seconds": 1984.2,
+   "paths": 37563,
+   "budget": {
+    "base": 1800,
+    "escalated": null,
+    "verdict_from": 1800,
+    "base_limits": {
+     "time": 1800,
+     "memory": 8000,
+     "solver": "z3",
+     "optimize_array": "all"
+    },
+    "base_stopped_by": [
+     "time"
+    ],
+    "verdict_rests_on": {
+     "time": 1800,
+     "memory": 8000,
+     "solver": "z3",
+     "optimize_array": "all"
+    },
+    "sym_cap": {
+     "base": {
+      "block": 65536,
+      "target": 0
+     },
+     "escalated": null,
+     "verdict_from": {
+      "block": 65536,
+      "target": 0
+     }
+    }
+   },
+   "agent": {
+    "calls": 2,
+    "input_tokens": 4,
+    "output_tokens": 11157,
+    "cache_read_tokens": 1111797,
+    "cost_usd": 14.4534,
+    "seconds": 97.0,
+    "model": "claude-sonnet-5",
+    "cost_unknown_calls": 0
+   },
+   "loop": null,
+   "agent_round": true
+  },
+  {
+   "round": 9,
+   "signal": "SYNTHESIS_BUDGET_EXHAUSTED",
+   "detail": "the agent's 8 edit round(s) are spent",
+   "harness": null,
+   "seconds": 0.0,
+   "paths": 0,
+   "agent": {
+    "calls": 0,
+    "input_tokens": null,
+    "output_tokens": null,
+    "cache_read_tokens": null,
+    "cost_usd": null,
+    "seconds": 0.0,
+    "model": null,
+    "cost_unknown_calls": 0
+   },
+   "agent_round": true
+  }
+ ],
+ "budget": {
+  "rounds": 11,
+  "max_time": 1800,
+  "max_memory": 8000,
+  "escalated_time": 3600,
+  "escalated_memory": 16000
+ },
+ "seconds": 23757.5,
+ "agent": "carve",
+ "model": "claude-sonnet-5",
+ "usage": {
+  "calls": 16,
+  "input_tokens": 62,
+  "output_tokens": 239310,
+  "cache_read_tokens": 7585034,
+  "cost_usd": 72.2366,
+  "seconds": 6575.4,
+  "model": "claude-sonnet-5",
+  "cost_unknown_calls": 0
+ },
+ "transcript": [
+  {
+   "round": 1,
+   "signal": "AGENT_DRAFTS",
+   "question": "edit",
+   "prompt_bytes": 48280,
+   "got_code": true,
+   "reply_tail": "et,\n                       _libssh2_bn *f, _libssh2_bn *p,\n                       _libssh2_bn_ctx *bnctx);\nvoid libssh2_dh_dtor(_libssh2_dh_ctx *dhctx);\n\nint _libssh2_random(void *buf, size_t len);\n\n#define libssh2_prepare_iovec(vec, len)  /* Empty, as in openssl.h. */\n\n#endif /* VP_CLOSURE_H */\n```"
+  },
+  {
+   "round": 2,
+   "signal": "CALL_PAST_RECORDING",
+   "question": "edit",
+   "prompt_bytes": 66434,
+   "got_code": true,
+   "reply_tail": "pointer */\n    vp_pair_bound(vp_a2, (unsigned long long)(uintptr_t)vp_a3);   /* vp_domain_rule: length of its pointer */\n    return (int)(intptr_t)(_libssh2_kex_agree_instr((unsigned char *)vp_a0, (unsigned long)(uintptr_t)vp_a1, (const unsigned char *)vp_a2, (unsigned long)(uintptr_t)vp_a3));\n}\n```"
+  },
+  {
+   "round": 3,
+   "signal": "HARNESS_CHECK_FAILED",
+   "question": "edit",
+   "prompt_bytes": 67750,
+   "got_code": true,
+   "reply_tail": "pointer */\n    vp_pair_bound(vp_a2, (unsigned long long)(uintptr_t)vp_a3);   /* vp_domain_rule: length of its pointer */\n    return (int)(intptr_t)(_libssh2_kex_agree_instr((unsigned char *)vp_a0, (unsigned long)(uintptr_t)vp_a1, (const unsigned char *)vp_a2, (unsigned long)(uintptr_t)vp_a3));\n}\n```"
+  },
+  {
+   "round": 4,
+   "signal": "EXPLORATION_PARTIAL",
+   "question": "edit",
+   "prompt_bytes": 66933,
+   "got_code": true,
+   "reply_tail": "pointer */\n    vp_pair_bound(vp_a2, (unsigned long long)(uintptr_t)vp_a3);   /* vp_domain_rule: length of its pointer */\n    return (int)(intptr_t)(_libssh2_kex_agree_instr((unsigned char *)vp_a0, (unsigned long)(uintptr_t)vp_a1, (const unsigned char *)vp_a2, (unsigned long)(uintptr_t)vp_a3));\n}\n```"
+  },
+  {
+   "round": 5,
+   "signal": "EXPLORATION_PARTIAL",
+   "question": "edit",
+   "prompt_bytes": 68691,
+   "got_code": true,
+   "reply_tail": "pointer */\n    vp_pair_bound(vp_a2, (unsigned long long)(uintptr_t)vp_a3);   /* vp_domain_rule: length of its pointer */\n    return (int)(intptr_t)(_libssh2_kex_agree_instr((unsigned char *)vp_a0, (unsigned long)(uintptr_t)vp_a1, (const unsigned char *)vp_a2, (unsigned long)(uintptr_t)vp_a3));\n}\n```"
+  },
+  {
+   "round": 6,
+   "signal": "EXPLORATION_PARTIAL",
+   "question": "edit",
+   "prompt_bytes": 68834,
+   "got_code": true,
+   "reply_tail": "pointer */\n    vp_pair_bound(vp_a2, (unsigned long long)(uintptr_t)vp_a3);   /* vp_domain_rule: length of its pointer */\n    return (int)(intptr_t)(_libssh2_kex_agree_instr((unsigned char *)vp_a0, (unsigned long)(uintptr_t)vp_a1, (const unsigned char *)vp_a2, (unsigned long)(uintptr_t)vp_a3));\n}\n```"
+  },
+  {
+   "round": 7,
+   "signal": "EXPLORATION_PARTIAL",
+   "question": "edit",
+   "prompt_bytes": 69020,
+   "got_code": true,
+   "reply_tail": "pointer */\n    vp_pair_bound(vp_a2, (unsigned long long)(uintptr_t)vp_a3);   /* vp_domain_rule: length of its pointer */\n    return (int)(intptr_t)(_libssh2_kex_agree_instr((unsigned char *)vp_a0, (unsigned long)(uintptr_t)vp_a1, (const unsigned char *)vp_a2, (unsigned long)(uintptr_t)vp_a3));\n}\n```"
+  },
+  {
+   "round": 8,
+   "signal": "EXPLORATION_PARTIAL",
+   "question": "edit",
+   "prompt_bytes": 69297,
+   "got_code": true,
+   "reply_tail": "pointer */\n    vp_pair_bound(vp_a2, (unsigned long long)(uintptr_t)vp_a3);   /* vp_domain_rule: length of its pointer */\n    return (int)(intptr_t)(_libssh2_kex_agree_instr((unsigned char *)vp_a0, (unsigned long)(uintptr_t)vp_a1, (const unsigned char *)vp_a2, (unsigned long)(uintptr_t)vp_a3));\n}\n```"
+  }
+ ],
+ "callee_rules_dropped": 0,
+ "callee_rules_dropped_why": {},
+ "draft_validation": null,
+ "session": {
+  "continued": true,
+  "resets": []
+ },
+ "agent_edit": {
+  "rounds": 8,
+  "log": [
+   {
+    "round": 1,
+    "ok": true,
+    "message": "",
+    "tool_calls": {
+     "by_kind": {
+      "static": 1,
+      "callers": 1,
+      "check_harness": 2
+     },
+     "check_harness": [
+      "BUILD: ok. the engine's object is 83 bytes, the 36-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: C3: the draft's bound `klee_assume((unsigned long long)(uintptr_t)vp_a1 <= 46ULL);` is missing or changed; a length or count holds at most the extent of the ",
+      "BUILD: ok. the engine's object is 83 bytes, the 36-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: pass\nTOOL BOUND: argument 1 is an offset into region 0; the tool bounds it at 0..46 (cursor bound) and asks no VP_RANGE_PLAN source for it\nTOOL BOUND: argume"
+     ]
+    }
+   },
+   {
+    "round": 2,
+    "ok": false,
+    "message": "C2: shim_strncmp was named for a summary in round 1 because the run called it past its recording, and vp_rr_ret still returns the stub's zero past the recording; keep the recorded calls replayed and model the calls past the recording (a summary, a symbolic result under its evidence, or its own code); the request stands (CALL SUMMARY) and this harness is refused before any other check",
+    "tool_calls": {
+     "by_kind": {
+      "check_harness": 1,
+      "symbolic": 1
+     },
+     "check_harness": [
+      "BUILD: ok. the engine's object is 83 bytes, the 36-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: pass\nTOOL BOUND: argument 1 is an offset into region 0; the tool bounds it at 0..46 (cursor bound) and asks no VP_RANGE_PLAN source for it\nTOOL BOUND: argume"
+     ]
+    }
+   },
+   {
+    "round": 3,
+    "ok": true,
+    "message": "",
+    "tool_calls": {
+     "by_kind": {
+      "check_harness": 1,
+      "symbolic": 1
+     },
+     "check_harness": [
+      "BUILD: ok. the engine's object is 83 bytes, the 36-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: pass\nTOOL BOUND: argument 1 is an offset into region 0; the tool bounds it at 0..46 (cursor bound) and asks no VP_RANGE_PLAN source for it\nTOOL BOUND: argume"
+     ]
+    }
+   },
+   {
+    "round": 4,
+    "ok": true,
+    "message": "",
+    "tool_calls": {
+     "by_kind": {
+      "check_harness": 2,
+      "symbolic": 1
+     },
+     "check_harness": [
+      "BUILD: ok. the engine's object is 83 bytes, the 36-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: pass\nTOOL BOUND: argument 1 is an offset into region 0; the tool bounds it at 0..46 (cursor bound) and asks no VP_RANGE_PLAN source for it\nTOOL BOUND: argume",
+      "BUILD: ok. the engine's object is 83 bytes, the 36-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: pass\nTOOL BOUND: argument 1 is an offset into region 0; the tool bounds it at 0..46 (cursor bound) and asks no VP_RANGE_PLAN source for it\nTOOL BOUND: argume"
+     ]
+    }
+   },
+   {
+    "round": 5,
+    "ok": true,
+    "message": "",
+    "tool_calls": {
+     "by_kind": {},
+     "check_harness": []
+    }
+   },
+   {
+    "round": 6,
+    "ok": true,
+    "message": "",
+    "tool_calls": {
+     "by_kind": {},
+     "check_harness": []
+    }
+   },
+   {
+    "round": 7,
+    "ok": true,
+    "message": "",
+    "tool_calls": {
+     "by_kind": {},
+     "check_harness": []
+    }
+   },
+   {
+    "round": 8,
+    "ok": true,
+    "message": "",
+    "tool_calls": {
+     "by_kind": {},
+     "check_harness": []
+    }
+   }
+  ]
+ },
+ "loop": {
+  "facts": "facts.py",
+  "feedback": "klee_feedback.py",
+  "scope": {
+   "tree": [
+    "_libssh2_kex_agree_instr",
+    "shim_memchr",
+    "shim_strncmp"
+   ],
+   "out_of_scope": {
+    "slice": [],
+    "patched": [],
+    "claude_opus_4_6__stage4_passed": [],
+    "gemini_3_1_pro__stage4_passed": [],
+    "gpt_5_4_codex__stage4_passed": []
+   },
+   "no_code": {
+    "slice": [],
+    "patched": [],
+    "claude_opus_4_6__stage4_passed": [],
+    "gemini_3_1_pro__stage4_passed": [],
+    "gpt_5_4_codex__stage4_passed": []
+   }
+  },
+  "rounds": [
+   {
+    "round": 1,
+    "agent": true,
+    "t": null,
+    "derived": true,
+    "feedback": "round1/loop_feedback.json",
+    "signal": "CALL_PAST_RECORDING",
+    "detail": "91753 of 93647 path(s) called a replayed callee past its recording (shim_strncmp x91753), 3 of them violating M; summarize it or run its own code, as the CALL SUMMARY block asks",
+    "c4": true,
+    "criteria": "V yes, 3 of 3 violating path(s) at the reported access | VAL 3 of 3 confirmed | COV complete | REC 91753 of 93647 path(s) past the recording | exploration partial",
+    "past": {
+     "paths": 91753,
+     "total": 93647,
+     "violating": 3,
+     "callees": {
+      "shim_strncmp": 91753
+     },
+     "unnamed": 0
+    },
+    "other": []
+   },
+   {
+    "round": 2,
+    "agent": true,
+    "signal": "HARNESS_CHECK_FAILED",
+    "detail": "C2: shim_strncmp was named for a summary in round 1 because the run called it past its recording, and vp_rr_ret still returns the stub's zero past the recording; keep the recorded calls replayed and model the calls past the recording (a summary, a symbolic result under its evidence, or its own code)",
+    "c4": false,
+    "t": null
+   },
+   {
+    "round": 3,
+    "agent": true,
+    "t": null,
+    "derived": true,
+    "feedback": "round3/loop_feedback.json",
+    "signal": "EXPLORATION_PARTIAL",
+    "detail": "M fails on no path the symbolic run reached before it stopped: the engine did not stop at its time limit and was killed; 15010 state(s) terminated early; the engine exited with status -9, so it did not finish on its own terms",
+    "c4": false
+   },
+   {
+    "round": 4,
+    "agent": true,
+    "t": null,
+    "derived": true,
+    "feedback": "round4/loop_feedback.json",
+    "signal": "EXPLORATION_PARTIAL",
+    "detail": "M fails on no path the symbolic run reached before it stopped: the run hit its limit and dumped remaining states; 62092 state(s) terminated early",
+    "c4": false
+   },
+   {
+    "round": 5,
+    "agent": true,
+    "t": null,
+    "derived": true,
+    "feedback": "round5/loop_feedback.json",
+    "signal": "EXPLORATION_PARTIAL",
+    "detail": "M fails on no path the symbolic run reached before it stopped: the run hit its limit and dumped remaining states; 66040 state(s) terminated early",
+    "c4": false
+   },
+   {
+    "round": 6,
+    "agent": true,
+    "t": null,
+    "derived": true,
+    "feedback": "round6/loop_feedback.json",
+    "signal": "EXPLORATION_PARTIAL",
+    "detail": "M fails on no path the symbolic run reached before it stopped: the run hit its limit and dumped remaining states; 61856 state(s) terminated early",
+    "c4": false
+   },
+   {
+    "round": 7,
+    "agent": true,
+    "t": null,
+    "derived": true,
+    "feedback": "round7/loop_feedback.json",
+    "signal": "EXPLORATION_PARTIAL",
+    "detail": "M fails on no path the symbolic run reached before it stopped: the run hit its limit and dumped remaining states; 62412 state(s) terminated early",
+    "c4": false
+   },
+   {
+    "round": 8,
+    "agent": true,
+    "t": null,
+    "derived": true,
+    "feedback": "round8/loop_feedback.json",
+    "signal": "EXPLORATION_PARTIAL",
+    "detail": "M fails on no path the symbolic run reached before it stopped: the run hit its limit and dumped remaining states; 62479 state(s) terminated early",
+    "c4": false
+   }
+  ],
+  "edits": {
+   "1": [
+    {
+     "kind": "widen",
+     "at": [
+      "('arg', 1)",
+      "('arg', 3)",
+      "(0, 21)",
+      "(0, 22)",
+      "(0, 23)",
+      "(0, 24)",
+      "(0, 25)",
+      "(0, 26)",
+      "(0, 27)",
+      "(0, 28)",
+      "(0, 29)",
+      "(0, 30)",
+      "(0, 31)",
+      "(0, 32)",
+      "(0, 33)",
+      "(0, 34)",
+      "(0, 35)",
+      "(0, 36)"
+     ],
+     "n": 18
+    },
+    {
+     "kind": "closure"
+    }
+   ],
+   "2": [],
+   "3": [
+    {
+     "kind": "widen",
+     "at": [
+      "('arg', 1)",
+      "('arg', 3)",
+      "(0, 21)",
+      "(0, 22)",
+      "(0, 23)",
+      "(0, 24)",
+      "(0, 25)",
+      "(0, 26)",
+      "(0, 27)",
+      "(0, 28)",
+      "(0, 29)",
+      "(0, 30)",
+      "(0, 31)",
+      "(0, 32)",
+      "(0, 33)",
+      "(0, 34)",
+      "(0, 35)",
+      "(0, 36)"
+     ],
+     "n": 18
+    }
+   ],
+   "4": [
+    {
+     "kind": "widen",
+     "at": [
+      "('arg', 1)",
+      "('arg', 3)",
+      "(0, 21)",
+      "(0, 22)",
+      "(0, 23)",
+      "(0, 24)",
+      "(0, 25)",
+      "(0, 26)",
+      "(0, 27)",
+      "(0, 28)",
+      "(0, 29)",
+      "(0, 30)",
+      "(0, 31)",
+      "(0, 32)",
+      "(0, 33)",
+      "(0, 34)",
+      "(0, 35)",
+      "(0, 36)"
+     ],
+     "n": 18
+    }
+   ],
+   "5": [
+    {
+     "kind": "widen",
+     "at": [
+      "('arg', 1)",
+      "('arg', 3)",
+      "(0, 21)",
+      "(0, 22)",
+      "(0, 23)",
+      "(0, 24)",
+      "(0, 25)",
+      "(0, 26)",
+      "(0, 27)",
+      "(0, 28)",
+      "(0, 29)",
+      "(0, 30)",
+      "(0, 31)",
+      "(0, 32)",
+      "(0, 33)",
+      "(0, 34)",
+      "(0, 35)",
+      "(0, 36)"
+     ],
+     "n": 18
+    }
+   ],
+   "6": [
+    {
+     "kind": "widen",
+     "at": [
+      "('arg', 1)",
+      "('arg', 3)",
+      "(0, 21)",
+      "(0, 22)",
+      "(0, 23)",
+      "(0, 24)",
+      "(0, 25)",
+      "(0, 26)",
+      "(0, 27)",
+      "(0, 28)",
+      "(0, 29)",
+      "(0, 30)",
+      "(0, 31)",
+      "(0, 32)",
+      "(0, 33)",
+      "(0, 34)",
+      "(0, 35)",
+      "(0, 36)"
+     ],
+     "n": 18
+    }
+   ],
+   "7": [
+    {
+     "kind": "widen",
+     "at": [
+      "('arg', 1)",
+      "('arg', 3)",
+      "(0, 21)",
+      "(0, 22)",
+      "(0, 23)",
+      "(0, 24)",
+      "(0, 25)",
+      "(0, 26)",
+      "(0, 27)",
+      "(0, 28)",
+      "(0, 29)",
+      "(0, 30)",
+      "(0, 31)",
+      "(0, 32)",
+      "(0, 33)",
+      "(0, 34)",
+      "(0, 35)",
+      "(0, 36)"
+     ],
+     "n": 18
+    }
+   ],
+   "8": [
+    {
+     "kind": "widen",
+     "at": [
+      "('arg', 1)",
+      "('arg', 3)",
+      "(0, 21)",
+      "(0, 22)",
+      "(0, 23)",
+      "(0, 24)",
+      "(0, 25)",
+      "(0, 26)",
+      "(0, 27)",
+      "(0, 28)",
+      "(0, 29)",
+      "(0, 30)",
+      "(0, 31)",
+      "(0, 32)",
+      "(0, 33)",
+      "(0, 34)",
+      "(0, 35)",
+      "(0, 36)"
+     ],
+     "n": 18
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "FAITHFUL-1",
+    "question": "Is F's entry state the one the PoC run had?",
+    "check": "C1",
+    "where": "harness_check.check (compare_state, off harness_check.run_native)",
+    "how": "concrete",
+    "answer": null,
+    "established": false
+   },
+   {
+    "id": "FAITHFUL-2",
+    "question": "Does every replayed call return what the PoC run's call returned?",
+    "check": "C2",
+    "where": "harness_check.check (compare_calls)",
+    "how": "concrete",
+    "answer": null,
+    "established": false
+   },
+   {
+    "id": "FAITHFUL-3",
+    "question": "What may a call the PoC run never made return?",
+    "check": "C2 stub rules, Evidence",
+    "where": "harness_check.stub_constraint_check, evidence.py",
+    "how": "static",
+    "answer": null,
+    "established": false
+   },
+   {
+    "id": "FAITHFUL-4",
+    "question": "Is any state F reads left unset?",
+    "check": null,
+    "where": "envfault.py finds a near-null fault off the object, which is one symptom, not the question",
+    "how": "assumed",
+    "answer": null,
+    "established": false,
+    "assumption": true
+   },
+   {
+    "id": "FAITHFUL-5",
+    "question": "Does the PoC fail M concretely from this entry state?",
+    "check": "C4, D3",
+    "where": "contract.crash_witness, domain_gate D3 (the probe)",
+    "how": "concrete",
+    "answer": null,
+    "established": false
+   },
+   {
+    "id": "PRECISE-1",
+    "question": "Is the object M checks the one the report names at the access?",
+    "check": "D1, sink_object",
+    "where": "domain_gate D1, contract.sink_object",
+    "how": "static",
+    "answer": null,
+    "established": false
+   },
+   {
+    "id": "PRECISE-2",
+    "question": "Which entry locations contribute to the access?",
+    "check": "the slice",
+    "where": "slice/leaves (contract['leaves'], loop scope)",
+    "how": "static",
+    "answer": null,
+    "established": false
+   },
+   {
+    "id": "PRECISE-3",
+    "question": "What does each byte mean: its width, order and signedness?",
+    "check": "the encoding's PoC round trip",
+    "where": "widen.check_encoding",
+    "how": "concrete",
+    "answer": null,
+    "established": false
+   },
+   {
+    "id": "PRECISE-4",
+    "question": "Does every symbolic location carry a constraint, so none is free over its type?",
+    "check": "the symbolic census",
+    "where": "harness_check.symbolic_census: every symbolic location by kind, which carry a constraint, and any introduced object with none. A free domain byte is the domain's extent and a stub's output is unconstrained by design, so the answer is the census rather than one assertion",
+    "how": "static",
+    "answer": null,
+    "established": false
+   },
+   {
+    "id": "PRECISE-5",
+    "question": "Does the domain separate, some input failing M and some keeping it?",
+    "check": "D5, the relaxation's separation",
+    "where": "domain_gate D5 (concrete), widen.path_counts/run (symbolic)",
+    "how": "concrete",
+    "answer": null,
+    "established": false
+   },
+   {
+    "id": "PRECISE-6",
+    "question": "Is the PoC inside the domain?",
+    "check": "D2, D3",
+    "where": "domain_gate D2 and D3",
+    "how": "concrete",
+    "answer": null,
+    "established": false
+   },
+   {
+    "id": "REQUIRED-1",
+    "question": "Does every symbolic location decide M or change how far the checked accesses reach?",
+    "check": "the held-decider report",
+    "where": "widen (held deciders), loop RED",
+    "how": "symbolic",
+    "answer": null,
+    "established": false
+   },
+   {
+    "id": "REQUIRED-2",
+    "question": "Which contributing sources are not in the domain, and what does that cost?",
+    "check": "the recorded assumption",
+    "where": "widen.encode (a source left out becomes an assumption)",
+    "how": "assumed",
+    "answer": null,
+    "established": false
+   },
+   {
+    "id": "REQUIRED-3",
+    "question": "Is any bound or assumption narrower than its evidence supports?",
+    "check": "D4, the narrowing report, the discharge",
+    "where": "domain_gate D4, widen.discharge (PROVED, NOT_FOUND, REFUTED, DISCHARGE_FAILED)",
+    "how": "symbolic",
+    "answer": null,
+    "established": false
+   },
+   {
+    "id": "SYMBOLIC-1",
+    "question": "Does the symbolic run reach the access and fail M?",
+    "check": "V",
+    "where": "loop criteria V",
+    "how": "symbolic",
+    "answer": null,
+    "established": false
+   },
+   {
+    "id": "SYMBOLIC-2",
+    "question": "Does the exploration complete, and if not what share of the domain does it cover?",
+    "check": "COV, the exhaustive or partial label",
+    "where": "loop criteria COV and label",
+    "how": "symbolic",
+    "answer": null,
+    "established": false
+   }
+  ],
+  "questions_summary": "0 of 16 questions answered; 1 of the 16 rest on an assumption, because no check in the tool settles them",
+  "undecided": {
+   "criterion": "VAL",
+   "signal": "CALL_PAST_RECORDING",
+   "detail": "91753 of 93647 path(s) called a replayed callee past its recording (shim_strncmp x91753), 3 of them violating M; summarize it or run its own code, as the CALL SUMMARY block asks",
+   "round": 1,
+   "last_signal": "SYNTHESIS_BUDGET_EXHAUSTED"
+  }
+ },
+ "undecided": {
+  "criterion": "VAL",
+  "signal": "CALL_PAST_RECORDING",
+  "detail": "91753 of 93647 path(s) called a replayed callee past its recording (shim_strncmp x91753), 3 of them violating M; summarize it or run its own code, as the CALL SUMMARY block asks",
+  "round": 1,
+  "last_signal": "SYNTHESIS_BUDGET_EXHAUSTED"
+ }
+}

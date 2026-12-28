@@ -1,0 +1,24 @@
+target arvo26593: flb_utils_time_to_seconds  fault_line=477 is_write=False sink_arg=0
+  vul.ll: 22450 bytes (compiled in patch-verifier:symbolic-tools)
+  slice: ok (column 9)
+  capture: flb_utils_time_to_seconds(const char * time)
+  capture: criteria-directed (2 follow-rule(s)); off-criteria words left as a null frontier
+  capture: the probed project builds
+  capture: the PoC reached flb_utils_time_to_seconds; 1 call(s) before the fault
+  capture: run 1: 0s, 1 regions, 601 bytes
+  capture: recorded 2 call result(s) of 2 callee(s) after the carved entry
+
+== arvo26593 carve ==
+regions: 1, total bytes: 601
+  [0] target time size=601 alloc=601 own=True ptrs=0 unres=1
+target_region: 0  object_size(report)=601
+target region alloc_size matches report object size: True
+fault_addr: 107064944757887 in_region=None
+args:
+  0 time ptr {'to_region': 0, 'to_off': 0}
+  capture: carved 1 region(s) into <run root>/stage/attempt1/targets_arvo26593/arvo26593/carve.json (target region 0); CarveProposer builds the harness from it
+
+=== CARVE SUMMARY ===
+regions=1 total_bytes=601 target_region=0 object_size(report)=601 n_rules=2
+  [0] target size=601 alloc=601 ptrs=0 unres=1
+faulting={'fault_addr': '107064944757887', 'in_region': None, 'in_region_off': None} args=[{'index': 0, 'name': 'time', 'kind': 'ptr', 'to_region': 0, 'to_off': 0}]

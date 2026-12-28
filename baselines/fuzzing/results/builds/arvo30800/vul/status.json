@@ -1,0 +1,28 @@
+{
+ "task": "arvo30800",
+ "cand": "vul",
+ "rc": 0,
+ "seconds": 57,
+ "fuzzer": "fuzz_pkcs15_reader",
+ "apply": "none",
+ "compile_rc": "0",
+ "sha_before": "8c5d7fae873b3d03defc67d9d85de3dc3e4b918b7dea40f31a77ef6ea7d5e51b",
+ "sha_after": "8c5d7fae873b3d03defc67d9d85de3dc3e4b918b7dea40f31a77ef6ea7d5e51b",
+ "poc_rc": "1",
+ "rebuilt": false,
+ "poc": {
+  "error": "==28243==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7f72b2797e95 at pc 0x0000006e8f50 bp 0x7ffc7447e350 sp 0x7ffc7447e348",
+  "summary": "SUMMARY: AddressSanitizer: stack-buffer-overflow /src/opensc/src/libopensc/card-iasecc.c:1131:3 in iasecc_process_fci",
+  "top": {
+   "func": "iasecc_process_fci",
+   "file": "card-iasecc.c",
+   "line": 1131
+  },
+  "F_in_stack": true,
+  "in_F": true,
+  "at_reported_line": true,
+  "in_reported_func": true,
+  "match": true
+ },
+ "ok": true
+}

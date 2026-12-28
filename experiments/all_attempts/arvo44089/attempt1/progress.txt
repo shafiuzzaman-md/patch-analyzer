@@ -1,0 +1,36 @@
+arvo44089 DISK_WAIT / 98% 2026-11-29T03:32:44+00:00
+== arvo44089 start 2026-11-29T05:26:55+00:00
+arvo44089 HEADER_MODULE arvo44089: the module is a translation unit; nothing to do 2026-11-29T05:26:55+00:00
+arvo44089 REPORT_OBJECT left: the report's object None is a heap object 2026-11-29T05:26:56+00:00
+arvo44089 BOUNDARY {"appended": [], "missing": [], "files": ["vul.c", "claude_opus_4_6__stage4_passed.c", "gemini_3_1_pro__stage4_passed.c", "gpt_5_4_codex__stage4_passed.c", "noop.c", "patched.c"]} 2026-11-29T05:26:56+00:00
+PPOC arvo44089 patched ok reproduced=False crashed=False kind=None  2026-11-29T05:28:12+00:00
+PPOC arvo44089 claude_opus_4_6__stage4_passed ok reproduced=False crashed=False kind=None  2026-11-29T05:28:12+00:00
+PPOC arvo44089 gemini_3_1_pro__stage4_passed ok reproduced=False crashed=False kind=None  2026-11-29T05:28:12+00:00
+PPOC arvo44089 gpt_5_4_codex__stage4_passed ok reproduced=True crashed=True kind=heap-buffer-overflow  2026-11-29T05:28:12+00:00
+PPOC arvo44089 noop ok reproduced=True crashed=True kind=heap-buffer-overflow  2026-11-29T05:28:12+00:00
+L_AGENT_DERIVE arvo44089 2026-11-29T05:28:15+00:00
+AGENT_CALLS arvo44089 5 2026-11-29T06:10:39+00:00
+LOOP arvo44089 exploration exhaustive; V, VAL and C4 hold; COV partial, not reached: claude_opus_4_6__stage4_passed 448 449 450 451 452; gemini_3_1_pro__stage4_passed 447 448 449 450 451 452; patched 449 450 451 452 2026-11-29T06:10:39+00:00
+PROVENANCE arvo44089 agent-edited (patch-blind) rounds=5 calls=5 cost=17.1509 label=exhaustive coverage_missing={"slice_missing":[],"impacted_missing":{"patched":[449,450,451,452],"claude_opus_4_6__stage4_passed":[448,449,450,451,452],"gemini_3_1_pro__stage4_passed":[447,448,449,450,451,452]},"branch_partial":{},"env_null":0} 2026-11-29T06:10:39+00:00
+DRAFT arvo44089 not recorded 2026-11-29T06:10:39+00:00
+RECAP_DONE arvo44089 RECAP_NONE 2026-11-29T06:10:44+00:00
+OWNCAP arvo44089 _vul_again ok  2026-11-29T06:11:35+00:00
+OWNCAP arvo44089 patched ok  2026-11-29T06:11:35+00:00
+OWNCAP arvo44089 claude_opus_4_6__stage4_passed ok  2026-11-29T06:11:35+00:00
+OWNCAP arvo44089 gemini_3_1_pro__stage4_passed ok  2026-11-29T06:11:35+00:00
+OWNCAP arvo44089 gpt_5_4_codex__stage4_passed same-program 2026-11-29T06:11:35+00:00
+OWNCAP arvo44089 noop same-program 2026-11-29T06:11:35+00:00
+CANDIDATE_SIDE arvo44089 claude_opus_4_6__stage4_passed:calls=1,cost=0.6844,harness=own gemini_3_1_pro__stage4_passed:calls=1,cost=0.4402,harness=own gpt_5_4_codex__stage4_passed:calls=0,cost=0.0,harness=own noop:calls=0,cost=0.0,harness=own patched:calls=3,cost=7.9297,harness=own 2026-11-29T09:33:00+00:00
+arvo44089 agent_ready:  2026-11-29T09:33:00+00:00
+arvo44089 claude_opus_4_6__stage4_passed: arvo44089_claude_opus_4_6__stage4_passed_N17: Incomplete fix [PARTIAL] own (budget 1800s/8000MB 2026-11-29T09:33:00+00:00
+CANDIDATE_PROVENANCE arvo44089 claude_opus_4_6__stage4_passed agent-edited (saw patches) rounds=1 calls=1 cost=$0.6844 trigger=CANDIDATE_DELTA_NOT_REACHED checks=static,C3,DOMAIN,g,C4 flags=REACH_WIDENED,REUSED_EDITS 2026-11-29T09:33:00+00:00
+arvo44089 cost_prior:  2026-11-29T09:33:00+00:00
+arvo44089 gemini_3_1_pro__stage4_passed: arvo44089_gemini_3_1_pro__stage4_passed_N17: Incomplete fix [PARTIAL] own  exit 0  1609s  2026-11-29T09:33:00+00:00
+CANDIDATE_PROVENANCE arvo44089 gemini_3_1_pro__stage4_passed agent-edited (saw patches) rounds=1 calls=1 cost=$0.4402 trigger=CANDIDATE_DELTA_NOT_REACHED checks=static,C3,DOMAIN,g,C4 flags=REACH_WIDENED,REUSED_EDITS 2026-11-29T09:33:00+00:00
+arvo44089 gpt_5_4_codex__stage4_passed: arvo44089_gpt_5_4_codex__stage4_passed_N17: Incomplete fix [EXHAUSTIVE] own  exit 0  5s  2026-11-29T09:33:00+00:00
+CANDIDATE_PROVENANCE arvo44089 gpt_5_4_codex__stage4_passed analysis 2026-11-29T09:33:00+00:00
+arvo44089 noop: arvo44089_noop_N17: Incomplete fix [EXHAUSTIVE] own  exit 0  5s  2026-11-29T09:33:00+00:00
+CANDIDATE_PROVENANCE arvo44089 noop analysis 2026-11-29T09:33:00+00:00
+arvo44089 patched: arvo44089_patched_N17: Incomplete fix [PARTIAL] own  exit 0  3333s  2026-11-29T09:33:00+00:00
+CANDIDATE_PROVENANCE arvo44089 patched agent-edited (saw patches) rounds=3 calls=3 cost=$7.9297 trigger=CANDIDATE_DELTA_NOT_REACHED checks=static,C3,DOMAIN,g,C4 flags=REACH_WIDENED 2026-11-29T09:33:00+00:00
+TASK_DONE arvo44089 2026-11-29T09:33:00+00:00

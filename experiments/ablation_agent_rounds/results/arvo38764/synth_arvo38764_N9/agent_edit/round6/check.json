@@ -1,0 +1,133 @@
+{
+ "ok": false,
+ "additions": [],
+ "evidence": {
+  "range": [],
+  "replay": [
+   {
+    "callee": "heap_add_entry",
+    "bound": "return == 0 || return == -30, return == 0 || return == -30). The call's index is the only match available (no comparable scalar argument exists): occurrences 0 and 1 are the recorded ones and return the recorded value unchanged",
+    "ok": true,
+    "why": "cited: src-vul/libarchive/libarchive/archive_read_support_format_xar.c:1239",
+    "cites": [
+     {
+      "cite": "src-vul/libarchive/libarchive/archive_read_support_format_xar.c:1239",
+      "text": "return (ARCHIVE_FATAL);"
+     }
+    ],
+    "leaf": true
+   }
+  ]
+ },
+ "advice": [],
+ "constrained": {
+  "objects": [
+   {
+    "object": "vp_f",
+    "name": "parse_file_info_obj",
+    "kind": "other",
+    "constrained": true
+   }
+  ],
+  "by_kind": {
+   "other": {
+    "n": 1,
+    "constrained": 1
+   }
+  },
+  "unrecorded": [],
+  "assumes": 3,
+  "domain": {
+   "bytes": 9,
+   "constrained": 4,
+   "free": 5
+  }
+ },
+ "stub_plan": {
+  "entries": {
+   "__archive_read_ahead": {
+    "influences": "vulnerability",
+    "preserves": "summary",
+    "constraint": "definition archive_read.c:1315-1319",
+    "writes": "none (its avail argument is NULL on the slice's call, line 996)",
+    "how": "kept in vp_rr_names",
+    "its own recorded argument (min": "step) is recomputed here from the same arithmetic read_children uses (archive_read_support_format_iso9660.c:994-995)"
+   },
+   "heap_add_entry": {
+    "influences": "vulnerability",
+    "preserves": "summary",
+    "constraint": "source archive_read_support_format_xar.c:1239,1246,1268,1276",
+    "bound": "return == 0 || return == -30, return == 0 || return == -30). The call's index is the only match available (no comparable scalar argument exists): occurrences 0 and 1 are the recorded ones and return the recorded value unchanged",
+    "writes": "the recorded heap-bookkeeping bytes in regions 2/3 that read_children itself never reads back on the slice, applied only when the symbolic return is ARCHIVE_OK (the real function performs no such write before either of its two ARCHIVE_FATAL returns at 1239/1246)",
+    "how": "this call carries no comparable scalar argument, so (mirroring __archive_read_ahead's own rule, \"the call's index and its recorded non-pointer arguments\") the call's index is the match: its leaf vprr__heap_add_entry below returns the recorded result (0) unchanged for the two recorded occurrences (k=0,1), which is what the PoC's own concrete path takes",
+    "for any occurrence past the recording (k>": "2, wired through the same leaf instead of falling to the generic past-recording zero) it makes the return klee_make_symbolic and narrows it with klee_assume to {ARCHIVE_OK(0), ARCHIVE_FATAL(-30)}, the only two literals the cited lines ever return."
+   },
+   "parse_file_info": {
+    "influences": "vulnerability",
+    "preserves": "summary",
+    "constraint": "definition archive_read_support_format_iso9660.c:1750-2097, definition archive_read_support_format_iso9660.c:1750-2097). parse_file_info is defined in read_children's own file, so this leaf, with the callee's own parameters, stands in for it instead of a redefinition.",
+    "writes": "on occurrence 0 the recorded write through its parent argument (offset 32, bytes 01,00), matching the PoC run's recorded call",
+    "how": "parse_file_info is defined in read_children's own file, so redefining it would be a redefinition",
+    "any occurrence past the recording (k>": "2, the one the exploration found) makes the return klee_make_symbolic, narrowed to NULL or a freshly allocated 304-byte object (the size of the recorded rr:parse_file_info:0/1 results) whose bytes are themselves klee_make_symbolic, since the cited definition can return either NULL (several sanity checks, or calloc failure) or a pointer to a freshly calloc'd struct file_info and gives no narrower bound on either shape."
+   }
+  },
+  "checked": [
+   {
+    "callee": "vprr__heap_add_entry",
+    "kind": "stub",
+    "influence": "none",
+    "evidence": [
+     "what the tool could not trace in read_children"
+    ],
+    "plan": {
+     "influences": "vulnerability",
+     "preserves": "summary",
+     "constraint": "source archive_read_support_format_xar.c:1239,1246,1268,1276",
+     "bound": "return == 0 || return == -30, return == 0 || return == -30). The call's index is the only match available (no comparable scalar argument exists): occurrences 0 and 1 are the recorded ones and return the recorded value unchanged",
+     "writes": "the recorded heap-bookkeeping bytes in regions 2/3 that read_children itself never reads back on the slice, applied only when the symbolic return is ARCHIVE_OK (the real function performs no such write before either of its two ARCHIVE_FATAL returns at 1239/1246)",
+     "how": "this call carries no comparable scalar argument, so (mirroring __archive_read_ahead's own rule, \"the call's index and its recorded non-pointer arguments\") the call's index is the match: its leaf vprr__heap_add_entry below returns the recorded result (0) unchanged for the two recorded occurrences (k=0,1), which is what the PoC's own concrete path takes",
+     "for any occurrence past the recording (k>": "2, wired through the same leaf instead of falling to the generic past-recording zero) it makes the return klee_make_symbolic and narrows it with klee_assume to {ARCHIVE_OK(0), ARCHIVE_FATAL(-30)}, the only two literals the cited lines ever return."
+    },
+    "ok": true,
+    "failures": []
+   },
+   {
+    "callee": "vprr__parse_file_info",
+    "kind": "stub",
+    "influence": "none",
+    "evidence": [
+     "what the tool could not trace in read_children"
+    ],
+    "plan": {
+     "influences": "vulnerability",
+     "preserves": "summary",
+     "constraint": "definition archive_read_support_format_iso9660.c:1750-2097, definition archive_read_support_format_iso9660.c:1750-2097). parse_file_info is defined in read_children's own file, so this leaf, with the callee's own parameters, stands in for it instead of a redefinition.",
+     "writes": "on occurrence 0 the recorded write through its parent argument (offset 32, bytes 01,00), matching the PoC run's recorded call",
+     "how": "parse_file_info is defined in read_children's own file, so redefining it would be a redefinition",
+     "any occurrence past the recording (k>": "2, the one the exploration found) makes the return klee_make_symbolic, narrowed to NULL or a freshly allocated 304-byte object (the size of the recorded rr:parse_file_info:0/1 results) whose bytes are themselves klee_make_symbolic, since the cited definition can return either NULL (several sanity checks, or calloc failure) or a pointer to a freshly calloc'd struct file_info and gives no narrower bound on either shape."
+    },
+    "ok": true,
+    "failures": []
+   }
+  ]
+ },
+ "C3": {
+  "ok": true,
+  "failures": []
+ },
+ "C1": {
+  "ok": false,
+  "failures": [
+   "C1: the check build of the harness failed: clang-14 -O0 -g -S\n/opt/vp/work/synth_arvo38764_N9/agent_edit/round6/agent/harness_check.c:303:12: error: static declaration of 'vp_rr_fits' follows non-static declaration\n/opt/vp/work/synth_arvo38764_N9/agent_edit/round6/agent/harness_check.c:194:74: note: previous implicit declaration is here\n/opt"
+  ]
+ },
+ "C2": {
+  "ok": null,
+  "failures": []
+ },
+ "domain": {
+  "ok": null,
+  "failures": []
+ },
+ "message": "C1: the check build of the harness failed: clang-14 -O0 -g -S\n/opt/vp/work/synth_arvo38764_N9/agent_edit/round6/agent/harness_check.c:303:12: error: static declaration of 'vp_rr_fits' follows non-static declaration\n/opt/vp/work/synth_arvo38764_N9/agent_edit/round6/agent/harness_check.c:194:74: note: previous implicit declaration is here\n/opt"
+}

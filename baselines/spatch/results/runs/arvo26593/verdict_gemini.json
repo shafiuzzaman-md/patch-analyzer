@@ -1,0 +1,33 @@
+{
+ "functions": {
+  "src/flb_utils.c:flb_utils_time_to_seconds": {
+   "state": "split",
+   "n_cus": 1,
+   "n_valid": 1,
+   "compiles": true,
+   "dse_inputs": true,
+   "cmp": {
+    "equal": [
+     "atoi(time)",
+     "(S64 # atoi(time)) * (I # 3600)",
+     "(S64 # (S64 # atoi(time)) * (I # 86400)) * (I # 60)",
+     "(S64 # atoi(time)) * (I # 86400)",
+     "(S64 # (S64 # atoi(time)) * (I # 86400)) * (I # 3600)",
+     "(S64 # atoi(time)) * (I # 60)"
+    ],
+    "restricted": [],
+    "changed": [],
+    "lost": [],
+    "new": [
+     "0"
+    ],
+    "z3_error": []
+   },
+   "dse": "no_difference"
+  }
+ },
+ "notes": [],
+ "verdict": "safe",
+ "reason": "all 1 CUs safe",
+ "seconds": 43.6
+}

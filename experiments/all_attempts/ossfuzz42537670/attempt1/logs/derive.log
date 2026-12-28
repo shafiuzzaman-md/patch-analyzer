@@ -1,0 +1,42 @@
+boundary: the program's own sc_get_data, sc_put_data appended
+contract synthesis: synthesising a harness for pgp_calculate_and_store_fingerprint, domain = chosen by the agent, up to 11 rounds
+proposer: carve
+
+  loop: facts from facts.py; F's call tree 14 function(s); COV asks for slice lines 2626 2637 2638 2639 2640 2651 2652 2653 2657 2658 2659 2666 2670 2671 2676 2686 2687 2688 2721 2723 2767 2768 2772 2773 2777 2778 2784 2786, claude_opus_4_6__stage4_passed 2777 2778 2779 2782 2784 2786 2788 2789, gemini_3_1_pro__stage4_passed 2771 2772 2773 2774, gpt_5_4_codex__stage4_passed 2622 2626 2627 2628 2631 2637 2638 2639 2640 2642 2643 2647 2651 2652 2653 2655 2659 2660 2661 2684 2686 2687 2688 2702 2704 2705 2708 2709 2710 2711 2712 2715 2716 2717 2718 2719 2759 2762 2763 2766 2767 2768 2771 2772 2773 2774 2777 2778 2779 2782 2784 2786 2788 2789, patched 2771 2772 2773 2774 2777 2778
+  encoding round 1: 5 source(s) translated, 5 admitted
+  encoding: 4 contributing source(s) of the reported access are not in the domain (source 0 at line 2782, source 1 at line 2782, source 3 at line 2788, source 4 at line 2788): the domain holds no byte for them, so inputs that decide M through them are outside it
+  relaxation: the harness does not compile, so the concrete reproduction could not run; a tool fault, not the domain
+  relaxation: the harness does not compile, so nothing was run: a tool fault, not the domain and not the environment: the native replay stopped: replay: malloc.c:2617: sysmalloc: Assertion `(old_top == initial_top (av) && old_size == 0) || ((unsigned long) (old_size) >= MINSIZE && prev_inuse (old_top) && ((unsigned long) old_end & (pagesize - 1)) == 0)' failed.
+  domain agent round 1: region 1 offset 24, region 1 offset 40, the return of pgp_put_data byte 3 -- the gate passes
+  round 1: DOMAIN_WIDTH -- the domain agent's gated plan has 3 deciding byte(s), the run's input 2: synthesis runs again at N=3
+
+DOMAIN_WIDTH: the domain agent's gated plan has 3 deciding byte(s), the run's input 2: synthesis runs again at N=3
+boundary: the program's own sc_get_data, sc_put_data appended
+contract synthesis: synthesising a harness for pgp_calculate_and_store_fingerprint, domain = all 3-byte inputs, up to 11 rounds
+proposer: carve
+
+  loop: facts from facts.py; F's call tree 14 function(s); COV asks for slice lines 2626 2637 2638 2639 2640 2651 2652 2653 2657 2658 2659 2666 2670 2671 2676 2686 2687 2688 2721 2723 2767 2768 2772 2773 2777 2778 2784 2786, claude_opus_4_6__stage4_passed 2777 2778 2779 2782 2784 2786 2788 2789, gemini_3_1_pro__stage4_passed 2771 2772 2773 2774, gpt_5_4_codex__stage4_passed 2622 2626 2627 2628 2631 2637 2638 2639 2640 2642 2643 2647 2651 2652 2653 2655 2659 2660 2661 2684 2686 2687 2688 2702 2704 2705 2708 2709 2710 2711 2712 2715 2716 2717 2718 2719 2759 2762 2763 2766 2767 2768 2771 2772 2773 2774 2777 2778 2779 2782 2784 2786 2788 2789, patched 2771 2772 2773 2774 2777 2778
+  domain agent: the gated plan of 3 deciding byte(s) from the run at another width (region 1 offset 24, region 1 offset 40, the return of pgp_put_data byte 3)
+  agent edit: the agent drafts the harness from the facts and the analysis's draft, up to 8 round(s)
+  agent edit round 1: C1-C3 and the domain lock pass (0 addition(s), domain widened by 0); derivation checks C4
+  round 1: CALL_PAST_RECORDING -- 5 of 14 path(s) called a replayed callee past its recording (hz_alloc x5), 5 of them violating M; summarize it or run it
+  loop: V yes, 1 of 1 violating path(s) at the reported access | VAL 1 of 1 confirmed | COV missing claude_opus_4_6__stage4_passed 2779; gemini_3_1_pro__stage4_passed 2774; gpt_5_4_codex__stage4_passed 2659 2660 2661 2774 2779; patched 2774; slice 2657 2658 2659 2666 2670 2671 2676 2721 2723 | REC 5 of 14 path(s) past the recording | exploration exhaustive
+  cost: $3.38 spent on this task by every agent, of which $1.19 by this one
+  agent edit round 2: HARNESS_CHECK_FAILED -- C2: the stub hz_alloc forces its outputs by its argument n, which cuts off line 2688: a branch that decides reaching the vulnerable statement; give it a symboli
+  round 2: HARNESS_CHECK_FAILED -- C2: the stub hz_alloc forces its outputs by its argument n, which cuts off line 2688: a branch that decides reaching the
+  cost: $6.87 spent on this task by every agent, of which $4.68 by this one
+  agent edit round 3: HARNESS_CHECK_FAILED -- C2: the stub hz_alloc forces its outputs by its argument n, which cuts off line 2688: a branch that decides reaching the vulnerable statement; give it a symboli
+  round 3: HARNESS_CHECK_FAILED -- C2: the stub hz_alloc forces its outputs by its argument n, which cuts off line 2688: a branch that decides reaching the
+  cost: $13.31 spent on this task by every agent, of which $11.12 by this one
+  agent edit round 4: HARNESS_CHECK_FAILED -- C2: the stub hz_alloc constrains its outputs, but the constraint is not supported by evidence (no recorded call returned a value); leave its value unconstrained
+  round 4: HARNESS_CHECK_FAILED -- C2: the stub hz_alloc constrains its outputs, but the constraint is not supported by evidence (no recorded call returned
+  cost: $21.39 spent on this task by every agent, of which $19.19 by this one
+  agent edit round 5: HARNESS_CHECK_FAILED -- C2: the stub hz_alloc forces its outputs by its argument n, which cuts off line 2688: a branch that decides reaching the vulnerable statement; give it a symboli
+  round 5: HARNESS_CHECK_FAILED -- C2: the stub hz_alloc forces its outputs by its argument n, which cuts off line 2688: a branch that decides reaching the
+
+  stopping after round 5: HARNESS_CHECK_FAILED three times with the same detail: the agent is not moving it
+
+
+UNDECIDED: VAL: CALL_PAST_RECORDING: 5 of 14 path(s) called a replayed callee past its recording (hz_alloc x5), 5 of them violating M; summarize it or run its own code, as the CALL SUMMARY block asks (after 5 round(s))
+  agent: 5 call(s), 6419.6s, $28.1564
+DOMAIN_DERIVED ossfuzz42537670 N=3 (declared by contract synthesis, not given) 2026-11-29T10:29:17+00:00

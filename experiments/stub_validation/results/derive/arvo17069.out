@@ -1,0 +1,23 @@
+stubval_DERIVE - arvo17069 N=4 2026-12-06T22:56:25+00:00 S=$RUNS_ROOT/tmp/stubval/scratch/derive_arvo17069
+specification run for FLAC__bitreader_read_rice_signed_block (arvo17069), domain = all 4-byte inputs
+harness: harness_arvo17069_agent.c  exploration budget 300s
+
+  native enumeration does not apply: no PoC of the domain's length (4 byte(s)) to hold the dead bytes at
+[exploration]      19 paths, 931644 solver queries, exploration PARTIAL  (the run hit its limit and dumped remaining states; 23 state(s) terminated early)
+[precondition]     NOT COUNTED: the harness evaluates a klee_assume and the domain is too large to run through it in full; its size is what the counter measures over the paths
+[write set]        the call writes [8, 12, 16] byte(s), read off the undo log
+[coverage]         the domain reaches 43 of the function's 57 basic blocks (75%)
+[poc]              the reported crashing input b'aaaa' (found by the search through the harness): faults under the guard page: yes; the declared bound fires on it: yes; 186 check(s) inside the function
+[reachability]     the crash is reproduced; the symbolic run violates the bound on 7 path(s)
+[sink object]      engine-owned, 8208 byte(s): a redzone of 8, 8192 byte(s) at offset 8, the input elsewhere, a redzone of 8; declared E at offset 8200
+[bounds checks]    683 access check(s) over 13 function(s): FLAC__bitreader_read_rice_signed_block 186, FLAC__bitreader_read_raw_uint32 149, bitreader_read_from_client_ 121, FLAC__bitreader_read_unary_unsigned 96, shim_memmove 32, crc16_update_block_ 28, FLAC__bitreader_read_uint32_little_endian 25,
+[stubs]            1 function(s) the module calls and never defines, stood in by zero-returning stubs: FLAC__crc16_update_words32
+
+[bound validation] the harness declares a span of 8192 byte(s) for an object of 4
+                   replayed the reported input under the sanitizer: reproduces the report, and M fails on it through both oracles
+                   the declared bound fires on 1 of them
+                   reads past the end that it misses:    0
+                   reads it flags that never went past:  0
+                   every path replayed on its own witness: 15 path(s), 0 disagreeing with the symbolic run
+
+contract ADMITTED, written to contract_arvo17069_N4_sink.json  (314.9s)

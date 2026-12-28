@@ -1,0 +1,28 @@
+{
+ "task": "arvo38050",
+ "cand": "vul",
+ "rc": 0,
+ "seconds": 84,
+ "fuzzer": "fuzz_parse_msg",
+ "apply": "none",
+ "compile_rc": "0",
+ "sha_before": "00df02d7bdce560bf0b9f606d485e2b80f959d13554392514155538d6c206777",
+ "sha_after": "77cf03f1e0cc2e7edf3c4828bab8c24de2f550f34664bbe65ee7a083dde249c1",
+ "poc_rc": "1",
+ "rebuilt": true,
+ "poc": {
+  "error": "==1171==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x603000000111 at pc 0x00000060c0ea bp 0x7ffca8ea6710 sp 0x7ffca8ea6708",
+  "summary": "SUMMARY: AddressSanitizer: heap-buffer-overflow /src/kamailio/src/core/parser/parse_content.c:251:2 in parse_content_length",
+  "top": {
+   "func": "parse_content_length",
+   "file": "parse_content.c",
+   "line": 251
+  },
+  "F_in_stack": true,
+  "in_F": true,
+  "at_reported_line": true,
+  "in_reported_func": true,
+  "match": true
+ },
+ "ok": true
+}

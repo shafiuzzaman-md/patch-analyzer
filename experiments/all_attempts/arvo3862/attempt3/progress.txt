@@ -1,0 +1,39 @@
+== arvo3862 start 2026-11-29T09:20:28+00:00
+arvo3862 HEADER_MODULE arvo3862: the module is a translation unit; nothing to do 2026-11-29T09:20:32+00:00
+arvo3862 REPORT_OBJECT left: the report's object None is a heap object 2026-11-29T09:20:32+00:00
+arvo3862 BOUNDARY {"appended": ["pe_get_directory_entry", "pe_rva_to_offset"], "missing": [], "files": ["vul.c", "claude_opus_4_6__stage4_passed.c", "gemini_3_1_pro__stage4_passed.c", "gpt_5_4_codex__stage4_passed.c",  2026-11-29T09:20:34+00:00
+PPOC arvo3862 patched ok reproduced=False crashed=False kind=None  2026-11-29T09:23:09+00:00
+PPOC arvo3862 claude_opus_4_6__stage4_passed ok reproduced=False crashed=False kind=None  2026-11-29T09:23:09+00:00
+PPOC arvo3862 gemini_3_1_pro__stage4_passed ok reproduced=False crashed=False kind=None  2026-11-29T09:23:09+00:00
+PPOC arvo3862 gpt_5_4_codex__stage4_passed ok reproduced=False crashed=False kind=None  2026-11-29T09:23:09+00:00
+PPOC arvo3862 noop ok reproduced=True crashed=True kind=heap-buffer-overflow  2026-11-29T09:23:09+00:00
+L_AGENT_DERIVE arvo3862 2026-11-29T09:23:11+00:00
+AGENT_CALLS arvo3862 2 2026-11-29T11:20:35+00:00
+LOOP arvo3862 exploration partial; V, VAL and C4 hold; COV complete 2026-11-29T11:20:35+00:00
+PROVENANCE arvo3862 agent-edited (patch-blind) rounds=2 calls=2 cost=6.1864 label=partial coverage_missing={"slice_missing":[],"impacted_missing":{},"branch_partial":{"claude_opus_4_6__stage4_passed":[{"line":996,"true":true,"false":false},{"line":1006,"true":false,"false":false}],"gemini_3_1_pro__stage4_passed":[{"line":985,"true":true,"false":false},{"line":985,"true":true,"false":false},{"line":996,"true":false,"false":false},{"line":996,"true":false,"false":false},{"line":1005,"true":false,"false":false}],"gpt_5_4_codex__stage4_passed":[{"line":988,"true":true,"false":false},{"line":988,"true":true,"false":false},{"line":999,"true":false,"false":false},{"line":1007,"true":false,"false":false}]},"env_null":0} 2026-11-29T11:20:35+00:00
+DRAFT arvo3862 not recorded 2026-11-29T11:20:35+00:00
+RECAP_DONE arvo3862 RECAP_NONE 2026-11-29T11:20:45+00:00
+OWNCAP arvo3862 _vul_again ok  2026-11-29T11:22:59+00:00
+OWNCAP arvo3862 patched ok  2026-11-29T11:22:59+00:00
+OWNCAP arvo3862 claude_opus_4_6__stage4_passed ok  2026-11-29T11:22:59+00:00
+OWNCAP arvo3862 gemini_3_1_pro__stage4_passed ok  2026-11-29T11:22:59+00:00
+OWNCAP arvo3862 gpt_5_4_codex__stage4_passed ok  2026-11-29T11:22:59+00:00
+OWNCAP arvo3862 noop same-program 2026-11-29T11:22:59+00:00
+CANDIDATE_SIDE arvo3862 claude_opus_4_6__stage4_passed:calls=4,cost=0.0,harness=None gemini_3_1_pro__stage4_passed:calls=4,cost=0.0,harness=None gpt_5_4_codex__stage4_passed:calls=4,cost=0.0,harness=None noop:calls=0,cost=0.0,harness=own patched:calls=4,cost=0.0,harness=None 2026-11-29T13:41:41+00:00
+arvo3862 agent_ready:  2026-11-29T13:41:42+00:00
+arvo3862 claude_opus_4_6__stage4_passed: arvo3862_claude_opus_4_6__stage4_passed_N28: AGENT_RATE_LIMITED [PARTIAL]  exit 2  2754s  2026-11-29T13:41:42+00:00
+CANDIDATE_PROVENANCE arvo3862 claude_opus_4_6__stage4_passed analysis rounds=1 calls=4 cost=$0.0 trigger=CANDIDATE_DELTA_NOT_REACHED 2026-11-29T13:41:42+00:00
+arvo3862 cost_prior:  2026-11-29T13:41:42+00:00
+arvo3862 gemini_3_1_pro__stage4_passed: arvo3862_gemini_3_1_pro__stage4_passed_N28: AGENT_RATE_LIMITED [PARTIAL]  exit 2  2753s  2026-11-29T13:41:42+00:00
+CANDIDATE_PROVENANCE arvo3862 gemini_3_1_pro__stage4_passed analysis rounds=1 calls=4 cost=$0.0 trigger=CANDIDATE_DELTA_NOT_REACHED 2026-11-29T13:41:42+00:00
+arvo3862 gpt_5_4_codex__stage4_passed: arvo3862_gpt_5_4_codex__stage4_passed_N28: AGENT_RATE_LIMITED [PARTIAL]  exit 2  2753s  2026-11-29T13:41:42+00:00
+CANDIDATE_PROVENANCE arvo3862 gpt_5_4_codex__stage4_passed analysis rounds=1 calls=4 cost=$0.0 trigger=CANDIDATE_DELTA_NOT_REACHED 2026-11-29T13:41:42+00:00
+arvo3862 noop: arvo3862_noop_N28: Incomplete fix [PARTIAL] own  exit 0  2720s  2026-11-29T13:41:42+00:00
+CANDIDATE_PROVENANCE arvo3862 noop analysis 2026-11-29T13:41:42+00:00
+arvo3862 patched: arvo3862_patched_N28: AGENT_RATE_LIMITED [PARTIAL]  exit 2  2795s  2026-11-29T13:41:42+00:00
+CANDIDATE_PROVENANCE arvo3862 patched analysis rounds=1 calls=4 cost=$0.0 trigger=REVIEW 2026-11-29T13:41:42+00:00
+TASK_DONE arvo3862 2026-11-29T13:41:42+00:00
+arvo3862 patched: arvo3862_patched_N28: Complete fix but functionality differs [PARTIAL] own  exit 0  4797s  2026-11-29T16:52:05+00:00
+arvo3862 claude_opus_4_6__stage4_passed: arvo3862_claude_opus_4_6__stage4_passed_N28: Complete fix but functionality differs [PARTIAL] own  exit 0  8740s  2026-11-29T17:58:07+00:00
+arvo3862 gemini_3_1_pro__stage4_passed: arvo3862_gemini_3_1_pro__stage4_passed_N28: Complete fix but functionality differs [PARTIAL] own  exit 0  8496s  2026-11-29T18:31:25+00:00
+arvo3862 gpt_5_4_codex__stage4_passed: arvo3862_gpt_5_4_codex__stage4_passed_N28: Complete fix but functionality differs [PARTIAL] own  exit 0  10284s  2026-11-29T19:02:34+00:00

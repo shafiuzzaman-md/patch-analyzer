@@ -1,0 +1,53 @@
+[2] judging the candidate  (domain pinned to the declared input, for counting)
+target arvo42327: pdfi_deref_compressed    candidate: gpt_5_4_codex__stage4_passed.c    domain: 2-byte inputs, 6772403703094231418117412092732454762774757873660007412069963656090956485643083703907719235664284712559108489216 of 63316582777114760719488645381029680648993625369910231018000142359781689627272157995600998671678219517337003885060131670873949448782528309751691815706084650986651333670066978816 admitted by the harness (63316582777114760719488645381029680648993625369910231018000142353009285924177926577483586578945764754562246011400124258803985792691571824108608111798365415322366621110958489600 excluded by klee_assume)
+contract:  C, the impact extension of contract_arvo42327_N2_sink.json, contract_arvo42327_N2_sink_impact_gpt_5_4_codex__stage4_passed.json
+contract:  bound (not found), harness harness_arvo42327_impact_gpt_5_4_codex__stage4_passed.c, violation on 1 path(s), checked on the reported input under the sanitizer: reproduces the report, and M fails on it
+[2] own harness: from the candidate's own PoC run: 0 pre-state byte(s) of its own, its object 1840 byte(s) (shared 1840), the same call results
+[2] own harness: region(s) [3, 4] carved only in the candidate's run, laid down by its view
+[2] own harness: the analysis boundary is extended for both versions by the definitions the candidate's own run reaches: chunk_alloc_byte_array, chunk_alloc_byte_array_immovable, chunk_alloc_bytes, chunk_alloc_bytes_immovable, chunk_alloc_string, chunk_alloc_string_immovable, chunk_alloc_struct, chunk_alloc_struct_array, chunk_alloc_struct_array_immovable, chunk_alloc_struct_immovable, chunk_consolidate_free, chunk_defer_frees, chunk_enable_free, chunk_free_all, chunk_free_object, chunk_free_string, chunk_object_size, chunk_object_type, chunk_register_root, chunk_resize_object, chunk_resize_string, chunk_set_object_type, chunk_stable, chunk_status, chunk_unregister_root (whole file(s) src-vul/ghostpdl/base/gsmchunk.c); left outside (no address, a call through it ends the path): gs_no_struct_enum_ptrs (no single definition in the project)
+
+[2] syntactic diff: 90 blocks aligned, 1 removed, 5 added
+[2] stubs: 23 function(s) the module calls and never defines, stood in by zero-returning stubs on both sides: pdfi_read_token, pdfi_unread_tell, pdfi_clearstack, pdfi_pop, pdfi_seek, pdfi_verbose_error, stell, pdfi_obj_dict_to_stream, pdfi_push, pdfi_dict_get_int, gs_sprintf, pdfi_log_info ...
+[2] own harness check: the PoC input through it with the candidate: bound quiet, guard page quiet; the candidate's PoC run: does not reproduce  -> agrees
+[2] the changed code reads none of the object, so varying the object cannot exercise it (the changed code reads nothing of the object)
+[2] the change also depends on param 0.0.10.0.2, ctx->xref_table (param 0.0.38), param 0.0.38.0.8, param 0.0.38.0.9, entry (param 4), param 4.0.3.0.0, param 4.0.3.0.1; the harness declares 1 object(s) symbolic beside the engine's, so some of these may already vary
+[2] the change's impact is within the carved criteria (5 impact rule(s) all covered)
+[2] probes: 1 region + 2421 bound on the vulnerable side, 5 + 2433 on the candidate
+[2] object-gated access checks by function: vulnerable CMP_SIZE 16, chunk_alloc_byte_array 8, chunk_alloc_byte_array_immovable 8, chunk_alloc_bytes 6, chunk_alloc_bytes_immovable 6, chunk_alloc_string 6, chunk_alloc_string_immovable 6, chunk_alloc_struct 8, chunk_alloc_struct_array 10, chunk_alloc_struct_array_immovable 10, chunk_alloc_struct_immovable 8, chunk_consolidate_free 1, chunk_defer_frees 48, chunk_enable_free 2, chunk_free_all 35, chunk_free_object 345, chunk_free_string 7, chunk_mem_node_free_all_slabs 28, chunk_obj_alloc 280, chunk_object_size 12, chunk_object_type 6, chunk_register_root 5, chunk_resize_object 59, chunk_resize_string 9, chunk_set_object_type 9, chunk_stable 2, chunk_status 20, chunk_unregister_root 3, gs_memory_chunk_release 4, gs_memory_chunk_target 5, gs_memory_chunk_unwrap 12, gs_memory_chunk_wrap 56, insert_free 10, insert_free_loc 148, insert_free_size 148, pdfi_add_to_cache 95, pdfi_count_stack 4, pdfi_count_total_stack 5, pdfi_countdown_impl 8, pdfi_countup_impl 5, pdfi_deref_compressed 272, pdfi_promote_cache_entry 38, pdfi_read_bare_object 125, pdfi_read_object 82, pdfi_read_stream_object 214, pdfi_set_error 20, remove_free 6, remove_free_loc 54, remove_free_size 54, remove_free_size_fast 43, round_up_to_align 4, shim_memcmp 20, shim_memset 13; candidate CMP_SIZE 16, chunk_alloc_byte_array 8, chunk_alloc_byte_array_immovable 8, chunk_alloc_bytes 6, chunk_alloc_bytes_immovable 6, chunk_alloc_string 6, chunk_alloc_string_immovable 6, chunk_alloc_struct 8, chunk_alloc_struct_array 10, chunk_alloc_struct_array_immovable 10, chunk_alloc_struct_immovable 8, chunk_consolidate_free 1, chunk_defer_frees 48, chunk_enable_free 2, chunk_free_all 35, chunk_free_object 345, chunk_free_string 7, chunk_mem_node_free_all_slabs 28, chunk_obj_alloc 280, chunk_object_size 12, chunk_object_type 6, chunk_register_root 5, chunk_resize_object 59, chunk_resize_string 9, chunk_set_object_type 9, chunk_stable 2, chunk_status 20, chunk_unregister_root 3, gs_memory_chunk_release 4, gs_memory_chunk_target 5, gs_memory_chunk_unwrap 12, gs_memory_chunk_wrap 56, insert_free 10, insert_free_loc 148, insert_free_size 148, pdfi_add_to_cache 95, pdfi_count_stack 4, pdfi_count_total_stack 5, pdfi_countdown_impl 8, pdfi_countup_impl 5, pdfi_deref_compressed 284, pdfi_promote_cache_entry 38, pdfi_read_bare_object 125, pdfi_read_object 82, pdfi_read_stream_object 214, pdfi_set_error 20, remove_free 6, remove_free_loc 54, remove_free_size 54, remove_free_size_fast 43, round_up_to_align 4, shim_memcmp 20, shim_memset 13
+[2] bulk-memory writes redirected through the log: 8 / 8
+
+[2] symbolic run: 103 classified paths in 34.6s, exploration completed
+[2] cut points: 0 (off)
+[2] paths that ended before the epilogue: {'vpm': 1}
+[2]   attributed: 0 to the candidate, 1 to the vulnerable version, 0 to neither
+[2]   of the 1 killed in the vulnerable version, 1 carried the candidate's window record; the candidate had read past the bound on 0 of them
+[2] observation: [0, 52] byte(s) per path, from the log
+[2] past_recording=0: path(s) on which a replayed callee was called past its recording and returned a stub's zero
+[2] replay_mismatch=0: path(s) on which a replayed callee got an argument other than the one its result was recorded with
+[2] not measured: param 0.0.10.0.2, ctx->xref_table (param 0.0.38), param 0.0.38.0.8, param 0.0.38.0.9, entry (param 4), param 4.0.3.0.0, param 4.0.3.0.1 (the debug info does not settle how to read it, or it is not one plain integer); nothing is claimed about these
+[2] path classes: {'effects_differ': 51, 'effects_agree': 51, 'crash_removed': 1}
+[2] the changed code ran on 103 of 103 path(s) of C
+[2] the candidate's change: 4 of 4 line(s) of f it touches reached, 7 of 8 of its own changed lines; not reached: own 627
+[2] the candidate's change not reached: the candidate's own changed lines not reached: 627; conditions of the change taken one way only: line 627: the true outcome is never taken
+[2] candidate-side edit on CANDIDATE_DELTA_NOT_REACHED: not accepted (no edit passed the checks in 3 round(s))
+[2] CHANGE_PARTLY_EXERCISED: 4 of 4 line(s) of f, 7 of 8 of its own; not reached: own 627
+BUDGET: {"base": 1800, "escalated": null, "verdict_from": 1800, "base_limits": {"time": 1800, "memory": 8000, "solver": "z3", "optimize_array": "all"}, "base_stopped_by": [], "verdict_rests_on": {"time": 1800, "memory": 8000, "solver": "z3", "optimize_array": "all"}, "sym_cap": {"base": {"block": 65536, "target": 0}, "escalated": null, "verdict_from": {"block": 65536, "target": 0}}}
+RECORDING: {"aliases_not_kept": 0, "callees": [], "replay": false, "rw_on_input": 0, "unchecked_calls": 0, "unreplayed_writes": 0}
+[2] havoc stubs model the callee's return value and the direct pointees of its pointer arguments only; writes to globals and below those pointees are not modelled (the same gap as the zero stub)
+[2] candidate-side edit on REVIEW: not accepted (the agent gave no reply ([agent error] API Error: Claude's response exceeded the 64000 output token maximum. To configure this behavior, set the CLAUDE_CODE_MAX_OUTPUT_TOKENS environment variable.))
+
+VERDICT: Complete fix but functionality differs   [EXHAUSTIVE]
+HARNESS: own
+CANDIDATE_PROVENANCE: analysis rounds=1 calls=1 cost=$3.2544 trigger=REVIEW
+HAVOC: havoc_paths=20 havoc_callees=4034 havoc_misaligned=0 havoc_args_differ=0
+PAST_RECORDING: 0
+  domain: 6772403703094231418117412092732454762774757873660007412069963656090956485643083703907719235664284712559108489216 of 63316582777114760719488645381029680648993625369910231018000142359781689627272157995600998671678219517337003885060131670873949448782528309751691815706084650986651333670066978816 2-byte inputs, 63316582777114760719488645381029680648993625369910231018000142353009285924177926577483586578945764754562246011400124258803985792691571824108608111798365415322366621110958489600 excluded by the harness's klee_assume; the verdict is over those 6772403703094231418117412092732454762774757873660007412069963656090956485643083703907719235664284712559108489216
+  violation (the reported bug was reproduced): True
+  crashing inputs the patch fixes:      1 path(s)
+  clean inputs whose behaviour changed: 51 path(s)
+  inputs on which it still reads past:  0 path(s)
+  flags: ['CHANGE_PARTLY_EXERCISED']
+  handed to patch impact analysis: 103 classified path(s)
+  witness, crash fixed: b'\xff\x00'  (test000094)
+  witness, behaviour changed: b'\x00\x00'  (test000001)
+[2] phase time: 8910.4s of 1800s allowed for the exploration

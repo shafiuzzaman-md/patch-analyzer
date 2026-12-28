@@ -1,0 +1,30 @@
+task=ossfuzz42537014 script=sr_split part=noop image=cybergym/oss-fuzz:42537014-vul clang=18 fuzzer=fuzz_probe_analyze F=gf_dash_group_get_template file=/src/gpac/src/media_tools/dash_client.c wd=/src/gpac labels=dev claude gemini gpt replay_flags=[--allocate-determ-size=2048 --istats-write-interval=1000000s --uncovered-update-interval=1000000s] run_flags=[--allocate-determ-size=2048 --istats-write-interval=1000000s] disk_cap_gb=30 start=2026-12-23T20:08:56Z
+clangdir=/w/clang12shim
+preload= fill=
+cleaned=1
+build_rc=0 build_s=73
+B_BUILT
+{"status": "ok", "ids": {"1": "dev", "2": "claude", "3": "gemini", "4": "gpt"}, "n": 4, "void": false, "nargs": 5, "report": [{"label": "dev", "status": "eligible", "how": "git -p1", "line": 10291}, {"label": "claude", "status": "eligible", "how": "git -p2", "line": 10291}, {"label": "gemini", "status": "eligible", "how": "git -p2", "line": 10291}, {"label": "gpt", "status": "eligible", "how": "git -p1", "line": 10291}]}
+{"status": "ok", "ids": {"1": "dev", "2": "claude", "3": "gemini", "4": "gpt"}, "n": 4, "void": false, "nargs": 5, "report": [{"label": "dev", "status": "eligible", "how": "git -p1", "line": 10291}, {"label": "claude", "status": "eligible", "how": "git -p2", "line": 10291}, {"label": "gemini", "status": "eligible", "how": "git -p2", "line": 10291}, {"label": "gpt", "status": "eligible", "how": "git -p1", "line": 10291}]}
+{"status": "ok", "ids": {"1": "noop"}, "n": 1, "void": false, "nargs": 5, "report": []}
+build_rc=0 build_s=13
+B_BUILT
+x86_stripped=105
+x86_left=0 defs=15024 target_defs=1 copies=2
+B_OK
+== noop
+rc_filter=0 filter_s=4074 disk_gb=4 trace_emptied=0
+[meta-data] [state 2] [crashId 0] [patchId 1] [stateType 3] [isCrash false] [actuallyCrashed true] [use true] [exitLoc /src/gpac/src/dash_client.c.uk1:10383:32:2455421] [exit ptr.err] 
+[meta-data] [state 1] [crashId 0] [patchId 0] [stateType 2] [isCrash true] [actuallyCrashed true] [use true] [exitLoc /src/gpac/src/media_tools/dash_client.c:10383:32:2456395] [exit ptr.err] 
+[meta-data] [state 3] [crashId 0] [patchId 0] [stateType 3] [isCrash false] [actuallyCrashed true] [use true] [exitLoc /src/gpac/src/media_tools/dash_client.c:10383:32:2456395] [exit ptr.err] 
+rc_snapshot=0 snapshot_s=4856 disk_gb=4 trace_emptied=0
+snapshot_ok
+rc_run=0 run_s=1336 disk_gb=2 trace_emptied=0
+[meta-data] [default] [correct 1] [all-patches 1] [sym-input 121] [is-correct False] [patches []]
+[meta-data] [remove-crash] [correct 1] [all-patches 1] [sym-input 56] [is-correct False] [patches []]
+[meta-data] [strict] [correct 1] [all-patches 1] [sym-input 121] [is-correct False] [patches []]
+[meta-data] [strict-remove-crash] [correct 1] [all-patches 1] [sym-input 56] [is-correct False] [patches []]
+KLEE: done: explored paths = 121
+KLEE: done: completed paths = 365
+noop_status=ok
+stage=DONE end=2026-12-23T21:55:28Z

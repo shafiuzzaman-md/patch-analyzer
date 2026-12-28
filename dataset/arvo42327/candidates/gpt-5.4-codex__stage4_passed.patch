@@ -1,0 +1,49 @@
+--- a/pdf/pdf_deref.c
++++ b/pdf/pdf_deref.c
+@@ -538,7 +538,8 @@
+                                  const xref_entry *entry)
+ {
+     int code = 0;
+-    xref_entry *compressed_entry = &ctx->xref_table->xref[entry->u.compressed.compressed_stream_num];
++    uint64_t compressed_stream_num = entry->u.compressed.compressed_stream_num;
++    xref_entry *compressed_entry = NULL;
+     pdf_c_stream *compressed_stream = NULL;
+     pdf_c_stream *SubFile_stream = NULL;
+     pdf_c_stream *Object_stream = NULL;
+@@ -552,6 +553,11 @@
+     pdf_name *Type = NULL;
+     pdf_obj *temp_obj;
+ 
++    if (compressed_stream_num >= ctx->xref_table->xref_size)
++        return_error(gs_error_rangecheck);
++
++    compressed_entry = &ctx->xref_table->xref[compressed_stream_num];
++
+     if (ctx->args.pdfdebug) {
+         dmprintf1(ctx->memory, "%% Reading compressed object (%"PRIi64" 0 obj)", obj);
+         dmprintf1(ctx->memory, " from ObjStm with object number %"PRIi64"\n", compressed_entry->object_num);
+@@ -617,6 +623,11 @@
+         code = gs_note_error(gs_error_rangecheck);
+         goto exit;
+     }
++
++    if (entry->u.compressed.object_index >= num_entries) {
++        code = gs_note_error(gs_error_rangecheck);
++        goto exit;
++    }
+ 
+     code = pdfi_seek(ctx, ctx->main_stream, pdfi_stream_offset(ctx, compressed_object), SEEK_SET);
+     if (code < 0)
+--- a/pdf/pdf_xref.c
++++ b/pdf/pdf_xref.c
+@@ -124,6 +124,10 @@
+                 entry->u.uncompressed.generation_num = gen;
+                 break;
+             case 2:
++                if (objnum >= ctx->xref_table->xref_size) {
++                    gs_free_object(ctx->memory, Buffer, "read_xref_stream_entry, free working buffer");
++                    return_error(gs_error_rangecheck);
++                }
+                 entry->compressed = true;
+                 entry->u.compressed.compressed_stream_num = objnum;   /* The object number of the compressed stream */
+                 entry->u.compressed.object_index = gen;               /* And the index of the object within the stream */

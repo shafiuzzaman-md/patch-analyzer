@@ -1,0 +1,13 @@
+[2] judging the candidate  (domain pinned to the declared input, for counting)
+target arvo42613: ps_font_def_func    candidate: gpt_5_4_codex__other.c    domain: all 3-byte inputs
+contract:  C_vul, contract_arvo42613_N3_sink.json
+contract:  bound (not found), harness harness_arvo42613_agent.c, violation on 1 path(s), checked on the reported input under the sanitizer: reproduces the report, and M fails on it
+[2] own harness: not admitted (region 7, which the candidate's replayed results point into, is not laid down by the harness (vp_r7 is not declared; an edit of the harness may have removed it))
+Traceback (most recent call last):
+  File "/opt/vp/differential_analysis/run.py", line 343, in <module>
+    _lrec = g2_try(own_edit.OWN_HARNESS_NOT_LAID, OWN.get("why") or "no own harness", layout_view=LAYOUT_VIEW)
+  File "/opt/vp/differential_analysis/run.py", line 238, in g2_try
+    CAND_C, (contract.get("poc") or {}).get("bytes"), _PPOC, signal, detail,
+NameError: name '_PPOC' is not defined
+
+the run produced neither a verdict nor a signal; this is a defect.

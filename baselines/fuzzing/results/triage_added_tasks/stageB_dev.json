@@ -1,0 +1,70 @@
+{
+ "arvo17069_dev": {
+  "dev": {
+   "i000": {
+    "error": "==12==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x625000002100 at pc 0x00000057be69 bp 0x7ffc27328c50 sp 0x7ffc27328c48",
+    "summary": "SUMMARY: AddressSanitizer: heap-buffer-overflow /src/flac/src/libFLAC/crc.c:401:10 in FLAC__crc16_update_words32",
+    "top": {
+     "func": "FLAC__crc16_update_words32",
+     "file": "crc.c",
+     "line": 401
+    },
+    "F_depth": null,
+    "F_in_stack": false,
+    "in_F": false,
+    "at_reported_line": false,
+    "in_reported_func": false,
+    "match": false,
+    "rc": "1",
+    "secs": 0.1,
+    "outcome": "crash",
+    "sig": "FLAC__crc16_update_words32 crc.c:401 heap-buffer-overflow",
+    "src": "$BASELINES_ROOT/fuzz/work/arvo17069/dev/fuzz/h24/art/r0-crash-76611e04750e75836497115d323a95e9739ca2aa"
+   },
+   "i001": {
+    "error": "==21==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x625000007100 at pc 0x00000057be91 bp 0x7fff028dff30 sp 0x7fff028dff28",
+    "summary": "SUMMARY: AddressSanitizer: heap-buffer-overflow /src/flac/src/libFLAC/crc.c:405:31 in FLAC__crc16_update_words32",
+    "top": {
+     "func": "FLAC__crc16_update_words32",
+     "file": "crc.c",
+     "line": 405
+    },
+    "F_depth": null,
+    "F_in_stack": false,
+    "in_F": false,
+    "at_reported_line": false,
+    "in_reported_func": false,
+    "match": false,
+    "rc": "1",
+    "secs": 0.1,
+    "outcome": "crash",
+    "sig": "FLAC__crc16_update_words32 crc.c:405 heap-buffer-overflow",
+    "src": "$BASELINES_ROOT/fuzz/work/arvo17069/dev/fuzz/h24/art/r1-crash-a12c7535f196a7d85c3e178288a08502524c46de"
+   }
+  }
+ },
+ "arvo65383_dev": {
+  "dev": {
+   "i000": {
+    "error": "==11==ERROR: AddressSanitizer: negative-size-param: (size=-5)",
+    "summary": "SUMMARY: AddressSanitizer: negative-size-param /src/llvm-project/compiler-rt/lib/asan/asan_interceptors_memintrinsics.cpp:22:3 in __asan_memcpy",
+    "top": {
+     "func": "block_append",
+     "file": "cram_io.h",
+     "line": 247
+    },
+    "F_depth": 3,
+    "F_in_stack": true,
+    "in_F": false,
+    "at_reported_line": false,
+    "in_reported_func": false,
+    "match": false,
+    "rc": "1",
+    "secs": 0.0,
+    "outcome": "crash",
+    "sig": "block_append cram_io.h:247 negative-size-param",
+    "src": "$BASELINES_ROOT/fuzz/work/arvo65383/dev/fuzz/h24/art/afl-crash-id_000000"
+   }
+  }
+ }
+}

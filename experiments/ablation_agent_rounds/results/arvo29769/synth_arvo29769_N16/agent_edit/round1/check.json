@@ -1,0 +1,127 @@
+{
+ "ok": false,
+ "additions": [],
+ "evidence": {
+  "range": [
+   {
+    "name": "exchange_state->state",
+    "input_bytes": [
+     8,
+     11
+    ],
+    "assume": "((vp_in[8] | (vp_in[9]<<8) | (vp_in[10]<<16) | (vp_in[11]<<24)) == 0) || ((vp_in[8] | (vp_in[9]<<8) | (vp_in[10]<<16) | (vp_in[11]<<24)) == 2)",
+    "ok": false,
+    "sites": [
+     {
+      "cite": "src-vul/libssh2/src/kex.c:1743",
+      "text": "if(exchange_state->state == libssh2_NB_state_idle) {"
+     },
+     {
+      "cite": "src-vul/libssh2/src/kex.c:1751",
+      "text": "if(exchange_state->state == libssh2_NB_state_created) {"
+     }
+    ],
+    "cited_only": [
+     "src-vul/libssh2/src/kex.c:1743",
+     "src-vul/libssh2/src/kex.c:1751"
+    ]
+   }
+  ],
+  "replay": []
+ },
+ "advice": [],
+ "constrained": {
+  "objects": [],
+  "by_kind": {},
+  "unrecorded": [],
+  "assumes": 2,
+  "domain": {
+   "bytes": 16,
+   "constrained": 4,
+   "free": 12
+  }
+ },
+ "stub_plan": {
+  "entries": {
+   "fk_bn_new": {
+    "influences": "none",
+    "preserves": "bypass",
+    "constraint": "recorded",
+    "writes": "exchange_state->k",
+    "how": "replay the PoC run's single recorded call (vp_rr_b0_0, a 24-byte block) unchanged -- k is only written here (inside the state==idle branch) and is never read before the reported access at kex.c:1773, so its value cannot change whether that access or its extent is reached."
+   },
+   "vp_session_alloc": {
+    "influences": "functionality",
+    "preserves": "alloc",
+    "constraint": "definition",
+    "writes": "returns a freshly malloc'd block of the requested size (never a guessed address)",
+    "how": "session->alloc (offset 8) must be callable to reach kex.c:1764 (session->server_hostkey = LIBSSH2_ALLOC(...))"
+   },
+   "vp_session_realloc": {
+    "influences": "none",
+    "preserves": "alloc",
+    "constraint": "definition",
+    "writes": "returns a freshly realloc'd block (not reached before the access",
+    "how": "identical body to libssh2_default_realloc (session.c:79-85, \"return realloc(ptr, count)"
+   },
+   "vp_session_free": {
+    "influences": "none",
+    "preserves": "bypass",
+    "constraint": "definition",
+    "writes": "none (frees only)",
+    "how": "identical body to libssh2_default_free (session.c:70-77, \"free(ptr)"
+   }
+  },
+  "checked": [
+   {
+    "callee": "vp_session_alloc",
+    "kind": "alloc",
+    "ok": true
+   },
+   {
+    "callee": "vp_session_free",
+    "kind": "stub",
+    "influence": "none",
+    "evidence": [
+     "what the tool could not trace in ecdh_sha2_nistp"
+    ],
+    "plan": {
+     "influences": "none",
+     "preserves": "bypass",
+     "constraint": "definition",
+     "writes": "none (frees only)",
+     "how": "identical body to libssh2_default_free (session.c:70-77, \"free(ptr)"
+    },
+    "ok": true,
+    "failures": []
+   },
+   {
+    "callee": "vp_session_realloc",
+    "kind": "alloc",
+    "ok": true
+   }
+  ]
+ },
+ "C3": {
+  "ok": true,
+  "failures": []
+ },
+ "C1": {
+  "ok": null,
+  "skipped": "static checks failed",
+  "failures": []
+ },
+ "C2": {
+  "ok": null,
+  "failures": []
+ },
+ "domain": {
+  "ok": false,
+  "failures": [
+   "DOMAIN: the bound on exchange_state->state (input bytes 8-11) is admitted only where the feedback lists a violation of M that is not at the reported access",
+   "DOMAIN: the bound on exchange_state->state (input bytes 8-11): kex.c:1773 ('memcpy(session->server_hostkey, s, session->server_hostkey_len);') does not name state"
+  ]
+ },
+ "summary_requests": [],
+ "message": "DOMAIN: the bound on exchange_state->state (input bytes 8-11) is admitted only where the feedback lists a violation of M that is not at the reported access; DOMAIN: the bound on exchange_state->state (input bytes 8-11): kex.c:1773 ('memcpy(session->server_hostkey, s, session->server_hostkey_len);') does not name state"
+}

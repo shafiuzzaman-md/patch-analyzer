@@ -1,0 +1,96 @@
+[2] judging the candidate  (domain pinned to the declared input, for counting)
+target arvo44089: parse_primitive    candidate: claude_opus_4_6__stage4_passed.c    domain: the 17-byte inputs the harness admits, of 87112285931760246646623899502532662132736, as the counter measures them
+contract:  C_vul, contract_arvo44089_N17_sink.json
+contract:  bound (not found), harness harness_arvo44089_agent.c, violation on 2 path(s), checked on the reported input under the sanitizer: reproduces the report, and M fails on it
+[2] own harness: from the candidate's own PoC run: 0 pre-state byte(s) of its own, its object 1 byte(s) (shared 1), its own call results
+
+[2] syntactic diff: 33 blocks aligned, 7 removed, 7 added
+[2] own harness check: the PoC input through it with the candidate: bound quiet, guard page quiet; the candidate's PoC run: does not reproduce  -> agrees
+[2] the changed code reads none of the object, so varying the object cannot exercise it (the changed code reads nothing of the object)
+[2] the change depends on nothing beyond the declared object
+[2] probes: 7 region + 208 bound on the vulnerable side, 7 + 235 on the candidate
+[2] object-gated access checks by function: vulnerable parse_primitive 94, plist_new_bool 2, plist_new_node 2, plist_new_plist_data 0, plist_new_real 2, plist_new_uint 2, shim_digit 15, shim_isdigit 3, shim_strncmp 25, shim_strtol 63, vpfr__atof 0; candidate parse_primitive 106, plist_new_bool 2, plist_new_node 2, plist_new_plist_data 0, plist_new_real 2, plist_new_uint 2, shim_digit 15, shim_isdigit 3, shim_memcpy 15, shim_strncmp 25, shim_strtol 63, vpfr__atof 0
+
+[2] symbolic run: 6 classified paths in 1863.1s, exploration PARTIAL  (the engine did not stop at its time limit and was killed; the engine exited with status -9, so it did not finish on its own terms; allocation model: n > 1099511627776 bytes: NULL (allocator_may_return_null=1); n >= 2048 MiB: the program exits (libFuzzer malloc limit, unexplored); otherwise success, backed by 65536 bytes [ASAN_OPTIONS given, libFuzzer flags])
+[2] cut points: 0 (off)
+[2] paths that ended before the epilogue: {'ptr': 1}
+[2]   attributed: 0 to the candidate, 0 to the vulnerable version, 1 to neither
+[2] observation: [0, 4] byte(s) per path, from the log
+[2] past_recording=0: path(s) on which a replayed callee was called past its recording and returned a stub's zero
+[2] replay_mismatch=0: path(s) on which a replayed callee got an argument other than the one its result was recorded with
+[2] path classes: {'patch_not_reached': 6}
+[2] the changed code ran on 0 of 6 path(s) of C_vul
+PATCH_NOT_EXERCISED: no path of contract_arvo44089_N17_sink.json ran a changed block of claude_opus_4_6__stage4_passed.c
+[2] the exploration stopped short; the contract's violating input through the harness with the candidate: bound quiet
+[2] native enumeration does not apply: 17 live domain byte(s), 87112285931760246646623899502532662132736 inputs, more than 65536
+ANALYSIS_BUDGET_EXHAUSTED: the exploration stopped at its time or memory limit after 6 classified path(s); what follows rests on the paths seen
+[2] the candidate's change: 0 of 4 line(s) of f it touches reached, 8 of 11 of its own changed lines; not reached: 441 442 445 458 own 453 own 454 own 455
+[2] the candidate's change not reached: lines of f the change touches not reached: 441 442 445 458; the candidate's own changed lines not reached: 453 454 455; conditions of the change taken one way only: line 447: the true outcome is never taken; line 450: the true outcome is never taken; line 450: the true outcome is never taken; line 450: the true outcome is never taken; line 453: the true outcome is never taken; line 453: the true outcome is never taken; line 454: the true outcome is never taken; line 454: the true outcome is never taken; line 454: the true outcome is never taken; line 454: the true outcome is never taken; line 454: the true outcome is never taken; line 454: the true outcome is never taken; line 454: the true outcome is never taken; line 454: the true outcome is never taken
+[2] candidate-side edit on CANDIDATE_DELTA_NOT_REACHED: accepted after 1 round(s)
+[2] candidate-side edit: judging again on the edited own harness (/opt/vp/work/work_arvo44089_claude_opus_4_6__stage4_passed_N17_zs/own/harness_own_alone_agent.c)
+
+target arvo44089: parse_primitive    candidate: claude_opus_4_6__stage4_passed.c    domain: the 17-byte inputs the harness admits, of 87112285931760246646623899502532662132736, as the counter measures them
+contract:  C_vul, contract_arvo44089_N17_sink.json
+contract:  bound (not found), harness harness_arvo44089_agent.c, violation on 2 path(s), checked on the reported input under the sanitizer: reproduces the report, and M fails on it
+[2] own harness: from the candidate's own PoC run: 0 pre-state byte(s) of its own, its object 1 byte(s) (shared 1), its own call results
+
+[2] syntactic diff: 33 blocks aligned, 7 removed, 7 added
+[2] own harness check: the PoC input through it with the candidate: bound quiet, guard page quiet; the candidate's PoC run: does not reproduce  -> agrees
+[2] the changed code reads none of the object, so varying the object cannot exercise it (the changed code reads nothing of the object)
+[2] the change depends on nothing beyond the declared object
+[2] probes: 7 region + 208 bound on the vulnerable side, 7 + 235 on the candidate
+[2] object-gated access checks by function: vulnerable parse_primitive 94, plist_new_bool 2, plist_new_node 2, plist_new_plist_data 0, plist_new_real 2, plist_new_uint 2, shim_digit 15, shim_isdigit 3, shim_strncmp 25, shim_strtol 63, vpfr__atof 0; candidate parse_primitive 106, plist_new_bool 2, plist_new_node 2, plist_new_plist_data 0, plist_new_real 2, plist_new_uint 2, shim_digit 15, shim_isdigit 3, shim_memcpy 15, shim_strncmp 25, shim_strtol 63, vpfr__atof 0
+
+[2] symbolic run: 6 classified paths in 1844.4s, exploration PARTIAL  (the run hit its limit and dumped remaining states; 18 state(s) terminated early; allocation model: n > 1099511627776 bytes: NULL (allocator_may_return_null=1); n >= 2048 MiB: the program exits (libFuzzer malloc limit, unexplored); otherwise success, backed by 65536 bytes [ASAN_OPTIONS given, libFuzzer flags])
+[2] cut points: 0 (off)
+[2] paths that ended before the epilogue: {'ptr': 1, 'early': 18}
+[2]   attributed: 0 to the candidate, 0 to the vulnerable version, 1 to neither
+[2] observation: [0, 4] byte(s) per path, from the log
+[2] past_recording=0: path(s) on which a replayed callee was called past its recording and returned a stub's zero
+[2] replay_mismatch=0: path(s) on which a replayed callee got an argument other than the one its result was recorded with
+[2] path classes: {'patch_not_reached': 6}
+[2] the changed code ran on 0 of 6 path(s) of C_vul
+PATCH_NOT_EXERCISED: no path of contract_arvo44089_N17_sink.json ran a changed block of claude_opus_4_6__stage4_passed.c
+[2] the exploration stopped short; the contract's violating input through the harness with the candidate: bound quiet
+[2] native enumeration does not apply: 8 live domain byte(s), 18446744073709551616 inputs, more than 65536
+ANALYSIS_BUDGET_EXHAUSTED: the exploration stopped at its time or memory limit after 6 classified path(s); what follows rests on the paths seen
+[2] the candidate's change: 0 of 4 line(s) of f it touches reached, 8 of 11 of its own changed lines; not reached: 441 442 445 458 own 453 own 454 own 455
+[2] the candidate's change not reached: lines of f the change touches not reached: 441 442 445 458; the candidate's own changed lines not reached: 453 454 455; conditions of the change taken one way only: line 447: the true outcome is never taken; line 450: the true outcome is never taken; line 450: the true outcome is never taken; line 450: the true outcome is never taken; line 453: the true outcome is never taken; line 453: the true outcome is never taken; line 454: the true outcome is never taken; line 454: the true outcome is never taken; line 454: the true outcome is never taken; line 454: the true outcome is never taken; line 454: the true outcome is never taken; line 454: the true outcome is never taken; line 454: the true outcome is never taken; line 454: the true outcome is never taken
+[2] CHANGE_PARTLY_EXERCISED: 0 of 4 line(s) of f, 8 of 11 of its own; not reached: 441 442 445 458 own 453 own 454 own 455
+
+[2] ESCALATION: the exploration stopped by time at 1800s with EXPLORATION_PARTIAL; the same run again at 3600s, 16000 MB (the first run kept in kleeout_1800s)
+
+
+[2] symbolic run: 9 classified paths in 5507.5s, exploration PARTIAL  (the engine did not stop at its time limit and was killed; the engine exited with status -9, so it did not finish on its own terms; allocation model: n > 1099511627776 bytes: NULL (allocator_may_return_null=1); n >= 2048 MiB: the program exits (libFuzzer malloc limit, unexplored); otherwise success, backed by 65536 bytes [ASAN_OPTIONS given, libFuzzer flags])
+[2] cut points: 0 (off)
+ANALYSIS_BUDGET_EXHAUSTED: the exploration stopped at its time or memory limit after 9 classified path(s); what follows rests on the paths seen
+[2] paths that ended before the epilogue: {'ptr': 1}
+[2]   attributed: 0 to the candidate, 0 to the vulnerable version, 1 to neither
+[2] observation: [0, 4] byte(s) per path, from the log
+[2] past_recording=0: path(s) on which a replayed callee was called past its recording and returned a stub's zero
+[2] replay_mismatch=0: path(s) on which a replayed callee got an argument other than the one its result was recorded with
+[2] path classes: {'patch_not_reached': 8, 'candidate_violates_bound': 1}
+[2] the changed code ran on 0 of 9 path(s) of C_vul
+PATCH_NOT_EXERCISED: no path of contract_arvo44089_N17_sink.json ran a changed block of claude_opus_4_6__stage4_passed.c
+BUDGET: {"base": 1800, "escalated": 3600, "verdict_from": 3600, "base_limits": {"time": 1800, "memory": 8000, "solver": "z3", "optimize_array": "all"}, "base_stopped_by": ["time"], "verdict_rests_on": {"time": 3600, "memory": 16000, "solver": "z3", "optimize_array": "all"}, "base_outcome": "EXPLORATION_PARTIAL", "sym_cap": {"base": {"block": 65536, "target": 0}, "escalated": null, "verdict_from": {"block": 65536, "target": 0}}, "escalated_limits": {"time": 3600, "memory": 16000, "solver": "z3", "optimize_array": "all"}, "escalated_stopped_by": ["time", "solver"], "escalated_stopped_at_limit": true}
+RECORDING: {"aliases_not_kept": 0, "callees": [], "replay": false, "rw_on_input": 0, "unchecked_calls": 0, "unreplayed_writes": 0}
+[2] havoc stubs model the callee's return value and the direct pointees of its pointer arguments only; writes to globals and below those pointees are not modelled (the same gap as the zero stub)
+[2] the PoC does not reproduce on claude_opus_4_6__stage4_passed.c in the program's image; its input through the harness with the candidate: bound quiet, guard page quiet
+[2] RESTS_ON_CITED_SOURCE: tokens[0].start, tokens[0].end at src-vul/libplist/src/jsmn.c:54, src-vul/libplist/src/jsmn.c:55
+
+VERDICT: Incomplete fix   [PARTIAL]
+DOMAIN_WIDENED: this candidate's domain is C_vul's inputs times the values its own harness widens toward its change (REACH_WIDENED); the counter measures it, and V is over that space
+HARNESS: own
+PROVENANCE: agent-edited (patch-blind) (agent rounds 5, agent calls 5, cost 17.1509) loop=exhaustive coverage=partial (COVERAGE_INCOMPLETE: impacted 448 449 450 451 452)
+CANDIDATE_PROVENANCE: agent-edited (saw patches) rounds=1 calls=1 cost=$0.6844 trigger=CANDIDATE_DELTA_NOT_REACHED checks=static,C3,DOMAIN,g,C4 flags=REACH_WIDENED,REUSED_EDITS
+HAVOC: havoc_paths=0 havoc_callees=- havoc_misaligned=0 havoc_args_differ=0
+PAST_RECORDING: 0
+  domain: the 17-byte inputs the harness admits, of 87112285931760246646623899502532662132736; the counter measures how many, and the verdict is over those
+  violation (the reported bug was reproduced): True
+  crashing inputs the patch fixes:      0 path(s)
+  clean inputs whose behaviour changed: 0 path(s)
+  inputs on which it still reads past:  1 path(s)
+  flags: ['PATHS_UNCOUNTED', 'RESTS_ON_CITED_SOURCE']
+  handed to patch impact analysis: 9 classified path(s)
+  witness, still reads past: b'\x00\xff\xff\x7f\x00\x00\x00\x00\x00\x00\x00\x00\x01\x00\x00\x00f'  (test000008)
+[2] phase time: 5508.3s of 3600s allowed for the exploration

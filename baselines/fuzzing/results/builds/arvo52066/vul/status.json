@@ -1,0 +1,31 @@
+{
+ "task": "arvo52066",
+ "cand": "vul",
+ "rc": 0,
+ "seconds": 92,
+ "fuzzer": "mapfuzzer",
+ "apply": "none",
+ "compile_rc": "0",
+ "sha_before": "30362f192d97c1b2d66b89a3e2053df4fbbe3183e359129fbe7c275d1e5a731d",
+ "sha_after": "9da0eb6575aecb6d4240d929f81967166afb2f10591af1ed6ca872eefecbd213",
+ "poc_rc": "1",
+ "engine": "afl",
+ "patch_source": "original diff",
+ "rebuilt": true,
+ "poc": {
+  "error": "==4207==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x60e000000460 at pc 0x000000580b59 bp 0x7ffe44c8f9b0 sp 0x7ffe44c8f9a8",
+  "summary": "SUMMARY: AddressSanitizer: heap-buffer-overflow /src/MapServer/mapfile.c:1198:20 in loadProjection",
+  "top": {
+   "func": "loadProjection",
+   "file": "mapfile.c",
+   "line": 1198
+  },
+  "F_depth": 0,
+  "F_in_stack": true,
+  "in_F": true,
+  "at_reported_line": true,
+  "in_reported_func": true,
+  "match": true
+ },
+ "ok": true
+}

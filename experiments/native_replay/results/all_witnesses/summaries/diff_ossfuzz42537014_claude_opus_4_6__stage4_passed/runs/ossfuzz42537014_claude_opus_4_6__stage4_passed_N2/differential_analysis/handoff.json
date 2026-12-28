@@ -1,0 +1,196 @@
+{
+ "verdict": {
+  "verdict": "Complete fix but functionality differs",
+  "completeness": "EXHAUSTIVE",
+  "reason": "",
+  "counts": {
+   "candidate_violates_bound": 0,
+   "crash_removed": 256,
+   "effects_differ": 65280,
+   "unexplained_difference": 0,
+   "effects_agree": 0,
+   "patch_not_reached": 0,
+   "regression": 0,
+   "vulnerable_not_run": 0
+  },
+  "witness": "",
+  "flags": []
+ },
+ "budget": {
+  "base": 20,
+  "escalated": null,
+  "verdict_from": 20,
+  "base_limits": {
+   "time": 20,
+   "memory": 8000,
+   "solver": "z3",
+   "optimize_array": "all"
+  },
+  "base_stopped_by": [],
+  "verdict_rests_on": {
+   "time": 20,
+   "memory": 8000,
+   "solver": "z3",
+   "optimize_array": "all"
+  },
+  "sym_cap": {
+   "base": {
+    "block": 65536,
+    "target": 0
+   },
+   "escalated": null,
+   "verdict_from": {
+    "block": 65536,
+    "target": 0
+   }
+  },
+  "enumerated": {
+   "live_bytes": [
+    0,
+    1
+   ],
+   "dead_bytes": [],
+   "factor": 1,
+   "seconds": 9.1
+  }
+ },
+ "harness": {
+  "harness": "own",
+  "equal": false,
+  "extent": 3,
+  "shared_extent": 3,
+  "fixups": 0,
+  "extra_regions": [],
+  "inputs_from": "H's text",
+  "noise": {
+   "bytes": 3,
+   "args": [],
+   "records": 2
+  },
+  "delta": 0,
+  "replay": "own",
+  "boundary_extension": null,
+  "run_real": [],
+  "shared_calls": {},
+  "notes": [],
+  "object_site": null,
+  "object_absent": false,
+  "why": "",
+  "product": "/opt/vp/work/work_ossfuzz42537014_claude_opus_4_6__stage4_passed_N2_zs/own/harness_own_product.c",
+  "alone": "/opt/vp/work/work_ossfuzz42537014_claude_opus_4_6__stage4_passed_N2_zs/own/harness_own_alone.c",
+  "delta_bytes": [],
+  "check": {
+   "replay": {
+    "ran": true,
+    "declared": false,
+    "faulted": false,
+    "excluded": false,
+    "why": null
+   },
+   "ppoc_reproduced": false,
+   "agrees": true
+  }
+ },
+ "recording": {
+  "unreplayed_writes": 0,
+  "callees": [],
+  "unchecked_calls": 0,
+  "rw_on_input": 0,
+  "aliases_not_kept": 40,
+  "replay": true
+ },
+ "domain": 65536,
+ "space": 65536,
+ "region_bytes": {
+  "bytes": 1,
+  "whole": false,
+  "why": "the changed code reads nothing of the object",
+  "declared": 2,
+  "covered": true,
+  "reads_object": false
+ },
+ "change_covered": true,
+ "contract": {
+  "part": "C_vul",
+  "name": "contract_ossfuzz42537014_N2_sink.json",
+  "patch_exercised": true
+ },
+ "added_calls": {
+  "defined": [],
+  "exit": [],
+  "exit_local": [],
+  "agent_stub": [],
+  "unmodelled": []
+ },
+ "agent_stub": false,
+ "havoc": {
+  "paths": 0,
+  "keys": [
+   "closure_strrchr",
+   "gf_dynstrcat",
+   "gf_list_get",
+   "gf_free"
+  ],
+  "callees": [],
+  "misaligned": 0,
+  "args_differ": 0,
+  "added": [],
+  "rests_on_stubs": false,
+  "confirmed": false
+ },
+ "spec_split": {
+  "complete": true,
+  "excluded": [],
+  "violating": [
+   "(set-logic QF_AUFBV )\n(declare-fun vp_cov () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_input () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_mfail () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_rec () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(assert (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (=  (_ bv0 8) (select  vp_input (_ bv8 32) ) ) (=  (_ bv1 8) (select  vp_mfail (_ bv0 32) ) ) ) (=  (_ bv256 32) (concat  (select  vp_rec (_ bv7 32) ) (concat  (select  vp_rec (_ bv6 32) ) (concat  (select  vp_rec (_ bv5 32) ) (select  vp_rec (_ bv4 32) ) ) ) ) ) ) (=  (_ bv65280 32) (concat  (select  vp_rec (_ bv11 32) ) (concat  (select  vp_rec (_ bv10 32) ) (concat  (select  vp_rec (_ bv9 32) ) (select  vp_rec (_ bv8 32) ) ) ) ) ) ) (=  (_ bv1448104497 32) (concat  (select  vp_rec (_ bv3 32) ) (concat  (select  vp_rec (_ bv2 32) ) (concat  (select  vp_rec (_ bv1 32) ) (select  vp_rec (_ bv0 32) ) ) ) ) ) ) (=  (_ bv85 8) (select  vp_cov (_ bv0 32) ) ) ) (=  (_ bv237 8) (select  vp_cov (_ bv1 32) ) ) ) (=  (_ bv46 8) (select  vp_cov (_ bv2 32) ) ) ) (=  (_ bv0 8) (select  vp_cov (_ bv3 32) ) ) ) (=  (_ bv32 8) (select  vp_cov (_ bv4 32) ) ) ) (=  (_ bv0 8) (select  vp_cov (_ bv5 32) ) ) ) (=  (_ bv0 8) (select  vp_cov (_ bv6 32) ) ) ) (=  (_ bv0 8) (select  vp_cov (_ bv7 32) ) ) ) (=  (_ bv0 8) (select  vp_cov (_ bv8 32) ) ) ) (=  (_ bv16 8) (select  vp_cov (_ bv9 32) ) ) ) (=  (_ bv116 8) (select  vp_cov (_ bv10 32) ) ) ) (=  (_ bv245 8) (select  vp_cov (_ bv11 32) ) ) ) (=  (_ bv3 8) (select  vp_cov (_ bv12 32) ) ) ) (=  (_ bv168 8) (select  vp_cov (_ bv13 32) ) ) ) (=  (_ bv175 8) (select  vp_cov (_ bv14 32) ) ) ) (=  (_ bv9 8) (select  vp_cov (_ bv15 32) ) ) ) )\n(check-sat)\n(exit)\n"
+  ],
+  "n_excluded": 0,
+  "n_violating": 1
+ },
+ "env_paths": [],
+ "cand_off_paths": [],
+ "capacity_aside_paths": [],
+ "paths": [],
+ "enumerated": {
+  "per": {
+   "removed": 256,
+   "remaining": 0,
+   "introduced": 0,
+   "divergent": 65280,
+   "equivalent": 0,
+   "trivially_equivalent": 0
+  },
+  "domain": 65536,
+  "witnesses": {},
+  "first": {
+   "removed": [
+    "0000",
+    "0001",
+    "0002",
+    "0003",
+    "0004",
+    "0005",
+    "0006",
+    "0007"
+   ],
+   "divergent": [
+    "0100",
+    "0200",
+    "0300",
+    "0400",
+    "0500",
+    "0600",
+    "0700",
+    "0800"
+   ]
+  },
+  "live_bytes": [
+   0,
+   1
+  ],
+  "dead_bytes": [],
+  "factor": 1,
+  "seconds": 9.1,
+  "line": "cells removed=256 remaining=0 introduced=0 divergent=65280 equivalent=0 trivially_equivalent=0 total=65536 domain=65536 uncounted=0 equivalent_pct=0.0 v_pct=0.0 vul_share_pct=0.3906 removed_pct=0.3906 remaining_pct=0.0 counting=enumerated"
+ }
+}

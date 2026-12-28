@@ -1,0 +1,491 @@
+{
+ "rounds": 3,
+ "history": [
+  {
+   "round": 1,
+   "signal": "HARNESS_CHECK_FAILED",
+   "detail": "C3: the closure #defines TRUE, which _dwarf_read_line_table_header's body uses (F is locked); C3: the closure #defines STANDARD_OPERAND_COUNT_DWARF3, which _dwarf_read_line_table_header's body uses (F is locked); DOMAIN: klee_assume with no evidence from the vulnerable version (klee_assume(vp_s0 == 0ULL || vp_s0 == 1ULL), klee_assume(vp_s3 == 0ULL || vp_s3 == 1ULL)); a constraint is admitted only ",
+   "harness": null,
+   "seconds": 2045.1,
+   "paths": 0,
+   "agent": {
+    "calls": 1,
+    "input_tokens": 32,
+    "output_tokens": 221914,
+    "cache_read_tokens": 2507987,
+    "cost_usd": 3.8888,
+    "seconds": 2008.4,
+    "model": "claude-sonnet-5",
+    "cost_unknown_calls": 0
+   },
+   "agent_round": true
+  },
+  {
+   "round": 2,
+   "signal": "BUILD_FAILED",
+   "detail": "clang-14 -O0 -g -S\n/opt/vp/work/synth_arvo59091_N5/round2/spec/wrapper_spec.c:158:39: error: unknown type name 'Dwarf_Debug'\n/opt/vp/work/synth_arvo59091_N5/round2/spec/wrapper_spec.c:158:58: error: unknown type name 'Dwarf_CU_Context'\n/opt/vp/work/synth_arvo59091_N5/round2/spec/wrapper_spec.c:158:89: error: unknown type name 'Dwarf_Small'\n/opt/vp/work/synth_arvo59091_N5/round2/spec/wrapper_spec.c",
+   "harness": "ddd7f20cb3327948",
+   "inputs": "46b6251c2421f2b5",
+   "seconds": 1247.1,
+   "paths": 0,
+   "budget": {
+    "base": 1800,
+    "escalated": null,
+    "verdict_from": 1800,
+    "base_limits": {
+     "time": 1800,
+     "memory": 8000,
+     "solver": "z3"
+    },
+    "base_stopped_by": [],
+    "verdict_rests_on": {
+     "time": 1800,
+     "memory": 8000,
+     "solver": "z3"
+    },
+    "sym_cap": {
+     "base": {
+      "block": 65536,
+      "target": 0
+     },
+     "escalated": null,
+     "verdict_from": {
+      "block": 65536,
+      "target": 0
+     }
+    }
+   },
+   "agent": {
+    "calls": 1,
+    "input_tokens": 16,
+    "output_tokens": 135681,
+    "cache_read_tokens": 3631251,
+    "cost_usd": 6.9245,
+    "seconds": 1162.3,
+    "model": "claude-sonnet-5",
+    "cost_unknown_calls": 0
+   },
+   "loop": null,
+   "agent_round": true
+  },
+  {
+   "round": 3,
+   "signal": "ENGINE_CAPACITY",
+   "detail": "the runtime could not restore the pre-state: frame-local table full on 3 path(s); this is an engine capacity limit, which no harness change reaches: F writes to more pre-state locations in one window than the table holds (a byte loop over a large tracked object, for one)",
+   "harness": "ddd7f20cb3327948",
+   "inputs": "c90659eaeedd0891",
+   "seconds": 2450.9,
+   "paths": 319,
+   "budget": {
+    "base": 1800,
+    "escalated": null,
+    "verdict_from": 1800,
+    "base_limits": {
+     "time": 1800,
+     "memory": 8000,
+     "solver": "z3",
+     "optimize_array": "all"
+    },
+    "base_stopped_by": [
+     "time"
+    ],
+    "verdict_rests_on": {
+     "time": 1800,
+     "memory": 8000,
+     "solver": "z3",
+     "optimize_array": "all"
+    },
+    "sym_cap": {
+     "base": {
+      "block": 65536,
+      "target": 0
+     },
+     "escalated": null,
+     "verdict_from": {
+      "block": 65536,
+      "target": 0
+     }
+    }
+   },
+   "agent": {
+    "calls": 1,
+    "input_tokens": 12,
+    "output_tokens": 56066,
+    "cache_read_tokens": 3846334,
+    "cost_usd": 8.8696,
+    "seconds": 519.1,
+    "model": "claude-sonnet-5",
+    "cost_unknown_calls": 0
+   },
+   "loop": null,
+   "agent_round": true
+  }
+ ],
+ "budget": {
+  "rounds": 11,
+  "max_time": 1800,
+  "max_memory": 8000,
+  "escalated_time": 3600,
+  "escalated_memory": 16000
+ },
+ "seconds": 5743.1,
+ "agent": "carve",
+ "model": "claude-sonnet-5",
+ "usage": {
+  "calls": 3,
+  "input_tokens": 60,
+  "output_tokens": 413661,
+  "cache_read_tokens": 9985572,
+  "cost_usd": 19.6829,
+  "seconds": 3689.8,
+  "model": "claude-sonnet-5",
+  "cost_unknown_calls": 0
+ },
+ "transcript": [
+  {
+   "round": 1,
+   "signal": "AGENT_DRAFTS",
+   "question": "edit",
+   "prompt_bytes": 156562,
+   "got_code": true,
+   "reply_tail": " 970 \u2014 this points to a real weakness in the 5-byte domain plan (established before my involvement) that would need another round's attention: it may need the escape-length bytes constrained or the offset-15 byte's role re-examined so more of the explored domain actually reaches the reported access."
+  },
+  {
+   "round": 2,
+   "signal": "HARNESS_CHECK_FAILED",
+   "question": "edit",
+   "prompt_bytes": 188091,
+   "got_code": true,
+   "reply_tail": "h */\n#ifndef TRUE\nenum { TRUE = 1 };\n#endif\n#ifndef FALSE\nenum { FALSE = 0 };\n#endif\n#ifndef STANDARD_OPERAND_COUNT_DWARF3\nenum { STANDARD_OPERAND_COUNT_DWARF3 = 12 };\n#endif\n#ifndef STANDARD_OPERAND_COUNT_TWO_LEVEL\nenum { STANDARD_OPERAND_COUNT_TWO_LEVEL = 15 };\n#endif\n```\n\n/* vp_poc: 3503000001 */"
+  },
+  {
+   "round": 3,
+   "signal": "BUILD_FAILED",
+   "question": "edit",
+   "prompt_bytes": 190942,
+   "got_code": true,
+   "reply_tail": " fails before either is even called), so it looks like a pre-existing carve/environment gap outside this round's assigned scope (the CALL SUMMARY fix for `_dwarf_read_unaligned_ck_wrapper` and `read_uword_de`), which is now complete and passes C1\u2013C3/STUB PLAN/DOMAIN/NO-TOUCH/NO-INVENTED-VALUE/BOUND."
+  }
+ ],
+ "callee_rules_dropped": 0,
+ "callee_rules_dropped_why": {},
+ "draft_validation": null,
+ "session": {
+  "continued": true,
+  "resets": []
+ },
+ "agent_edit": {
+  "rounds": 3,
+  "log": [
+   {
+    "round": 1,
+    "ok": false,
+    "message": "C3: the closure #defines TRUE, which _dwarf_read_line_table_header's body uses (F is locked); C3: the closure #defines STANDARD_OPERAND_COUNT_DWARF3, which _dwarf_read_line_table_header's body uses (F is locked); DOMAIN: klee_assume with no evidence from the vulnerable version (klee_assume(vp_s0 == 0ULL || vp_s0 == 1ULL), klee_assume(vp_s3 == 0ULL || vp_s3 == 1ULL)); a constraint is admitted only ",
+    "tool_calls": {
+     "by_kind": {
+      "read_source": 2,
+      "static": 3,
+      "build": 5,
+      "check_harness": 3
+     },
+     "check_harness": [
+      "BUILD: ok. the engine's object is 841 bytes, the 5-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: C3: the replay table of read_uword_de holds 1 of the draft's 724 recorded results (calls 1-723 missing): a call past its recording returns a stub's zero and ",
+      "BUILD: ok. the engine's object is 841 bytes, the 5-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: C3: the closure #defines TRUE, which _dwarf_read_line_table_header's body uses (F is locked); C3: the closure #defines STANDARD_OPERAND_COUNT_DWARF3, which _",
+      "BUILD: ok. the engine's object is 841 bytes, the 5-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: C3: the closure #defines TRUE, which _dwarf_read_line_table_header's body uses (F is locked); C3: the closure #defines STANDARD_OPERAND_COUNT_DWARF3, which _"
+     ]
+    }
+   },
+   {
+    "round": 2,
+    "ok": true,
+    "message": "",
+    "tool_calls": {
+     "by_kind": {
+      "read_source": 1,
+      "check_harness": 3,
+      "report_tool_defect": 1,
+      "concrete": 2
+     },
+     "check_harness": [
+      "BUILD: does not build:\ndoes not build:\nclang-14 -O0 -g0 -S\n/opt/vp/work/synth_arvo59091_N5/agent/tools/build11/harness.c:290:148: error: use of undeclared identifier 'vp_'\n/opt/vp/work/synth_arvo59091_N5/agent/tools/build11/harness.c:291:9: error: expected ')'\n/opt/vp/work/synth_arvo59091_N5/agent/t",
+      "BUILD: ok. the engine's object is 841 bytes, the 5-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: pass\nNO-TOUCH, NO INVENTED VALUE, BOUND (the loop's own checks): pass\nDERIVATION: could not run: clang-14 -O0 -g -S\n/opt/vp/work/synth_arvo59091_N5/agent/too",
+      "BUILD: ok. the engine's object is 841 bytes, the 5-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: pass\nNO-TOUCH, NO INVENTED VALUE, BOUND (the loop's own checks): pass\nDERIVATION: could not run: clang-14 -O0 -g -S\n/opt/vp/work/synth_arvo59091_N5/agent/too"
+     ]
+    }
+   },
+   {
+    "round": 3,
+    "ok": true,
+    "message": "",
+    "tool_calls": {
+     "by_kind": {
+      "build": 1,
+      "check_harness": 1
+     },
+     "check_harness": [
+      "BUILD: ok. the engine's object is 841 bytes, the 5-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: pass\nNO-TOUCH, NO INVENTED VALUE, BOUND (the loop's own checks): pass\nDERIVATION: could not run: clang-14 -O0 -g -S\n/opt/vp/work/synth_arvo59091_N5/agent/too"
+     ]
+    }
+   }
+  ]
+ },
+ "loop": {
+  "facts": "facts.py",
+  "feedback": "klee_feedback.py",
+  "scope": {
+   "tree": [
+    "_dwarf_read_line_table_header",
+    "operandmismatch",
+    "read_uword_de",
+    "shim_memset",
+    "shim_strlen"
+   ],
+   "out_of_scope": {
+    "slice": [],
+    "patched": [],
+    "claude_opus_4_6__stage4_passed": [],
+    "gemini_3_1_pro__stage4_passed": [],
+    "gpt_5_4_codex__stage4_passed": []
+   },
+   "no_code": {
+    "slice": [],
+    "patched": [],
+    "claude_opus_4_6__stage4_passed": [],
+    "gemini_3_1_pro__stage4_passed": [],
+    "gpt_5_4_codex__stage4_passed": []
+   }
+  },
+  "rounds": [
+   {
+    "round": 1,
+    "agent": true,
+    "signal": "HARNESS_CHECK_FAILED",
+    "detail": "C3: the closure #defines TRUE, which _dwarf_read_line_table_header's body uses (F is locked); C3: the closure #defines STANDARD_OPERAND_COUNT_DWARF3, which _dwarf_read_line_table_header's body uses (F is locked); DOMAIN: klee_assume with no evidence from the vulnerable version (klee_assume(vp_s0 == ",
+    "c4": false,
+    "t": null
+   },
+   {
+    "round": 2,
+    "agent": true,
+    "t": null,
+    "derived": true,
+    "signal": "BUILD_FAILED",
+    "detail": "clang-14 -O0 -g -S\n/opt/vp/work/synth_arvo59091_N5/round2/spec/wrapper_spec.c:158:39: error: unknown type name 'Dwarf_Debug'\n/opt/vp/work/synth_arvo59091_N5/round2/spec/wrapper_spec.c:158:58: error: unknown type name 'Dwarf_CU_Context'\n/opt/vp/work/synth_arvo59091_N5/round2/spec/wrapper_spec.c:158:8",
+    "c4": false
+   },
+   {
+    "round": 3,
+    "agent": true,
+    "t": null,
+    "derived": true,
+    "feedback": "round3/loop_feedback.json",
+    "signal": "ENGINE_CAPACITY",
+    "detail": "the runtime could not restore the pre-state: frame-local table full on 3 path(s); this is an engine capacity limit, which no harness change reaches: F writes to more pre-state locations in one window than the table holds (a byte loop over a large tracked object, for one)",
+    "c4": false
+   }
+  ],
+  "edits": {
+   "1": [
+    {
+     "kind": "stub",
+     "at": [
+      "vp_on_poc_input",
+      "vprr___dwarf_read_unaligned_ck_wrapper",
+      "vprr__read_uword_de"
+     ]
+    },
+    {
+     "kind": "closure"
+    }
+   ],
+   "2": [
+    {
+     "kind": "stub",
+     "at": [
+      "vp_on_poc_input",
+      "vprr___dwarf_read_unaligned_ck_wrapper",
+      "vprr__read_uword_de"
+     ]
+    },
+    {
+     "kind": "closure"
+    }
+   ],
+   "3": [
+    {
+     "kind": "stub",
+     "at": [
+      "vp_on_poc_input",
+      "vprr___dwarf_read_unaligned_ck_wrapper",
+      "vprr__read_uword_de"
+     ]
+    },
+    {
+     "kind": "closure"
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "FAITHFUL-1",
+    "question": "Is F's entry state the one the PoC run had?",
+    "check": "C1",
+    "where": "harness_check.check (compare_state, off harness_check.run_native)",
+    "how": "concrete",
+    "answer": null,
+    "established": false
+   },
+   {
+    "id": "FAITHFUL-2",
+    "question": "Does every replayed call return what the PoC run's call returned?",
+    "check": "C2",
+    "where": "harness_check.check (compare_calls)",
+    "how": "concrete",
+    "answer": null,
+    "established": false
+   },
+   {
+    "id": "FAITHFUL-3",
+    "question": "What may a call the PoC run never made return?",
+    "check": "C2 stub rules, Evidence",
+    "where": "harness_check.stub_constraint_check, evidence.py",
+    "how": "static",
+    "answer": null,
+    "established": false
+   },
+   {
+    "id": "FAITHFUL-4",
+    "question": "Is any state F reads left unset?",
+    "check": null,
+    "where": "envfault.py finds a near-null fault off the object, which is one symptom, not the question",
+    "how": "assumed",
+    "answer": null,
+    "established": false,
+    "assumption": true
+   },
+   {
+    "id": "FAITHFUL-5",
+    "question": "Does the PoC fail M concretely from this entry state?",
+    "check": "C4, D3",
+    "where": "contract.crash_witness, domain_gate D3 (the probe)",
+    "how": "concrete",
+    "answer": null,
+    "established": false
+   },
+   {
+    "id": "PRECISE-1",
+    "question": "Is the object M checks the one the report names at the access?",
+    "check": "D1, sink_object",
+    "where": "domain_gate D1, contract.sink_object",
+    "how": "static",
+    "answer": null,
+    "established": false
+   },
+   {
+    "id": "PRECISE-2",
+    "question": "Which entry locations contribute to the access?",
+    "check": "the slice",
+    "where": "slice/leaves (contract['leaves'], loop scope)",
+    "how": "static",
+    "answer": null,
+    "established": false
+   },
+   {
+    "id": "PRECISE-3",
+    "question": "What does each byte mean: its width, order and signedness?",
+    "check": "the encoding's PoC round trip",
+    "where": "widen.check_encoding",
+    "how": "concrete",
+    "answer": null,
+    "established": false
+   },
+   {
+    "id": "PRECISE-4",
+    "question": "Does every symbolic location carry a constraint, so none is free over its type?",
+    "check": "the symbolic census",
+    "where": "harness_check.symbolic_census: every symbolic location by kind, which carry a constraint, and any introduced object with none. A free domain byte is the domain's extent and a stub's output is unconstrained by design, so the answer is the census rather than one assertion",
+    "how": "static",
+    "answer": null,
+    "established": false
+   },
+   {
+    "id": "PRECISE-5",
+    "question": "Does the domain separate, some input failing M and some keeping it?",
+    "check": "D5, the relaxation's separation",
+    "where": "domain_gate D5 (concrete), widen.path_counts/run (symbolic)",
+    "how": "concrete",
+    "answer": null,
+    "established": false
+   },
+   {
+    "id": "PRECISE-6",
+    "question": "Is the PoC inside the domain?",
+    "check": "D2, D3",
+    "where": "domain_gate D2 and D3",
+    "how": "concrete",
+    "answer": null,
+    "established": false
+   },
+   {
+    "id": "REQUIRED-1",
+    "question": "Does every symbolic location decide M or change how far the checked accesses reach?",
+    "check": "the held-decider report",
+    "where": "widen (held deciders), loop RED",
+    "how": "symbolic",
+    "answer": null,
+    "established": false
+   },
+   {
+    "id": "REQUIRED-2",
+    "question": "Which contributing sources are not in the domain, and what does that cost?",
+    "check": "the recorded assumption",
+    "where": "widen.encode (a source left out becomes an assumption)",
+    "how": "assumed",
+    "answer": null,
+    "established": false
+   },
+   {
+    "id": "REQUIRED-3",
+    "question": "Is any bound or assumption narrower than its evidence supports?",
+    "check": "D4, the narrowing report, the discharge",
+    "where": "domain_gate D4, widen.discharge (PROVED, NOT_FOUND, REFUTED, DISCHARGE_FAILED)",
+    "how": "symbolic",
+    "answer": null,
+    "established": false
+   },
+   {
+    "id": "SYMBOLIC-1",
+    "question": "Does the symbolic run reach the access and fail M?",
+    "check": "V",
+    "where": "loop criteria V",
+    "how": "symbolic",
+    "answer": null,
+    "established": false
+   },
+   {
+    "id": "SYMBOLIC-2",
+    "question": "Does the exploration complete, and if not what share of the domain does it cover?",
+    "check": "COV, the exhaustive or partial label",
+    "where": "loop criteria COV and label",
+    "how": "symbolic",
+    "answer": null,
+    "established": false
+   }
+  ],
+  "questions_summary": "0 of 16 questions answered; 1 of the 16 rest on an assumption, because no check in the tool settles them",
+  "undecided": {
+   "criterion": "derive",
+   "signal": "ENGINE_CAPACITY",
+   "detail": "the runtime could not restore the pre-state: frame-local table full on 3 path(s); this is an engine capacity limit, which no harness change reaches: F writes to more pre-state locations in one window than the table holds (a byte loop over a large tracked object, for one)",
+   "round": null,
+   "last_signal": "ENGINE_CAPACITY"
+  }
+ },
+ "undecided": {
+  "criterion": "derive",
+  "signal": "ENGINE_CAPACITY",
+  "detail": "the runtime could not restore the pre-state: frame-local table full on 3 path(s); this is an engine capacity limit, which no harness change reaches: F writes to more pre-state locations in one window than the table holds (a byte loop over a large tracked object, for one)",
+  "round": null,
+  "last_signal": "ENGINE_CAPACITY"
+ }
+}

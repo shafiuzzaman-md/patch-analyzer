@@ -1,0 +1,53 @@
+[2] judging the candidate  (domain pinned to the declared input, for counting)
+target arvo67297: LLVMFuzzerTestOneInput    candidate: patched.c    domain: the 24-byte inputs the harness admits, of 6277101735386680763835789423207666416102355444464034512896, as the counter measures them
+contract:  C_vul, contract_arvo67297_N24_sink.json
+contract:  bound (not found), harness harness_arvo67297_agent.c, violation on 122 path(s), checked on the reported input under the sanitizer: reproduces the report, and M fails on it
+[2] own harness: the candidate's own PoC run gives the shared pre-state, object and call results, so its own harness is the shared one
+
+[2] syntactic diff: 100 blocks aligned, 1 removed, 3 added
+[2] stubs: 3 function(s) the module calls and never defines, stood in by zero-returning stubs on both sides: getrlimit, fprintf, setrlimit
+[2] the changed code reads none of the object, so varying the object cannot exercise it (the changed code reads nothing of the object)
+[2] the change also depends on size (param 1), which the harness holds concrete
+[2] the change reaches 1 object(s) the carve does not hold; judging over the carve there is
+[2] probes: 1 region + 225 bound on the vulnerable side, 3 + 226 on the candidate
+[2] object-gated access checks by function: vulnerable LLVMFuzzerInitialize 11, LLVMFuzzerTestOneInput 206, callout_function 8; candidate LLVMFuzzerInitialize 11, LLVMFuzzerTestOneInput 207, callout_function 8
+[2] the candidate's violation of M ended 24 path(s) before the vulnerable version ran; replayed alone on 24 witness(es), the vulnerable version fails M on 24
+
+[2] symbolic run: 692 classified paths in 333.2s, exploration completed
+[2] cut points: 0 (off)
+[2] paths that ended before the epilogue: {'abort': 132, 'vpm': 342}
+[2]   attributed: 24 to the candidate, 342 to the vulnerable version, 108 to neither
+[2]   of the 342 killed in the vulnerable version, 342 carried the candidate's window record; the candidate had read past the bound on 0 of them
+[2] observation: [0] byte(s) per path, from the log
+[2] past_recording=0: path(s) on which a replayed callee was called past its recording and returned a stub's zero
+[2] replay_mismatch=0: path(s) on which a replayed callee got an argument other than the one its result was recorded with
+[2] measured: size (param 1) was symbolic at the call
+[2] path classes: {'patch_not_reached': 1, 'crash_removed': 392, 'candidate_violates_bound': 74, 'effects_agree': 81, 'effects_differ': 144}
+[2] the changed code ran on 691 of 692 path(s) of C_vul
+[2] the candidate's change: 1 of 1 line(s) of f it touches reached, 1 of 1 of its own changed lines
+BUDGET: {"base": 1800, "escalated": null, "verdict_from": 1800, "base_limits": {"time": 1800, "memory": 8000, "solver": "z3", "optimize_array": "all"}, "base_stopped_by": [], "verdict_rests_on": {"time": 1800, "memory": 8000, "solver": "z3", "optimize_array": "all"}, "sym_cap": {"base": {"block": 65536, "target": 0}, "escalated": null, "verdict_from": {"block": 65536, "target": 0}}}
+RECORDING: {"aliases_not_kept": 0, "callees": [], "replay": false, "rw_on_input": 0, "unchecked_calls": 0, "unreplayed_writes": 0}
+[2] havoc stubs model the callee's return value and the direct pointees of its pointer arguments only; writes to globals and below those pointees are not modelled (the same gap as the zero stub)
+[2] RESTS_ON_STUB_VALUES: Incomplete fix rests on 74 path(s), each reading a havoc value of 3869, 3870, 3881, 3889, 3900, 3901, 3909, 3917, 3921, 3933, 3944, 3949, 3981, 3987, 3999, 4001, 4010, 4018, 4020, 4050, 4068 before the candidate's violation; no native run of the real program confirms it
+[2] the PoC does not reproduce on patched.c in the program's image; its input through the harness with the candidate: bound quiet, guard page quiet
+[2] candidate-side edit on REVIEW: not accepted (reviewed: the agent kept the harness unchanged, so the verdict stands)
+
+VERDICT: Incomplete fix   [PARTIAL]
+HARNESS: own
+PROVENANCE: agent-edited (patch-blind) (agent rounds 8, agent calls 10, cost 65.5031) loop=exhaustive coverage=partial (COVERAGE_INCOMPLETE: slice 327)
+CANDIDATE_PROVENANCE: agent-edited (saw patches) rounds=1 calls=1 cost=$1.0929 trigger=REVIEW
+HAVOC: havoc_paths=799 havoc_callees=3869,3870,3881,3889,3900,3901,3909,3917,3921,3933,3944,3949,3981,3987,3999,4001,4010,4018,4020,4050,4068 havoc_misaligned=0 havoc_args_differ=0
+PAST_RECORDING: 0
+  domain: the 24-byte inputs the harness admits, of 6277101735386680763835789423207666416102355444464034512896; the counter measures how many, and the verdict is over those
+  violation (the reported bug was reproduced): True  (on 24 path(s) the vulnerable version never ran, so its bound bit is absent there)
+  crashing inputs the patch fixes:      392 path(s)
+  clean inputs whose behaviour changed: 144 path(s)
+  inputs on which it still reads past:  74 path(s)
+  flags: ['VULNERABLE_NOT_RUN', 'VULNERABLE_ON_WITNESS', 'PATHS_UNCOUNTED', 'RESTS_ON_STUB_VALUES']
+  handed to patch impact analysis: 692 classified path(s)
+  witness, crash fixed: b'\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x08\x00\x00\x00\x00\x00\x00\x00'  (test000006)
+  witness, behaviour changed: b'\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x10\x00\x00\x00\x00\x00\x00\x00'  (test000430)
+  witness, still reads past: b'\x00\x00\x00\x00)\x00\x00\x00{\x00\x00\x00,\x00\x00\x00\x18\x00\x00\x00\x00\x00\x00\x00'  (test000061)
+  extent: symbolic, the input buffer's length, argument 1 (size); never larger than the real block, so a fix or a changed behaviour rests on a sound bound
+  DOUBTFUL: a STILL CRASHES resting only on paths whose extent differs from the PoC run's may be the bound's, not the program's
+[2] phase time: 806.7s of 1800s allowed for the exploration

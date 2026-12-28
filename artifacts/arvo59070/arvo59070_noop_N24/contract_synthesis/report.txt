@@ -1,0 +1,19 @@
+[1] contract already admitted, reusing contract_arvo59070_N24_sink.json
+
+[1] C: extending contract_arvo59070_N24_sink.json once with the bytes 1 candidate(s)' changes decide on
+[1] C: noop: unchanged program
+[1] C: no candidate changes the function, so C is C_vul
+[1] C: noop is judged on contract_arvo59070_N24_sink.json
+[1] PoC on the candidate: the report reproduces (stack-buffer-overflow in Classifier_read): Incomplete fix, witnessed by the PoC
+
+contract for Classifier_read  (harness harness_arvo59070_agent.c, admitted: True)
+  bound         (not found)
+  exploration   130 paths, completed: True
+  domain        6277101735386680763835789423207666416102355444464034512896 of 6277101735386680763835789423207666416102355444464034512896 24-byte inputs admitted, 0 excluded, counted: True
+  coverage      19 of 25 blocks
+  poc           b'                \xfb\x00\x00\x00\x00\x00\x00\x00': faulted True, declared bound fired True
+  violation        present True, on 2 path(s)
+  validation    bound fires on 1 of 1 replayed, missed 0, spurious 0
+  stubs         1 function(s) the module never defines, stood in: internal_exr_alloc
+  closure       1773 byte(s) from the agent: 2 macro(s), 3 type(s), 0 function(s)
+  synthesis     1 round(s): 1: ADMITTED

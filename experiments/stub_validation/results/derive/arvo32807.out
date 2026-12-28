@@ -1,0 +1,22 @@
+stubval_DERIVE - arvo32807 N=17 2026-12-06T23:02:45+00:00 S=$RUNS_ROOT/tmp/stubval/scratch/derive_arvo32807
+specification run for sc_pkcs15emu_oberthur_add_data (arvo32807), domain = all 17-byte inputs
+harness: harness_arvo32807_agent.c  exploration budget 300s
+
+[exploration]      83 paths, 3508678 solver queries, exploration completed
+[precondition]     all 87112285931760246646623899502532662132736 17-byte inputs admitted by the harness (no assume evaluated on any of the 83 witnesses or 4096 sampled inputs, so nothing is excluded)
+[write set]        the call writes [4] byte(s), read off the undo log
+[coverage]         the domain reaches 38 of the function's 44 basic blocks (86%)
+[poc]              the reported crashing input b'\x00\x00\x00\x00\x00\x00\x00\x04\x00\x00\x00\x00\x00\x00\x00\x01\x06' (found by the search through the harness): faults under the guard page: yes; the declared bound fires on it: yes; 152 check(s) inside the function
+[reachability]     the crash is reproduced; the symbolic run violates the bound on 1 path(s)
+[sink object]      engine-owned, 29 byte(s): a redzone of 8, 13 byte(s) at offset 8, the input elsewhere, a redzone of 8; declared E at offset 21
+[bounds checks]    354 access check(s) over 4 function(s): sc_oberthur_read_file 174, sc_pkcs15emu_oberthur_add_data 152, shim_memcpy 15, shim_memset 13
+[stubs]            5 function(s) the module calls and never defines, stood in by zero-returning stubs: snprintf, h_free, sc_format_path, sc_asn1_decode_object_id, sc_pkcs15emu_add_data_object
+
+[bound validation] the harness declares a span of 13 byte(s) for an object of 17
+                   replayed the reported input under the sanitizer: reproduces the report, and M fails on it through both oracles
+                   the declared bound fires on 1 of them
+                   reads past the end that it misses:    0
+                   reads it flags that never went past:  0
+                   every path replayed on its own witness: 83 path(s), 0 disagreeing with the symbolic run
+
+contract ADMITTED, written to contract_arvo32807_N17_sink.json  (24.8s)

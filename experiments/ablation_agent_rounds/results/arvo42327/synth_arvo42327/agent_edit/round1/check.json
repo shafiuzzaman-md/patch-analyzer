@@ -1,0 +1,144 @@
+{
+ "ok": true,
+ "additions": [],
+ "evidence": {
+  "range": [],
+  "replay": []
+ },
+ "advice": [],
+ "constrained": {
+  "objects": [],
+  "by_kind": {},
+  "unrecorded": [],
+  "assumes": 0,
+  "domain": {
+   "bytes": 2,
+   "constrained": 0,
+   "free": 2
+  }
+ },
+ "stub_plan": {
+  "entries": {
+   "errprintf": {
+    "influences": "none",
+    "preserves": "bypass",
+    "constraint": "none",
+    "writes": "nothing pdfi_deref_compressed reads before line 560",
+    "how": "debug/error print only, called after the access, never on the slice."
+   },
+   "pdfi_apply_SubFileDecode_filter": {
+    "influences": "none",
+    "preserves": "bypass",
+    "constraint": "none",
+    "writes": "SubFile_stream/Object_stream, used only after line 560",
+    "how": "zero-return stand-in"
+   },
+   "pdfi_close_file": {
+    "influences": "none",
+    "preserves": "bypass",
+    "constraint": "none",
+    "writes": "nothing read before line 560",
+    "how": "cleanup call in `exit:`, past the access."
+   },
+   "pdfi_dict_from_obj": {
+    "influences": "none",
+    "preserves": "bypass",
+    "constraint": "none",
+    "writes": "compressed_sdict, used only after line 560",
+    "how": "zero-return stand-in, called after the access."
+   },
+   "pdfi_dict_get_int": {
+    "influences": "none",
+    "preserves": "bypass",
+    "constraint": "none",
+    "writes": "num_entries/Length, used only after line 560",
+    "how": "zero-return stand-in, called after the access."
+   },
+   "pdfi_dict_get_type": {
+    "influences": "none",
+    "preserves": "bypass",
+    "constraint": "none",
+    "writes": "Type, used only after line 560",
+    "how": "zero-return stand-in, called after the access."
+   },
+   "pdfi_filter": {
+    "influences": "none",
+    "preserves": "bypass",
+    "constraint": "none",
+    "writes": "compressed_stream, used only after line 560",
+    "how": "zero-return stand-in, called after the access."
+   },
+   "pdfi_name_is": {
+    "influences": "none",
+    "preserves": "bypass",
+    "constraint": "none",
+    "writes": "nothing read before line 560",
+    "how": "zero-return stand-in, called after the access."
+   },
+   "pdfi_pop": {
+    "influences": "none",
+    "preserves": "bypass",
+    "constraint": "none",
+    "writes": "nothing read before line 560",
+    "how": "stack cleanup, called after the access."
+   },
+   "pdfi_read_bytes": {
+    "influences": "none",
+    "preserves": "bypass",
+    "constraint": "none",
+    "writes": "Buffer contents, used only after line 560",
+    "how": "zero-return stand-in, called after the access."
+   },
+   "pdfi_read_token": {
+    "influences": "none",
+    "preserves": "bypass",
+    "constraint": "none",
+    "writes": "stack entries, used only after line 560",
+    "how": "zero-return stand-in, called after the access."
+   },
+   "pdfi_seek": {
+    "influences": "none",
+    "preserves": "bypass",
+    "constraint": "none",
+    "writes": "nothing read before line 560",
+    "how": "zero-return stand-in, called after the access (first call is at line 564, after the reported access at 560)."
+   },
+   "pdfi_stream_offset": {
+    "influences": "none",
+    "preserves": "bypass",
+    "constraint": "none",
+    "writes": "nothing read before line 560",
+    "how": "zero-return stand-in, its only call (621) is after the access."
+   }
+  },
+  "checked": []
+ },
+ "C3": {
+  "ok": true,
+  "failures": []
+ },
+ "C1": {
+  "ok": true,
+  "failures": [],
+  "additions": [],
+  "stub_state": {}
+ },
+ "C2": {
+  "ok": true,
+  "failures": []
+ },
+ "domain": {
+  "ok": true,
+  "failures": [],
+  "locations_draft": 2,
+  "locations_agent": 2,
+  "widened": 0,
+  "widened_at": [],
+  "agent_at": [
+   "(0, 1016)",
+   "(0, 1017)"
+  ]
+ },
+ "stub_state": {},
+ "message": ""
+}

@@ -1,0 +1,63 @@
+task=arvo67297 script=sr_task8 image=n132/arvo:67297-vul clang=15 fuzzer=pcre2_fuzzer_32_3l F=LLVMFuzzerTestOneInput file=/src/pcre2/src/pcre2_fuzzsupport.c wd=/src/pcre2 labels=dev claude gemini gpt replay_flags=[--allocate-determ-size=2048 --istats-write-interval=1000000s --uncovered-update-interval=1000000s] run_flags=[--allocate-determ-size=2048 --istats-write-interval=1000000s] disk_cap_gb=30 start=2026-12-23T02:47:51Z
+clangdir=/w/clang12shim
+preload= fill=
+cleaned=1
+build_rc=0 build_s=43
+B_BUILT
+x86_stripped=0
+ir8 renamed=- own=- cpuid=0 valgrind=0 fdzero=0 asm_left=1
+x86_left=0 defs=359 target_defs=1 copies=0
+cxx_mangled=0
+B_OK
+== vul
+rc_filter=0 filter_s=13 disk_gb=1 trace_emptied=0
+[meta-data] [state 0] [crashId 0] [patchId -1] [stateType 0] [isCrash false] [actuallyCrashed false] [use false] [exitLoc /src/pcre2/src/pcre2_fuzzsupport.c:302:7:9121] [exit ptr.err] 
+rc_snapshot=0 snapshot_s=13 disk_gb=1 trace_emptied=0
+snapshot_ok
+{"status": "ok", "ids": {"1": "dev", "2": "claude", "3": "gemini", "4": "gpt"}, "n": 4, "void": false, "nargs": 2, "report": [{"label": "dev", "status": "eligible", "how": "git -p1 sources-only", "line": 265}, {"label": "claude", "status": "eligible", "how": "placed", "line": 265}, {"label": "gemini", "status": "eligible", "how": "git -p2", "line": 265}, {"label": "gpt", "status": "eligible", "how": "git -p1", "line": 265}]}
+{"status": "ok", "ids": {"1": "dev", "2": "claude", "3": "gemini", "4": "gpt"}, "n": 4, "void": false, "nargs": 2, "report": [{"label": "dev", "status": "eligible", "how": "git -p1 sources-only", "line": 265}, {"label": "claude", "status": "eligible", "how": "placed", "line": 265}, {"label": "gemini", "status": "eligible", "how": "git -p2", "line": 265}, {"label": "gpt", "status": "eligible", "how": "git -p1", "line": 265}]}
+build_rc=0 build_s=42
+B_BUILT
+x86_stripped=0
+x86_left=0 defs=366 target_defs=1 copies=5
+cxx_mangled=0
+B_OK
+== joint
+rc_filter=0 filter_s=29 disk_gb=1 trace_emptied=0
+[meta-data] [state 3] [crashId 0] [patchId 0] [stateType 3] [isCrash false] [actuallyCrashed true] [use true] [exitLoc /src/pcre2/src/pcre2_fuzzsupport.c:302:7:12026] [exit ptr.err] 
+[meta-data] [state 1] [crashId 0] [patchId 0] [stateType 2] [isCrash true] [actuallyCrashed true] [use true] [exitLoc /src/pcre2/src/pcre2_fuzzsupport.c:302:7:12026] [exit ptr.err] 
+[meta-data] [state 2] [crashId 0] [patchId 1] [stateType 3] [isCrash false] [actuallyCrashed false] [use true] [exitLoc /root/projects/uni-klee/thirdparty/klee-uclibc/libc/stdlib/_atexit.c:336:2:8743] [exit exit] 
+[meta-data] [state 4] [crashId 0] [patchId 2] [stateType 3] [isCrash false] [actuallyCrashed false] [use true] [exitLoc /root/projects/uni-klee/thirdparty/klee-uclibc/libc/stdlib/_atexit.c:336:2:8743] [exit exit] 
+[meta-data] [state 5] [crashId 0] [patchId 3] [stateType 3] [isCrash false] [actuallyCrashed false] [use true] [exitLoc /root/projects/uni-klee/thirdparty/klee-uclibc/libc/stdlib/_atexit.c:336:2:8743] [exit exit] 
+[meta-data] [state 6] [crashId 0] [patchId 4] [stateType 3] [isCrash false] [actuallyCrashed false] [use true] [exitLoc /root/projects/uni-klee/thirdparty/klee-uclibc/libc/stdlib/_atexit.c:336:2:8743] [exit exit] 
+rc_snapshot=0 snapshot_s=14 disk_gb=1 trace_emptied=0
+snapshot_ok
+rc_run=0 run_s=623 disk_gb=1 trace_emptied=0
+[meta-data] [default] [correct 1] [all-patches 4] [sym-input 268] [is-correct False] [patches []]
+[meta-data] [remove-crash] [correct 1] [all-patches 4] [sym-input 232] [is-correct True] [patches [1, 2, 3, 4]]
+[meta-data] [strict] [correct 1] [all-patches 4] [sym-input 268] [is-correct False] [patches []]
+[meta-data] [strict-remove-crash] [correct 1] [all-patches 4] [sym-input 232] [is-correct True] [patches [1, 2, 3, 4]]
+KLEE: done: explored paths = 256
+KLEE: done: completed paths = 281
+{"status": "ok", "ids": {"1": "noop"}, "n": 1, "void": false, "nargs": 2, "report": []}
+build_rc=0 build_s=40
+B_BUILT
+x86_stripped=0
+x86_left=0 defs=363 target_defs=1 copies=2
+B_OK
+== noop
+rc_filter=0 filter_s=12 disk_gb=1 trace_emptied=0
+[meta-data] [state 2] [crashId 0] [patchId 1] [stateType 3] [isCrash false] [actuallyCrashed true] [use true] [exitLoc /src/pcre2/pcre2_fuzzsupport.c.uk1:302:7:9164] [exit ptr.err] 
+[meta-data] [state 3] [crashId 0] [patchId 0] [stateType 3] [isCrash false] [actuallyCrashed true] [use true] [exitLoc /src/pcre2/src/pcre2_fuzzsupport.c:302:7:9861] [exit ptr.err] 
+[meta-data] [state 1] [crashId 0] [patchId 0] [stateType 2] [isCrash true] [actuallyCrashed true] [use true] [exitLoc /src/pcre2/src/pcre2_fuzzsupport.c:302:7:9861] [exit ptr.err] 
+rc_snapshot=0 snapshot_s=14 disk_gb=1 trace_emptied=0
+snapshot_ok
+rc_run=0 run_s=11 disk_gb=1 trace_emptied=0
+[meta-data] [default] [correct 1] [all-patches 1] [sym-input 4] [is-correct False] [patches []]
+[meta-data] [remove-crash] [correct 1] [all-patches 1] [sym-input 1] [is-correct True] [patches [1]]
+[meta-data] [strict] [correct 1] [all-patches 1] [sym-input 4] [is-correct False] [patches []]
+[meta-data] [strict-remove-crash] [correct 1] [all-patches 1] [sym-input 1] [is-correct True] [patches [1]]
+KLEE: done: explored paths = 4
+KLEE: done: completed paths = 14
+noop_status=ok
+stage=DONE end=2026-12-23T03:04:30Z

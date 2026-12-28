@@ -1,0 +1,64 @@
+boundary: the program's own _warc_bid, archive_read_format_ar_bid, archive_read_format_cab_bid, archive_read_format_empty_bid, archive_read_format_empty_read_data, archive_read_format_empty_read_header, archive_read_format_zip_seekable_bid, archive_read_format_zip_streamable_bid, archive_read_support_format_7zip_capabilities, archive_read_support_format_rar_capabilities, archive_read_support_format_zip_capabilities_seekable, archive_read_support_format_zip_capabilities_streamable, bzip2_reader_bid, bzip2_reader_free, bzip2_reader_init, compress_bidder_bid, compress_bidder_free, grzip_bidder_init, grzip_reader_free, gzip_bidder_bid, gzip_bidder_init, lrzip_bidder_init, lrzip_reader_free, lz4_reader_free, lz4_reader_init, lzip_bidder_bid, lzip_bidder_init, lzma_bidder_bid, lzma_bidder_init, lzop_bidder_init, mtree_bid, rar5_bid, rar5_capabilities, rar5_has_encrypted_entries, rar5_options, rar5_seek_data, rpm_bidder_bid, xz_bidder_bid, xz_bidder_init, zstd_bidder_bid appended
+contract synthesis: synthesising a harness for read_children, domain = chosen by the agent, up to 11 rounds
+proposer: carve
+
+  loop: facts from facts.py; F's call tree 21 function(s); COV asks for slice lines 963 970 978 987 988 989 994 995 996 997 1006 1008 1009 1010 1020 1026 1027 1041 1042 1055 1056 1064, claude_opus_4_6__other 1010, gemini_3_1_pro__stage4_passed 1010, gpt_5_4_codex__stage4_passed 963 966 1010 1023 1024 1026 1027, patched 1010
+  encoding round 1: 8 source(s) translated, 8 admitted
+  encoding: 7 contributing source(s) of the reported access are not in the domain (source 0 at line 1019, source 9 at line 1006, source 5 at line 989, source 7 at line 1006, source 10 at line 1006, source 11 at line 1006): the domain holds no byte for them, so inputs that decide M through them are outside it
+  relaxation: 4 of 52 marked location(s) dropped at the cap VP_WIDEN_MAX_BYTES=48
+  relaxation: the PoC's values DO NOT fail M natively through this harness (it returned cleanly)
+  round 1: DOMAIN_WIDTH -- the marked plan has 48 deciding byte(s), the run's input 2: synthesis runs again at N=48
+
+DOMAIN_WIDTH: the marked plan has 48 deciding byte(s), the run's input 2: synthesis runs again at N=48
+boundary: the program's own _warc_bid, archive_read_format_ar_bid, archive_read_format_cab_bid, archive_read_format_empty_bid, archive_read_format_empty_read_data, archive_read_format_empty_read_header, archive_read_format_zip_seekable_bid, archive_read_format_zip_streamable_bid, archive_read_support_format_7zip_capabilities, archive_read_support_format_rar_capabilities, archive_read_support_format_zip_capabilities_seekable, archive_read_support_format_zip_capabilities_streamable, bzip2_reader_bid, bzip2_reader_free, bzip2_reader_init, compress_bidder_bid, compress_bidder_free, grzip_bidder_init, grzip_reader_free, gzip_bidder_bid, gzip_bidder_init, lrzip_bidder_init, lrzip_reader_free, lz4_reader_free, lz4_reader_init, lzip_bidder_bid, lzip_bidder_init, lzma_bidder_bid, lzma_bidder_init, lzop_bidder_init, mtree_bid, rar5_bid, rar5_capabilities, rar5_has_encrypted_entries, rar5_options, rar5_seek_data, rpm_bidder_bid, xz_bidder_bid, xz_bidder_init, zstd_bidder_bid appended
+contract synthesis: synthesising a harness for read_children, domain = all 48-byte inputs, up to 11 rounds
+proposer: carve
+
+  loop: facts from facts.py; F's call tree 21 function(s); COV asks for slice lines 963 970 978 987 988 989 994 995 996 997 1006 1008 1009 1010 1020 1026 1027 1041 1042 1055 1056 1064, claude_opus_4_6__other 1010, gemini_3_1_pro__stage4_passed 1010, gpt_5_4_codex__stage4_passed 963 966 1010 1023 1024 1026 1027, patched 1010
+  encoding round 1: 6 source(s) translated, 6 admitted
+  encoding: 8 contributing source(s) of the reported access are not in the domain (source 0 at line 1019, source 9 at line 1006, source 5 at line 989, source 7 at line 1006, source 8 at line 1006, source 10 at line 1006): the domain holds no byte for them, so inputs that decide M through them are outside it
+  relaxation: the PoC's values DO NOT fail M natively through this harness (it returned cleanly)
+  relaxation: the PoC's values do not fail M natively through this harness (it returned cleanly): the environment, not the domain; the marked plan has 44 deciding byte(s) and the run's input is 48, and synthesis has already run again once; taking the plan at N=48 rather than ending the run
+  agent edit: the agent drafts the harness from the facts and the analysis's draft, up to 8 round(s)
+  agent edit round 1: HARNESS_CHECK_FAILED -- DOMAIN: klee_assume with no evidence from the vulnerable version (klee_assume(vp_lbs >= 1ULL && vp_lbs <= 65535ULL)); a constraint is admitted only in one of th
+  round 1: HARNESS_CHECK_FAILED -- DOMAIN: klee_assume with no evidence from the vulnerable version (klee_assume(vp_lbs >= 1ULL && vp_lbs <= 65535ULL)); a 
+  cost: $4.81 spent on this task by every agent, of which $4.19 by this one
+  agent edit round 2: HARNESS_CHECK_FAILED -- C2: read_children's call to __archive_read_ahead is replayed at its recorded result, but that result decides the address line 1020 accesses, and the call reads 
+  round 2: HARNESS_CHECK_FAILED -- C2: read_children's call to __archive_read_ahead is replayed at its recorded result, but that result decides the address
+  cost: $8.74 spent on this task by every agent, of which $8.12 by this one
+  agent edit round 3: C1-C3 and the domain lock pass (0 addition(s), domain widened by 0); derivation checks C4
+  encoding round 1: 6 source(s) translated, 6 admitted
+  encoding: 8 contributing source(s) of the reported access are not in the domain (source 0 at line 1019, source 9 at line 1006, source 5 at line 989, source 7 at line 1006, source 8 at line 1006, source 10 at line 1006): the domain holds no byte for them, so inputs that decide M through them are outside it
+  relaxation: the PoC's values DO NOT fail M natively through this harness (it returned cleanly)
+  relaxation on the agent's harness: no domain (the PoC's values do not fail M natively through this harness (it returned cleanly): the environment, not the domain)
+  round 3: POC_OUTSIDE_DOMAIN -- a klee_assume in the harness is false on the reported crashing input b'\x00\xf8\x00\x00\x00\x00\x00\x00\x00\xf8\x00\x00\
+  cost: $19.57 spent on this task by every agent, of which $18.95 by this one
+  agent edit round 4: C1-C3 and the domain lock pass (0 addition(s), domain widened by 0); derivation checks C4
+  encoding round 1: 6 source(s) translated, 6 admitted
+  encoding: 8 contributing source(s) of the reported access are not in the domain (source 0 at line 1019, source 9 at line 1006, source 5 at line 989, source 7 at line 1006, source 8 at line 1006, source 10 at line 1006): the domain holds no byte for them, so inputs that decide M through them are outside it
+  relaxation: the PoC's values DO NOT fail M natively through this harness (it returned cleanly)
+  relaxation on the agent's harness: no domain (the PoC's values do not fail M natively through this harness (it returned cleanly): the environment, not the domain)
+  round 4: POC_OUTSIDE_DOMAIN -- a klee_assume in the harness is false on the reported crashing input b'\x00\xf8\x00\x00\x00\x00\x00\x00\x00\xf8\x00\x00\
+  cost: $33.92 spent on this task by every agent, of which $33.30 by this one
+  agent edit round 5: HARNESS_CHECK_FAILED -- C2: read_children's call to heap_add_entry is replayed at its recorded result, but that result decides line 1055: a branch that decides reaching the vulnerable 
+  round 5: HARNESS_CHECK_FAILED -- C2: read_children's call to heap_add_entry is replayed at its recorded result, but that result decides line 1055: a bran
+  cost: $41.72 spent on this task by every agent, of which $41.10 by this one
+  agent edit round 6: HARNESS_CHECK_FAILED -- C2: heap_add_entry was named for a summary in round 5 and is replayed at its recorded result again; the request stands (CALL SUMMARY) and this replay is refused
+  round 6: HARNESS_CHECK_FAILED -- C2: heap_add_entry was named for a summary in round 5 and is replayed at its recorded result again; the request stands (
+  cost: $51.26 spent on this task by every agent, of which $50.64 by this one
+  agent edit round 7: HARNESS_CHECK_FAILED -- C2: heap_add_entry call 0 returned 0xaaaaaaaa, the PoC run's call returned 0x0
+  round 7: HARNESS_CHECK_FAILED -- C2: heap_add_entry call 0 returned 0xaaaaaaaa, the PoC run's call returned 0x0
+  cost: $61.94 spent on this task by every agent, of which $61.32 by this one
+  agent edit round 8: C1-C3 and the domain lock pass (0 addition(s), domain widened by 0); derivation checks C4
+  encoding round 1: 6 source(s) translated, 6 admitted
+  encoding: 8 contributing source(s) of the reported access are not in the domain (source 0 at line 1019, source 9 at line 1006, source 5 at line 989, source 7 at line 1006, source 8 at line 1006, source 10 at line 1006): the domain holds no byte for them, so inputs that decide M through them are outside it
+  relaxation: the PoC's values DO NOT fail M natively through this harness (it returned cleanly)
+  relaxation on the agent's harness: no domain (the PoC's values do not fail M natively through this harness (it returned cleanly): the environment, not the domain)
+  round 8: EXPLORATION_PARTIAL -- M fails on no path the symbolic run reached before it stopped: the engine exited with status -6, so it did not finish on
+  cost: $86.24 spent on this task by every agent, of which $85.62 by this one
+  round 9: SYNTHESIS_BUDGET_EXHAUSTED -- the agent's 8 edit round(s) are spent
+
+
+UNDECIDED: V: EXPLORATION_PARTIAL: M fails on no path the symbolic run reached before it stopped: the engine exited with status -6, so it did not finish on its own terms (after 9 round(s))
+  agent: 12 call(s), 10312.7s, $85.6212
+DOMAIN_DERIVED arvo38764 N=48 (declared by contract synthesis, not given) 2026-11-29T02:16:53+00:00

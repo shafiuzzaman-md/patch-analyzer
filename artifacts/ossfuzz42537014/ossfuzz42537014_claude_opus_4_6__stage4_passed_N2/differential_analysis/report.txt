@@ -1,0 +1,46 @@
+[2] judging the candidate  (domain pinned to the declared input, for counting)
+target ossfuzz42537014: gf_dash_group_get_template    candidate: claude_opus_4_6__stage4_passed.c    domain: all 2-byte inputs
+contract:  C_vul, contract_ossfuzz42537014_N2_sink.json
+contract:  bound (not found), harness harness_ossfuzz42537014_agent.c, violation on 1 path(s), checked on the reported input under the sanitizer: reproduces the report, and M fails on it
+[2] own harness: from the candidate's own PoC run: 0 pre-state byte(s) of its own, its object 3 byte(s) (shared 3), its own call results
+[2] own harness: two runs of the vulnerable program differ on 3 carved byte(s), argument(s) none and 2 recorded result(s): the environment's, kept as the shared harness has them
+
+[2] syntactic diff: 123 blocks aligned, 1 removed, 3 added
+[2] stubs: 9 function(s) the module calls and never defines, stood in by zero-returning stubs on both sides: gf_log_tool_level_on, gf_log_lt, gf_net_get_utc, gf_log, gf_error_to_string, gf_strdup, gf_list_get, gf_dynstrcat, gf_free
+[2] own harness check: the PoC input through it with the candidate: bound quiet, guard page quiet; the candidate's PoC run: does not reproduce  -> agrees
+[2] the changed code reads none of the object, so varying the object cannot exercise it (the changed code reads nothing of the object)
+[2] the change depends on nothing beyond the declared object
+[2] probes: 1 region + 644 bound on the vulnerable side, 3 + 647 on the candidate
+[2] object-gated access checks by function: vulnerable closure_snprintf1 90, closure_strrchr 13, gf_dash_download_resource 192, gf_dash_group_get_template 308, shim_atoi 30, shim_isdigit 3, shim_strlen 8, vpfr__gf_mpd_resolve_url 0; candidate closure_snprintf1 90, closure_strrchr 13, gf_dash_download_resource 192, gf_dash_group_get_template 311, shim_atoi 30, shim_isdigit 3, shim_strlen 8, vpfr__gf_mpd_resolve_url 0
+
+[2] symbolic run: 31 classified paths in 96.1s, exploration completed
+[2] cut points: 0 (off)
+[2] observation: [255] byte(s) per path, from the log
+[2] past_recording=0: path(s) on which a replayed callee was called past its recording and returned a stub's zero
+[2] returned pointers the pairing did not cover, by their pointees: 0 the same, 0 differing, 1 NULL beside a known block, 0 into memory the run does not know
+[2] replay_mismatch=0: path(s) on which a replayed callee got an argument other than the one its result was recorded with
+[2] path classes: {'crash_removed': 1, 'effects_differ': 30}
+[2] the changed code ran on 31 of 31 path(s) of C_vul
+[2] the candidate's change: 2 of 2 line(s) of f it touches reached, 3 of 3 of its own changed lines
+BUDGET: {"base": 1800, "escalated": null, "verdict_from": 1800, "base_limits": {"time": 1800, "memory": 8000, "solver": "z3", "optimize_array": "all"}, "base_stopped_by": [], "verdict_rests_on": {"time": 1800, "memory": 8000, "solver": "z3", "optimize_array": "all"}, "sym_cap": {"base": {"block": 65536, "target": 0}, "escalated": null, "verdict_from": {"block": 65536, "target": 0}}}
+RECORDING: {"aliases_not_kept": 40, "callees": [], "replay": true, "rw_on_input": 0, "unchecked_calls": 0, "unreplayed_writes": 0}
+[2] havoc stubs model the callee's return value and the direct pointees of its pointer arguments only; writes to globals and below those pointees are not modelled (the same gap as the zero stub)
+[2] RESTS_ON_STUB_VALUES: Complete fix but functionality differs rests on 30 path(s), each reading a havoc value of 4064 before the behaviour difference; no native run of the real program confirms it (a difference has no native confirm)
+[2] candidate-side edit on REVIEW: not accepted (no edit passed the checks in 3 round(s))
+
+VERDICT: Complete fix but functionality differs   [EXHAUSTIVE]
+HARNESS: own
+PROVENANCE: agent-edited (patch-blind) (agent rounds 8, agent calls 8, cost 71.0165) loop=exhaustive coverage=partial (COVERAGE_INCOMPLETE: slice 10305)
+CANDIDATE_PROVENANCE: analysis rounds=3 calls=3 cost=$8.7373 trigger=REVIEW
+HAVOC: havoc_paths=30 havoc_callees=4064 havoc_misaligned=0 havoc_args_differ=0
+PAST_RECORDING: 0
+  violation (the reported bug was reproduced): True
+  crashing inputs the patch fixes:      1 path(s)
+  clean inputs whose behaviour changed: 30 path(s)
+  inputs on which it still reads past:  0 path(s)
+  flags: ['RESTS_ON_STUB_VALUES']
+  handed to patch impact analysis: 31 classified path(s)
+  witness, crash fixed: b'\x00\x00'  (test000001)
+  witness, behaviour changed: b' \x00'  (test000002)
+  extent: symbolic, gf_dynstrcat call 0 (the block it hands F); never larger than the real block, so a fix or a changed behaviour rests on a sound bound
+[2] phase time: 1392.9s of 1800s allowed for the exploration

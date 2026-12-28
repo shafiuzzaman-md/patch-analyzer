@@ -1,0 +1,22 @@
+stubval_DERIVE - arvo44695m N=18 2026-12-06T23:51:08+00:00 S=$RUNS_ROOT/tmp/stubval/scratch/derive_arvo44695m.1796601068
+specification run for parse_primitive (arvo44695m), domain = all 18-byte inputs
+harness: harness_arvo44695m_agent.c  exploration budget 300s
+
+[exploration]      26 paths, 126179 solver queries, exploration completed
+[precondition]     NOT COUNTED: the harness evaluates a klee_assume and the domain is too large to run through it in full; its size is what the counter measures over the paths
+[write set]        the call writes [0, 8] byte(s), read off the undo log
+[coverage]         the domain reaches 30 of the function's 63 basic blocks (48%)
+[poc]              the reported crashing input b'\x02\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\xff\x00\x00\x020e' (found by the search through the harness): faults under the guard page: yes; the declared bound fires on it: yes; 154 check(s) inside the function
+[reachability]     the crash is reproduced; the symbolic run violates the bound on 4 path(s)
+[sink object]      engine-owned, 18 byte(s): a redzone of 8, 2 byte(s) at offset 8, the input elsewhere, a redzone of 8; declared E at offset 10
+[bounds checks]    214 access check(s) over 5 function(s): parse_primitive 154, parse_decimal 32, shim_strncmp 25, shim_isdigit 3, plist_new_plist_data 0
+[stubs]            5 function(s) the module calls and never defines, stood in by zero-returning stubs: plist_new_bool, plist_new_node, plist_new_uint, pow, plist_new_real
+
+[bound validation] the harness declares a span of 2 byte(s) for an object of 18
+                   replayed the reported input under the sanitizer: reproduces the report, and M fails on it through both oracles
+                   the declared bound fires on 1 of them
+                   reads past the end that it misses:    0
+                   reads it flags that never went past:  0
+                   every path replayed on its own witness: 26 path(s), 0 disagreeing with the symbolic run
+
+contract ADMITTED, written to contract_arvo44695m_N18_sink.json  (13.1s)

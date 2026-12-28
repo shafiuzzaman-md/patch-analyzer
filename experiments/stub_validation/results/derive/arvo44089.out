@@ -1,0 +1,21 @@
+stubval_DERIVE fv04 arvo44089v N=17 2026-12-15T23:32:32+00:00 S=$RUNS_ROOT/tmp/vc3/stubval/scratch/derive_fv04_arvo44089v
+specification run for parse_primitive (arvo44089v), domain = all 17-byte inputs
+harness: harness_arvo44089v_agent.c  exploration budget 300s
+
+[exploration]      9 paths, 84548 solver queries, exploration completed
+[precondition]     NOT COUNTED: the harness evaluates a klee_assume and the domain is too large to run through it in full; its size is what the counter measures over the paths
+[write set]        the call writes [0, 4] byte(s), read off the undo log
+[coverage]         the domain reaches 22 of the function's 40 basic blocks (55%)
+[poc]              the reported crashing input b'\x00\x00\x00\x00\x01\x00\x00\x00-\x01\x01\x01\x01\x01\x01\x01\x01' (found by the search through the harness): faults under the guard page: yes; the declared bound fires on it: yes; 99 check(s) inside the function
+[reachability]     the crash is reproduced; the symbolic run violates the bound on 2 path(s)
+[sink object]      engine-owned, 17 byte(s): a redzone of 8, 1 byte(s) at offset 8, the input elsewhere, a redzone of 8; declared E at offset 9
+[bounds checks]    213 access check(s) over 11 function(s): parse_primitive 99, shim_strtol 63, shim_strncmp 25, shim_digit 15, shim_isdigit 3, plist_new_bool 2, plist_new_node 2, plist_new_uint 2, plist_new_real 2, plist_new_plist_data 0, vpfr__atof 0
+
+[bound validation] the harness declares a span of 1 byte(s) for an object of 17
+                   replayed the reported input under the sanitizer: reproduces the report, and M fails on it through both oracles
+                   the declared bound fires on 1 of them
+                   reads past the end that it misses:    0
+                   reads it flags that never went past:  0
+                   every path replayed on its own witness: 9 path(s), 0 disagreeing with the symbolic run
+
+contract ADMITTED, written to contract_arvo44089v_N17_sink.json  (8.3s)

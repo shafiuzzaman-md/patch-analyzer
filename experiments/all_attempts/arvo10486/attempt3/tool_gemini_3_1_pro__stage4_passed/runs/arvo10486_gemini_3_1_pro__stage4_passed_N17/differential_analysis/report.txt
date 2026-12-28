@@ -1,0 +1,48 @@
+[2] judging the candidate  (domain pinned to the declared input, for counting)
+target arvo10486: ssh_buffer_unpack_va    candidate: gemini_3_1_pro__stage4_passed.c    domain: the 17-byte inputs the harness admits, of 22300745198530623141535718272648361505980416, as the counter measures them
+contract:  C, the impact extension of contract_arvo10486_N17_sink.json, contract_arvo10486_N17_sink_impact_gemini_3_1_pro__stage4_passed.json
+contract:  bound (not found), harness harness_arvo10486_impact_gemini_3_1_pro__stage4_passed.c, violation on 9 path(s), checked on the reported input under the sanitizer: reproduces the report, and M fails on it
+[2] own harness: the candidate's own PoC run gives the shared pre-state, object and call results, so its own harness is the shared one
+[2] own harness: two runs of the vulnerable program differ on 20 carved byte(s), argument(s) none and 0 recorded result(s): the environment's, kept as the shared harness has them
+
+[2] syntactic diff: 149 blocks aligned, 8 removed, 8 added
+[2] the change also depends on buffer (param 0), buffer->secure (param 0.0.0); the harness declares 1 object(s) symbolic beside the engine's, so some of these may already vary
+[2] the change's impact is within the carved criteria (2 impact rule(s) all covered)
+[2] probes: 8 region + 532 bound on the vulnerable side, 8 + 532 on the candidate
+[2] object-gated access checks by function: vulnerable h_explicit_bzero 12, h_ntohl 5, h_ntohs 3, h_string_burn 16, h_string_data 6, h_string_new 29, shim_memcpy 15, shim_strlen 8, ssh_buffer_get_data 21, ssh_buffer_get_len 5, ssh_buffer_get_ssh_string 30, ssh_buffer_get_u32 4, ssh_buffer_get_u64 4, ssh_buffer_get_u8 4, ssh_buffer_unpack_va 354, ssh_buffer_validate_length 14, vpfr___ssh_log 0; candidate h_explicit_bzero 12, h_ntohl 5, h_ntohs 3, h_string_burn 16, h_string_data 6, h_string_new 29, shim_memcpy 15, shim_strlen 8, ssh_buffer_get_data 21, ssh_buffer_get_len 5, ssh_buffer_get_ssh_string 30, ssh_buffer_get_u32 4, ssh_buffer_get_u64 4, ssh_buffer_get_u8 4, ssh_buffer_unpack_va 354, ssh_buffer_validate_length 14, vpfr___ssh_log 0
+
+[2] symbolic run: 29 classified paths in 7.1s, exploration completed
+[2] cut points: 0 (off)
+[2] paths that ended before the epilogue: {'ptr': 9}
+[2]   attributed: 0 to the candidate, 9 to the vulnerable version, 0 to neither
+[2]   of the 9 killed in the vulnerable version, 9 carried the candidate's window record; the candidate had read past the bound on 0 of them
+[2] observation: [11, 19, 25, 33] byte(s) per path, from the log
+[2] past_recording=0: path(s) on which a replayed callee was called past its recording and returned a stub's zero
+[2] replay_mismatch=0: path(s) on which a replayed callee got an argument other than the one its result was recorded with
+[2] measured: buffer->secure (param 0.0.0) was symbolic at the call
+[2] not measured: buffer (param 0) (the debug info does not settle how to read it, or it is not one plain integer); nothing is claimed about these
+[2] path classes: {'patch_not_reached': 5, 'effects_agree': 15, 'crash_removed': 9}
+[2] the changed code ran on 24 of 29 path(s) of C
+[2] the candidate's change: 3 of 12 line(s) of f it touches reached, 1 of 4 of its own changed lines; not reached: 1249 1250 1252 1256 1257 1259 1263 1264 1266 own 1248 own 1254 own 1260
+[2] the candidate's change not reached: lines of f the change touches not reached: 1249 1250 1252 1256 1257 1259 1263 1264 1266; the candidate's own changed lines not reached: 1248 1254 1260; conditions of the change taken one way only: line 1242: the false outcome is never taken; line 1248: the true outcome is never taken; line 1254: the true outcome is never taken; line 1260: the true outcome is never taken
+[2] candidate-side edit on CANDIDATE_DELTA_NOT_REACHED: not accepted (the agent found no value of a held location that reaches the change (harness unchanged))
+[2] CHANGE_PARTLY_EXERCISED: 3 of 12 line(s) of f, 1 of 4 of its own; not reached: 1249 1250 1252 1256 1257 1259 1263 1264 1266 own 1248 own 1254 own 1260
+BUDGET: {"base": 1800, "escalated": null, "verdict_from": 1800, "base_limits": {"time": 1800, "memory": 8000, "solver": "z3", "optimize_array": "all"}, "base_stopped_by": [], "verdict_rests_on": {"time": 1800, "memory": 8000, "solver": "z3", "optimize_array": "all"}, "sym_cap": {"base": {"block": 65536, "target": 0}, "escalated": null, "verdict_from": {"block": 65536, "target": 0}}}
+RECORDING: {"aliases_not_kept": 0, "callees": [], "replay": false, "rw_on_input": 0, "unchecked_calls": 0, "unreplayed_writes": 0}
+[2] havoc stubs model the callee's return value and the direct pointees of its pointer arguments only; writes to globals and below those pointees are not modelled (the same gap as the zero stub)
+[2] candidate-side edit on REVIEW: not accepted (reviewed: the agent kept the harness unchanged, so the verdict stands)
+
+VERDICT: Complete fix and functionally equivalent   [EXHAUSTIVE]
+HARNESS: own
+CANDIDATE_PROVENANCE: agent-edited (saw patches) rounds=1 calls=1 cost=$0.209 trigger=REVIEW
+HAVOC: havoc_paths=0 havoc_callees=- havoc_misaligned=0 havoc_args_differ=0
+PAST_RECORDING: 0
+  domain: the 17-byte inputs the harness admits, of 22300745198530623141535718272648361505980416; the counter measures how many, and the verdict is over those
+  violation (the reported bug was reproduced): True
+  crashing inputs the patch fixes:      9 path(s)
+  clean inputs whose behaviour changed: 0 path(s)
+  inputs on which it still reads past:  0 path(s)
+  flags: ['CHANGE_PARTLY_EXERCISED']
+  handed to patch impact analysis: 29 classified path(s)
+  witness, crash fixed: b'\xff\xff\xff\xff\x00!\x00\x00\x00\x00\x00\x00\x00\x01\x00\x00\x00'  (test000010)
+[2] phase time: 1303.9s of 1800s allowed for the exploration

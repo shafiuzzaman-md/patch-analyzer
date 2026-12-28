@@ -1,0 +1,121 @@
+{
+ "ok": true,
+ "additions": [],
+ "evidence": {
+  "range": [
+   {
+    "argument": 2,
+    "name": "argc",
+    "values": [
+     "range",
+     [
+      -1,
+      11
+     ]
+    ],
+    "sites": [
+     {
+      "site": "src-vul/libssh/src/buffer.c:1329",
+      "argument": "argc",
+      "literal": null,
+      "in": null
+     }
+    ],
+    "ok": true,
+    "cited_only": [
+     "src-vul/libssh/src/buffer.c:1329"
+    ]
+   }
+  ],
+  "replay": [
+   {
+    "callee": "ssh_buffer_get_u8",
+    "bound": "return in {0,1} (buffer.c:701 forwards to ssh_buffer_get_data with len=sizeof(uint8_t)=1",
+    "ok": true,
+    "why": "cited: src-vul/libssh/src/buffer.c:701",
+    "cites": [
+     {
+      "cite": "src-vul/libssh/src/buffer.c:701",
+      "text": "return ssh_buffer_get_data(buffer,data,sizeof(uint8_t));"
+     }
+    ],
+    "leaf": true
+   }
+  ]
+ },
+ "advice": [],
+ "constrained": {
+  "objects": [],
+  "by_kind": {},
+  "unrecorded": [],
+  "assumes": 2,
+  "domain": {
+   "bytes": 17,
+   "constrained": 0,
+   "free": 17
+  }
+ },
+ "stub_plan": {
+  "entries": {
+   "ssh_buffer_get_len": {
+    "influences": "none",
+    "preserves": "real",
+    "constraint": "none",
+    "writes": "max_len (local",
+    "how": "the real, unmodified ssh_buffer_get_len runs"
+   },
+   "ssh_buffer_get_ssh_string": {
+    "influences": "vulnerability",
+    "preserves": "real",
+    "constraint": "none",
+    "writes": "none (returns a value that buffer.c:1140 assigns to *o.string)",
+    "how": "the real, unmodified ssh_buffer_get_ssh_string runs twice, matching the PoC's own two calls on the fixed format \"bSS\"."
+   },
+   "ssh_buffer_get_u8": {
+    "influences": "vulnerability",
+    "preserves": "symbolic",
+    "constraint": "source buffer.c:701,681,685",
+    "bound": "return in {0,1} (buffer.c:701 forwards to ssh_buffer_get_data with len=sizeof(uint8_t)=1",
+    "writes": "buffer->pos (argument 0, offset 24, recorded 0x1d) and *data (argument 1, recorded 0x20)",
+    "how": "the real body is replaced by vprr__ssh_buffer_get_u8, applying the recorded side effects and substituting the domain's symbolic 4-byte value for the return, bounded to {0,1}."
+   }
+  },
+  "checked": []
+ },
+ "C3": {
+  "ok": true,
+  "failures": []
+ },
+ "C1": {
+  "ok": true,
+  "failures": [],
+  "additions": [],
+  "stub_state": {}
+ },
+ "C2": {
+  "ok": true,
+  "failures": []
+ },
+ "domain": {
+  "ok": true,
+  "failures": [],
+  "locations_draft": 10,
+  "locations_agent": 10,
+  "widened": 0,
+  "widened_at": [],
+  "agent_at": [
+   "('arg', 2)",
+   "(1, 0)",
+   "(1, 10)",
+   "(1, 11)",
+   "(1, 12)",
+   "(1, 13)",
+   "(1, 14)",
+   "(1, 15)",
+   "(1, 8)",
+   "(1, 9)"
+  ]
+ },
+ "stub_state": {},
+ "message": ""
+}

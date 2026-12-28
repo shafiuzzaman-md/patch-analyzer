@@ -1,0 +1,34 @@
+{
+  "name": "flacrice",
+  "function": "FLAC__bitreader_read_rice_signed_block",
+  "ret": "int",
+  "params": [
+    [
+      "struct FLAC__BitReader *",
+      "a_br"
+    ],
+    [
+      "int *",
+      "a_vals"
+    ],
+    [
+      "uint32_t",
+      "a_nvals"
+    ],
+    [
+      "uint32_t",
+      "a_parameter"
+    ]
+  ],
+  "sink_arg": 0,
+  "dir": "flacrice",
+  "vulnerable": "vul.c",
+  "replay_call": "(void)VPBUF; (void)VPLEN;",
+  "truth_call": "{ (void)buf; (void)n; vp_obs = 0; }",
+  "harness_callbacks": [
+    "vp_client_read"
+  ],
+  "setup_calls": [
+    "FLAC__bitreader_init"
+  ]
+}

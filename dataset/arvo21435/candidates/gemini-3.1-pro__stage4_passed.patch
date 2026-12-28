@@ -1,0 +1,15 @@
+--- a/leptonica/src/tiffio.c
++++ b/leptonica/src/tiffio.c
+@@ -556,6 +556,12 @@
+     bpl = 4 * wpl;
+ 
+     TIFFGetFieldDefaulted(tif, TIFFTAG_COMPRESSION, &tiffcomp);
++
++    if (spp == 1 && tiffcomp == COMPRESSION_OJPEG && bps != 8) {
++        L_ERROR("invalid bps = %d for OJPEG\n", procName, bps);
++        pixDestroy(&pix);
++        return NULL;
++    }
+ 
+         /* Thanks to Jeff Breidenbach, we now support reading 8 bpp
+          * images encoded in the long-deprecated old jpeg format,

@@ -1,0 +1,38 @@
+{
+ "functions": {
+  "src/pkcs15init/pkcs15-lib.c:sc_pkcs15init_delete_by_path": {
+   "state": "split",
+   "n_cus": 1,
+   "n_valid": 1,
+   "compiles": true,
+   "dse_inputs": true,
+   "cmp": {
+    "equal": [
+     "sc_pkcs15init_verify_secret(profile, p15card, 0 ? file_tmp : file, sc_file_get_acl_entry(file, 2)->method, sc_file_get_acl_entry(file, 2)->key_ref)",
+     "sc_select_file(p15card->card, &file->path, &file_tmp)",
+     "sc_pkcs15init_authenticate(profile, p15card, parent, 2)",
+     "sc_select_file(p15card->card, &path, &parent)",
+     "-1211"
+    ],
+    "restricted": [
+     "sc_delete_file(p15card->card, &path)",
+     "sc_select_file(p15card->card, &path, &file)",
+     "sc_pkcs15init_authenticate(profile, p15card, file, 2)",
+     "0",
+     "sc_pkcs15init_authenticate(profile, p15card, file, 8)"
+    ],
+    "changed": [],
+    "lost": [],
+    "new": [
+     "-1300"
+    ],
+    "z3_error": []
+   },
+   "dse": "no_difference"
+  }
+ },
+ "notes": [],
+ "verdict": "safe",
+ "reason": "all 1 CUs safe",
+ "seconds": 56.2
+}

@@ -1,0 +1,26 @@
+[3] quantifying the impact  (under /opt/counting/bin/python)
+target arvo12420, candidate gpt_5_4_codex__stage4_passed, counting with ganak over vp_cut:1B, vp_input:32B, vp_mfail:1B, vp_mismatch:1B, vp_reached:1B, vp_rec:12B, vp_win:12B; projected onto vp_input; symbolic on some paths only, counted as a havoc stub's values are: vp_mismatch
+  worst-cell assignment: {'groups': 2, 'sizes': [1, 1], 'grouping_s': 0.0, 'pairs': {'by_prefix': 1, 'by_fallback': 0, 'together': 0}, 'seconds': 0.0}
+verdict Complete fix but functionality differs [PARTIAL], 2 classified path(s) from differential analysis
+  the domain is the 4294967296 inputs the harness admits, of 340282366920938463463374607431768211456, counted here: every path's constraint carries the harness's klee_assume
+  vulnerability impact
+    removed                     1   crashing inputs the patch removes
+    remaining                   0   crashing inputs that remain, the fix is incomplete
+  functionality impact
+    introduced                  0   clean inputs it makes violate the bound
+    divergent          4294967295   the observable effects differ
+    equivalent                  0   observationally equivalent
+    a havoc stub's symbolic result decides some cells: each input is counted once, in its worst cell (remaining, introduced, divergent, removed, equivalent), so V is an upper bound and the equivalent share a lower bound
+    the harness makes vp_mismatch symbolic on some paths only, so they are counted as a havoc stub's results are, not as inputs
+    total              4294967296   the whole domain, counted exactly
+  of the 4294967295 input(s) that do not crash, 0.0% behave as they did before the patch
+  V = 0.0% of the domain remains or is introduced; the vulnerability space is 0.0% of it
+  shares of the candidate's own domain: removed 0.0%, remaining 0.0%
+cells removed=1 remaining=0 introduced=0 divergent=4294967295 equivalent=0 trivially_equivalent=0 environment_incomplete=0 candidate_off_object=0 total=4294967296 domain=4294967296 uncounted=0 equivalent_pct=0.0 v_pct=0.0 vul_share_pct=0.0 removed_pct=0.0 remaining_pct=0.0 counting=exact assignment=worst_cell
+counting time: 0.1s, 1200s allowed per path, 4800s in all
+CONTRACT: {"added": [], "built_from": ["gpt_5_4_codex__stage4_passed"], "contract": "contract_arvo12420_N16_sink.json", "determined": [], "domain": {"agent": {"gate": null, "locations": null, "ok": null}, "held_rule": 4, "input_bytes": 16, "rule": null}, "introduced_variables": [], "new_observables": [], "unresolved": [], "vulnerability_part": "contract_arvo12420_N16_sink.json", "why_C_vul": "no candidate's change adds a deciding byte"}
+
+total time 573.5s
+=== verification output: Complete fix but functionality differs   [PARTIAL] ===
+=== impact output: exact   removed=1 remaining=0 introduced=0 divergent=4294967295 equivalent=0 trivially_equivalent=0 environment_incomplete=0 candidate_off_object=0 total=4294967296 domain=4294967296 uncounted=0 equivalent_pct=0.0 v_pct=0.0 vul_share_pct=0.0 removed_pct=0.0 remaining_pct=0.0 counting=exact assignment=worst_cell   V=0 ===
+FLAG: S_VUL_INCONSISTENT arvo12420 over 4294967296 shared input(s): claude_opus_4_6__stage4_passed:1 gemini_3_1_pro__stage4_passed:1 gpt_5_4_codex__stage4_passed:1 noop:1 patched:unscalable

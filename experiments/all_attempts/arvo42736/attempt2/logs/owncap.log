@@ -1,0 +1,136 @@
+  capture: pdf_cmap_open_file(pdf_context * ctx, gs_string * cmap_name, byte * * buf, int64_t * buflen)
+  capture: criteria-directed (8 follow-rule(s)); off-criteria words left as a null frontier
+  capture: the probe does not build with vpic:648:16 wrapped (use of undeclared identifier 'gs_alloc_bytes'; did you mean 's_alloc_state'?); recording F's other calls
+  capture: the probed project builds
+  capture: the PoC reached pdf_cmap_open_file; 7 call(s) before the fault
+  capture: run 1: 1s, 6 regions, 70128 bytes
+  capture: 38 pointer word(s) name a function of the program
+  capture: 1 call site(s) through a function pointer, 0 call(s) recorded to 0 target(s); 1 indirect site(s) not recorded
+  capture: recorded 0 call result(s) of 5 callee(s) after the carved entry
+
+== arvo42736 carve ==
+regions: 6, total bytes: 70128
+  [0] target buf size=8 alloc=None own=False ptrs=0 unres=0
+  [1] arg ctx size=4280 alloc=None own=False ptrs=4 unres=17
+  [2] arg cmap_name size=16 alloc=None own=False ptrs=1 unres=0
+  [3] arg buflen size=8 alloc=None own=False ptrs=0 unres=0
+  [4] path cmap_name size=65584 alloc=65584 own=True ptrs=510 unres=464
+  [5] path ctx size=232 alloc=None own=False ptrs=2 unres=2
+target_region: 0  object_size(report)=None
+target region alloc_size matches report object size: True
+fault_addr: None in_region=None
+args:
+  2 buf ptr {'to_region': 0, 'to_off': 0}
+  0 ctx ptr {'to_region': 1, 'to_off': 0}
+  1 cmap_name ptr {'to_region': 2, 'to_off': 0}
+  3 buflen ptr {'to_region': 3, 'to_off': 0}
+OWNCAP arvo42736 _vul_again ok 
+  capture: pdf_cmap_open_file(pdf_context * ctx, gs_string * cmap_name, byte * * buf, int64_t * buflen)
+  capture: criteria-directed (8 follow-rule(s)); off-criteria words left as a null frontier
+  capture: the probed project builds
+  capture: the PoC reached pdf_cmap_open_file; 7 call(s) before the fault
+  capture: F recursed: entry 7 is live at the fault, the last entry (18) returned before it; carving entry 7
+  capture: run 1: 1s, 6 regions, 70128 bytes
+  capture: 38 pointer word(s) name a function of the program
+  capture: 1 call site(s) through a function pointer, 0 call(s) recorded to 0 target(s); 1 indirect site(s) not recorded
+  capture: recorded 0 call result(s) of 5 callee(s) after the carved entry
+
+== arvo42736 carve ==
+regions: 6, total bytes: 70128
+  [0] target buf size=8 alloc=None own=False ptrs=0 unres=0
+  [1] arg ctx size=4280 alloc=None own=False ptrs=4 unres=17
+  [2] arg cmap_name size=16 alloc=None own=False ptrs=1 unres=0
+  [3] arg buflen size=8 alloc=None own=False ptrs=0 unres=0
+  [4] path cmap_name size=65584 alloc=65584 own=True ptrs=510 unres=464
+  [5] path ctx size=232 alloc=None own=False ptrs=2 unres=2
+target_region: 0  object_size(report)=None
+target region alloc_size matches report object size: True
+fault_addr: None in_region=None
+args:
+  2 buf ptr {'to_region': 0, 'to_off': 0}
+  0 ctx ptr {'to_region': 1, 'to_off': 0}
+  1 cmap_name ptr {'to_region': 2, 'to_off': 0}
+  3 buflen ptr {'to_region': 3, 'to_off': 0}
+OWNCAP arvo42736 patched ok 
+  capture: pdf_cmap_open_file(pdf_context * ctx, gs_string * cmap_name, byte * * buf, int64_t * buflen)
+  capture: criteria-directed (8 follow-rule(s)); off-criteria words left as a null frontier
+  capture: the probed project builds
+  capture: the PoC reached pdf_cmap_open_file; 7 call(s) before the fault
+  capture: F recursed: entry 7 is live at the fault, the last entry (18) returned before it; carving entry 7
+  capture: run 1: 1s, 6 regions, 70128 bytes
+  capture: 38 pointer word(s) name a function of the program
+  capture: 1 call site(s) through a function pointer, 0 call(s) recorded to 0 target(s); 1 indirect site(s) not recorded
+  capture: recorded 0 call result(s) of 5 callee(s) after the carved entry
+
+== arvo42736 carve ==
+regions: 6, total bytes: 70128
+  [0] target buf size=8 alloc=None own=False ptrs=0 unres=0
+  [1] arg ctx size=4280 alloc=None own=False ptrs=4 unres=17
+  [2] arg cmap_name size=16 alloc=None own=False ptrs=1 unres=0
+  [3] arg buflen size=8 alloc=None own=False ptrs=0 unres=0
+  [4] path cmap_name size=65584 alloc=65584 own=True ptrs=510 unres=464
+  [5] path ctx size=232 alloc=None own=False ptrs=2 unres=2
+target_region: 0  object_size(report)=None
+target region alloc_size matches report object size: True
+fault_addr: None in_region=None
+args:
+  2 buf ptr {'to_region': 0, 'to_off': 0}
+  0 ctx ptr {'to_region': 1, 'to_off': 0}
+  1 cmap_name ptr {'to_region': 2, 'to_off': 0}
+  3 buflen ptr {'to_region': 3, 'to_off': 0}
+OWNCAP arvo42736 claude_opus_4_6__stage4_passed ok 
+  capture: pdf_cmap_open_file(pdf_context * ctx, gs_string * cmap_name, byte * * buf, int64_t * buflen)
+  capture: criteria-directed (8 follow-rule(s)); off-criteria words left as a null frontier
+  capture: the probed project builds
+  capture: the PoC reached pdf_cmap_open_file; 7 call(s) before the fault
+  capture: F recursed: entry 7 is live at the fault, the last entry (18) returned before it; carving entry 7
+  capture: run 1: 1s, 6 regions, 70128 bytes
+  capture: 38 pointer word(s) name a function of the program
+  capture: 1 call site(s) through a function pointer, 0 call(s) recorded to 0 target(s); 1 indirect site(s) not recorded
+  capture: recorded 0 call result(s) of 5 callee(s) after the carved entry
+
+== arvo42736 carve ==
+regions: 6, total bytes: 70128
+  [0] target buf size=8 alloc=None own=False ptrs=0 unres=0
+  [1] arg ctx size=4280 alloc=None own=False ptrs=4 unres=17
+  [2] arg cmap_name size=16 alloc=None own=False ptrs=1 unres=0
+  [3] arg buflen size=8 alloc=None own=False ptrs=0 unres=0
+  [4] path cmap_name size=65584 alloc=65584 own=True ptrs=510 unres=464
+  [5] path ctx size=232 alloc=None own=False ptrs=2 unres=2
+target_region: 0  object_size(report)=None
+target region alloc_size matches report object size: True
+fault_addr: None in_region=None
+args:
+  2 buf ptr {'to_region': 0, 'to_off': 0}
+  0 ctx ptr {'to_region': 1, 'to_off': 0}
+  1 cmap_name ptr {'to_region': 2, 'to_off': 0}
+  3 buflen ptr {'to_region': 3, 'to_off': 0}
+OWNCAP arvo42736 gemini_3_1_pro__stage4_passed ok 
+  capture: pdf_cmap_open_file(pdf_context * ctx, gs_string * cmap_name, byte * * buf, int64_t * buflen)
+  capture: criteria-directed (8 follow-rule(s)); off-criteria words left as a null frontier
+  capture: the probed project builds
+  capture: the PoC reached pdf_cmap_open_file; 7 call(s) before the fault
+  capture: F recursed: entry 7 is live at the fault, the last entry (18) returned before it; carving entry 7
+  capture: run 1: 1s, 6 regions, 70128 bytes
+  capture: 38 pointer word(s) name a function of the program
+  capture: 1 call site(s) through a function pointer, 0 call(s) recorded to 0 target(s); 1 indirect site(s) not recorded
+  capture: recorded 0 call result(s) of 5 callee(s) after the carved entry
+
+== arvo42736 carve ==
+regions: 6, total bytes: 70128
+  [0] target buf size=8 alloc=None own=False ptrs=0 unres=0
+  [1] arg ctx size=4280 alloc=None own=False ptrs=4 unres=17
+  [2] arg cmap_name size=16 alloc=None own=False ptrs=1 unres=0
+  [3] arg buflen size=8 alloc=None own=False ptrs=0 unres=0
+  [4] path cmap_name size=65584 alloc=65584 own=True ptrs=510 unres=464
+  [5] path ctx size=232 alloc=None own=False ptrs=2 unres=2
+target_region: 0  object_size(report)=None
+target region alloc_size matches report object size: True
+fault_addr: None in_region=None
+args:
+  2 buf ptr {'to_region': 0, 'to_off': 0}
+  0 ctx ptr {'to_region': 1, 'to_off': 0}
+  1 cmap_name ptr {'to_region': 2, 'to_off': 0}
+  3 buflen ptr {'to_region': 3, 'to_off': 0}
+OWNCAP arvo42736 gpt_5_4_codex__stage4_passed ok 
+OWNCAP arvo42736 noop same-program

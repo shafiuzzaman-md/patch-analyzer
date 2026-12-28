@@ -1,0 +1,26 @@
+[1] contract already admitted, reusing contract_arvo12420_N16_sink.json
+
+[1] C: extending contract_arvo12420_N16_sink.json once with the bytes 1 candidate(s)' changes decide on
+  domain agent: the gated plan of 16 deciding byte(s) from the run at another width (the return of idn2_lookup_u8 byte 0, the return of idn2_lookup_u8 byte 1, the return of idn2_lookup_u8 byte 2, the return of idn2_lookup_u8 byte 3, argument 3 byte 0, argument 3 byte 1, argument 3 byte 2, argument 3 byte 3, argument 1 byte 0, argument 1 byte 1, argument 1 byte 2, argument 1 byte 3, argument 1 byte 4, argument 1 byte 5, argument 1 byte 6, argument 1 byte 7)
+[1] C: carve: C_vul's; slicing 1 candidates' changed operations: 0 captured value(s) made symbolic, 0 held, 0 argument(s) and 0 pointer offset(s) made symbolic
+[1] C:   argument 1: read by the change, an input location of C_vul; it stays as C_vul has it
+[1] C:   argument 3: read by the change, an input location of C_vul; it stays as C_vul has it
+[1] C:   changed-region slice, line 622: the result of shim_strlen (a call result: its own value is not made symbolic; the objects its pointer arguments point into are, where it is defined in the module)
+[1] C:   changed-region slice, line 614: the result of idn2_lookup_u8 (a call result: its own value is not made symbolic; the objects its pointer arguments point into are, where it is defined in the module)
+[1] C:   changed-region slice, line 614: the result of u32_to_u8 (a call result: its own value is not made symbolic; the objects its pointer arguments point into are, where it is defined in the module)
+[1] C:   changed-region slice, line 614: the result of malloc (a call result: its own value is not made symbolic; the objects its pointer arguments point into are, where it is defined in the module)
+[1] C: no candidate's change adds a deciding byte, so C is C_vul
+[1] C: gemini_3_1_pro__stage4_passed is judged on contract_arvo12420_N16_sink.json
+[1] PoC on the candidate: no error
+
+contract for idn2_to_ascii_4i  (harness harness_arvo12420_agent.c, admitted: True)
+  bound         (not found)
+  exploration   2 paths, completed: True
+  domain        None of 340282366920938463463374607431768211456 16-byte inputs admitted, None excluded, counted: True
+  coverage      9 of 16 blocks
+  poc           b'\x00\x00\x00\x00\x04\x00\x00\x00\r\x00\x00\x00\x00\x00\x00\x00': faulted True, declared bound fired True
+  violation        present True, on 1 path(s)
+  validation    bound fires on 1 of 2 replayed, missed 0, spurious 0
+  stubs         14 function(s) the module never defines, stood in: u8_strlen, strchrnul, _idn2_ascii_p, _idn2_u8_to_u32_nfc, _idn2_label_test, _idn2_punycode_encode, u8_to_u32, get_idna_map, map_is, get_map_data, u32_normalize, u32_to_u8
+  closure       2022 byte(s) from the agent: 7 macro(s), 1 type(s), 0 function(s)
+  synthesis     1 round(s): 1: ADMITTED

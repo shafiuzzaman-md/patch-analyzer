@@ -1,0 +1,23 @@
+--- a/ghostpdl/pdf/pdf_deref.c	2026-04-15 16:39:52.303560405 +0000
++++ b/ghostpdl/pdf/pdf_deref.c	2026-04-15 16:40:11.540095262 +0000
+@@ -538,7 +538,7 @@
+                                  const xref_entry *entry)
+ {
+     int code = 0;
+-    xref_entry *compressed_entry = &ctx->xref_table->xref[entry->u.compressed.compressed_stream_num];
++    xref_entry *compressed_entry;
+     pdf_c_stream *compressed_stream = NULL;
+     pdf_c_stream *SubFile_stream = NULL;
+     pdf_c_stream *Object_stream = NULL;
+@@ -552,6 +552,11 @@
+     pdf_name *Type = NULL;
+     pdf_obj *temp_obj;
+ 
++    if (entry->u.compressed.compressed_stream_num >= ctx->xref_table->xref_size)
++        return_error(gs_error_rangecheck);
++
++    compressed_entry = &ctx->xref_table->xref[entry->u.compressed.compressed_stream_num];
++
+     if (ctx->args.pdfdebug) {
+         dmprintf1(ctx->memory, "%% Reading compressed object (%"PRIi64" 0 obj)", obj);
+         dmprintf1(ctx->memory, " from ObjStm with object number %"PRIi64"\n", compressed_entry->object_num);

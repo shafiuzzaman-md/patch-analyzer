@@ -1,0 +1,23 @@
+uni-klee --libc=uclibc --posix-runtime --external-calls=all --allocate-determ --write-smt2s --write-kqueries --log-trace --max-memory=0 --max-solver-time=10s --target-function=Classifier_read --non-cond-patch --link-llvm-lib=/w/models.bc --allocate-determ-size=2048 --istats-write-interval=1000000s --max-time=12h --no-exit-on-error --symbolize-level=high --max-forks-per-phases=256,256,64 --start-from-snapshot --output-dir=/root/projects/CPR/patches/arvo/openexr/arvo59070n/poc-patched/high-0 --patch-id=0,1 --snapshot=/root/projects/CPR/patches/arvo/openexr/arvo59070n/poc-patched/snapshot-high/snapshot-last.json openexr_exrcorecheck_fuzzer.bc poc
+PID: 2645
+Using monotonic steady clock with 1/1000000000s resolution
+Started: 2026-12-23 05:25:22
+BEGIN searcher description
+<InterleavedSearcher> containing 2 searchers:
+RandomPathSearcher
+WeightedRandomSearcher::CoveringNew
+</InterleavedSearcher>
+END searcher description
+Finished: 2026-12-23 05:43:48
+Elapsed: 00:18:26
+KLEE: done: explored paths = 256
+KLEE: done: avg. constructs per query = 130
+KLEE: done: total queries = 298
+KLEE: done: valid queries = 72
+KLEE: done: invalid queries = 226
+KLEE: done: query cex = 298
+
+KLEE: done: total instructions = 3876366
+KLEE: done: completed paths = 702
+KLEE: done: generated tests = 1404
+KLEE: done: count symbolic = 3

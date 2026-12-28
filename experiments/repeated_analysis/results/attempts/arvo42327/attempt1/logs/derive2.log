@@ -1,0 +1,23 @@
+contract synthesis: synthesising a harness for pdfi_deref_compressed, domain = chosen by the agent, up to 11 rounds
+proposer: carve
+
+  loop: facts from facts.py; F's call tree 11 function(s); COV asks for slice lines 541 560, claude_opus_4_6__stage4_passed 540 541 542 543 544 546 549 550 551 552 555, gemini_3_1_pro__stage4_passed 540 541 542 543 544 546 549 550 551 552 555, gpt_5_4_codex__stage4_passed 540 541 542 543 544 546 549 550 551 552 555 616, patched 540 541 542 543 544 546 549 550 551 552 555
+  agent edit: the agent drafts the harness from the facts and the analysis's draft, up to 8 round(s)
+  agent edit round 1: C1-C3 and the domain lock pass (0 addition(s), domain widened by 0); derivation checks C4
+  round 1: COVERAGE_INCOMPLETE -- not reached: lines 616
+  loop: V yes, 1 of 1 violating path(s) at the reported access | VAL 1 of 1 confirmed | COV missing gpt_5_4_codex__stage4_passed 616 | exploration exhaustive
+  cost: $4.09 spent on this task by every agent, of which $3.97 by this one
+  agent edit round 2: C1-C3 and the domain lock pass (0 addition(s), domain widened by 0); derivation checks C4
+  round 2: contract ADMITTED (52 paths, 803.9s)
+  loop: V yes, 1 of 1 violating path(s) at the reported access | VAL 1 of 1 confirmed | COV complete | BRANCH gpt_5_4_codex__stage4_passed 627:no-true | exploration exhaustive
+  PROVENANCE: agent-edited (patch-blind) (agent rounds 2, agent calls 2, cost 10.3172) label=exhaustive
+
+contract admitted after 2 round(s)
+  bound declared by the harness: (not found)
+  domain: 52 paths, exploration completed
+  violation: 1 path(s), witness b'\xfa\x02'
+  bound checked on the reported input under the sanitizer: reproduces the report, and M fails on it, 0 missed, 0 spurious
+  loop: exploration exhaustive; V, VAL and C4 hold; COV complete
+  harness kept as harness_arvo42327_agent.c, contract as contract_arvo42327_N2_sink.json
+  budget: 2 of 11 round(s), 2881.7s; agent: 2 call(s), 2807.7s, 70 in / 318585 out tokens, $10.3172
+DOMAIN_DERIVED arvo42327 N=2 (declared by contract synthesis, not given) 2026-12-04T12:05:48+00:00

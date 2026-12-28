@@ -1,0 +1,22 @@
+stubval_DERIVE - arvo42329 N=4 2026-12-07T00:01:09+00:00 S=$RUNS_ROOT/tmp/stubval/scratch/derive_arvo42329.1796601669
+specification run for pdfi_annot_draw (arvo42329), domain = all 4-byte inputs
+harness: harness_arvo42329_agent.c  exploration budget 300s
+
+[exploration]      1807 paths, 27316359 solver queries, exploration completed
+[precondition]     all 4294967296 4-byte inputs admitted by the harness (no assume evaluated on any of the 1775 witnesses or 4096 sampled inputs, so nothing is excluded)
+[write set]        the call writes [4, 8, 12, 16, 20] byte(s), read off the undo log
+[coverage]         the domain reaches 24 of the function's 26 basic blocks (92%)
+[poc]              the reported crashing input b'aaaa' (found by the search through the harness): faults under the guard page: yes; the declared bound fires on it: yes; 57 check(s) inside the function
+[reachability]     the crash is reproduced; the symbolic run violates the bound on 160 path(s)
+[sink object]      engine-owned, 116 byte(s): a redzone of 8, 100 byte(s) at offset 8, the input elsewhere, a redzone of 8; declared E at offset 108
+[bounds checks]    4758 access check(s) over 108 function(s): pdfi_annot_draw_InkList 211, pdfi_annot_draw_Squiggly 163, pdfi_annot_draw_Popup 159, pdfi_annot_draw_Text 143, pdfi_annot_draw_FreeText 138, pdfi_annot_display_formatted_text 116, pdfi_annot_draw_Stamp 115, pdfi_annot_quadpoints2basis 11
+[stubs]            95 function(s) the module calls and never defines, stood in by zero-returning stubs: strlen, memcmp, gs_rotate, gs_setlinejoin, gs_moveto, gs_lineto, pdfi_dict_knownget_type, vprr__pdfi_gsave, pdfi_grestore, pdfi_free_object, pdfi_array_alloc, pdfi_array_get_type ...
+
+[bound validation] the harness declares a span of 100 byte(s) for an object of 4
+                   replayed the reported input under the sanitizer: reproduces the report, and M fails on it through both oracles
+                   the declared bound fires on 1 of them
+                   reads past the end that it misses:    0
+                   reads it flags that never went past:  0
+                   every path replayed on its own witness: 1775 path(s), 0 disagreeing with the symbolic run
+
+contract ADMITTED, written to contract_arvo42329_N4_sink.json  (127.5s)

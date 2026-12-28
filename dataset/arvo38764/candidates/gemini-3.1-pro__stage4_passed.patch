@@ -1,0 +1,18 @@
+diff --git a/libarchive/libarchive/archive_read_support_format_iso9660.c b/libarchive/libarchive/archive_read_support_format_iso9660.c
+index db14d41..4e08817 100644
+--- a/libarchive/libarchive/archive_read_support_format_iso9660.c
++++ b/libarchive/libarchive/archive_read_support_format_iso9660.c
+@@ -1015,6 +1015,13 @@ read_children(struct archive_read *a, struct file_info *parent)
+ 			 * Joliet CD with UCS-2 (16bit) encoding.
+ 			 */
+ 
++			if (*p < 34) {
++				archive_set_error(&a->archive, ARCHIVE_ERRNO_MISC,
++				    "Invalid length of directory record");
++				__archive_read_consume(a, skip_size);
++				return (ARCHIVE_FATAL);
++			}
++
+ 			/* Skip '.' entry. */
+ 			if (*(p + DR_name_len_offset) == 1
+ 			    && *(p + DR_name_offset) == '\0')

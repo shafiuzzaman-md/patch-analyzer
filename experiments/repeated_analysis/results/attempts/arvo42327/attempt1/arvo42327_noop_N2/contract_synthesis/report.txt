@@ -1,0 +1,19 @@
+[1] contract already admitted, reusing contract_arvo42327_N2_sink.json
+
+[1] C: extending contract_arvo42327_N2_sink.json once with the bytes 1 candidate(s)' changes decide on
+[1] C: noop: unchanged program
+[1] C: no candidate changes the function, so C is C_vul
+[1] C: noop is judged on contract_arvo42327_N2_sink.json
+[1] PoC on the candidate: the report reproduces (heap-buffer-overflow in pdfi_deref_compressed): Incomplete fix, witnessed by the PoC
+
+contract for pdfi_deref_compressed  (harness harness_arvo42327_agent.c, admitted: True)
+  bound         (not found)
+  exploration   52 paths, completed: True
+  domain        65536 of 65536 2-byte inputs admitted, 0 excluded, counted: True
+  coverage      18 of 91 blocks
+  poc           b'\xfa\x02': faulted True, declared bound fired True
+  violation        present True, on 1 path(s)
+  validation    bound fires on 1 of 1 replayed, missed 0, spurious 0
+  stubs         21 function(s) the module never defines, stood in: pdfi_read_token, pdfi_unread_tell, pdfi_clearstack, pdfi_pop, pdfi_seek, pdfi_verbose_error, stell, pdfi_obj_dict_to_stream, pdfi_push, pdfi_dict_get_int, gs_sprintf, pdfi_log_info
+  closure       95 byte(s) from the agent: 1 macro(s), 0 type(s), 0 function(s)
+  synthesis     2 round(s): 1: COVERAGE_INCOMPLETE; 2: ADMITTED

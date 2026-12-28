@@ -1,0 +1,384 @@
+{
+ "verdict": {
+  "verdict": "Complete fix but functionality differs",
+  "completeness": "EXHAUSTIVE",
+  "reason": "",
+  "counts": {
+   "candidate_violates_bound": 0,
+   "crash_removed": 25,
+   "effects_differ": 1,
+   "unexplained_difference": 0,
+   "effects_agree": 1,
+   "patch_not_reached": 0,
+   "regression": 0,
+   "vulnerable_not_run": 0
+  },
+  "witness": "test000001",
+  "flags": [
+   "DOMAIN_BLIND",
+   "CHANGE_PARTLY_EXERCISED"
+  ]
+ },
+ "budget": {
+  "base": 1800,
+  "escalated": null,
+  "verdict_from": 1800,
+  "base_limits": {
+   "time": 1800,
+   "memory": 8000,
+   "solver": "z3",
+   "optimize_array": "all"
+  },
+  "base_stopped_by": [],
+  "verdict_rests_on": {
+   "time": 1800,
+   "memory": 8000,
+   "solver": "z3",
+   "optimize_array": "all"
+  },
+  "sym_cap": {
+   "base": {
+    "block": 65536,
+    "target": 0
+   },
+   "escalated": null,
+   "verdict_from": {
+    "block": 65536,
+    "target": 0
+   }
+  }
+ },
+ "harness": {
+  "harness": "own",
+  "equal": false,
+  "extent": 800,
+  "shared_extent": 800,
+  "fixups": 0,
+  "extra_regions": [],
+  "inputs_from": "H's text",
+  "noise": {
+   "bytes": 0,
+   "args": [],
+   "records": 0
+  },
+  "delta": 0,
+  "replay": "own",
+  "boundary_extension": null,
+  "run_real": [],
+  "shared_calls": {},
+  "notes": [
+   "the candidate's run made no call hz_xrealloc#0, which hands F the object; no recorded call of its run returns the block in that role, so its object is the shared one where its F still makes that call, and there is none for M where it does not"
+  ],
+  "object_site": null,
+  "object_absent": true,
+  "why": "",
+  "product": "/opt/vp/work/work_arvo47101_gpt_5_4_codex__stage4_passed_N1_zs/own/harness_own_product.c",
+  "alone": "/opt/vp/work/work_arvo47101_gpt_5_4_codex__stage4_passed_N1_zs/own/harness_own_alone.c",
+  "delta_bytes": [],
+  "check": {
+   "replay": {
+    "ran": true,
+    "declared": false,
+    "faulted": false,
+    "excluded": false,
+    "why": null
+   },
+   "ppoc_reproduced": false,
+   "agrees": true
+  },
+  "provenance": {
+   "kind": "agent-edited (saw patches)",
+   "trigger": "REVIEW",
+   "rounds": 1,
+   "calls": 1,
+   "cost_usd": 1.0902,
+   "checks": {
+    "last": "reviewed: the agent kept the harness unchanged"
+   },
+   "tool_calls": [
+    {
+     "by_kind": {
+      "reach": 3,
+      "static": 9,
+      "build": 3,
+      "concrete": 5,
+      "symbolic": 2
+     },
+     "check_harness": []
+    }
+   ],
+   "restored": 1
+  }
+ },
+ "recording": {
+  "unreplayed_writes": 0,
+  "callees": [],
+  "unchecked_calls": 0,
+  "rw_on_input": 0,
+  "aliases_not_kept": 0,
+  "replay": true
+ },
+ "domain": 256,
+ "space": 256,
+ "region_bytes": {
+  "bytes": 1,
+  "whole": false,
+  "why": "the changed code reads nothing of the object",
+  "declared": 1,
+  "covered": true,
+  "reads_object": false
+ },
+ "change_covered": false,
+ "contract": {
+  "part": "C_vul",
+  "name": "contract_arvo47101_N1_sink.json",
+  "patch_exercised": true
+ },
+ "added_calls": {
+  "defined": [],
+  "exit": [],
+  "exit_local": [],
+  "agent_stub": [],
+  "unmodelled": []
+ },
+ "agent_stub": false,
+ "havoc": {
+  "paths": 0,
+  "keys": [
+   "hz_xrealloc"
+  ],
+  "callees": [],
+  "misaligned": 0,
+  "args_differ": 0,
+  "added": [],
+  "rests_on_stubs": false,
+  "confirmed": false
+ },
+ "spec_split": {
+  "complete": true,
+  "excluded": [],
+  "violating": [
+   "(set-logic QF_AUFBV )\n(declare-fun vp_input () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_mfail () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(assert (let ( (?B1 (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (select  vp_input (_ bv8 32) ) ) ) ) ) ) (and  (and  (=  false (bvule  (_ bv25 32) ?B1 ) ) (bvult  (_ bv800 64) (bvadd  (_ bv40 64) (bvmul  (_ bv32 64) ((_ zero_extend 32)  ?B1 ) ) ) ) ) (=  (_ bv1 8) (select  vp_mfail (_ bv0 32) ) ) ) ) )\n(check-sat)\n(exit)\n",
+   "(set-logic QF_AUFBV )\n(declare-fun vp_input () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_mfail () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(assert (let ( (?B1 (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (select  vp_input (_ bv8 32) ) ) ) ) ) ) (let ( (?B2 (bvmul  (_ bv32 64) ((_ zero_extend 32)  ?B1 ) ) ) ) (and  (and  (and  (=  false (bvule  (_ bv25 32) ?B1 ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv40 64) ?B2 ) ) ) ) (bvult  (_ bv800 64) (bvadd  (_ bv72 64) ?B2 ) ) ) (=  (_ bv1 8) (select  vp_mfail (_ bv0 32) ) ) ) ) ) )\n(check-sat)\n(exit)\n",
+   "(set-logic QF_AUFBV )\n(declare-fun vp_input () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_mfail () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(assert (let ( (?B1 (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (select  vp_input (_ bv8 32) ) ) ) ) ) ) (let ( (?B2 (bvmul  (_ bv32 64) ((_ zero_extend 32)  ?B1 ) ) ) ) (and  (and  (and  (and  (=  false (bvule  (_ bv25 32) ?B1 ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv40 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv72 64) ?B2 ) ) ) ) (bvult  (_ bv800 64) (bvadd  (_ bv104 64) ?B2 ) ) ) (=  (_ bv1 8) (select  vp_mfail (_ bv0 32) ) ) ) ) ) )\n(check-sat)\n(exit)\n",
+   "(set-logic QF_AUFBV )\n(declare-fun vp_input () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_mfail () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(assert (let ( (?B1 (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (select  vp_input (_ bv8 32) ) ) ) ) ) ) (let ( (?B2 (bvmul  (_ bv32 64) ((_ zero_extend 32)  ?B1 ) ) ) ) (and  (and  (and  (and  (and  (=  false (bvule  (_ bv25 32) ?B1 ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv40 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv72 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv104 64) ?B2 ) ) ) ) (bvult  (_ bv800 64) (bvadd  (_ bv136 64) ?B2 ) ) ) (=  (_ bv1 8) (select  vp_mfail (_ bv0 32) ) ) ) ) ) )\n(check-sat)\n(exit)\n",
+   "(set-logic QF_AUFBV )\n(declare-fun vp_input () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_mfail () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(assert (let ( (?B1 (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (select  vp_input (_ bv8 32) ) ) ) ) ) ) (let ( (?B2 (bvmul  (_ bv32 64) ((_ zero_extend 32)  ?B1 ) ) ) ) (and  (and  (and  (and  (and  (and  (=  false (bvule  (_ bv25 32) ?B1 ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv40 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv72 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv104 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv136 64) ?B2 ) ) ) ) (bvult  (_ bv800 64) (bvadd  (_ bv168 64) ?B2 ) ) ) (=  (_ bv1 8) (select  vp_mfail (_ bv0 32) ) ) ) ) ) )\n(check-sat)\n(exit)\n",
+   "(set-logic QF_AUFBV )\n(declare-fun vp_input () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_mfail () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(assert (let ( (?B1 (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (select  vp_input (_ bv8 32) ) ) ) ) ) ) (let ( (?B2 (bvmul  (_ bv32 64) ((_ zero_extend 32)  ?B1 ) ) ) ) (and  (and  (and  (and  (and  (and  (and  (=  false (bvule  (_ bv25 32) ?B1 ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv40 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv72 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv104 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv136 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv168 64) ?B2 ) ) ) ) (bvult  (_ bv800 64) (bvadd  (_ bv200 64) ?B2 ) ) ) (=  (_ bv1 8) (select  vp_mfail (_ bv0 32) ) ) ) ) ) )\n(check-sat)\n(exit)\n",
+   "(set-logic QF_AUFBV )\n(declare-fun vp_input () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_mfail () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(assert (let ( (?B1 (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (select  vp_input (_ bv8 32) ) ) ) ) ) ) (let ( (?B2 (bvmul  (_ bv32 64) ((_ zero_extend 32)  ?B1 ) ) ) ) (and  (and  (and  (and  (and  (and  (and  (and  (=  false (bvule  (_ bv25 32) ?B1 ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv40 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv72 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv104 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv136 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv168 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv200 64) ?B2 ) ) ) ) (bvult  (_ bv800 64) (bvadd  (_ bv232 64) ?B2 ) ) ) (=  (_ bv1 8) (select  vp_mfail (_ bv0 32) ) ) ) ) ) )\n(check-sat)\n(exit)\n",
+   "(set-logic QF_AUFBV )\n(declare-fun vp_input () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_mfail () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(assert (let ( (?B1 (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (select  vp_input (_ bv8 32) ) ) ) ) ) ) (let ( (?B2 (bvmul  (_ bv32 64) ((_ zero_extend 32)  ?B1 ) ) ) ) (and  (and  (and  (and  (and  (and  (and  (and  (and  (=  false (bvule  (_ bv25 32) ?B1 ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv40 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv72 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv104 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv136 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv168 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv200 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv232 64) ?B2 ) ) ) ) (bvult  (_ bv800 64) (bvadd  (_ bv264 64) ?B2 ) ) ) (=  (_ bv1 8) (select  vp_mfail (_ bv0 32) ) ) ) ) ) )\n(check-sat)\n(exit)\n",
+   "(set-logic QF_AUFBV )\n(declare-fun vp_input () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_mfail () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(assert (let ( (?B1 (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (select  vp_input (_ bv8 32) ) ) ) ) ) ) (let ( (?B2 (bvmul  (_ bv32 64) ((_ zero_extend 32)  ?B1 ) ) ) ) (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (=  false (bvule  (_ bv25 32) ?B1 ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv40 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv72 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv104 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv136 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv168 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv200 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv232 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv264 64) ?B2 ) ) ) ) (bvult  (_ bv800 64) (bvadd  (_ bv296 64) ?B2 ) ) ) (=  (_ bv1 8) (select  vp_mfail (_ bv0 32) ) ) ) ) ) )\n(check-sat)\n(exit)\n",
+   "(set-logic QF_AUFBV )\n(declare-fun vp_input () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_mfail () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(assert (let ( (?B1 (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (select  vp_input (_ bv8 32) ) ) ) ) ) ) (let ( (?B2 (bvmul  (_ bv32 64) ((_ zero_extend 32)  ?B1 ) ) ) ) (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (=  false (bvule  (_ bv25 32) ?B1 ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv40 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv72 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv104 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv136 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv168 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv200 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv232 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv264 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv296 64) ?B2 ) ) ) ) (bvult  (_ bv800 64) (bvadd  (_ bv328 64) ?B2 ) ) ) (=  (_ bv1 8) (select  vp_mfail (_ bv0 32) ) ) ) ) ) )\n(check-sat)\n(exit)\n",
+   "(set-logic QF_AUFBV )\n(declare-fun vp_input () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_mfail () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(assert (let ( (?B1 (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (select  vp_input (_ bv8 32) ) ) ) ) ) ) (let ( (?B2 (bvmul  (_ bv32 64) ((_ zero_extend 32)  ?B1 ) ) ) ) (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (=  false (bvule  (_ bv25 32) ?B1 ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv40 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv72 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv104 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv136 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv168 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv200 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv232 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv264 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv296 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv328 64) ?B2 ) ) ) ) (bvult  (_ bv800 64) (bvadd  (_ bv360 64) ?B2 ) ) ) (=  (_ bv1 8) (select  vp_mfail (_ bv0 32) ) ) ) ) ) )\n(check-sat)\n(exit)\n",
+   "(set-logic QF_AUFBV )\n(declare-fun vp_input () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_mfail () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(assert (let ( (?B1 (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (select  vp_input (_ bv8 32) ) ) ) ) ) ) (let ( (?B2 (bvmul  (_ bv32 64) ((_ zero_extend 32)  ?B1 ) ) ) ) (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (=  false (bvule  (_ bv25 32) ?B1 ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv40 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv72 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv104 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv136 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv168 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv200 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv232 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv264 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv296 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv328 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv360 64) ?B2 ) ) ) ) (bvult  (_ bv800 64) (bvadd  (_ bv392 64) ?B2 ) ) ) (=  (_ bv1 8) (select  vp_mfail (_ bv0 32) ) ) ) ) ) )\n(check-sat)\n(exit)\n",
+   "(set-logic QF_AUFBV )\n(declare-fun vp_input () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_mfail () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(assert (let ( (?B1 (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (select  vp_input (_ bv8 32) ) ) ) ) ) ) (let ( (?B2 (bvmul  (_ bv32 64) ((_ zero_extend 32)  ?B1 ) ) ) ) (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (=  false (bvule  (_ bv25 32) ?B1 ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv40 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv72 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv104 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv136 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv168 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv200 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv232 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv264 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv296 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv328 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv360 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv392 64) ?B2 ) ) ) ) (bvult  (_ bv800 64) (bvadd  (_ bv424 64) ?B2 ) ) ) (=  (_ bv1 8) (select  vp_mfail (_ bv0 32) ) ) ) ) ) )\n(check-sat)\n(exit)\n",
+   "(set-logic QF_AUFBV )\n(declare-fun vp_input () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_mfail () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(assert (let ( (?B1 (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (select  vp_input (_ bv8 32) ) ) ) ) ) ) (let ( (?B2 (bvmul  (_ bv32 64) ((_ zero_extend 32)  ?B1 ) ) ) ) (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (=  false (bvule  (_ bv25 32) ?B1 ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv40 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv72 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv104 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv136 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv168 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv200 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv232 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv264 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv296 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv328 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv360 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv392 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv424 64) ?B2 ) ) ) ) (bvult  (_ bv800 64) (bvadd  (_ bv456 64) ?B2 ) ) ) (=  (_ bv1 8) (select  vp_mfail (_ bv0 32) ) ) ) ) ) )\n(check-sat)\n(exit)\n",
+   "(set-logic QF_AUFBV )\n(declare-fun vp_input () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_mfail () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(assert (let ( (?B1 (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (select  vp_input (_ bv8 32) ) ) ) ) ) ) (let ( (?B2 (bvmul  (_ bv32 64) ((_ zero_extend 32)  ?B1 ) ) ) ) (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (=  false (bvule  (_ bv25 32) ?B1 ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv40 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv72 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv104 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv136 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv168 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv200 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv232 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv264 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv296 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv328 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv360 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv392 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv424 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv456 64) ?B2 ) ) ) ) (bvult  (_ bv800 64) (bvadd  (_ bv488 64) ?B2 ) ) ) (=  (_ bv1 8) (select  vp_mfail (_ bv0 32) ) ) ) ) ) )\n(check-sat)\n(exit)\n",
+   "(set-logic QF_AUFBV )\n(declare-fun vp_input () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_mfail () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(assert (let ( (?B1 (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (select  vp_input (_ bv8 32) ) ) ) ) ) ) (let ( (?B2 (bvmul  (_ bv32 64) ((_ zero_extend 32)  ?B1 ) ) ) ) (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (=  false (bvule  (_ bv25 32) ?B1 ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv40 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv72 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv104 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv136 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv168 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv200 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv232 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv264 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv296 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv328 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv360 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv392 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv424 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv456 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv488 64) ?B2 ) ) ) ) (bvult  (_ bv800 64) (bvadd  (_ bv520 64) ?B2 ) ) ) (=  (_ bv1 8) (select  vp_mfail (_ bv0 32) ) ) ) ) ) )\n(check-sat)\n(exit)\n",
+   "(set-logic QF_AUFBV )\n(declare-fun vp_input () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_mfail () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(assert (let ( (?B1 (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (select  vp_input (_ bv8 32) ) ) ) ) ) ) (let ( (?B2 (bvmul  (_ bv32 64) ((_ zero_extend 32)  ?B1 ) ) ) ) (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (=  false (bvule  (_ bv25 32) ?B1 ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv40 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv72 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv104 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv136 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv168 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv200 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv232 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv264 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv296 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv328 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv360 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv392 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv424 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv456 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv488 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv520 64) ?B2 ) ) ) ) (bvult  (_ bv800 64) (bvadd  (_ bv552 64) ?B2 ) ) ) (=  (_ bv1 8) (select  vp_mfail (_ bv0 32) ) ) ) ) ) )\n(check-sat)\n(exit)\n",
+   "(set-logic QF_AUFBV )\n(declare-fun vp_input () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_mfail () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(assert (let ( (?B1 (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (select  vp_input (_ bv8 32) ) ) ) ) ) ) (let ( (?B2 (bvmul  (_ bv32 64) ((_ zero_extend 32)  ?B1 ) ) ) ) (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (=  false (bvule  (_ bv25 32) ?B1 ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv40 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv72 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv104 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv136 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv168 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv200 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv232 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv264 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv296 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv328 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv360 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv392 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv424 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv456 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv488 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv520 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv552 64) ?B2 ) ) ) ) (bvult  (_ bv800 64) (bvadd  (_ bv584 64) ?B2 ) ) ) (=  (_ bv1 8) (select  vp_mfail (_ bv0 32) ) ) ) ) ) )\n(check-sat)\n(exit)\n",
+   "(set-logic QF_AUFBV )\n(declare-fun vp_input () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_mfail () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(assert (let ( (?B1 (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (select  vp_input (_ bv8 32) ) ) ) ) ) ) (let ( (?B2 (bvmul  (_ bv32 64) ((_ zero_extend 32)  ?B1 ) ) ) ) (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (=  false (bvule  (_ bv25 32) ?B1 ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv40 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv72 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv104 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv136 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv168 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv200 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv232 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv264 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv296 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv328 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv360 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv392 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv424 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv456 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv488 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv520 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv552 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv584 64) ?B2 ) ) ) ) (bvult  (_ bv800 64) (bvadd  (_ bv616 64) ?B2 ) ) ) (=  (_ bv1 8) (select  vp_mfail (_ bv0 32) ) ) ) ) ) )\n(check-sat)\n(exit)\n",
+   "(set-logic QF_AUFBV )\n(declare-fun vp_input () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_mfail () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(assert (let ( (?B1 (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (select  vp_input (_ bv8 32) ) ) ) ) ) ) (let ( (?B2 (bvmul  (_ bv32 64) ((_ zero_extend 32)  ?B1 ) ) ) ) (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (=  false (bvule  (_ bv25 32) ?B1 ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv40 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv72 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv104 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv136 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv168 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv200 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv232 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv264 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv296 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv328 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv360 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv392 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv424 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv456 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv488 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv520 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv552 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv584 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv616 64) ?B2 ) ) ) ) (bvult  (_ bv800 64) (bvadd  (_ bv648 64) ?B2 ) ) ) (=  (_ bv1 8) (select  vp_mfail (_ bv0 32) ) ) ) ) ) )\n(check-sat)\n(exit)\n",
+   "(set-logic QF_AUFBV )\n(declare-fun vp_input () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_mfail () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(assert (let ( (?B1 (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (select  vp_input (_ bv8 32) ) ) ) ) ) ) (let ( (?B2 (bvmul  (_ bv32 64) ((_ zero_extend 32)  ?B1 ) ) ) ) (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (=  false (bvule  (_ bv25 32) ?B1 ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv40 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv72 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv104 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv136 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv168 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv200 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv232 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv264 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv296 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv328 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv360 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv392 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv424 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv456 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv488 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv520 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv552 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv584 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv616 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv648 64) ?B2 ) ) ) ) (bvult  (_ bv800 64) (bvadd  (_ bv680 64) ?B2 ) ) ) (=  (_ bv1 8) (select  vp_mfail (_ bv0 32) ) ) ) ) ) )\n(check-sat)\n(exit)\n",
+   "(set-logic QF_AUFBV )\n(declare-fun vp_input () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_mfail () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(assert (let ( (?B1 (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (select  vp_input (_ bv8 32) ) ) ) ) ) ) (let ( (?B2 (bvmul  (_ bv32 64) ((_ zero_extend 32)  ?B1 ) ) ) ) (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (=  false (bvule  (_ bv25 32) ?B1 ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv40 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv72 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv104 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv136 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv168 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv200 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv232 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv264 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv296 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv328 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv360 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv392 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv424 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv456 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv488 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv520 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv552 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv584 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv616 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv648 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv680 64) ?B2 ) ) ) ) (bvult  (_ bv800 64) (bvadd  (_ bv712 64) ?B2 ) ) ) (=  (_ bv1 8) (select  vp_mfail (_ bv0 32) ) ) ) ) ) )\n(check-sat)\n(exit)\n",
+   "(set-logic QF_AUFBV )\n(declare-fun vp_input () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_mfail () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(assert (let ( (?B1 (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (select  vp_input (_ bv8 32) ) ) ) ) ) ) (let ( (?B2 (bvmul  (_ bv32 64) ((_ zero_extend 32)  ?B1 ) ) ) ) (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (=  false (bvule  (_ bv25 32) ?B1 ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv40 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv72 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv104 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv136 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv168 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv200 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv232 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv264 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv296 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv328 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv360 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv392 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv424 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv456 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv488 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv520 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv552 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv584 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv616 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv648 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv680 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv712 64) ?B2 ) ) ) ) (bvult  (_ bv800 64) (bvadd  (_ bv744 64) ?B2 ) ) ) (=  (_ bv1 8) (select  vp_mfail (_ bv0 32) ) ) ) ) ) )\n(check-sat)\n(exit)\n",
+   "(set-logic QF_AUFBV )\n(declare-fun vp_input () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_mfail () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(assert (let ( (?B1 (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (select  vp_input (_ bv8 32) ) ) ) ) ) ) (let ( (?B2 (bvmul  (_ bv32 64) ((_ zero_extend 32)  ?B1 ) ) ) ) (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (=  false (bvule  (_ bv25 32) ?B1 ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv40 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv72 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv104 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv136 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv168 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv200 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv232 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv264 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv296 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv328 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv360 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv392 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv424 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv456 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv488 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv520 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv552 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv584 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv616 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv648 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv680 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv712 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv744 64) ?B2 ) ) ) ) (bvult  (_ bv800 64) (bvadd  (_ bv776 64) ?B2 ) ) ) (=  (_ bv1 8) (select  vp_mfail (_ bv0 32) ) ) ) ) ) )\n(check-sat)\n(exit)\n",
+   "(set-logic QF_AUFBV )\n(declare-fun vp_input () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_mfail () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(assert (let ( (?B1 (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (select  vp_input (_ bv8 32) ) ) ) ) ) ) (let ( (?B2 (bvmul  (_ bv32 64) ((_ zero_extend 32)  ?B1 ) ) ) ) (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (=  false (bvule  (_ bv25 32) ?B1 ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv40 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv72 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv104 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv136 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv168 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv200 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv232 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv264 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv296 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv328 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv360 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv392 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv424 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv456 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv488 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv520 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv552 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv584 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv616 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv648 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv680 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv712 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv744 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv800 64) (bvadd  (_ bv776 64) ?B2 ) ) ) ) (=  (_ bv1 8) (select  vp_mfail (_ bv0 32) ) ) ) ) ) )\n(check-sat)\n(exit)\n"
+  ],
+  "n_excluded": 0,
+  "n_violating": 25
+ },
+ "env_paths": [],
+ "cand_off_paths": [],
+ "capacity_aside_paths": [],
+ "paths": [
+  {
+   "ktest": "test000001",
+   "class": "effects_differ",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000002",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000003",
+   "class": "crash_removed",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000004",
+   "class": "crash_removed",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000005",
+   "class": "crash_removed",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000006",
+   "class": "crash_removed",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000007",
+   "class": "crash_removed",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000008",
+   "class": "crash_removed",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000009",
+   "class": "crash_removed",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000010",
+   "class": "crash_removed",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000011",
+   "class": "crash_removed",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000012",
+   "class": "crash_removed",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000013",
+   "class": "crash_removed",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000014",
+   "class": "crash_removed",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000015",
+   "class": "crash_removed",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000016",
+   "class": "crash_removed",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000017",
+   "class": "crash_removed",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000018",
+   "class": "crash_removed",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000019",
+   "class": "crash_removed",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000020",
+   "class": "crash_removed",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000021",
+   "class": "crash_removed",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000022",
+   "class": "crash_removed",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000023",
+   "class": "crash_removed",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000024",
+   "class": "crash_removed",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000025",
+   "class": "crash_removed",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000026",
+   "class": "crash_removed",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000027",
+   "class": "crash_removed",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  }
+ ]
+}

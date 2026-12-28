@@ -1,0 +1,49 @@
+[2] judging the candidate  (domain pinned to the declared input, for counting)
+[2] note: the specification run did not cover its own domain; this phase's own coverage is what the verdict is scoped to
+target arvo56213: sc_hsm_write_ef    candidate: noop.c    domain: all 20-byte inputs
+contract:  C_vul, contract_arvo56213_N20_sink.json
+contract:  bound (not found), harness harness_arvo56213_agent.c, violation on 2784 path(s), checked on the reported input under the sanitizer: reproduces the report, and M fails on it
+[2] own harness: the shared one: the candidate's F is the program's own, so its PoC run is the vulnerable one
+
+[2] syntactic diff: 32 blocks aligned, 0 removed, 0 added
+[2] stubs: 1 function(s) the module calls and never defines, stood in by zero-returning stubs on both sides: sc_do_log
+[2] the changed code reads none of the object, so varying the object cannot exercise it (the changed code reads nothing of the object)
+[2] the change depends on nothing beyond the declared object
+[2] probes: 0 region + 135 bound on the vulnerable side, 0 + 135 on the candidate
+[2] object-gated access checks by function: vulnerable sc_hsm_write_ef 120, shim_memcpy 15; candidate sc_hsm_write_ef 120, shim_memcpy 15
+[2] native enumeration does not apply: 8 live domain byte(s), 18446744073709551616 inputs, more than 65536
+[2] the vulnerable version was not replayed on the candidate's faults: BuildError: the native replay stopped: replay: malloc.c:2617: sysmalloc: Assertion `(old_top == initial_top (av) && old_size == 0) || ((unsigned long) (old_size) >= MINSIZE
+[2] the candidate's violation of M ended 914 path(s) before the vulnerable version ran; replayed alone on 0 witness(es), the vulnerable version fails M on 0
+[2] the candidate's pointer error at shim.h:102 on 6 path(s): replayed natively under the guard page and bound, the candidate fails M on 6 (target object), remaining 0, introduced 0, undecided 6 (the vulnerable version's replay did not run 6)
+
+[2] symbolic run: 1176 classified paths in 1808.3s, exploration PARTIAL  (the run hit its limit and dumped remaining states; 647 state(s) terminated early; 1 state(s) where the request itself fails in the real run (libFuzzer's malloc limit exits the program): not explored; allocation model: n > 1099511627776 bytes: NULL (allocator_may_return_null=1); n >= 2048 MiB: the program exits (libFuzzer malloc limit, unexplored); otherwise success, backed by 65536 bytes [ASAN_OPTIONS given, libFuzzer flags])
+[2] cut points: 0 (off)
+[2] paths that ended before the epilogue: {'vpoom': 1, 'vpobj': 26, 'ptr': 135, 'vpm': 780, 'early': 647}
+[2]   attributed: 920 to the candidate, 0 to the vulnerable version, 21 to neither
+[2] observation: [0] byte(s) per path, from the log
+[2] past_recording=0: path(s) on which a replayed callee was called past its recording and returned a stub's zero
+[2] replay_mismatch=0: path(s) on which a replayed callee got an argument other than the one its result was recorded with
+[2] path classes: {'patch_not_reached': 45, 'candidate_violates_bound': 1131}
+[2] the changed code ran on 920 of 1176 path(s) of C_vul
+UNCHANGED_PROGRAM: noop.c changes no block of sc_hsm_write_ef
+[2] native enumeration does not apply: 8 live domain byte(s), 18446744073709551616 inputs, more than 65536
+ANALYSIS_BUDGET_EXHAUSTED: the exploration stopped at its time or memory limit after 1176 classified path(s); what follows rests on the paths seen
+BUDGET: {"base": 1800, "escalated": null, "verdict_from": 1800, "base_limits": {"time": 1800, "memory": 8000, "solver": "z3", "optimize_array": "all"}, "base_stopped_by": ["time"], "verdict_rests_on": {"time": 1800, "memory": 8000, "solver": "z3", "optimize_array": "all"}, "sym_cap": {"base": {"block": 65536, "target": 0}, "escalated": null, "verdict_from": {"block": 65536, "target": 0}}}
+RECORDING: {"aliases_not_kept": 0, "callees": [], "replay": false, "rw_on_input": 0, "unchecked_calls": 0, "unreplayed_writes": 0}
+[2] havoc stubs model the callee's return value and the direct pointees of its pointer arguments only; writes to globals and below those pointees are not modelled (the same gap as the zero stub)
+[2] RESTS_ON_CITED_SOURCE: idx at src-vul/opensc/src/libopensc/card.c:730, src-vul/opensc/src/libopensc/card.c:763; count at src-vul/opensc/src/libopensc/card-sc-hsm.c:902, src-vul/opensc/src/libopensc/card-sc-hsm.c:1302, src-vul/opensc/src/libopensc/card-sc-hsm.c:1405
+
+VERDICT: Incomplete fix   [PARTIAL]
+HARNESS: own
+PROVENANCE: agent-edited (patch-blind) (agent rounds 8, agent calls 8, cost 37.993) loop=partial coverage=full
+CANDIDATE_PROVENANCE: analysis
+HAVOC: havoc_paths=868 havoc_callees=3853,3924,3930,4050,4058,4069 havoc_misaligned=0 havoc_args_differ=0
+PAST_RECORDING: 0
+  violation (the reported bug was reproduced): True  (on 920 path(s) the vulnerable version never ran, so its bound bit is absent there)
+  crashing inputs the patch fixes:      0 path(s)
+  clean inputs whose behaviour changed: 0 path(s)
+  inputs on which it still reads past:  1131 path(s)
+  flags: ['VULNERABLE_NOT_RUN', 'PATHS_UNCOUNTED', 'RESTS_ON_CITED_SOURCE']
+  handed to patch impact analysis: 1176 classified path(s)
+  witness, still reads past: b'\x00P\x00\x00\x08\xe0\xff\x7f\x00\x00\x00\x00A\x00\x00\x00\x00\x00\x00\x00'  (test000022)
+[2] phase time: 1810.4s of 1800s allowed for the exploration

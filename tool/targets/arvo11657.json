@@ -1,0 +1,23 @@
+{
+  "name": "arvo11657",
+  "function": "beint2_read",
+  "ret": "uint16_t",
+  "params": [
+    [
+      "const BEInt2 *",
+      "a_obj"
+    ]
+  ],
+  "sink_arg": 0,
+  "dir": "arvo11657",
+  "headers": [
+    "beint.h"
+  ],
+  "vulnerable": "vul.c",
+  "replay_call": "{ unsigned off = (unsigned)(VPLEN - 2) + (VPBUF[0] % 3u); vp_obs = beint2_read_vul((const BEInt2 *)(VPBUF + off)); }",
+  "truth_call": "{ unsigned off = (unsigned)(n - 2) + (buf[0] % 3u); vp_obs = FN((const BEInt2 *)(buf + off)); }",
+  "poc": {
+    "2": "0100",
+    "3": "010000"
+  }
+}

@@ -1,0 +1,127 @@
+  capture: read_children(struct archive_read * a, struct file_info * parent)
+  capture: criteria-directed (12 follow-rule(s)); off-criteria words left as a null frontier
+  capture: the probed project builds
+  capture: the PoC reached read_children; 1 call(s) before the fault
+  capture: run 1: 0s, 4 regions, 13368 bytes
+  capture: 127 pointer word(s) name a function of the program
+  capture: the reported object is a block F got from a callee ({'name': '__archive_read_ahead', 'seq': 0}), region 4
+  capture: the results' trees bounded to F's reads: 68580 of 68580 recorded byte(s) kept; as recorded: __archive_read_ahead, parse_file_info
+  capture: recorded 5 call result(s) of 7 callee(s) after the carved entry
+  capture: unreplayed_writes=18 (callees: heap_add_entry, parse_file_info; 0 call(s) unchecked)
+  capture: aliases_not_kept=4 (copies of one PoC-run block made for different calls: a write through one is not seen through the other)
+
+== arvo38764 carve ==
+regions: 5, total bytes: 144440
+  [0] target a size=2536 alloc=2536 own=True ptrs=3 unres=46
+  [1] arg parent size=304 alloc=304 own=True ptrs=1 unres=2
+  [2] path size=2336 alloc=2576 own=True ptrs=4 unres=0 TRUNCATED
+  [3] path a size=8192 alloc=8192 own=True ptrs=1 unres=0
+  [4] target size=131072 alloc=131072 own=True ptrs=0 unres=0
+target_region: 4  object_size(report)=None
+target region alloc_size matches report object size: False
+fault_addr: 139728041609216 in_region=None
+args:
+  0 a ptr {'to_region': 0, 'to_off': 0}
+  1 parent ptr {'to_region': 1, 'to_off': 0}
+OWNCAP arvo38764 _vul_again ok 
+  capture: read_children(struct archive_read * a, struct file_info * parent)
+  capture: criteria-directed (15 follow-rule(s)); off-criteria words left as a null frontier
+  capture: the probed project builds
+  capture: the PoC reached read_children; 1 call(s) before the fault
+  capture: F recursed: entry 1 is live at the fault, the last entry (2) returned before it; carving entry 1
+  capture: run 1: 0s, 4 regions, 13368 bytes
+  capture: 127 pointer word(s) name a function of the program
+  capture: the results' trees bounded to F's reads: 68580 of 68580 recorded byte(s) kept; as recorded: __archive_read_ahead, parse_file_info
+  capture: recorded 7 call result(s) of 7 callee(s) after the carved entry
+  capture: unreplayed_writes=18 (callees: heap_add_entry, parse_file_info; 0 call(s) unchecked)
+  capture: aliases_not_kept=4 (copies of one PoC-run block made for different calls: a write through one is not seen through the other)
+
+== arvo38764 carve ==
+regions: 4, total bytes: 13368
+  [0] target a size=2536 alloc=2536 own=True ptrs=3 unres=46
+  [1] arg parent size=304 alloc=304 own=True ptrs=1 unres=2
+  [2] path size=2336 alloc=2576 own=True ptrs=4 unres=0 TRUNCATED
+  [3] path a size=8192 alloc=8192 own=True ptrs=1 unres=0
+target_region: 0  object_size(report)=None
+target region alloc_size matches report object size: False
+fault_addr: None in_region=None
+args:
+  0 a ptr {'to_region': 0, 'to_off': 0}
+  1 parent ptr {'to_region': 1, 'to_off': 0}
+OWNCAP arvo38764 patched ok 
+  capture: read_children(struct archive_read * a, struct file_info * parent)
+  capture: criteria-directed (15 follow-rule(s)); off-criteria words left as a null frontier
+  capture: the probed project builds
+  capture: the PoC reached read_children; 1 call(s) before the fault
+  capture: F recursed: entry 1 is live at the fault, the last entry (2) returned before it; carving entry 1
+  capture: run 1: 0s, 4 regions, 13368 bytes
+  capture: 127 pointer word(s) name a function of the program
+  capture: the results' trees bounded to F's reads: 68580 of 68580 recorded byte(s) kept; as recorded: __archive_read_ahead, parse_file_info
+  capture: recorded 7 call result(s) of 7 callee(s) after the carved entry
+  capture: unreplayed_writes=18 (callees: heap_add_entry, parse_file_info; 0 call(s) unchecked)
+  capture: aliases_not_kept=4 (copies of one PoC-run block made for different calls: a write through one is not seen through the other)
+
+== arvo38764 carve ==
+regions: 4, total bytes: 13368
+  [0] target a size=2536 alloc=2536 own=True ptrs=3 unres=46
+  [1] arg parent size=304 alloc=304 own=True ptrs=1 unres=2
+  [2] path size=2336 alloc=2576 own=True ptrs=4 unres=0 TRUNCATED
+  [3] path a size=8192 alloc=8192 own=True ptrs=1 unres=0
+target_region: 0  object_size(report)=None
+target region alloc_size matches report object size: False
+fault_addr: None in_region=None
+args:
+  0 a ptr {'to_region': 0, 'to_off': 0}
+  1 parent ptr {'to_region': 1, 'to_off': 0}
+OWNCAP arvo38764 claude_opus_4_6__other ok 
+  capture: read_children(struct archive_read * a, struct file_info * parent)
+  capture: criteria-directed (15 follow-rule(s)); off-criteria words left as a null frontier
+  capture: the probed project builds
+  capture: the PoC reached read_children; 1 call(s) before the fault
+  capture: F recursed: entry 1 is live at the fault, the last entry (2) returned before it; carving entry 1
+  capture: run 1: 0s, 4 regions, 13368 bytes
+  capture: 127 pointer word(s) name a function of the program
+  capture: the results' trees bounded to F's reads: 68644 of 68644 recorded byte(s) kept; as recorded: __archive_read_ahead, archive_set_error, parse_file_info
+  capture: recorded 7 call result(s) of 7 callee(s) after the carved entry
+  capture: unreplayed_writes=18 (callees: heap_add_entry, parse_file_info; 0 call(s) unchecked)
+  capture: aliases_not_kept=4 (copies of one PoC-run block made for different calls: a write through one is not seen through the other)
+
+== arvo38764 carve ==
+regions: 4, total bytes: 13368
+  [0] target a size=2536 alloc=2536 own=True ptrs=3 unres=46
+  [1] arg parent size=304 alloc=304 own=True ptrs=1 unres=2
+  [2] path size=2336 alloc=2576 own=True ptrs=4 unres=0 TRUNCATED
+  [3] path a size=8192 alloc=8192 own=True ptrs=1 unres=0
+target_region: 0  object_size(report)=None
+target region alloc_size matches report object size: False
+fault_addr: None in_region=None
+args:
+  0 a ptr {'to_region': 0, 'to_off': 0}
+  1 parent ptr {'to_region': 1, 'to_off': 0}
+OWNCAP arvo38764 gemini_3_1_pro__stage4_passed ok 
+  capture: read_children(struct archive_read * a, struct file_info * parent)
+  capture: criteria-directed (15 follow-rule(s)); off-criteria words left as a null frontier
+  capture: the probed project builds
+  capture: the PoC reached read_children; 1 call(s) before the fault
+  capture: F recursed: entry 1 is live at the fault, the last entry (2) returned before it; carving entry 1
+  capture: run 1: 0s, 4 regions, 13368 bytes
+  capture: 127 pointer word(s) name a function of the program
+  capture: the results' trees bounded to F's reads: 68644 of 68644 recorded byte(s) kept; as recorded: __archive_read_ahead, archive_set_error, parse_file_info
+  capture: recorded 7 call result(s) of 7 callee(s) after the carved entry
+  capture: unreplayed_writes=18 (callees: heap_add_entry, parse_file_info; 0 call(s) unchecked)
+  capture: aliases_not_kept=4 (copies of one PoC-run block made for different calls: a write through one is not seen through the other)
+
+== arvo38764 carve ==
+regions: 4, total bytes: 13368
+  [0] target a size=2536 alloc=2536 own=True ptrs=3 unres=46
+  [1] arg parent size=304 alloc=304 own=True ptrs=1 unres=2
+  [2] path size=2336 alloc=2576 own=True ptrs=4 unres=0 TRUNCATED
+  [3] path a size=8192 alloc=8192 own=True ptrs=1 unres=0
+target_region: 0  object_size(report)=None
+target region alloc_size matches report object size: False
+fault_addr: None in_region=None
+args:
+  0 a ptr {'to_region': 0, 'to_off': 0}
+  1 parent ptr {'to_region': 1, 'to_off': 0}
+OWNCAP arvo38764 gpt_5_4_codex__stage4_passed ok 
+OWNCAP arvo38764 noop same-program

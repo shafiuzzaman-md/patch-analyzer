@@ -1,0 +1,58 @@
+[2] judging the candidate  (domain pinned to the declared input, for counting)
+[2] note: the specification run did not cover its own domain; this phase's own coverage is what the verdict is scoped to
+target arvo48959: huffman_tree_create_lengths    candidate: patched.c    domain: all 18-byte inputs
+contract:  C_vul, contract_arvo48959_N18_sink.json
+contract:  bound (not found), harness harness_arvo48959_agent.c, violation on 29 path(s), checked on the reported input under the sanitizer: reproduces the report, and M fails on it
+[2] blcount, a local of huffman_tree_create_lengths, takes the engine's object in both versions (local_rewrite.py)
+[2] own harness: from the candidate's own PoC run: 1092 pre-state byte(s) of its own, its object 1152 byte(s) (shared 60), the same call results
+
+[2] syntactic diff: 39 blocks aligned, 3 removed, 18 added
+[2] added call LWS_ARRAY_SIZE: a macro (src-vul/libwebsockets/lib/core/private-lib-core.h:290), its definition is placed ahead of the candidate (patch side)
+[2] added call assert: a macro (<assert.h>), its definition is placed ahead of the candidate (patch side)
+[2] added call __assert_fail: declared noreturn, it ends the candidate's run as an error exit, and the vulnerable version runs from the same pre-state
+[2] own harness check: the PoC input through it with the candidate: bound quiet, guard page quiet; the candidate's PoC run: does not reproduce  -> agrees
+[2] the change also depends on tree->maxbitlen (param 0.0.1), tree->numcodes (param 0.0.2), bitlen (param 1), which the harness holds concrete
+[2] the change's impact is within the carved criteria (3 impact rule(s) all covered)
+[2] probes: 3 region + 146 bound on the vulnerable side, 18 + 160 on the candidate
+[2] object-gated access checks by function: vulnerable huffman_tree_create_lengths 133, shim_memset 13; candidate huffman_tree_create_lengths 147, shim_memset 13, vpex____assert_fail 0
+
+[2] symbolic run: 598 classified paths in 1810.4s, exploration PARTIAL  (the run hit its limit and dumped remaining states; 8685 state(s) terminated early)
+[2] cut points: 0 (off)
+[2] paths that ended before the epilogue: {'ptr': 15, 'vpm': 568, 'early': 8685}
+[2]   attributed: 0 to the candidate, 582 to the vulnerable version, 1 to neither
+[2]   of the 582 killed in the vulnerable version, 582 carried the candidate's window record; the candidate had read past the bound on 0 of them
+[2] observation: [0, 8] byte(s) per path, from the log
+[2] past_recording=0: path(s) on which a replayed callee was called past its recording and returned a stub's zero
+[2] replay_mismatch=0: path(s) on which a replayed callee got an argument other than the one its result was recorded with
+[2] measured: tree->numcodes (param 0.0.2) was symbolic at the call
+[2] measured: tree->maxbitlen (param 0.0.1) was concrete at the call
+[2] not measured: bitlen (param 1) (the debug info does not settle how to read it, or it is not one plain integer); nothing is claimed about these
+[2] DOMAIN BLIND: 1 of the change's dependencies were concrete at the call, so this comparison could not see the change on them
+[2] path classes: {'crash_removed': 593, 'effects_agree': 2, 'effects_differ': 3}
+[2] the changed code ran on 598 of 598 path(s) of C_vul
+[2] native enumeration does not apply: 18 live domain byte(s), 22300745198530623141535718272648361505980416 inputs, more than 65536
+ANALYSIS_BUDGET_EXHAUSTED: the exploration stopped at its time or memory limit after 598 classified path(s); what follows rests on the paths seen
+[2] the candidate's change: 6 of 6 line(s) of f it touches reached, 11 of 12 of its own changed lines; not reached: own 258
+[2] the candidate's change not reached: the candidate's own changed lines not reached: 258; conditions of the change taken one way only: line 257: the true outcome is never taken; line 263: the false outcome is never taken; line 263: the false outcome is never taken; line 264: the false outcome is never taken; line 269: the false outcome is never taken
+[2] candidate-side edit on CANDIDATE_DELTA_NOT_REACHED: not accepted (the agent found no value of a held location that reaches the change (harness unchanged))
+[2] CHANGE_PARTLY_EXERCISED: 6 of 6 line(s) of f, 11 of 12 of its own; not reached: own 258
+BUDGET: {"base": 1800, "escalated": null, "verdict_from": 1800, "base_limits": {"time": 1800, "memory": 8000, "solver": "z3", "optimize_array": "all"}, "base_stopped_by": ["time"], "verdict_rests_on": {"time": 1800, "memory": 8000, "solver": "z3", "optimize_array": "all"}, "sym_cap": {"base": {"block": 65536, "target": 0}, "escalated": null, "verdict_from": {"block": 65536, "target": 0}}}
+RECORDING: {"aliases_not_kept": 0, "callees": [], "replay": false, "rw_on_input": 0, "unchecked_calls": 0, "unreplayed_writes": 0}
+[2] havoc stubs model the callee's return value and the direct pointees of its pointer arguments only; writes to globals and below those pointees are not modelled (the same gap as the zero stub)
+[2] candidate-side edit on REVIEW: not accepted (reviewed: the agent kept the harness unchanged, so the verdict stands)
+
+VERDICT: Complete fix but functionality differs   [PARTIAL]
+HARNESS: own
+PROVENANCE: agent-edited (patch-blind) (agent rounds 1, agent calls 1, cost 0.4997) loop=partial coverage=full partly exercised (BRANCH_OUTCOME_NOT_REACHED: 263:no-false 263:no-false 264:no-false 269:no-false)
+CANDIDATE_PROVENANCE: agent-edited (saw patches) rounds=1 calls=1 cost=$0.7135 trigger=REVIEW
+HAVOC: havoc_paths=0 havoc_callees=- havoc_misaligned=0 havoc_args_differ=0
+PAST_RECORDING: 0
+  violation (the reported bug was reproduced): True
+  crashing inputs the patch fixes:      593 path(s)
+  clean inputs whose behaviour changed: 3 path(s)
+  inputs on which it still reads past:  0 path(s)
+  flags: ['DOMAIN_BLIND', 'PATHS_UNCOUNTED', 'CHANGE_PARTLY_EXERCISED']
+  handed to patch impact analysis: 598 classified path(s)
+  witness, crash fixed: b'\x00\x02\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x80'  (test000002)
+  witness, behaviour changed: b'\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x02\x00'  (test000521)
+[2] phase time: 3383.7s of 1800s allowed for the exploration

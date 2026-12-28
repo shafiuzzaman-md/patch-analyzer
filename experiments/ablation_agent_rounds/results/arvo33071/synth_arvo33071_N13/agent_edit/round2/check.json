@@ -1,0 +1,79 @@
+{
+ "ok": true,
+ "additions": [],
+ "evidence": {
+  "range": [],
+  "replay": []
+ },
+ "advice": [],
+ "constrained": {
+  "objects": [],
+  "by_kind": {},
+  "unrecorded": [],
+  "assumes": 2,
+  "domain": {
+   "bytes": 13,
+   "constrained": 0,
+   "free": 13
+  }
+ },
+ "stub_plan": {
+  "entries": {
+   "calloc": {
+    "influences": "functionality",
+    "preserves": "real",
+    "constraint": "recorded",
+    "writes": "schunk->vlmetalayers[nmetalayer] (frame.c:1306), a store that outlives get_vlmeta_from_trailer but is never read back on the slice to the reported access",
+    "how": "replay the PoC's recorded 24-byte zeroed block (its own arg0=24,arg1=1 matched by vp_rr_arg)"
+   },
+   "h_malloc_exact": {
+    "influences": "none",
+    "preserves": "real",
+    "constraint": "recorded",
+    "writes": "the return pointer only (the `ns` and `content` destination buffers of the two memcpy's",
+    "how": "replay the PoC's two recorded blocks, sized exactly to the recorded request (12, 67, matching closure.h's h_malloc_exact which just mallocs the exact size), with vp_rr_arg checking the request size against the recording. endian_handler (lines 1271,1289,1336,1354): dropped from replay (see vp_rr_names) because recorded_calls shows \"writes\": [] for all four calls - nothing was captured to replay through its dest pointer, so a replayed stub would leave nmetalayers/offset/content_len uninitialized (ENVIRONMENT bug: the PoC's own bytes returned cleanly through the draft). Its own code (blosc-private.h:44-82, unchanged) now runs for real on the harness's symbolic/concrete trailer bytes, which is the only way the slice's guards (frame.c:1291,1338,1355,1362) and the access at frame.c:1366 see the correct values",
+    "\" guarding trailer_len<trailer_pos just after trailer_pos+": "sizeof(content_len)) unreached. With the round-1 domain, the only way to pass the earlier sanity checks (frame.c:1279 0xde, frame.c:1302 the 0xe0/0xa0 header mask, frame.c:1327 0xd2, frame.c:1344 0xc6) while using the carve's concrete filler is nslen=11 (from the symbolic header byte at region 0 off 112, whose low 5 bits select the carved 0xd2 at off 124: 113+11=124) and offset=29 (the only concrete 0xc6 in the carve, at off 132=103+29). That pins trailer_pos at line 1351 to 19+11=30, and frame.c:1338 (offset<trailer_len) forces trailer_len>29",
+    "no integer trailer_len is both >29 and <30, so frame.c:1352 is structurally unreachable under that domain (confirmed: round 1's klee run was exhaustive and never hit it). widening region 0 off 131 (the byte frame.c:1343's content_marker reads when offset": "28, i.e. 103+28) lets the solver pick offset=28 (still encoded by the already-symbolic bytes at 125-128, all zero but the last) and set *content_marker (off 131) to 0xc6 itself, so frame.c:1338's offset<trailer_len and frame.c:1351's trailer_len<30 both hold at trailer_len=29, reaching frame.c:1352."
+   }
+  },
+  "checked": []
+ },
+ "C3": {
+  "ok": true,
+  "failures": []
+ },
+ "C1": {
+  "ok": true,
+  "failures": [],
+  "additions": [],
+  "stub_state": {}
+ },
+ "C2": {
+  "ok": true,
+  "failures": []
+ },
+ "domain": {
+  "ok": true,
+  "failures": [],
+  "locations_draft": 9,
+  "locations_agent": 10,
+  "widened": 1,
+  "widened_at": [
+   "(0, 131)"
+  ],
+  "agent_at": [
+   "('arg', 3)",
+   "(0, 109)",
+   "(0, 110)",
+   "(0, 111)",
+   "(0, 112)",
+   "(0, 125)",
+   "(0, 126)",
+   "(0, 127)",
+   "(0, 128)",
+   "(0, 131)"
+  ]
+ },
+ "stub_state": {},
+ "message": ""
+}

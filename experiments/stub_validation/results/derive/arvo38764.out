@@ -1,0 +1,22 @@
+stubval_DERIVE - arvo38764 N=9 2026-12-06T23:05:31+00:00 S=$RUNS_ROOT/tmp/stubval/scratch/derive_arvo38764
+specification run for read_children (arvo38764), domain = all 9-byte inputs
+harness: harness_arvo38764_agent.c  exploration budget 300s
+
+[exploration]      2 paths, 116863879 solver queries, exploration completed
+[precondition]     NOT COUNTED: the harness evaluates a klee_assume and the domain is too large to run through it in full; its size is what the counter measures over the paths
+[write set]        the call writes [0, 39] byte(s), read off the undo log
+[coverage]         the domain reaches 30 of the function's 52 basic blocks (58%)
+[poc]              the reported crashing input b'\x00\x08\x01\x00\x00\x00\x00\x00\x01' (found by the search through the harness): faults under the guard page: yes; the declared bound fires on it: yes; 182 check(s) inside the function
+[reachability]     the crash is reproduced; the symbolic run violates the bound on 1 path(s)
+[sink object]      engine-owned, 131088 byte(s): a redzone of 8, 131072 byte(s) at offset 8, the input elsewhere, a redzone of 8; declared E at offset 131080
+[bounds checks]    1377 access check(s) over 21 function(s): parse_file_info 315, read_children 182, parse_rockridge 162, register_CE 114, heap_add_entry 80, parse_rockridge_TF1 80, read_CE 62, parse_rockridge_SL1 61, next_CE 59, isodate17 52, isodate7 36, parse_rockridge_NM1 24, time_from_tm 21, sh
+[stubs]            8 function(s) the module calls and never defines, stood in by zero-returning stubs: __archive_read_consume, archive_set_error, __archive_read_ahead, vprr__heap_add_entry, mktime, archive_strcat, archive_strncat, archive_string_free
+
+[bound validation] the harness declares a span of 131072 byte(s) for an object of 9
+                   replayed the reported input under the sanitizer: reproduces the report, and M fails on it through both oracles
+                   the declared bound fires on 1 of them
+                   reads past the end that it misses:    0
+                   reads it flags that never went past:  0
+                   every path replayed on its own witness: 2 path(s), 0 disagreeing with the symbolic run
+
+contract ADMITTED, written to contract_arvo38764_N9_sink.json  (113.1s)

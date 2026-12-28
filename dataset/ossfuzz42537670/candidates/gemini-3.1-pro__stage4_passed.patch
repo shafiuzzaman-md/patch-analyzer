@@ -1,0 +1,12 @@
+--- a/opensc/src/libopensc/card-openpgp.c	2026-04-15 10:54:13.776622898 +0000
++++ b/opensc/src/libopensc/card-openpgp.c	2026-04-15 10:57:07.568138021 +0000
+@@ -2784,6 +2784,9 @@
+ 	if (fpseq_blob == NULL)
+ 		LOG_TEST_GOTO_ERR(card->ctx, SC_ERROR_OUT_OF_MEMORY, "Cannot find blob 00C5");
+ 
++	if (fpseq_blob->len < 20 * key_info->key_id)
++		LOG_TEST_GOTO_ERR(card->ctx, SC_ERROR_INVALID_DATA, "Fingerprint blob 00C5 too small");
++
+ 	/* save the fingerprints sequence */
+ 	newdata = malloc(fpseq_blob->len);
+ 	if (newdata == NULL)

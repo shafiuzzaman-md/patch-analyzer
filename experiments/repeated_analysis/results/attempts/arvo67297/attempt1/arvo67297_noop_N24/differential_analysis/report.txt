@@ -1,0 +1,40 @@
+[2] judging the candidate  (domain pinned to the declared input, for counting)
+target arvo67297: LLVMFuzzerTestOneInput    candidate: noop.c    domain: the 24-byte inputs the harness admits, of 6277101735386680763835789423207666416102355444464034512896, as the counter measures them
+contract:  C_vul, contract_arvo67297_N24_sink.json
+contract:  bound (not found), harness harness_arvo67297_agent.c, violation on 122 path(s), checked on the reported input under the sanitizer: reproduces the report, and M fails on it
+[2] own harness: the shared one: the candidate's F is the program's own, so its PoC run is the vulnerable one
+
+[2] syntactic diff: 101 blocks aligned, 0 removed, 0 added
+[2] stubs: 3 function(s) the module calls and never defines, stood in by zero-returning stubs on both sides: getrlimit, fprintf, setrlimit
+[2] the changed code reads none of the object, so varying the object cannot exercise it (the changed code reads nothing of the object)
+[2] the change depends on nothing beyond the declared object
+[2] probes: 0 region + 225 bound on the vulnerable side, 0 + 225 on the candidate
+[2] object-gated access checks by function: vulnerable LLVMFuzzerInitialize 11, LLVMFuzzerTestOneInput 206, callout_function 8; candidate LLVMFuzzerInitialize 11, LLVMFuzzerTestOneInput 206, callout_function 8
+[2] the candidate's violation of M ended 86 path(s) before the vulnerable version ran; replayed alone on 86 witness(es), the vulnerable version fails M on 86
+
+[2] symbolic run: 420 classified paths in 339.0s, exploration completed
+[2] cut points: 0 (off)
+[2] paths that ended before the epilogue: {'vpm': 38, 'abort': 182}
+[2]   attributed: 86 to the candidate, 8 to the vulnerable version, 126 to neither
+[2]   of the 8 killed in the vulnerable version, 8 carried the candidate's window record; the candidate had read past the bound on 8 of them
+[2] observation: [0] byte(s) per path, from the log
+[2] past_recording=0: path(s) on which a replayed callee was called past its recording and returned a stub's zero
+[2] replay_mismatch=0: path(s) on which a replayed callee got an argument other than the one its result was recorded with
+[2] path classes: {'patch_not_reached': 82, 'candidate_violates_bound': 194, 'unexplained_difference': 144}
+[2] the changed code ran on 94 of 420 path(s) of C_vul
+UNCHANGED_PROGRAM: noop.c changes no block of LLVMFuzzerTestOneInput
+[2] unprobed blocks of LLVMFuzzerTestOneInput: none differ; every path over blocks the probes do not cover runs the same code in both versions, so the difference is in the pre-state or the environment's answers
+BUDGET: {"base": 1800, "escalated": null, "verdict_from": 1800, "base_limits": {"time": 1800, "memory": 8000, "solver": "z3", "optimize_array": "all"}, "base_stopped_by": [], "verdict_rests_on": {"time": 1800, "memory": 8000, "solver": "z3", "optimize_array": "all"}, "sym_cap": {"base": {"block": 65536, "target": 0}, "escalated": null, "verdict_from": {"block": 65536, "target": 0}}}
+RECORDING: {"aliases_not_kept": 0, "callees": [], "replay": false, "rw_on_input": 0, "unchecked_calls": 0, "unreplayed_writes": 0}
+[2] havoc stubs model the callee's return value and the direct pointees of its pointer arguments only; writes to globals and below those pointees are not modelled (the same gap as the zero stub)
+
+NO VERDICT: MEASUREMENT_INCONSISTENT   [PARTIAL]
+HARNESS: own
+PROVENANCE: agent-edited (patch-blind) (agent rounds 8, agent calls 10, cost 65.5031) loop=exhaustive coverage=partial (COVERAGE_INCOMPLETE: slice 327)
+CANDIDATE_PROVENANCE: analysis
+HAVOC: havoc_paths=507 havoc_callees=3869,3881,3892,3900,3901,3909,3918,3921,3930,3933,3949,3985,3987,3991,3997,4001,4010,4013,4014,4018,4054 havoc_misaligned=0 havoc_args_differ=0
+PAST_RECORDING: 0
+  the two versions differ on 144 path(s) where no changed block ran; witness test000130: input 000000000000000000000000000000001000000000000000 (24 byte(s)), the vulnerable version returned 0x0 and the candidate 0x0 (4-byte return), a changed block ran in neither version, return equal, memory effects differ, havoc values vp_hv_4010_0_0 = 00000000, vp_hv_3869_0_0 = 00, vp_hv_4018_0_0 = 00000000, vp_hv_3933_0_0 = ff, vp_hv_3909_0_0 = ffffffff, vp_hv_3909_1_0 = ff (callee 3869 read by the candidate and the vulnerable version; callee 3881 read by the candidate and the vulnerable version; callee 3900 read by the candidate and the vulnerable version; callee 3901 read by the vulnerable version; callee 3909 read by the candidate and the vulnerable version; callee 3921 read by the vulnerable version; callee 3933 read by the candidate and the vulnerable version; callee 3949 read by the candidate and the vulnerable version; callee 3987 read by the candidate and the vulnerable version; callee 4001 read by the candidate and the vulnerable version; callee 4010 read by the candidate and the vulnerable version; callee 4013 read by the vulnerable version; callee 4018 read by the candidate and the vulnerable version)
+  The measurements contradict each other or the contract: the two versions differ, at the bound or in their effects, on a path where no changed block ran, or a crash was seen removed that the contract never recorded. The block diff, the observation capture, or a change the candidate made outside the diffed function is not what the experiment assumed, so the run cannot be read as a comparison of the two.
+  goes to: no further, since it is a fact about the candidate or the engine
+  the agent may see this: False

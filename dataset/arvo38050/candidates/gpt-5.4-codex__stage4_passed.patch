@@ -1,0 +1,45 @@
+diff --git a/kamailio/src/core/parser/parse_content.c b/kamailio/src/core/parser/parse_content.c
+--- a/kamailio/src/core/parser/parse_content.c
++++ b/kamailio/src/core/parser/parse_content.c
+@@ -221,7 +221,7 @@
+ 	p = buffer;
+ 	/* search the begining of the number */
+ 	while ( p<end && (*p==' ' || *p=='\t' ||
+-	(*p=='\n' && (*(p+1)==' '||*(p+1)=='\t')) ))
++	(*p=='\n' && p+1<end && (*(p+1)==' '||*(p+1)=='\t')) ))
+ 		p++;
+ 	if (p==end)
+ 		goto error;
+@@ -237,18 +237,29 @@
+ 		goto error;
+ 	/* now we should have only spaces at the end */
+ 	while ( p<end && (*p==' ' || *p=='\t' ||
+-	(*p=='\n' && (*(p+1)==' '||*(p+1)=='\t')) ))
++	(*p=='\n' && p+1<end && (*(p+1)==' '||*(p+1)=='\t')) ))
+ 		p++;
+ 	if (p==end)
+ 		goto error;
+ 	/* the header ends proper? */
+-	if ( (*(p++)!='\n') && (*(p-1)!='\r' || *(p++)!='\n' ) )
++	if (*p=='\n') {
++		p++;
++	} else if (*p=='\r') {
++		p++;
++		if (p==end || *p!='\n')
++			goto error;
++		p++;
++	} else {
+ 		goto error;
++	}
+ 
+ 	*length = number;
+ 	return p;
+ error:
+-	LM_ERR("parse error near char [%d][%c]\n", *p, *p);
++	if (p<end)
++		LM_ERR("parse error near char [%d][%c]\n", *p, *p);
++	else
++		LM_ERR("parse error at end of buffer\n");
+ 	return 0;
+ }
+ 

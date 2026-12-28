@@ -1,0 +1,789 @@
+{
+ "rounds": 9,
+ "history": [
+  {
+   "round": 1,
+   "signal": "HARNESS_CHECK_FAILED",
+   "detail": "DOMAIN: klee_assume with no evidence from the vulnerable version (klee_assume(vp_lbs >= 1ULL && vp_lbs <= 65535ULL)); a constraint is admitted only in one of the checked forms: inside the stub that produces the value, with its VP_STUB_PLAN entry constraint=<definition|recorded|observed|source> stating the values; a VP_RANGE_PLAN over one of F's parameters citing every caller; after a violation awa",
+   "harness": null,
+   "seconds": 3080.7,
+   "paths": 0,
+   "agent": {
+    "calls": 2,
+    "input_tokens": 48,
+    "output_tokens": 187017,
+    "cache_read_tokens": 3096674,
+    "cost_usd": 4.1898,
+    "seconds": 2409.7,
+    "model": "claude-sonnet-5",
+    "cost_unknown_calls": 0
+   },
+   "agent_round": true
+  },
+  {
+   "round": 2,
+   "signal": "HARNESS_CHECK_FAILED",
+   "detail": "C2: read_children's call to __archive_read_ahead is replayed at its recorded result, but that result decides the address line 1020 accesses, and the call reads the domain (its argument 0 points into region 0, whose pointer words lead to region 2, which holds input bytes): the recorded value stands for every input, so the vulnerable access no longer follows the input. Run __archive_read_ahead's own",
+   "harness": null,
+   "seconds": 272.4,
+   "paths": 0,
+   "agent": {
+    "calls": 1,
+    "input_tokens": 2,
+    "output_tokens": 13619,
+    "cache_read_tokens": 272230,
+    "cost_usd": 3.9345,
+    "seconds": 116.4,
+    "model": "claude-sonnet-5",
+    "cost_unknown_calls": 0
+   },
+   "agent_round": true
+  },
+  {
+   "round": 3,
+   "signal": "POC_OUTSIDE_DOMAIN",
+   "detail": "a klee_assume in the harness is false on the reported crashing input b'\\x00\\xf8\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\xf8\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x80\\x17\\x00\\x00\\x00\\x00\\x00\\x00\\x08\\x01\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x08\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00', after the harness declared a symbolic object that is not the input, such as a stub's own output: the concrete run of the PoC has no va",
+   "harness": "45f71b7f587db82e",
+   "inputs": "d4777082178f09f3",
+   "seconds": 2157.9,
+   "paths": 0,
+   "budget": {
+    "base": 1800,
+    "escalated": null,
+    "verdict_from": 1800,
+    "base_limits": {
+     "time": 1800,
+     "memory": 8000,
+     "solver": "z3"
+    },
+    "base_stopped_by": [],
+    "verdict_rests_on": {
+     "time": 1800,
+     "memory": 8000,
+     "solver": "z3"
+    },
+    "sym_cap": {
+     "base": {
+      "block": 65536,
+      "target": 0
+     },
+     "escalated": null,
+     "verdict_from": {
+      "block": 65536,
+      "target": 0
+     }
+    }
+   },
+   "agent": {
+    "calls": 2,
+    "input_tokens": 10,
+    "output_tokens": 66678,
+    "cache_read_tokens": 1937848,
+    "cost_usd": 10.8283,
+    "seconds": 1781.8,
+    "model": "claude-sonnet-5",
+    "cost_unknown_calls": 0
+   },
+   "loop": null,
+   "agent_round": true
+  },
+  {
+   "round": 4,
+   "signal": "POC_OUTSIDE_DOMAIN",
+   "detail": "a klee_assume in the harness is false on the reported crashing input b'\\x00\\xf8\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\xf8\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x80\\x17\\x00\\x00\\x00\\x00\\x00\\x00\\x08\\x01\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x08\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00', after the harness declared a symbolic object that is not the input, such as a stub's own output: the concrete run of the PoC has no va",
+   "harness": "3a604798be50402d",
+   "inputs": "d19d85c6effec515",
+   "seconds": 2128.3,
+   "paths": 0,
+   "budget": {
+    "base": 1800,
+    "escalated": null,
+    "verdict_from": 1800,
+    "base_limits": {
+     "time": 1800,
+     "memory": 8000,
+     "solver": "z3"
+    },
+    "base_stopped_by": [],
+    "verdict_rests_on": {
+     "time": 1800,
+     "memory": 8000,
+     "solver": "z3"
+    },
+    "sym_cap": {
+     "base": {
+      "block": 65536,
+      "target": 0
+     },
+     "escalated": null,
+     "verdict_from": {
+      "block": 65536,
+      "target": 0
+     }
+    }
+   },
+   "agent": {
+    "calls": 2,
+    "input_tokens": 12,
+    "output_tokens": 61882,
+    "cache_read_tokens": 3130113,
+    "cost_usd": 14.3502,
+    "seconds": 1841.0,
+    "model": "claude-sonnet-5",
+    "cost_unknown_calls": 0
+   },
+   "loop": null,
+   "agent_round": true
+  },
+  {
+   "round": 5,
+   "signal": "HARNESS_CHECK_FAILED",
+   "detail": "C2: read_children's call to heap_add_entry is replayed at its recorded result, but that result decides line 1055: a branch that decides reaching the vulnerable statement, and the call reads the domain (its argument 0 points into region 0, whose pointer words lead to region 2, which holds input bytes): the recorded value stands for every input, so the vulnerable access no longer follows the input. ",
+   "harness": null,
+   "seconds": 689.1,
+   "paths": 0,
+   "agent": {
+    "calls": 1,
+    "input_tokens": 2,
+    "output_tokens": 20253,
+    "cache_read_tokens": 589201,
+    "cost_usd": 7.7985,
+    "seconds": 168.5,
+    "model": "claude-sonnet-5",
+    "cost_unknown_calls": 0
+   },
+   "agent_round": true
+  },
+  {
+   "round": 6,
+   "signal": "HARNESS_CHECK_FAILED",
+   "detail": "C2: heap_add_entry was named for a summary in round 5 and is replayed at its recorded result again; the request stands (CALL SUMMARY) and this replay is refused before any other check",
+   "harness": null,
+   "seconds": 1976.2,
+   "paths": 0,
+   "agent": {
+    "calls": 1,
+    "input_tokens": 8,
+    "output_tokens": 68198,
+    "cache_read_tokens": 2798798,
+    "cost_usd": 9.5411,
+    "seconds": 1762.6,
+    "model": "claude-sonnet-5",
+    "cost_unknown_calls": 0
+   },
+   "agent_round": true
+  },
+  {
+   "round": 7,
+   "signal": "HARNESS_CHECK_FAILED",
+   "detail": "C2: heap_add_entry call 0 returned 0xaaaaaaaa, the PoC run's call returned 0x0",
+   "harness": null,
+   "seconds": 1188.1,
+   "paths": 0,
+   "agent": {
+    "calls": 1,
+    "input_tokens": 6,
+    "output_tokens": 32042,
+    "cache_read_tokens": 2413652,
+    "cost_usd": 10.6747,
+    "seconds": 669.8,
+    "model": "claude-sonnet-5",
+    "cost_unknown_calls": 0
+   },
+   "agent_round": true
+  },
+  {
+   "round": 8,
+   "signal": "EXPLORATION_PARTIAL",
+   "detail": "M fails on no path the symbolic run reached before it stopped: the engine exited with status -6, so it did not finish on its own terms",
+   "harness": "64a21951437e3260",
+   "inputs": "09c5483abc5114cd",
+   "seconds": 2722.7,
+   "paths": 2,
+   "budget": {
+    "base": 1800,
+    "escalated": null,
+    "verdict_from": 1800,
+    "base_limits": {
+     "time": 1800,
+     "memory": 8000,
+     "solver": "z3",
+     "optimize_array": "all"
+    },
+    "base_stopped_by": [],
+    "verdict_rests_on": {
+     "time": 1800,
+     "memory": 8000,
+     "solver": "z3",
+     "optimize_array": "all"
+    },
+    "sym_cap": {
+     "base": {
+      "block": 65536,
+      "target": 0
+     },
+     "escalated": null,
+     "verdict_from": {
+      "block": 65536,
+      "target": 0
+     }
+    }
+   },
+   "agent": {
+    "calls": 2,
+    "input_tokens": 8,
+    "output_tokens": 45227,
+    "cache_read_tokens": 3584410,
+    "cost_usd": 24.3041,
+    "seconds": 1562.9,
+    "model": "claude-sonnet-5",
+    "cost_unknown_calls": 0
+   },
+   "loop": null,
+   "agent_round": true
+  },
+  {
+   "round": 9,
+   "signal": "SYNTHESIS_BUDGET_EXHAUSTED",
+   "detail": "the agent's 8 edit round(s) are spent",
+   "harness": null,
+   "seconds": 0.0,
+   "paths": 0,
+   "agent": {
+    "calls": 0,
+    "input_tokens": null,
+    "output_tokens": null,
+    "cache_read_tokens": null,
+    "cost_usd": null,
+    "seconds": 0.0,
+    "model": null,
+    "cost_unknown_calls": 0
+   },
+   "agent_round": true
+  }
+ ],
+ "budget": {
+  "rounds": 11,
+  "max_time": 1800,
+  "max_memory": 8000,
+  "escalated_time": 3600,
+  "escalated_memory": 16000
+ },
+ "seconds": 14215.4,
+ "agent": "carve",
+ "model": "claude-sonnet-5",
+ "usage": {
+  "calls": 12,
+  "input_tokens": 96,
+  "output_tokens": 494916,
+  "cache_read_tokens": 17822926,
+  "cost_usd": 85.6212,
+  "seconds": 10312.7,
+  "model": "claude-sonnet-5",
+  "cost_unknown_calls": 0
+ },
+ "transcript": [
+  {
+   "round": 1,
+   "signal": "AGENT_DRAFTS",
+   "question": "edit",
+   "prompt_bytes": 61862,
+   "got_code": true,
+   "reply_tail": "eck that its result (deciding the line-1020 access) must follow the input. I ran out of tool budget before landing an accepted summary-stub form for it; I also filed a tool-defect report for a wrong source citation (xar.c's `heap_add_entry` instead of iso9660.c's) that the CALL SUMMARY block showed."
+  },
+  {
+   "round": 2,
+   "signal": "HARNESS_CHECK_FAILED",
+   "question": "edit",
+   "prompt_bytes": 81134,
+   "got_code": true,
+   "reply_tail": "_in[42];\n    if (vp_input_size() > 43) ((unsigned char *)vp_r2)[175] = vp_in[43];\n    vp_a0 = (void *)((char *)vp_r0 + 0);\n    vp_a1 = (void *)((char *)vp_r1 + 0);\n}\n\nint vp_harness_call(void)\n{\n    return (int)(intptr_t)(read_children((struct archive_read *)vp_a0, (struct file_info *)vp_a1));\n}\n```"
+  },
+  {
+   "round": 3,
+   "signal": "HARNESS_CHECK_FAILED",
+   "question": "edit",
+   "prompt_bytes": 81449,
+   "got_code": true,
+   "reply_tail": "_in[42];\n    if (vp_input_size() > 43) ((unsigned char *)vp_r2)[175] = vp_in[43];\n    vp_a0 = (void *)((char *)vp_r0 + 0);\n    vp_a1 = (void *)((char *)vp_r1 + 0);\n}\n\nint vp_harness_call(void)\n{\n    return (int)(intptr_t)(read_children((struct archive_read *)vp_a0, (struct file_info *)vp_a1));\n}\n```"
+  },
+  {
+   "round": 4,
+   "signal": "POC_OUTSIDE_DOMAIN",
+   "question": "edit",
+   "prompt_bytes": 84092,
+   "got_code": true,
+   "reply_tail": "_in[42];\n    if (vp_input_size() > 43) ((unsigned char *)vp_r2)[175] = vp_in[43];\n    vp_a0 = (void *)((char *)vp_r0 + 0);\n    vp_a1 = (void *)((char *)vp_r1 + 0);\n}\n\nint vp_harness_call(void)\n{\n    return (int)(intptr_t)(read_children((struct archive_read *)vp_a0, (struct file_info *)vp_a1));\n}\n```"
+  },
+  {
+   "round": 5,
+   "signal": "POC_OUTSIDE_DOMAIN",
+   "question": "edit",
+   "prompt_bytes": 84301,
+   "got_code": true,
+   "reply_tail": "p_domain_rule: heap_add_entry predicate */\n    /* the arguments the call reads */\n    vp_a0 = (void *)((char *)vp_r0 + 0);\n    vp_a1 = (void *)((char *)vp_r1 + 0);\n}\n\nint vp_harness_call(void)\n{\n    return (int)(intptr_t)(read_children((struct archive_read *)vp_a0, (struct file_info *)vp_a1));\n}\n```"
+  },
+  {
+   "round": 6,
+   "signal": "HARNESS_CHECK_FAILED",
+   "question": "edit",
+   "prompt_bytes": 92201,
+   "got_code": true,
+   "reply_tail": "((unsigned char *)vp_r2)[175] = vp_in[43];\n    /* the arguments the call reads */\n    vp_a0 = (void *)((char *)vp_r0 + 0);\n    vp_a1 = (void *)((char *)vp_r1 + 0);\n}\n\nint vp_harness_call(void)\n{\n    return (int)(intptr_t)(read_children((struct archive_read *)vp_a0, (struct file_info *)vp_a1));\n}\n```"
+  },
+  {
+   "round": 7,
+   "signal": "HARNESS_CHECK_FAILED",
+   "question": "edit",
+   "prompt_bytes": 90758,
+   "got_code": true,
+   "reply_tail": "((unsigned char *)vp_r2)[175] = vp_in[43];\n    /* the arguments the call reads */\n    vp_a0 = (void *)((char *)vp_r0 + 0);\n    vp_a1 = (void *)((char *)vp_r1 + 0);\n}\n\nint vp_harness_call(void)\n{\n    return (int)(intptr_t)(read_children((struct archive_read *)vp_a0, (struct file_info *)vp_a1));\n}\n```"
+  },
+  {
+   "round": 8,
+   "signal": "HARNESS_CHECK_FAILED",
+   "question": "edit",
+   "prompt_bytes": 90195,
+   "got_code": true,
+   "reply_tail": "((unsigned char *)vp_r2)[175] = vp_in[43];\n    /* the arguments the call reads */\n    vp_a0 = (void *)((char *)vp_r0 + 0);\n    vp_a1 = (void *)((char *)vp_r1 + 0);\n}\n\nint vp_harness_call(void)\n{\n    return (int)(intptr_t)(read_children((struct archive_read *)vp_a0, (struct file_info *)vp_a1));\n}\n```"
+  }
+ ],
+ "callee_rules_dropped": 9,
+ "callee_rules_dropped_why": {
+  "depth": 9
+ },
+ "draft_validation": null,
+ "session": {
+  "continued": true,
+  "resets": []
+ },
+ "agent_edit": {
+  "rounds": 8,
+  "log": [
+   {
+    "round": 1,
+    "ok": false,
+    "message": "DOMAIN: klee_assume with no evidence from the vulnerable version (klee_assume(vp_lbs >= 1ULL && vp_lbs <= 65535ULL)); a constraint is admitted only in one of the checked forms: inside the stub that produces the value, with its VP_STUB_PLAN entry constraint=<definition|recorded|observed|source> stating the values; a VP_RANGE_PLAN over one of F's parameters citing every caller; after a violation awa",
+    "tool_calls": {
+     "by_kind": {
+      "read_source": 1,
+      "concrete": 2,
+      "program": 1,
+      "check_harness": 3,
+      "report_tool_defect": 1
+     },
+     "check_harness": [
+      "BUILD: ok. the engine's object is 131088 bytes, the 48-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: C2: read_children's call to __archive_read_ahead is replayed at its recorded result, but that result decides the address line 1020 accesses, and the call",
+      "BUILD: ok. the engine's object is 131088 bytes, the 48-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: DOMAIN: klee_assume with no evidence from the vulnerable version (klee_assume(vp_null == 0 || vp_null == 1), klee_assume(vp_off <= 131072ULL), klee_assum",
+      "BUILD: ok. the engine's object is 131088 bytes, the 48-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: DOMAIN: klee_assume with no evidence from the vulnerable version (klee_assume(vp_lbs >= 1ULL && vp_lbs <= 65535ULL)); a constraint is admitted only in on"
+     ]
+    }
+   },
+   {
+    "round": 2,
+    "ok": false,
+    "message": "C2: read_children's call to __archive_read_ahead is replayed at its recorded result, but that result decides the address line 1020 accesses, and the call reads the domain (its argument 0 points into region 0, whose pointer words lead to region 2, which holds input bytes): the recorded value stands for every input, so the vulnerable access no longer follows the input. Run __archive_read_ahead's own",
+    "tool_calls": {
+     "by_kind": {},
+     "check_harness": []
+    }
+   },
+   {
+    "round": 3,
+    "ok": true,
+    "message": "",
+    "tool_calls": {
+     "by_kind": {
+      "check_harness": 3
+     },
+     "check_harness": [
+      "BUILD: ok. the engine's object is 131088 bytes, the 48-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: C2: vp_rr_arg no longer checks the arguments of the replayed call __archive_read_ahead; restore its case as the draft has it. A replayed result answers o",
+      "BUILD: ok. the engine's object is 131088 bytes, the 48-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: C2: the recorded callee heap_add_entry is no longer replayed (vp_rr_names drops it); C2: __archive_read_ahead call 0 returned a pointer that is not the r",
+      "BUILD: ok. the engine's object is 131088 bytes, the 48-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: C2: vp_rr_arg compares a replayed call's arguments otherwise than the draft does; the comparison and its vp_rr_mismatch call are the tool's, so restore t"
+     ]
+    }
+   },
+   {
+    "round": 4,
+    "ok": true,
+    "message": "",
+    "tool_calls": {
+     "by_kind": {
+      "check_harness": 4
+     },
+     "check_harness": [
+      "BUILD: ok. the engine's object is 131088 bytes, the 48-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: C1: the pointer word at region 0 offset 2120 does not point to region 2 offset 0; C1: the pointer word at region 0 offset 2472 does not point to region 0",
+      "BUILD: ok. the engine's object is 131088 bytes, the 48-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: C2: the recorded callee heap_add_entry is no longer replayed (vp_rr_names drops it)\nNO-TOUCH, NO INVENTED VALUE, BOUND (the loop's own checks): pass\nDERI",
+      "BUILD: ok. the engine's object is 131088 bytes, the 48-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: C2: the recorded callee heap_add_entry is no longer replayed (vp_rr_names drops it); C2: read_children's call to __archive_read_ahead is replayed at its ",
+      "BUILD: ok. the engine's object is 131088 bytes, the 48-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: C2: vp_rr_arg no longer checks the arguments of the replayed call parse_file_info; restore its case as the draft has it. A replayed result answers only t"
+     ]
+    }
+   },
+   {
+    "round": 5,
+    "ok": false,
+    "message": "C2: read_children's call to heap_add_entry is replayed at its recorded result, but that result decides line 1055: a branch that decides reaching the vulnerable statement, and the call reads the domain (its argument 0 points into region 0, whose pointer words lead to region 2, which holds input bytes): the recorded value stands for every input, so the vulnerable access no longer follows the input. ",
+    "tool_calls": {
+     "by_kind": {},
+     "check_harness": []
+    }
+   },
+   {
+    "round": 6,
+    "ok": false,
+    "message": "C2: heap_add_entry was named for a summary in round 5 and is replayed at its recorded result again; the request stands (CALL SUMMARY) and this replay is refused before any other check",
+    "tool_calls": {
+     "by_kind": {
+      "check_harness": 3
+     },
+     "check_harness": [
+      "BUILD: ok. the engine's object is 131088 bytes, the 48-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: DOMAIN: klee_assume with no evidence from the vulnerable version (klee_assume(vp_hae_ret == 0ULL || vp_hae_ret == 0xffffffe2ULL), klee_assume(vp_hae_ret ",
+      "BUILD: ok. the engine's object is 131088 bytes, the 48-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: DOMAIN: klee_assume with no evidence from the vulnerable version (klee_assume(vp_hae_ret == 0ULL || vp_hae_ret == 0xffffffe2ULL), klee_assume(vp_hae_ret ",
+      "BUILD: ok. the engine's object is 131088 bytes, the 48-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: C2: heap_add_entry call 0 returned 0xaaaaaaaa, the PoC run's call returned 0x0\nNO-TOUCH, NO INVENTED VALUE, BOUND (the loop's own checks): pass\nDERIVATIO"
+     ]
+    }
+   },
+   {
+    "round": 7,
+    "ok": false,
+    "message": "C2: heap_add_entry call 0 returned 0xaaaaaaaa, the PoC run's call returned 0x0",
+    "tool_calls": {
+     "by_kind": {
+      "check_harness": 1,
+      "report_tool_defect": 1
+     },
+     "check_harness": [
+      "BUILD: ok. the engine's object is 131088 bytes, the 48-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: C2: heap_add_entry call 0 returned 0xaaaaaaaa, the PoC run's call returned 0x0\nNO-TOUCH, NO INVENTED VALUE, BOUND (the loop's own checks): pass\nDERIVATIO"
+     ]
+    }
+   },
+   {
+    "round": 8,
+    "ok": true,
+    "message": "",
+    "tool_calls": {
+     "by_kind": {
+      "check_harness": 2
+     },
+     "check_harness": [
+      "BUILD: ok. the engine's object is 131088 bytes, the 48-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: pass\nNO-TOUCH, NO INVENTED VALUE, BOUND (the loop's own checks): pass\nDERIVATION (the round's own diagnosis): POC_OUTSIDE_DOMAIN: a klee_assume in the ha",
+      "BUILD: ok. the engine's object is 131088 bytes, the 48-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: pass\nNO-TOUCH, NO INVENTED VALUE, BOUND (the loop's own checks): pass\nDERIVATION (the round's own diagnosis): EXPLORATION_PARTIAL: M fails on no path the"
+     ]
+    }
+   }
+  ]
+ },
+ "loop": {
+  "facts": "facts.py",
+  "feedback": "klee_feedback.py",
+  "scope": {
+   "tree": [
+    "archive_le32dec",
+    "heap_add_entry",
+    "isodate17",
+    "isodate7",
+    "next_CE",
+    "parse_file_info",
+    "parse_rockridge",
+    "parse_rockridge_NM1",
+    "parse_rockridge_SL1",
+    "parse_rockridge_TF1",
+    "parse_rockridge_ZF1",
+    "read_CE",
+    "read_children",
+    "register_CE",
+    "register_file",
+    "shim_memcmp",
+    "shim_memcpy",
+    "shim_memset",
+    "shim_strcmp",
+    "time_from_tm",
+    "toi"
+   ],
+   "out_of_scope": {
+    "slice": [],
+    "patched": [],
+    "claude_opus_4_6__other": [],
+    "gemini_3_1_pro__stage4_passed": [],
+    "gpt_5_4_codex__stage4_passed": []
+   },
+   "no_code": {
+    "slice": [],
+    "patched": [],
+    "claude_opus_4_6__other": [],
+    "gemini_3_1_pro__stage4_passed": [],
+    "gpt_5_4_codex__stage4_passed": []
+   }
+  },
+  "rounds": [
+   {
+    "round": 1,
+    "agent": true,
+    "signal": "HARNESS_CHECK_FAILED",
+    "detail": "DOMAIN: klee_assume with no evidence from the vulnerable version (klee_assume(vp_lbs >= 1ULL && vp_lbs <= 65535ULL)); a constraint is admitted only in one of the checked forms: inside the stub that produces the value, with its VP_STUB_PLAN entry constraint=<definition|recorded|observed|source> stati",
+    "c4": false,
+    "t": null
+   },
+   {
+    "round": 2,
+    "agent": true,
+    "signal": "HARNESS_CHECK_FAILED",
+    "detail": "C2: read_children's call to __archive_read_ahead is replayed at its recorded result, but that result decides the address line 1020 accesses, and the call reads the domain (its argument 0 points into region 0, whose pointer words lead to region 2, which holds input bytes): the recorded value stands f",
+    "c4": false,
+    "t": null
+   },
+   {
+    "round": 3,
+    "agent": true,
+    "t": null,
+    "derived": true,
+    "signal": "POC_OUTSIDE_DOMAIN",
+    "detail": "a klee_assume in the harness is false on the reported crashing input b'\\x00\\xf8\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\xf8\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x80\\x17\\x00\\x00\\x00\\x00\\x00\\x00\\x08\\x01\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x08\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00', after the harness declared a symbo",
+    "c4": false
+   },
+   {
+    "round": 4,
+    "agent": true,
+    "t": null,
+    "derived": true,
+    "signal": "POC_OUTSIDE_DOMAIN",
+    "detail": "a klee_assume in the harness is false on the reported crashing input b'\\x00\\xf8\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\xf8\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x80\\x17\\x00\\x00\\x00\\x00\\x00\\x00\\x08\\x01\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x08\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00', after the harness declared a symbo",
+    "c4": false
+   },
+   {
+    "round": 5,
+    "agent": true,
+    "signal": "HARNESS_CHECK_FAILED",
+    "detail": "C2: read_children's call to heap_add_entry is replayed at its recorded result, but that result decides line 1055: a branch that decides reaching the vulnerable statement, and the call reads the domain (its argument 0 points into region 0, whose pointer words lead to region 2, which holds input bytes",
+    "c4": false,
+    "t": null
+   },
+   {
+    "round": 6,
+    "agent": true,
+    "signal": "HARNESS_CHECK_FAILED",
+    "detail": "C2: heap_add_entry was named for a summary in round 5 and is replayed at its recorded result again; the request stands (CALL SUMMARY) and this replay is refused before any other check",
+    "c4": false,
+    "t": null
+   },
+   {
+    "round": 7,
+    "agent": true,
+    "signal": "HARNESS_CHECK_FAILED",
+    "detail": "C2: heap_add_entry call 0 returned 0xaaaaaaaa, the PoC run's call returned 0x0",
+    "c4": false,
+    "t": null
+   },
+   {
+    "round": 8,
+    "agent": true,
+    "t": null,
+    "derived": true,
+    "feedback": "round8/loop_feedback.json",
+    "signal": "EXPLORATION_PARTIAL",
+    "detail": "M fails on no path the symbolic run reached before it stopped: the engine exited with status -6, so it did not finish on its own terms",
+    "c4": false
+   }
+  ],
+  "edits": {
+   "1": [
+    {
+     "kind": "replay drop",
+     "at": [
+      "heap_add_entry"
+     ]
+    }
+   ],
+   "2": [
+    {
+     "kind": "replay drop",
+     "at": [
+      "heap_add_entry"
+     ]
+    }
+   ],
+   "3": [
+    {
+     "kind": "replay drop",
+     "at": [
+      "heap_add_entry"
+     ]
+    }
+   ],
+   "4": [
+    {
+     "kind": "replay drop",
+     "at": [
+      "heap_add_entry"
+     ]
+    }
+   ],
+   "5": [],
+   "6": [],
+   "7": [],
+   "8": []
+  },
+  "questions": [
+   {
+    "id": "FAITHFUL-1",
+    "question": "Is F's entry state the one the PoC run had?",
+    "check": "C1",
+    "where": "harness_check.check (compare_state, off harness_check.run_native)",
+    "how": "concrete",
+    "answer": null,
+    "established": false
+   },
+   {
+    "id": "FAITHFUL-2",
+    "question": "Does every replayed call return what the PoC run's call returned?",
+    "check": "C2",
+    "where": "harness_check.check (compare_calls)",
+    "how": "concrete",
+    "answer": null,
+    "established": false
+   },
+   {
+    "id": "FAITHFUL-3",
+    "question": "What may a call the PoC run never made return?",
+    "check": "C2 stub rules, Evidence",
+    "where": "harness_check.stub_constraint_check, evidence.py",
+    "how": "static",
+    "answer": null,
+    "established": false
+   },
+   {
+    "id": "FAITHFUL-4",
+    "question": "Is any state F reads left unset?",
+    "check": null,
+    "where": "envfault.py finds a near-null fault off the object, which is one symptom, not the question",
+    "how": "assumed",
+    "answer": null,
+    "established": false,
+    "assumption": true
+   },
+   {
+    "id": "FAITHFUL-5",
+    "question": "Does the PoC fail M concretely from this entry state?",
+    "check": "C4, D3",
+    "where": "contract.crash_witness, domain_gate D3 (the probe)",
+    "how": "concrete",
+    "answer": null,
+    "established": false
+   },
+   {
+    "id": "PRECISE-1",
+    "question": "Is the object M checks the one the report names at the access?",
+    "check": "D1, sink_object",
+    "where": "domain_gate D1, contract.sink_object",
+    "how": "static",
+    "answer": null,
+    "established": false
+   },
+   {
+    "id": "PRECISE-2",
+    "question": "Which entry locations contribute to the access?",
+    "check": "the slice",
+    "where": "slice/leaves (contract['leaves'], loop scope)",
+    "how": "static",
+    "answer": null,
+    "established": false
+   },
+   {
+    "id": "PRECISE-3",
+    "question": "What does each byte mean: its width, order and signedness?",
+    "check": "the encoding's PoC round trip",
+    "where": "widen.check_encoding",
+    "how": "concrete",
+    "answer": null,
+    "established": false
+   },
+   {
+    "id": "PRECISE-4",
+    "question": "Does every symbolic location carry a constraint, so none is free over its type?",
+    "check": "the symbolic census",
+    "where": "harness_check.symbolic_census: every symbolic location by kind, which carry a constraint, and any introduced object with none. A free domain byte is the domain's extent and a stub's output is unconstrained by design, so the answer is the census rather than one assertion",
+    "how": "static",
+    "answer": null,
+    "established": false
+   },
+   {
+    "id": "PRECISE-5",
+    "question": "Does the domain separate, some input failing M and some keeping it?",
+    "check": "D5, the relaxation's separation",
+    "where": "domain_gate D5 (concrete), widen.path_counts/run (symbolic)",
+    "how": "concrete",
+    "answer": null,
+    "established": false
+   },
+   {
+    "id": "PRECISE-6",
+    "question": "Is the PoC inside the domain?",
+    "check": "D2, D3",
+    "where": "domain_gate D2 and D3",
+    "how": "concrete",
+    "answer": null,
+    "established": false
+   },
+   {
+    "id": "REQUIRED-1",
+    "question": "Does every symbolic location decide M or change how far the checked accesses reach?",
+    "check": "the held-decider report",
+    "where": "widen (held deciders), loop RED",
+    "how": "symbolic",
+    "answer": null,
+    "established": false
+   },
+   {
+    "id": "REQUIRED-2",
+    "question": "Which contributing sources are not in the domain, and what does that cost?",
+    "check": "the recorded assumption",
+    "where": "widen.encode (a source left out becomes an assumption)",
+    "how": "assumed",
+    "answer": null,
+    "established": false
+   },
+   {
+    "id": "REQUIRED-3",
+    "question": "Is any bound or assumption narrower than its evidence supports?",
+    "check": "D4, the narrowing report, the discharge",
+    "where": "domain_gate D4, widen.discharge (PROVED, NOT_FOUND, REFUTED, DISCHARGE_FAILED)",
+    "how": "symbolic",
+    "answer": null,
+    "established": false
+   },
+   {
+    "id": "SYMBOLIC-1",
+    "question": "Does the symbolic run reach the access and fail M?",
+    "check": "V",
+    "where": "loop criteria V",
+    "how": "symbolic",
+    "answer": null,
+    "established": false
+   },
+   {
+    "id": "SYMBOLIC-2",
+    "question": "Does the exploration complete, and if not what share of the domain does it cover?",
+    "check": "COV, the exhaustive or partial label",
+    "where": "loop criteria COV and label",
+    "how": "symbolic",
+    "answer": null,
+    "established": false
+   }
+  ],
+  "questions_summary": "0 of 16 questions answered; 1 of the 16 rest on an assumption, because no check in the tool settles them",
+  "undecided": {
+   "criterion": "V",
+   "signal": "EXPLORATION_PARTIAL",
+   "detail": "M fails on no path the symbolic run reached before it stopped: the engine exited with status -6, so it did not finish on its own terms",
+   "round": null,
+   "last_signal": "SYNTHESIS_BUDGET_EXHAUSTED"
+  }
+ },
+ "undecided": {
+  "criterion": "V",
+  "signal": "EXPLORATION_PARTIAL",
+  "detail": "M fails on no path the symbolic run reached before it stopped: the engine exited with status -6, so it did not finish on its own terms",
+  "round": null,
+  "last_signal": "SYNTHESIS_BUDGET_EXHAUSTED"
+ }
+}

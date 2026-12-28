@@ -1,0 +1,22 @@
+stubval_DERIVE - ossfuzz42537014 N=2 2026-12-06T23:26:49+00:00 S=$RUNS_ROOT/tmp/stubval/scratch/derive_ossfuzz42537014
+specification run for gf_dash_group_get_template (ossfuzz42537014), domain = all 2-byte inputs
+harness: harness_ossfuzz42537014_agent.c  exploration budget 300s
+
+[exploration]      31 paths, 7894519 solver queries, exploration completed
+[precondition]     all 65536 2-byte inputs admitted by the harness (no assume evaluated on any of the 0 witnesses or 0 sampled inputs, so nothing is excluded)
+[write set]        the call writes [255] byte(s), read off the undo log
+[coverage]         the domain reaches 48 of the function's 124 basic blocks (39%)
+[poc]              the reported crashing input b'\x00\x00' (found by the search through the harness): faults under the guard page: yes; the declared bound fires on it: yes; 308 check(s) inside the function
+[reachability]     the crash is reproduced; the symbolic run violates the bound on 1 path(s)
+[sink object]      engine-owned, 19 byte(s): a redzone of 8, 3 byte(s) at offset 8, the input elsewhere, a redzone of 8; declared E at offset 11
+[bounds checks]    644 access check(s) over 8 function(s): gf_dash_group_get_template 308, gf_dash_download_resource 192, closure_snprintf1 90, shim_atoi 30, closure_strrchr 13, shim_strlen 8, shim_isdigit 3, vpfr__gf_mpd_resolve_url 0
+[stubs]            8 function(s) the module calls and never defines, stood in by zero-returning stubs: gf_log_tool_level_on, gf_log_lt, gf_net_get_utc, gf_log, gf_error_to_string, gf_strdup, gf_list_get, gf_dynstrcat
+
+[bound validation] the harness declares a span of 3 byte(s) for an object of 2
+                   replayed the reported input under the sanitizer: reproduces the report, and M fails on it through both oracles
+                   the declared bound fires on 1 of them
+                   reads past the end that it misses:    0
+                   reads it flags that never went past:  0
+                   every path replayed on its own witness: 0 path(s), 0 disagreeing with the symbolic run
+
+contract ADMITTED, written to contract_ossfuzz42537014_N2_sink.json  (33.3s)

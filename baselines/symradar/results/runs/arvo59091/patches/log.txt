@@ -1,0 +1,60 @@
+task=arvo59091 script=sr_task8 image=n132/arvo:59091-vul clang=15 fuzzer=fuzz_macro_dwarf5 F=_dwarf_read_line_table_header file=/src/libdwarf/src/lib/libdwarf/dwarf_line_table_reader_common.h wd=/src/libdwarf labels=dev claude gemini gpt replay_flags=[--allocate-determ-size=2048 --istats-write-interval=1000000s --uncovered-update-interval=1000000s] run_flags=[--allocate-determ-size=2048 --istats-write-interval=1000000s] disk_cap_gb=30 start=2026-12-23T03:04:52Z
+clangdir=/w/clang12shim
+preload= fill=
+cleaned=1
+build_rc=0 build_s=14
+B_BUILT
+x86_stripped=0
+ir8 renamed=- own=- cpuid=0 valgrind=0 fdzero=0 asm_left=0
+x86_left=0 defs=756 target_defs=1 copies=0
+cxx_mangled=0
+B_OK
+== vul
+rc_filter=0 filter_s=93 disk_gb=1 trace_emptied=0
+[meta-data] [state 0] [crashId 0] [patchId -1] [stateType 0] [isCrash false] [actuallyCrashed false] [use false] [exitLoc /src/libdwarf/src/lib/libdwarf/dwarf_line_table_reader_common.h:970:32:51063] [exit ptr.err] 
+rc_snapshot=0 snapshot_s=93 disk_gb=1 trace_emptied=0
+snapshot_ok
+{"status": "ok", "ids": {"1": "dev"}, "n": 1, "void": false, "nargs": 11, "report": [{"label": "dev", "status": "eligible", "how": "placed", "line": 170}, {"label": "claude", "status": "N1_FILES:src/lib/libdwarf/dwarf_line.c,src/lib/libdwarf/dwarf_line_table_reader_common.h"}, {"label": "gemini", "status": "N1_FILES:src/lib/libdwarf/dwarf_line.c,src/lib/libdwarf/dwarf_line_table_reader_common.h"}, {"label": "gpt", "status": "N1_FILES:src/lib/libdwarf/dwarf_line.c,src/lib/libdwarf/dwarf_line_table_reader_common.h"}]}
+{"status": "ok", "ids": {"1": "dev"}, "n": 1, "void": false, "nargs": 11, "report": [{"label": "dev", "status": "eligible", "how": "placed", "line": 170}, {"label": "claude", "status": "N1_FILES:src/lib/libdwarf/dwarf_line.c,src/lib/libdwarf/dwarf_line_table_reader_common.h"}, {"label": "gemini", "status": "N1_FILES:src/lib/libdwarf/dwarf_line.c,src/lib/libdwarf/dwarf_line_table_reader_common.h"}, {"label": "gpt", "status": "N1_FILES:src/lib/libdwarf/dwarf_line.c,src/lib/libdwarf/dwarf_line_table_reader_common.h"}]}
+build_rc=0 build_s=10
+B_BUILT
+x86_stripped=0
+x86_left=0 defs=760 target_defs=1 copies=2
+cxx_mangled=0
+B_OK
+== joint
+rc_filter=0 filter_s=137 disk_gb=1 trace_emptied=0
+[meta-data] [state 3] [crashId 0] [patchId 0] [stateType 3] [isCrash false] [actuallyCrashed true] [use true] [exitLoc /src/libdwarf/src/lib/libdwarf/dwarf_line_table_reader_common.h:970:32:54981] [exit ptr.err] 
+[meta-data] [state 1] [crashId 0] [patchId 0] [stateType 2] [isCrash true] [actuallyCrashed true] [use true] [exitLoc /src/libdwarf/src/lib/libdwarf/dwarf_line_table_reader_common.h:970:32:54981] [exit ptr.err] 
+[meta-data] [state 2] [crashId 0] [patchId 1] [stateType 3] [isCrash false] [actuallyCrashed false] [use true] [exitLoc /root/projects/uni-klee/thirdparty/klee-uclibc/libc/stdlib/_atexit.c:336:2:10547] [exit exit] 
+rc_snapshot=0 snapshot_s=93 disk_gb=1 trace_emptied=0
+snapshot_ok
+rc_run=0 run_s=630 disk_gb=1 trace_emptied=0
+[meta-data] [default] [correct 1] [all-patches 1] [sym-input 257] [is-correct False] [patches []]
+[meta-data] [remove-crash] [correct 1] [all-patches 1] [sym-input 257] [is-correct False] [patches []]
+[meta-data] [strict] [correct 1] [all-patches 1] [sym-input 257] [is-correct False] [patches []]
+[meta-data] [strict-remove-crash] [correct 1] [all-patches 1] [sym-input 257] [is-correct False] [patches []]
+KLEE: done: explored paths = 258
+KLEE: done: completed paths = 772
+{"status": "ok", "ids": {"1": "noop"}, "n": 1, "void": false, "nargs": 11, "report": []}
+build_rc=0 build_s=11
+B_BUILT
+x86_stripped=0
+x86_left=0 defs=760 target_defs=1 copies=2
+B_OK
+== noop
+rc_filter=0 filter_s=94 disk_gb=1 trace_emptied=0
+[meta-data] [state 2] [crashId 0] [patchId 1] [stateType 3] [isCrash false] [actuallyCrashed true] [use true] [exitLoc /src/libdwarf/build/src/lib/libdwarf/dwarf_line_table_reader_common.h.uk1:970:32:51826] [exit ptr.err] 
+[meta-data] [state 3] [crashId 0] [patchId 0] [stateType 3] [isCrash false] [actuallyCrashed true] [use true] [exitLoc /src/libdwarf/src/lib/libdwarf/dwarf_line_table_reader_common.h:970:32:54981] [exit ptr.err] 
+[meta-data] [state 1] [crashId 0] [patchId 0] [stateType 2] [isCrash true] [actuallyCrashed true] [use true] [exitLoc /src/libdwarf/src/lib/libdwarf/dwarf_line_table_reader_common.h:970:32:54981] [exit ptr.err] 
+rc_snapshot=0 snapshot_s=93 disk_gb=1 trace_emptied=0
+snapshot_ok
+rc_run=0 run_s=673 disk_gb=2 trace_emptied=0
+[meta-data] [default] [correct 1] [all-patches 1] [sym-input 319] [is-correct False] [patches []]
+[meta-data] [remove-crash] [correct 1] [all-patches 1] [sym-input 313] [is-correct False] [patches []]
+[meta-data] [strict] [correct 1] [all-patches 1] [sym-input 319] [is-correct False] [patches []]
+[meta-data] [strict-remove-crash] [correct 1] [all-patches 1] [sym-input 313] [is-correct False] [patches []]
+KLEE: done: explored paths = 319
+KLEE: done: completed paths = 833
+noop_status=ok
+stage=DONE end=2026-12-23T03:39:40Z

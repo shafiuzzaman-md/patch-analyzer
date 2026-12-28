@@ -1,0 +1,92 @@
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 1290764486
+INFO: Loaded 3 modules   (206082 inline 8-bit counters): 13708 [0x7fa0955ff9e0, 0x7fa095602f6c), 959 [0x7fa095660a40, 0x7fa095660dff), 191415 [0x34a92d0, 0x34d7e87), 
+INFO: Loaded 3 PC tables (206082 PCs): 13708 [0x7fa095602f70,0x7fa095638830), 959 [0x7fa095660e00,0x7fa0956649f0), 191415 [0x2787110,0x2a72c80), 
+/out/gstoraster_fuzzer: Running 1 inputs 1 time(s) each.
+Running: /wp_fix_commit/56156/w/realized_58405.bin
+=================================================================
+==24==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffc0edaaf81 at pc 0x00000111d06c bp 0x7ffc0edaaf10 sp 0x7ffc0edaaf08
+WRITE of size 1 at 0x7ffc0edaaf81 thread T0
+    #0 0x111d06b in pdfi_read_cff_real /src/ghostpdl/./pdf/pdf_font1C.c:744:10
+    #1 0x111d06b in pdfi_read_cff_dict /src/ghostpdl/./pdf/pdf_font1C.c:1136:21
+    #2 0x111ce81 in pdfi_read_cff_dict /src/ghostpdl/./pdf/pdf_font1C.c:1179:20
+    #3 0x110a80c in pdfi_read_cff /src/ghostpdl/./pdf/pdf_font1C.c:1687:12
+    #4 0x110a80c in pdfi_read_cff_font /src/ghostpdl/./pdf/pdf_font1C.c:2292:16
+    #5 0x10e76eb in pdfi_load_font_buffer /src/ghostpdl/./pdf/pdf_font.c:624:24
+    #6 0x10e5804 in pdfi_load_font /src/ghostpdl/./pdf/pdf_font.c:954:24
+    #7 0x10f867d in pdfi_read_type0_font /src/ghostpdl/./pdf/pdf_font0.c:299:16
+    #8 0x10e503a in pdfi_load_font /src/ghostpdl/./pdf/pdf_font.c:882:20
+    #9 0x10ecec0 in pdfi_load_dict_font /src/ghostpdl/./pdf/pdf_font.c:1036:20
+    #10 0x10f05a0 in pdfi_load_resource_font /src/ghostpdl/./pdf/pdf_font.c:1078:12
+    #11 0x10f05a0 in pdfi_Tf /src/ghostpdl/./pdf/pdf_font.c:1437:12
+    #12 0x104f48a in pdfi_interpret_stream_operator /src/ghostpdl/./pdf/pdf_int.c:1637:24
+    #13 0x104d3e3 in pdfi_interpret_content_stream /src/ghostpdl/./pdf/pdf_int.c:2124:24
+    #14 0x10b5ee0 in pdfi_process_page_contents /src/ghostpdl/./pdf/pdf_page.c:127:20
+    #15 0x10b5ee0 in pdfi_process_one_page /src/ghostpdl/./pdf/pdf_page.c:149:12
+    #16 0x10b5ee0 in pdfi_page_render /src/ghostpdl/./pdf/pdf_page.c:1024:12
+    #17 0x100659a in zPDFdrawpage /src/ghostpdl/./psi/zpdfops.c:1157:24
+    #18 0xe713ab in interp /src/ghostpdl/./psi/interp.c:1725:40
+    #19 0xe713ab in gs_call_interp /src/ghostpdl/./psi/interp.c:522:12
+    #20 0xe713ab in gs_interpret /src/ghostpdl/./psi/interp.c:479:12
+    #21 0x567d8a in gs_main_interpret /src/ghostpdl/./psi/imain.c:257:12
+    #22 0x567d8a in gs_main_run_string_end /src/ghostpdl/./psi/imain.c:945:12
+    #23 0x567d8a in gs_main_run_string_with_length /src/ghostpdl/./psi/imain.c:889:12
+    #24 0x5631f2 in gs_main_run_string /src/ghostpdl/./psi/imain.c:870:12
+    #25 0x11c2341 in run_string /src/ghostpdl/./psi/imainarg.c:1169:12
+    #26 0x11be349 in swproc /src/ghostpdl/./psi/imainarg.c:367:20
+    #27 0x11bb22e in gs_main_init_with_args01 /src/ghostpdl/./psi/imainarg.c:224:24
+    #28 0x11c20c9 in gs_main_init_with_args /src/ghostpdl/./psi/imainarg.c:289:16
+    #29 0xe59a04 in psapi_init_with_args /src/ghostpdl/./psi/psapi.c:281:12
+    #30 0x55f64c in gsapi_init_with_args /src/ghostpdl/./psi/iapi.c:253:12
+    #31 0x55e704 in fuzz_gs_device(unsigned char const*, unsigned long, int, char const*) /src/gs_fuzzlib.h:127:8
+    #32 0x55eb0a in gs_to_raster_fuzz /src/gs_fuzzlib.h:64:9
+    #33 0x55eb0a in LLVMFuzzerTestOneInput /src/gstoraster_fuzzer.cc:23:2
+    #34 0x456553 in fuzzer::Fuzzer::ExecuteCallback(unsigned char const*, unsigned long) /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerLoop.cpp:611:15
+    #35 0x4421e2 in fuzzer::RunOneTest(fuzzer::Fuzzer*, char const*, unsigned long) /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerDriver.cpp:324:6
+    #36 0x447a2c in fuzzer::FuzzerDriver(int*, char***, int (*)(unsigned char const*, unsigned long)) /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerDriver.cpp:860:9
+    #37 0x470622 in main /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerMain.cpp:20:10
+    #38 0x7fa094ff9082 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x24082)
+    #39 0x420a0d in _start (/out/gstoraster_fuzzer+0x420a0d)
+
+Address 0x7ffc0edaaf81 is located in stack of thread T0 at offset 97 in frame
+    #0 0x1119c3f in pdfi_read_cff_dict /src/ghostpdl/./pdf/pdf_font1C.c:807
+
+  This frame has 3 object(s):
+    [32, 97) 'buf.i' (line 691) <== Memory access at offset 97 overflows this variable
+    [144, 528) 'args' (line 809)
+    [592, 600) 'fnamestr' (line 956)
+HINT: this may be a false positive if your program uses some custom stack unwind mechanism, swapcontext or vfork
+      (longjmp and C++ exceptions *are* supported)
+SUMMARY: AddressSanitizer: stack-buffer-overflow /src/ghostpdl/./pdf/pdf_font1C.c:744:10 in pdfi_read_cff_real
+Shadow bytes around the buggy address:
+  0x100001dad5a0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x100001dad5b0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x100001dad5c0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x100001dad5d0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x100001dad5e0: 00 00 00 00 f1 f1 f1 f1 00 00 00 00 00 00 00 00
+=>0x100001dad5f0:[01]f2 f2 f2 f2 f2 00 00 00 00 00 00 00 00 00 00
+  0x100001dad600: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x100001dad610: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x100001dad620: 00 00 00 00 00 00 f2 f2 f2 f2 f2 f2 f2 f2 f8 f3
+  0x100001dad630: f3 f3 f3 f3 00 00 00 00 00 00 00 00 00 00 00 00
+  0x100001dad640: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==24==ABORTING

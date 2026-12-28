@@ -1,0 +1,3063 @@
+{
+  "function": "pixReadFromTiffStream",
+  "specification": {
+    "stand_ins_on_slice": [],
+    "status": "READY",
+    "function": "pixReadFromTiffStream",
+    "bound": {
+      "object": {
+        "kind": "call",
+        "callee": "pixGetData"
+      },
+      "size": 1229792,
+      "predicate": "0 <= off && off + 1 <= 1229792",
+      "reads": "the bound is on what pixGetData returns, 1229792 bytes, as the report has it"
+    },
+    "access": {
+      "class": "heap-buffer-overflow",
+      "line": 627
+    },
+    "domain": {
+      "input_bytes": 1229792,
+      "rule": "the input drives the index to the object's end",
+      "reason": "the access is a write into an object of 1229792 bytes, and the index is a loop variable, so the domain must drive the loop's trip count, driven by what calloc returns; the domain is the 1229792 bytes that take it there"
+    }
+  },
+  "bound_expression": "(not found)",
+  "harness": {
+    "name": "harness_arvo21435_agent.c",
+    "digest": "596455d895bf8ba3"
+  },
+  "leaves": {
+    "parts": [
+      {
+        "kind": "ret",
+        "callee": "pixGetWpl",
+        "byte": 0
+      },
+      {
+        "kind": "ret",
+        "callee": "pixGetWpl",
+        "byte": 1
+      },
+      {
+        "kind": "ret",
+        "callee": "pixGetWpl",
+        "byte": 2
+      },
+      {
+        "kind": "ret",
+        "callee": "pixGetWpl",
+        "byte": 3
+      },
+      {
+        "kind": "ret",
+        "callee": "h_tiff_read_rgba",
+        "byte": 0
+      },
+      {
+        "kind": "ret",
+        "callee": "h_tiff_read_rgba",
+        "byte": 1
+      },
+      {
+        "kind": "ret",
+        "callee": "h_tiff_read_rgba",
+        "byte": 2
+      },
+      {
+        "kind": "ret",
+        "callee": "h_tiff_read_rgba",
+        "byte": 3
+      },
+      {
+        "kind": "region",
+        "region": 0,
+        "off": 8
+      },
+      {
+        "kind": "region",
+        "region": 0,
+        "off": 9
+      },
+      {
+        "kind": "region",
+        "region": 0,
+        "off": 10
+      },
+      {
+        "kind": "region",
+        "region": 0,
+        "off": 11
+      },
+      {
+        "kind": "region",
+        "region": 0,
+        "off": 12
+      },
+      {
+        "kind": "region",
+        "region": 0,
+        "off": 13
+      },
+      {
+        "kind": "region",
+        "region": 0,
+        "off": 14
+      },
+      {
+        "kind": "region",
+        "region": 0,
+        "off": 15
+      },
+      {
+        "kind": "ret",
+        "callee": "h_tiff_scanline_size",
+        "byte": 0
+      },
+      {
+        "kind": "ret",
+        "callee": "h_tiff_scanline_size",
+        "byte": 1
+      },
+      {
+        "kind": "ret",
+        "callee": "h_tiff_scanline_size",
+        "byte": 2
+      },
+      {
+        "kind": "ret",
+        "callee": "h_tiff_scanline_size",
+        "byte": 3
+      },
+      {
+        "kind": "ret",
+        "callee": "h_tiff_is_tiled",
+        "byte": 0
+      },
+      {
+        "kind": "ret",
+        "callee": "h_tiff_is_tiled",
+        "byte": 1
+      },
+      {
+        "kind": "ret",
+        "callee": "h_tiff_is_tiled",
+        "byte": 2
+      },
+      {
+        "kind": "ret",
+        "callee": "h_tiff_is_tiled",
+        "byte": 3
+      }
+    ],
+    "leaves": [],
+    "unresolved": [],
+    "rule": "domain agent (gate D1-D3, D5)"
+  },
+  "sources": {
+    "shim.h": "5cee2ef74b849fa5",
+    "closure.h": "8774cb7c2c2d73a6",
+    "vul.c": "2ef0f3eec067692e"
+  },
+  "tool": {
+    "fingerprint": "fa52db77fd45dd58"
+  },
+  "knobs": {
+    "VP_RZ": 8
+  },
+  "spec": {
+    "name": "arvo21435.json",
+    "digest": "19030e65a60d0d5a"
+  },
+  "domain": {
+    "input_bytes": 28,
+    "paths": 66,
+    "exploration_completed": false,
+    "queries": 34235444,
+    "reasons": [
+      "the run hit its limit and dumped remaining states",
+      "33 state(s) terminated early"
+    ],
+    "space": 26959946667150639794667015087019630673637144422540572481103610249216,
+    "inputs": null,
+    "excluded": null,
+    "excluded_listed": 0,
+    "excluded_file": "",
+    "assumes": true,
+    "counted": true,
+    "admission": "the harness evaluates a klee_assume and the domain is too large to run through it in full; its size is what the counter measures over the paths",
+    "exclusion_reasons": [],
+    "flags": [],
+    "by": "counting",
+    "dynamic": false,
+    "excluded_paths": 0,
+    "pinned": null,
+    "not_called": 0
+  },
+  "observation": {
+    "bytes": [
+      4,
+      8,
+      63
+    ],
+    "source": "undo log write set"
+  },
+  "coverage": {
+    "blocks": 135,
+    "reached": 35,
+    "fraction": 0.259
+  },
+  "poc": {
+    "bytes": [
+      8,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      4,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      29,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "in_domain": true,
+    "faulted": true,
+    "declared": true,
+    "checks_in_function": 303,
+    "excluded_by_assume": false,
+    "excluded_unvalued": false,
+    "at_obj": true,
+    "fault_line": 627
+  },
+  "violation": {
+    "present": true,
+    "paths": 38,
+    "witness": [
+      8,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      4,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      29,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "raw_paths": 38
+  },
+  "bound_validation": {
+    "checked": true,
+    "by": "sanitizer",
+    "sanitizer": {
+      "checked": true,
+      "reproduced": true,
+      "assertion_failed": true,
+      "want": {
+        "kind": "heap-buffer-overflow",
+        "function": "pixReadFromTiffStream",
+        "file": "tiffio.c",
+        "line": 627
+      },
+      "got": {
+        "kind": "use-after-poison",
+        "function": "pixReadFromTiffStream",
+        "file": "tiffio.c",
+        "line": 627
+      },
+      "exit": 1,
+      "report": "=================================================================\n==2441==ERROR: AddressSanitizer: use-after-poison on address 0x7ff58a5febeb at pc 0x0000004e04c8 bp 0x7ffec8a96330 sp 0x7ffec8a96328\nWRITE of size 1 at 0x7ff58a5febeb thread T0\n    #0 0x4e04c7 in pixReadFromTiffStream_vul /opt/vp/src-vul/leptonica/src/tiffio.c:627:21\n    #1 0x509d94 in pixReadFromTiffStream /opt/vp/work/synth_arvo21435_N28/round1/asan/replay.c:53:76\n    #2 0x4fa67a in vp_harness_call /opt/vp/work/synth_arvo21435_N28/agent/harness_agent.c:348:28\n    #3 0x50c178 in vp_run /opt/vp/work/synth_arvo21435_N28/round1/asan/replay.c:366:9\n    #4 0x50af34 in main /opt/vp/work/synth_arvo21435_N28/round1/asan/replay.c:412:5\n    #5 0x7ff58c3c9d8f  (/lib/x86_64-linux-gnu/libc.so.6+0x29d8f) (BuildId: 6a6cb5a80fd5e5bb5bf3aeaa111add98e88843a5)\n    #6 0x7ff58c3c9e3f in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x29e3f) (BuildId: 6a6cb5a80fd5e5bb5bf3aeaa111add98e88843a5)\n    #7 0x41c334 in _start (/opt/vp/work/synth_arvo21435_N28/round1/asan/replay+0x41c334) (BuildId: 62ffcb7d4bed2607906b26c67ce584a5184631db)\n\n0x7ff58a5febeb is located 1229803 bytes inside of 1229808-byte region [0x7ff58a4d2800,0x7ff58a5febf0)\nallocated by thread T0 here:\n    #0 0x49f17e in __interceptor_malloc (/opt/vp/work/synth_arvo21435_N28/round1/asan/replay+0x49f17e) (BuildId: 62ffcb7d4bed2607906b26c67ce584a5184631db)\n    #1 0x50b2c6 in vp_place /opt/vp/work/synth_arvo21435_N28/round1/asan/replay.c:192:30\n    #2 0x4fc663 in vp_sink_object /opt/vp/runtime/vp_probes.c:273:48\n    #3 0x4f5159 in vp_harness_setup /opt/vp/work/synth_arvo21435_N28/agent/harness_agent.c:247:46\n    #4 0x50bec0 in vp_run /opt/vp/work/synth_arvo21435_N28/round1/asan/replay.c:341:5\n    #5 0x50af34 in main /opt/vp/work/synth_arvo21435_N28/round1/asan/replay.c:412:5\n    #6 0x7ff58c3c9d8f  (/lib/x86_64-linux-gnu/libc.so.6+0x29d8f) (BuildId: 6a6cb5a80fd5e5bb5bf3aeaa111add98e88843a5)\n\nSUMMARY: AddressSanitizer: use-after-poison /opt/vp/src-vul/leptonica/src/tiffio.c:627:21 in pixReadFromTiffStream_vul\nShadow bytes around the buggy address:\n  0x0fff314b7d20: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x0fff314b7d30: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x0fff314b7d40: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x0fff314b7d50: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x0fff314b7d60: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n=>0x0fff314b7d70: 00 00 00 00 00 00 00 00 00 00 00 00 00[f7]fa fa\n  0x0fff314b7d80: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa\n  0x0fff314b7d90: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa\n  0x0fff314b7da0: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa\n  0x0fff314b7db0: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa\n  0x0fff314b7dc0: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa\nShadow byte legend (one shadow byte represents 8 application bytes):\n  Addressable:           00\n  Partially addressable: 01 02 03 04 05 06 07 \n  Heap left redzone:       fa\n  Freed heap region:       fd\n  Stack left redzone:      f1\n  Stack mid redzone:       f2\n  Stack right redzone:     f3\n  Stack after return:      f5\n  Stack use after scope:   f8\n  Global redzone:          f9\n  Global init order:       f6\n  Poisoned by user:        f7\n  Container overflow:      fc\n  Array cookie:            ac\n  Intra object redzone:    bb\n  ASan internal:           fe\n  Left alloca redzone:     ca\n  Right alloca redzone:    cb\n==2441==ABORTING\n",
+      "line_matches": true,
+      "wild": false
+    },
+    "scope": "the reported input under the sanitizer: reproduces the report, and M fails on it",
+    "replayed": 29,
+    "full": false,
+    "fires_on": 1,
+    "missed": 0,
+    "spurious": 0,
+    "first_missed": [],
+    "first_spurious": [],
+    "per_path_mismatch": 0,
+    "witness_replayed": 28,
+    "assumes": 24918,
+    "declared_span": 1229792,
+    "object_bytes": 28,
+    "excluded": 0,
+    "excluded_listed": 0,
+    "excluded_file": "",
+    "sampled": 4096
+  },
+  "harness_unsound": false,
+  "harness_unsound_why": {},
+  "admitted": true,
+  "sink_object": {
+    "enabled": true,
+    "rz": 8,
+    "input_bytes": 28,
+    "input_layout": "OWN",
+    "input_layout_why": "declared VP_INPUT_OWN",
+    "allocation_bytes": 1229808,
+    "base_off": 8,
+    "E_off": 1229800,
+    "E_is_object_end": true,
+    "decl_err": 0,
+    "decl_reason": "",
+    "other_symbolic": 0,
+    "declared": {
+      "bytes": 0,
+      "objects": 0
+    }
+  },
+  "checks_by_fn": {
+    "pixReadFromTiffStream": 303,
+    "h_tiff_get": 96,
+    "h_tiff_is_tiled": 3,
+    "h_tiff_scanline_size": 3,
+    "pixGetWpl": 7,
+    "h_tiff_read_scanline": 20,
+    "shim_memcpy": 15,
+    "h_tiff_read_rgba": 23,
+    "getTiffStreamResolution": 51,
+    "getTiffCompressedFormat": 11,
+    "h_tiff_comp": 15
+  },
+  "escapes_v": [],
+  "stubs": [
+    "pixCreate",
+    "pixSetInputFormat",
+    "pixGetData",
+    "pixDestroy",
+    "pixEndianByteSwap",
+    "pixEndianTwoByteSwap",
+    "pixSetSpp",
+    "composeRGBPixel",
+    "composeRGBAPixel",
+    "pixSetXRes",
+    "pixSetYRes",
+    "pixcmapCreate",
+    "pixcmapAddColor",
+    "pixSetColormap",
+    "pixRemoveColormap",
+    "pixInvert",
+    "pixFlipTB",
+    "pixFlipLR",
+    "pixRotate90",
+    "pixSetText"
+  ],
+  "callbacks": {},
+  "harness_checks_by_fn": {
+    "vp_rr_region": 5,
+    "vp_rr_ret": 31,
+    "vp_rr_block": 13,
+    "vp_rr_rw2_0": 8,
+    "vp_rr_b4_0_chain": 20,
+    "vp_rr_arg": 43,
+    "vp_rr_left": 5,
+    "vp_rr_out": 19,
+    "vp_rr_fits": 44,
+    "vp_rr_put": 18,
+    "vprr__h_tiff_is_tiled": 5,
+    "vprr__h_tiff_read_rgba": 17,
+    "vprr__h_tiff_scanline_size": 5,
+    "vprr__pixGetWpl": 5,
+    "vp_harness_setup": 169,
+    "vp_harness_call": 1,
+    "vp_rr_b4_0_fix": 5,
+    "vp_rr_kept": 51
+  },
+  "refusal": null,
+  "spec_split": {
+    "complete": true,
+    "excluded": [],
+    "violating": [
+      "(set-logic QF_AUFBV )\n(declare-fun vp_input () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_unsound_addr () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_unsound_size () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(assert (let ( (?B1 (concat  (select  vp_input (_ bv15 32) ) (concat  (select  vp_input (_ bv14 32) ) (concat  (select  vp_input (_ bv13 32) ) (select  vp_input (_ bv12 32) ) ) ) ) ) (?B2 (bvadd  (_ bv22377009762315 64) (bvmul  (_ bv4 64) ((_ sign_extend 32)  (concat  (select  vp_input (_ bv11 32) ) (concat  (select  vp_input (_ bv10 32) ) (concat  (select  vp_input (_ bv9 32) ) (select  vp_input (_ bv8 32) ) ) ) ) ) ) ) ) ) (and  (and  (and  (and  (and  (and  (and  (and  (bvule  (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) ?B1 ) ) ) ) (_ bv1 64) ) (=  (_ bv0 32) (concat  (select  vp_input (_ bv31 32) ) (concat  (select  vp_input (_ bv30 32) ) (concat  (select  vp_input (_ bv29 32) ) (select  vp_input (_ bv28 32) ) ) ) ) ) ) (=  (_ bv4 16) (concat  (select  vp_input (_ bv17 32) ) (select  vp_input (_ bv16 32) ) ) ) ) (=  (_ bv1 16) (concat  (select  vp_input (_ bv21 32) ) (select  vp_input (_ bv20 32) ) ) ) ) (=  (_ bv29 32) (concat  (select  vp_input (_ bv27 32) ) (concat  (select  vp_input (_ bv26 32) ) (concat  (select  vp_input (_ bv25 32) ) (select  vp_input (_ bv24 32) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ?B1 ) ) ) (=  false (bvule  (_ bv22377009762304 64) ?B2 ) ) ) (=  (concat  (select  vp_unsound_addr (_ bv7 32) ) (concat  (select  vp_unsound_addr (_ bv6 32) ) (concat  (select  vp_unsound_addr (_ bv5 32) ) (concat  (select  vp_unsound_addr (_ bv4 32) ) (concat  (select  vp_unsound_addr (_ bv3 32) ) (concat  (select  vp_unsound_addr (_ bv2 32) ) (concat  (select  vp_unsound_addr (_ bv1 32) ) (select  vp_unsound_addr (_ bv0 32) ) ) ) ) ) ) ) ) ?B2 ) ) (=  (_ bv1 32) (concat  (select  vp_unsound_size (_ bv3 32) ) (concat  (select  vp_unsound_size (_ bv2 32) ) (concat  (select  vp_unsound_size (_ bv1 32) ) (select  vp_unsound_size (_ bv0 32) ) ) ) ) ) ) ) )\n(check-sat)\n(exit)\n",
+      "(set-logic QF_AUFBV )\n(declare-fun vp_input () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_unsound_addr () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_unsound_size () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(assert (let ( (?B1 (concat  (select  vp_input (_ bv15 32) ) (concat  (select  vp_input (_ bv14 32) ) (concat  (select  vp_input (_ bv13 32) ) (select  vp_input (_ bv12 32) ) ) ) ) ) (?B2 (bvmul  (_ bv4 64) ((_ sign_extend 32)  (concat  (select  vp_input (_ bv11 32) ) (concat  (select  vp_input (_ bv10 32) ) (concat  (select  vp_input (_ bv9 32) ) (select  vp_input (_ bv8 32) ) ) ) ) ) ) ) ) (let ( (?B3 (bvadd  (_ bv22377009762315 64) ?B2 ) ) ) (and  (and  (and  (and  (and  (and  (and  (and  (and  (bvule  (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) ?B1 ) ) ) ) (_ bv1 64) ) (=  (_ bv0 32) (concat  (select  vp_input (_ bv31 32) ) (concat  (select  vp_input (_ bv30 32) ) (concat  (select  vp_input (_ bv29 32) ) (select  vp_input (_ bv28 32) ) ) ) ) ) ) (=  (_ bv4 16) (concat  (select  vp_input (_ bv17 32) ) (select  vp_input (_ bv16 32) ) ) ) ) (=  (_ bv1 16) (concat  (select  vp_input (_ bv21 32) ) (select  vp_input (_ bv20 32) ) ) ) ) (=  (_ bv29 32) (concat  (select  vp_input (_ bv27 32) ) (concat  (select  vp_input (_ bv26 32) ) (concat  (select  vp_input (_ bv25 32) ) (select  vp_input (_ bv24 32) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ?B1 ) ) ) (bvule  (_ bv22377009762304 64) ?B3 ) ) (=  false (bvule  (bvadd  (_ bv22377009762316 64) ?B2 ) (_ bv22377010992112 64) ) ) ) (=  (concat  (select  vp_unsound_addr (_ bv7 32) ) (concat  (select  vp_unsound_addr (_ bv6 32) ) (concat  (select  vp_unsound_addr (_ bv5 32) ) (concat  (select  vp_unsound_addr (_ bv4 32) ) (concat  (select  vp_unsound_addr (_ bv3 32) ) (concat  (select  vp_unsound_addr (_ bv2 32) ) (concat  (select  vp_unsound_addr (_ bv1 32) ) (select  vp_unsound_addr (_ bv0 32) ) ) ) ) ) ) ) ) ?B3 ) ) (=  (_ bv1 32) (concat  (select  vp_unsound_size (_ bv3 32) ) (concat  (select  vp_unsound_size (_ bv2 32) ) (concat  (select  vp_unsound_size (_ bv1 32) ) (select  vp_unsound_size (_ bv0 32) ) ) ) ) ) ) ) ) )\n(check-sat)\n(exit)\n",
+      "(set-logic QF_AUFBV )\n(declare-fun vp_input () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_mfail () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(assert (let ( (?B1 (concat  (select  vp_input (_ bv15 32) ) (concat  (select  vp_input (_ bv14 32) ) (concat  (select  vp_input (_ bv13 32) ) (select  vp_input (_ bv12 32) ) ) ) ) ) (?B2 (bvmul  (_ bv4 64) ((_ sign_extend 32)  (concat  (select  vp_input (_ bv11 32) ) (concat  (select  vp_input (_ bv10 32) ) (concat  (select  vp_input (_ bv9 32) ) (select  vp_input (_ bv8 32) ) ) ) ) ) ) ) ) (let ( (?B3 (bvadd  (_ bv22377009762316 64) ?B2 ) ) (?B4 (bvadd  (_ bv22377009762315 64) ?B2 ) ) ) (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (bvule  (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) ?B1 ) ) ) ) (_ bv1 64) ) (=  (_ bv0 32) (concat  (select  vp_input (_ bv31 32) ) (concat  (select  vp_input (_ bv30 32) ) (concat  (select  vp_input (_ bv29 32) ) (select  vp_input (_ bv28 32) ) ) ) ) ) ) (=  (_ bv4 16) (concat  (select  vp_input (_ bv17 32) ) (select  vp_input (_ bv16 32) ) ) ) ) (=  (_ bv1 16) (concat  (select  vp_input (_ bv21 32) ) (select  vp_input (_ bv20 32) ) ) ) ) (=  (_ bv29 32) (concat  (select  vp_input (_ bv27 32) ) (concat  (select  vp_input (_ bv26 32) ) (concat  (select  vp_input (_ bv25 32) ) (select  vp_input (_ bv24 32) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ?B1 ) ) ) (bvule  (_ bv22377009762304 64) ?B4 ) ) (bvule  ?B3 (_ bv22377010992112 64) ) ) (=  false (bvult  ?B4 (_ bv22377009762312 64) ) ) ) (bvult  (_ bv22377010992104 64) ?B3 ) ) (=  (_ bv1 8) (select  vp_mfail (_ bv0 32) ) ) ) (=  false (bvule  (bvadd  (_ bv22377009762320 64) ?B2 ) (_ bv22377010992112 64) ) ) ) ) ) )\n(check-sat)\n(exit)\n",
+      "(set-logic QF_AUFBV )\n(declare-fun vp_input () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_mfail () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(assert (let ( (?B1 (concat  (select  vp_input (_ bv15 32) ) (concat  (select  vp_input (_ bv14 32) ) (concat  (select  vp_input (_ bv13 32) ) (select  vp_input (_ bv12 32) ) ) ) ) ) (?B2 (bvmul  (_ bv4 64) ((_ sign_extend 32)  (concat  (select  vp_input (_ bv11 32) ) (concat  (select  vp_input (_ bv10 32) ) (concat  (select  vp_input (_ bv9 32) ) (select  vp_input (_ bv8 32) ) ) ) ) ) ) ) ) (let ( (?B3 (bvadd  (_ bv22377009762316 64) ?B2 ) ) (?B4 (bvadd  (_ bv22377009762315 64) ?B2 ) ) ) (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (bvule  (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) ?B1 ) ) ) ) (_ bv1 64) ) (=  (_ bv0 32) (concat  (select  vp_input (_ bv31 32) ) (concat  (select  vp_input (_ bv30 32) ) (concat  (select  vp_input (_ bv29 32) ) (select  vp_input (_ bv28 32) ) ) ) ) ) ) (=  (_ bv4 16) (concat  (select  vp_input (_ bv17 32) ) (select  vp_input (_ bv16 32) ) ) ) ) (=  (_ bv1 16) (concat  (select  vp_input (_ bv21 32) ) (select  vp_input (_ bv20 32) ) ) ) ) (=  (_ bv29 32) (concat  (select  vp_input (_ bv27 32) ) (concat  (select  vp_input (_ bv26 32) ) (concat  (select  vp_input (_ bv25 32) ) (select  vp_input (_ bv24 32) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ?B1 ) ) ) (bvule  (_ bv22377009762304 64) ?B4 ) ) (bvule  ?B3 (_ bv22377010992112 64) ) ) (=  false (bvult  ?B4 (_ bv22377009762312 64) ) ) ) (bvult  (_ bv22377010992104 64) ?B3 ) ) (=  (_ bv1 8) (select  vp_mfail (_ bv0 32) ) ) ) (bvule  (bvadd  (_ bv22377009762320 64) ?B2 ) (_ bv22377010992112 64) ) ) ) ) )\n(check-sat)\n(exit)\n",
+      "(set-logic QF_AUFBV )\n(declare-fun vp_input () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_mfail () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(assert (let ( (?B1 (concat  (select  vp_input (_ bv15 32) ) (concat  (select  vp_input (_ bv14 32) ) (concat  (select  vp_input (_ bv13 32) ) (select  vp_input (_ bv12 32) ) ) ) ) ) (?B2 (bvmul  (_ bv4 64) ((_ sign_extend 32)  (concat  (select  vp_input (_ bv11 32) ) (concat  (select  vp_input (_ bv10 32) ) (concat  (select  vp_input (_ bv9 32) ) (select  vp_input (_ bv8 32) ) ) ) ) ) ) ) ) (let ( (?B3 (bvadd  (_ bv22377009762316 64) ?B2 ) ) (?B4 (bvadd  (_ bv22377009762315 64) ?B2 ) ) ) (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (bvule  (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) ?B1 ) ) ) ) (_ bv1 64) ) (=  (_ bv0 32) (concat  (select  vp_input (_ bv31 32) ) (concat  (select  vp_input (_ bv30 32) ) (concat  (select  vp_input (_ bv29 32) ) (select  vp_input (_ bv28 32) ) ) ) ) ) ) (=  (_ bv4 16) (concat  (select  vp_input (_ bv17 32) ) (select  vp_input (_ bv16 32) ) ) ) ) (=  (_ bv1 16) (concat  (select  vp_input (_ bv21 32) ) (select  vp_input (_ bv20 32) ) ) ) ) (=  (_ bv29 32) (concat  (select  vp_input (_ bv27 32) ) (concat  (select  vp_input (_ bv26 32) ) (concat  (select  vp_input (_ bv25 32) ) (select  vp_input (_ bv24 32) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ?B1 ) ) ) (bvule  (_ bv22377009762304 64) ?B4 ) ) (bvule  ?B3 (_ bv22377010992112 64) ) ) (=  false (bvult  ?B4 (_ bv22377009762312 64) ) ) ) (=  false (bvult  (_ bv22377010992104 64) ?B3 ) ) ) (=  false (=  (_ bv0 64) ?B2 ) ) ) (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762320 64) ?B2 ) ) ) (=  (_ bv1 8) (select  vp_mfail (_ bv0 32) ) ) ) ) ) )\n(check-sat)\n(exit)\n",
+      "(set-logic QF_AUFBV )\n(declare-fun vp_input () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_mfail () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(assert (let ( (?B1 (concat  (select  vp_input (_ bv15 32) ) (concat  (select  vp_input (_ bv14 32) ) (concat  (select  vp_input (_ bv13 32) ) (select  vp_input (_ bv12 32) ) ) ) ) ) (?B2 (bvmul  (_ bv4 64) ((_ sign_extend 32)  (concat  (select  vp_input (_ bv11 32) ) (concat  (select  vp_input (_ bv10 32) ) (concat  (select  vp_input (_ bv9 32) ) (select  vp_input (_ bv8 32) ) ) ) ) ) ) ) ) (let ( (?B3 (bvadd  (_ bv22377009762316 64) ?B2 ) ) (?B4 (bvadd  (_ bv22377009762315 64) ?B2 ) ) ) (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (bvule  (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) ?B1 ) ) ) ) (_ bv1 64) ) (=  (_ bv0 32) (concat  (select  vp_input (_ bv31 32) ) (concat  (select  vp_input (_ bv30 32) ) (concat  (select  vp_input (_ bv29 32) ) (select  vp_input (_ bv28 32) ) ) ) ) ) ) (=  (_ bv4 16) (concat  (select  vp_input (_ bv17 32) ) (select  vp_input (_ bv16 32) ) ) ) ) (=  (_ bv1 16) (concat  (select  vp_input (_ bv21 32) ) (select  vp_input (_ bv20 32) ) ) ) ) (=  (_ bv29 32) (concat  (select  vp_input (_ bv27 32) ) (concat  (select  vp_input (_ bv26 32) ) (concat  (select  vp_input (_ bv25 32) ) (select  vp_input (_ bv24 32) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ?B1 ) ) ) (bvule  (_ bv22377009762304 64) ?B4 ) ) (bvule  ?B3 (_ bv22377010992112 64) ) ) (=  false (bvult  ?B4 (_ bv22377009762312 64) ) ) ) (=  false (bvult  (_ bv22377010992104 64) ?B3 ) ) ) (=  false (=  (_ bv0 64) ?B2 ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762320 64) ?B2 ) ) ) ) (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762324 64) ?B2 ) ) ) (=  (_ bv1 8) (select  vp_mfail (_ bv0 32) ) ) ) ) ) )\n(check-sat)\n(exit)\n",
+      "(set-logic QF_AUFBV )\n(declare-fun vp_input () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_mfail () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(assert (let ( (?B1 (concat  (select  vp_input (_ bv15 32) ) (concat  (select  vp_input (_ bv14 32) ) (concat  (select  vp_input (_ bv13 32) ) (select  vp_input (_ bv12 32) ) ) ) ) ) (?B2 (bvmul  (_ bv4 64) ((_ sign_extend 32)  (concat  (select  vp_input (_ bv11 32) ) (concat  (select  vp_input (_ bv10 32) ) (concat  (select  vp_input (_ bv9 32) ) (select  vp_input (_ bv8 32) ) ) ) ) ) ) ) ) (let ( (?B3 (bvadd  (_ bv22377009762316 64) ?B2 ) ) (?B4 (bvadd  (_ bv22377009762315 64) ?B2 ) ) ) (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (bvule  (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) ?B1 ) ) ) ) (_ bv1 64) ) (=  (_ bv0 32) (concat  (select  vp_input (_ bv31 32) ) (concat  (select  vp_input (_ bv30 32) ) (concat  (select  vp_input (_ bv29 32) ) (select  vp_input (_ bv28 32) ) ) ) ) ) ) (=  (_ bv4 16) (concat  (select  vp_input (_ bv17 32) ) (select  vp_input (_ bv16 32) ) ) ) ) (=  (_ bv1 16) (concat  (select  vp_input (_ bv21 32) ) (select  vp_input (_ bv20 32) ) ) ) ) (=  (_ bv29 32) (concat  (select  vp_input (_ bv27 32) ) (concat  (select  vp_input (_ bv26 32) ) (concat  (select  vp_input (_ bv25 32) ) (select  vp_input (_ bv24 32) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ?B1 ) ) ) (bvule  (_ bv22377009762304 64) ?B4 ) ) (bvule  ?B3 (_ bv22377010992112 64) ) ) (=  false (bvult  ?B4 (_ bv22377009762312 64) ) ) ) (=  false (bvult  (_ bv22377010992104 64) ?B3 ) ) ) (=  false (=  (_ bv0 64) ?B2 ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762320 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762324 64) ?B2 ) ) ) ) (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762328 64) ?B2 ) ) ) (=  (_ bv1 8) (select  vp_mfail (_ bv0 32) ) ) ) ) ) )\n(check-sat)\n(exit)\n",
+      "(set-logic QF_AUFBV )\n(declare-fun vp_input () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_mfail () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(assert (let ( (?B1 (concat  (select  vp_input (_ bv15 32) ) (concat  (select  vp_input (_ bv14 32) ) (concat  (select  vp_input (_ bv13 32) ) (select  vp_input (_ bv12 32) ) ) ) ) ) (?B2 (bvmul  (_ bv4 64) ((_ sign_extend 32)  (concat  (select  vp_input (_ bv11 32) ) (concat  (select  vp_input (_ bv10 32) ) (concat  (select  vp_input (_ bv9 32) ) (select  vp_input (_ bv8 32) ) ) ) ) ) ) ) ) (let ( (?B3 (bvadd  (_ bv22377009762315 64) ?B2 ) ) ) (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (bvule  (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) ?B1 ) ) ) ) (_ bv1 64) ) (=  (_ bv0 32) (concat  (select  vp_input (_ bv31 32) ) (concat  (select  vp_input (_ bv30 32) ) (concat  (select  vp_input (_ bv29 32) ) (select  vp_input (_ bv28 32) ) ) ) ) ) ) (=  (_ bv4 16) (concat  (select  vp_input (_ bv17 32) ) (select  vp_input (_ bv16 32) ) ) ) ) (=  (_ bv1 16) (concat  (select  vp_input (_ bv21 32) ) (select  vp_input (_ bv20 32) ) ) ) ) (=  (_ bv29 32) (concat  (select  vp_input (_ bv27 32) ) (concat  (select  vp_input (_ bv26 32) ) (concat  (select  vp_input (_ bv25 32) ) (select  vp_input (_ bv24 32) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ?B1 ) ) ) (bvule  (_ bv22377009762304 64) ?B3 ) ) (bvule  (bvadd  (_ bv22377009762316 64) ?B2 ) (_ bv22377010992112 64) ) ) (bvult  ?B3 (_ bv22377009762312 64) ) ) (=  (_ bv1 8) (select  vp_mfail (_ bv0 32) ) ) ) (bvult  (bvadd  (_ bv22377009762319 64) ?B2 ) (_ bv22377009762312 64) ) ) ) ) )\n(check-sat)\n(exit)\n",
+      "(set-logic QF_AUFBV )\n(declare-fun vp_input () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_mfail () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(assert (let ( (?B1 (concat  (select  vp_input (_ bv15 32) ) (concat  (select  vp_input (_ bv14 32) ) (concat  (select  vp_input (_ bv13 32) ) (select  vp_input (_ bv12 32) ) ) ) ) ) (?B2 (bvmul  (_ bv4 64) ((_ sign_extend 32)  (concat  (select  vp_input (_ bv11 32) ) (concat  (select  vp_input (_ bv10 32) ) (concat  (select  vp_input (_ bv9 32) ) (select  vp_input (_ bv8 32) ) ) ) ) ) ) ) ) (let ( (?B3 (bvadd  (_ bv22377009762316 64) ?B2 ) ) (?B4 (bvadd  (_ bv22377009762315 64) ?B2 ) ) ) (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (bvule  (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) ?B1 ) ) ) ) (_ bv1 64) ) (=  (_ bv0 32) (concat  (select  vp_input (_ bv31 32) ) (concat  (select  vp_input (_ bv30 32) ) (concat  (select  vp_input (_ bv29 32) ) (select  vp_input (_ bv28 32) ) ) ) ) ) ) (=  (_ bv4 16) (concat  (select  vp_input (_ bv17 32) ) (select  vp_input (_ bv16 32) ) ) ) ) (=  (_ bv1 16) (concat  (select  vp_input (_ bv21 32) ) (select  vp_input (_ bv20 32) ) ) ) ) (=  (_ bv29 32) (concat  (select  vp_input (_ bv27 32) ) (concat  (select  vp_input (_ bv26 32) ) (concat  (select  vp_input (_ bv25 32) ) (select  vp_input (_ bv24 32) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ?B1 ) ) ) (bvule  (_ bv22377009762304 64) ?B4 ) ) (bvule  ?B3 (_ bv22377010992112 64) ) ) (=  false (bvult  ?B4 (_ bv22377009762312 64) ) ) ) (=  false (bvult  (_ bv22377010992104 64) ?B3 ) ) ) (=  false (=  (_ bv0 64) ?B2 ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762320 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762324 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762328 64) ?B2 ) ) ) ) (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762332 64) ?B2 ) ) ) (=  (_ bv1 8) (select  vp_mfail (_ bv0 32) ) ) ) ) ) )\n(check-sat)\n(exit)\n",
+      "(set-logic QF_AUFBV )\n(declare-fun vp_input () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_mfail () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(assert (let ( (?B1 (concat  (select  vp_input (_ bv15 32) ) (concat  (select  vp_input (_ bv14 32) ) (concat  (select  vp_input (_ bv13 32) ) (select  vp_input (_ bv12 32) ) ) ) ) ) (?B2 (bvmul  (_ bv4 64) ((_ sign_extend 32)  (concat  (select  vp_input (_ bv11 32) ) (concat  (select  vp_input (_ bv10 32) ) (concat  (select  vp_input (_ bv9 32) ) (select  vp_input (_ bv8 32) ) ) ) ) ) ) ) ) (let ( (?B3 (bvadd  (_ bv22377009762316 64) ?B2 ) ) (?B4 (bvadd  (_ bv22377009762315 64) ?B2 ) ) ) (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (bvule  (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) ?B1 ) ) ) ) (_ bv1 64) ) (=  (_ bv0 32) (concat  (select  vp_input (_ bv31 32) ) (concat  (select  vp_input (_ bv30 32) ) (concat  (select  vp_input (_ bv29 32) ) (select  vp_input (_ bv28 32) ) ) ) ) ) ) (=  (_ bv4 16) (concat  (select  vp_input (_ bv17 32) ) (select  vp_input (_ bv16 32) ) ) ) ) (=  (_ bv1 16) (concat  (select  vp_input (_ bv21 32) ) (select  vp_input (_ bv20 32) ) ) ) ) (=  (_ bv29 32) (concat  (select  vp_input (_ bv27 32) ) (concat  (select  vp_input (_ bv26 32) ) (concat  (select  vp_input (_ bv25 32) ) (select  vp_input (_ bv24 32) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ?B1 ) ) ) (bvule  (_ bv22377009762304 64) ?B4 ) ) (bvule  ?B3 (_ bv22377010992112 64) ) ) (=  false (bvult  ?B4 (_ bv22377009762312 64) ) ) ) (=  false (bvult  (_ bv22377010992104 64) ?B3 ) ) ) (=  false (=  (_ bv0 64) ?B2 ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762320 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762324 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762328 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762332 64) ?B2 ) ) ) ) (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762336 64) ?B2 ) ) ) (=  (_ bv1 8) (select  vp_mfail (_ bv0 32) ) ) ) ) ) )\n(check-sat)\n(exit)\n",
+      "(set-logic QF_AUFBV )\n(declare-fun vp_input () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_mfail () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(assert (let ( (?B1 (concat  (select  vp_input (_ bv15 32) ) (concat  (select  vp_input (_ bv14 32) ) (concat  (select  vp_input (_ bv13 32) ) (select  vp_input (_ bv12 32) ) ) ) ) ) (?B2 (bvmul  (_ bv4 64) ((_ sign_extend 32)  (concat  (select  vp_input (_ bv11 32) ) (concat  (select  vp_input (_ bv10 32) ) (concat  (select  vp_input (_ bv9 32) ) (select  vp_input (_ bv8 32) ) ) ) ) ) ) ) ) (let ( (?B3 (bvadd  (_ bv22377009762315 64) ?B2 ) ) ) (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (bvule  (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) ?B1 ) ) ) ) (_ bv1 64) ) (=  (_ bv0 32) (concat  (select  vp_input (_ bv31 32) ) (concat  (select  vp_input (_ bv30 32) ) (concat  (select  vp_input (_ bv29 32) ) (select  vp_input (_ bv28 32) ) ) ) ) ) ) (=  (_ bv4 16) (concat  (select  vp_input (_ bv17 32) ) (select  vp_input (_ bv16 32) ) ) ) ) (=  (_ bv1 16) (concat  (select  vp_input (_ bv21 32) ) (select  vp_input (_ bv20 32) ) ) ) ) (=  (_ bv29 32) (concat  (select  vp_input (_ bv27 32) ) (concat  (select  vp_input (_ bv26 32) ) (concat  (select  vp_input (_ bv25 32) ) (select  vp_input (_ bv24 32) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ?B1 ) ) ) (bvule  (_ bv22377009762304 64) ?B3 ) ) (bvule  (bvadd  (_ bv22377009762316 64) ?B2 ) (_ bv22377010992112 64) ) ) (bvult  ?B3 (_ bv22377009762312 64) ) ) (=  (_ bv1 8) (select  vp_mfail (_ bv0 32) ) ) ) (=  false (bvult  (bvadd  (_ bv22377009762319 64) ?B2 ) (_ bv22377009762312 64) ) ) ) ) ) )\n(check-sat)\n(exit)\n",
+      "(set-logic QF_AUFBV )\n(declare-fun vp_input () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_mfail () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(assert (let ( (?B1 (concat  (select  vp_input (_ bv15 32) ) (concat  (select  vp_input (_ bv14 32) ) (concat  (select  vp_input (_ bv13 32) ) (select  vp_input (_ bv12 32) ) ) ) ) ) (?B2 (bvmul  (_ bv4 64) ((_ sign_extend 32)  (concat  (select  vp_input (_ bv11 32) ) (concat  (select  vp_input (_ bv10 32) ) (concat  (select  vp_input (_ bv9 32) ) (select  vp_input (_ bv8 32) ) ) ) ) ) ) ) ) (let ( (?B3 (bvadd  (_ bv22377009762316 64) ?B2 ) ) (?B4 (bvadd  (_ bv22377009762315 64) ?B2 ) ) ) (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (bvule  (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) ?B1 ) ) ) ) (_ bv1 64) ) (=  (_ bv0 32) (concat  (select  vp_input (_ bv31 32) ) (concat  (select  vp_input (_ bv30 32) ) (concat  (select  vp_input (_ bv29 32) ) (select  vp_input (_ bv28 32) ) ) ) ) ) ) (=  (_ bv4 16) (concat  (select  vp_input (_ bv17 32) ) (select  vp_input (_ bv16 32) ) ) ) ) (=  (_ bv1 16) (concat  (select  vp_input (_ bv21 32) ) (select  vp_input (_ bv20 32) ) ) ) ) (=  (_ bv29 32) (concat  (select  vp_input (_ bv27 32) ) (concat  (select  vp_input (_ bv26 32) ) (concat  (select  vp_input (_ bv25 32) ) (select  vp_input (_ bv24 32) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ?B1 ) ) ) (bvule  (_ bv22377009762304 64) ?B4 ) ) (bvule  ?B3 (_ bv22377010992112 64) ) ) (=  false (bvult  ?B4 (_ bv22377009762312 64) ) ) ) (=  false (bvult  (_ bv22377010992104 64) ?B3 ) ) ) (=  false (=  (_ bv0 64) ?B2 ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762320 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762324 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762328 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762332 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762336 64) ?B2 ) ) ) ) (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762340 64) ?B2 ) ) ) (=  (_ bv1 8) (select  vp_mfail (_ bv0 32) ) ) ) ) ) )\n(check-sat)\n(exit)\n",
+      "(set-logic QF_AUFBV )\n(declare-fun vp_input () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_mfail () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(assert (let ( (?B1 (concat  (select  vp_input (_ bv15 32) ) (concat  (select  vp_input (_ bv14 32) ) (concat  (select  vp_input (_ bv13 32) ) (select  vp_input (_ bv12 32) ) ) ) ) ) (?B2 (bvmul  (_ bv4 64) ((_ sign_extend 32)  (concat  (select  vp_input (_ bv11 32) ) (concat  (select  vp_input (_ bv10 32) ) (concat  (select  vp_input (_ bv9 32) ) (select  vp_input (_ bv8 32) ) ) ) ) ) ) ) ) (let ( (?B3 (bvadd  (_ bv22377009762316 64) ?B2 ) ) (?B4 (bvadd  (_ bv22377009762315 64) ?B2 ) ) ) (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (bvule  (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) ?B1 ) ) ) ) (_ bv1 64) ) (=  (_ bv0 32) (concat  (select  vp_input (_ bv31 32) ) (concat  (select  vp_input (_ bv30 32) ) (concat  (select  vp_input (_ bv29 32) ) (select  vp_input (_ bv28 32) ) ) ) ) ) ) (=  (_ bv4 16) (concat  (select  vp_input (_ bv17 32) ) (select  vp_input (_ bv16 32) ) ) ) ) (=  (_ bv1 16) (concat  (select  vp_input (_ bv21 32) ) (select  vp_input (_ bv20 32) ) ) ) ) (=  (_ bv29 32) (concat  (select  vp_input (_ bv27 32) ) (concat  (select  vp_input (_ bv26 32) ) (concat  (select  vp_input (_ bv25 32) ) (select  vp_input (_ bv24 32) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ?B1 ) ) ) (bvule  (_ bv22377009762304 64) ?B4 ) ) (bvule  ?B3 (_ bv22377010992112 64) ) ) (=  false (bvult  ?B4 (_ bv22377009762312 64) ) ) ) (=  false (bvult  (_ bv22377010992104 64) ?B3 ) ) ) (=  false (=  (_ bv0 64) ?B2 ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762320 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762324 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762328 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762332 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762336 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762340 64) ?B2 ) ) ) ) (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762344 64) ?B2 ) ) ) (=  (_ bv1 8) (select  vp_mfail (_ bv0 32) ) ) ) ) ) )\n(check-sat)\n(exit)\n",
+      "(set-logic QF_AUFBV )\n(declare-fun vp_input () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_mfail () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(assert (let ( (?B1 (concat  (select  vp_input (_ bv15 32) ) (concat  (select  vp_input (_ bv14 32) ) (concat  (select  vp_input (_ bv13 32) ) (select  vp_input (_ bv12 32) ) ) ) ) ) (?B2 (bvmul  (_ bv4 64) ((_ sign_extend 32)  (concat  (select  vp_input (_ bv11 32) ) (concat  (select  vp_input (_ bv10 32) ) (concat  (select  vp_input (_ bv9 32) ) (select  vp_input (_ bv8 32) ) ) ) ) ) ) ) ) (let ( (?B3 (bvadd  (_ bv22377009762316 64) ?B2 ) ) (?B4 (bvadd  (_ bv22377009762315 64) ?B2 ) ) ) (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (bvule  (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) ?B1 ) ) ) ) (_ bv1 64) ) (=  (_ bv0 32) (concat  (select  vp_input (_ bv31 32) ) (concat  (select  vp_input (_ bv30 32) ) (concat  (select  vp_input (_ bv29 32) ) (select  vp_input (_ bv28 32) ) ) ) ) ) ) (=  (_ bv4 16) (concat  (select  vp_input (_ bv17 32) ) (select  vp_input (_ bv16 32) ) ) ) ) (=  (_ bv1 16) (concat  (select  vp_input (_ bv21 32) ) (select  vp_input (_ bv20 32) ) ) ) ) (=  (_ bv29 32) (concat  (select  vp_input (_ bv27 32) ) (concat  (select  vp_input (_ bv26 32) ) (concat  (select  vp_input (_ bv25 32) ) (select  vp_input (_ bv24 32) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ?B1 ) ) ) (bvule  (_ bv22377009762304 64) ?B4 ) ) (bvule  ?B3 (_ bv22377010992112 64) ) ) (=  false (bvult  ?B4 (_ bv22377009762312 64) ) ) ) (=  false (bvult  (_ bv22377010992104 64) ?B3 ) ) ) (=  false (=  (_ bv0 64) ?B2 ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762320 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762324 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762328 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762332 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762336 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762340 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762344 64) ?B2 ) ) ) ) (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762348 64) ?B2 ) ) ) (=  (_ bv1 8) (select  vp_mfail (_ bv0 32) ) ) ) ) ) )\n(check-sat)\n(exit)\n",
+      "(set-logic QF_AUFBV )\n(declare-fun vp_input () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_mfail () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(assert (let ( (?B1 (concat  (select  vp_input (_ bv15 32) ) (concat  (select  vp_input (_ bv14 32) ) (concat  (select  vp_input (_ bv13 32) ) (select  vp_input (_ bv12 32) ) ) ) ) ) (?B2 (bvmul  (_ bv4 64) ((_ sign_extend 32)  (concat  (select  vp_input (_ bv11 32) ) (concat  (select  vp_input (_ bv10 32) ) (concat  (select  vp_input (_ bv9 32) ) (select  vp_input (_ bv8 32) ) ) ) ) ) ) ) ) (let ( (?B3 (bvadd  (_ bv22377009762316 64) ?B2 ) ) (?B4 (bvadd  (_ bv22377009762315 64) ?B2 ) ) ) (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (bvule  (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) ?B1 ) ) ) ) (_ bv1 64) ) (=  (_ bv0 32) (concat  (select  vp_input (_ bv31 32) ) (concat  (select  vp_input (_ bv30 32) ) (concat  (select  vp_input (_ bv29 32) ) (select  vp_input (_ bv28 32) ) ) ) ) ) ) (=  (_ bv4 16) (concat  (select  vp_input (_ bv17 32) ) (select  vp_input (_ bv16 32) ) ) ) ) (=  (_ bv1 16) (concat  (select  vp_input (_ bv21 32) ) (select  vp_input (_ bv20 32) ) ) ) ) (=  (_ bv29 32) (concat  (select  vp_input (_ bv27 32) ) (concat  (select  vp_input (_ bv26 32) ) (concat  (select  vp_input (_ bv25 32) ) (select  vp_input (_ bv24 32) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ?B1 ) ) ) (bvule  (_ bv22377009762304 64) ?B4 ) ) (bvule  ?B3 (_ bv22377010992112 64) ) ) (=  false (bvult  ?B4 (_ bv22377009762312 64) ) ) ) (=  false (bvult  (_ bv22377010992104 64) ?B3 ) ) ) (=  false (=  (_ bv0 64) ?B2 ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762320 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762324 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762328 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762332 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762336 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762340 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762344 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762348 64) ?B2 ) ) ) ) (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762352 64) ?B2 ) ) ) (=  (_ bv1 8) (select  vp_mfail (_ bv0 32) ) ) ) ) ) )\n(check-sat)\n(exit)\n",
+      "(set-logic QF_AUFBV )\n(declare-fun vp_input () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_mfail () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(assert (let ( (?B1 (concat  (select  vp_input (_ bv15 32) ) (concat  (select  vp_input (_ bv14 32) ) (concat  (select  vp_input (_ bv13 32) ) (select  vp_input (_ bv12 32) ) ) ) ) ) (?B2 (bvmul  (_ bv4 64) ((_ sign_extend 32)  (concat  (select  vp_input (_ bv11 32) ) (concat  (select  vp_input (_ bv10 32) ) (concat  (select  vp_input (_ bv9 32) ) (select  vp_input (_ bv8 32) ) ) ) ) ) ) ) ) (let ( (?B3 (bvadd  (_ bv22377009762316 64) ?B2 ) ) (?B4 (bvadd  (_ bv22377009762315 64) ?B2 ) ) ) (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (bvule  (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) ?B1 ) ) ) ) (_ bv1 64) ) (=  (_ bv0 32) (concat  (select  vp_input (_ bv31 32) ) (concat  (select  vp_input (_ bv30 32) ) (concat  (select  vp_input (_ bv29 32) ) (select  vp_input (_ bv28 32) ) ) ) ) ) ) (=  (_ bv4 16) (concat  (select  vp_input (_ bv17 32) ) (select  vp_input (_ bv16 32) ) ) ) ) (=  (_ bv1 16) (concat  (select  vp_input (_ bv21 32) ) (select  vp_input (_ bv20 32) ) ) ) ) (=  (_ bv29 32) (concat  (select  vp_input (_ bv27 32) ) (concat  (select  vp_input (_ bv26 32) ) (concat  (select  vp_input (_ bv25 32) ) (select  vp_input (_ bv24 32) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ?B1 ) ) ) (bvule  (_ bv22377009762304 64) ?B4 ) ) (bvule  ?B3 (_ bv22377010992112 64) ) ) (=  false (bvult  ?B4 (_ bv22377009762312 64) ) ) ) (=  false (bvult  (_ bv22377010992104 64) ?B3 ) ) ) (=  false (=  (_ bv0 64) ?B2 ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762320 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762324 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762328 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762332 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762336 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762340 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762344 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762348 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762352 64) ?B2 ) ) ) ) (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762356 64) ?B2 ) ) ) (=  (_ bv1 8) (select  vp_mfail (_ bv0 32) ) ) ) ) ) )\n(check-sat)\n(exit)\n",
+      "(set-logic QF_AUFBV )\n(declare-fun vp_input () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_mfail () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(assert (let ( (?B1 (concat  (select  vp_input (_ bv15 32) ) (concat  (select  vp_input (_ bv14 32) ) (concat  (select  vp_input (_ bv13 32) ) (select  vp_input (_ bv12 32) ) ) ) ) ) (?B2 (bvmul  (_ bv4 64) ((_ sign_extend 32)  (concat  (select  vp_input (_ bv11 32) ) (concat  (select  vp_input (_ bv10 32) ) (concat  (select  vp_input (_ bv9 32) ) (select  vp_input (_ bv8 32) ) ) ) ) ) ) ) ) (let ( (?B3 (bvadd  (_ bv22377009762316 64) ?B2 ) ) (?B4 (bvadd  (_ bv22377009762315 64) ?B2 ) ) ) (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (bvule  (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) ?B1 ) ) ) ) (_ bv1 64) ) (=  (_ bv0 32) (concat  (select  vp_input (_ bv31 32) ) (concat  (select  vp_input (_ bv30 32) ) (concat  (select  vp_input (_ bv29 32) ) (select  vp_input (_ bv28 32) ) ) ) ) ) ) (=  (_ bv4 16) (concat  (select  vp_input (_ bv17 32) ) (select  vp_input (_ bv16 32) ) ) ) ) (=  (_ bv1 16) (concat  (select  vp_input (_ bv21 32) ) (select  vp_input (_ bv20 32) ) ) ) ) (=  (_ bv29 32) (concat  (select  vp_input (_ bv27 32) ) (concat  (select  vp_input (_ bv26 32) ) (concat  (select  vp_input (_ bv25 32) ) (select  vp_input (_ bv24 32) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ?B1 ) ) ) (bvule  (_ bv22377009762304 64) ?B4 ) ) (bvule  ?B3 (_ bv22377010992112 64) ) ) (=  false (bvult  ?B4 (_ bv22377009762312 64) ) ) ) (=  false (bvult  (_ bv22377010992104 64) ?B3 ) ) ) (=  false (=  (_ bv0 64) ?B2 ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762320 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762324 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762328 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762332 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762336 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762340 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762344 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762348 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762352 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762356 64) ?B2 ) ) ) ) (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762360 64) ?B2 ) ) ) (=  (_ bv1 8) (select  vp_mfail (_ bv0 32) ) ) ) ) ) )\n(check-sat)\n(exit)\n",
+      "(set-logic QF_AUFBV )\n(declare-fun vp_input () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_mfail () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(assert (let ( (?B1 (concat  (select  vp_input (_ bv15 32) ) (concat  (select  vp_input (_ bv14 32) ) (concat  (select  vp_input (_ bv13 32) ) (select  vp_input (_ bv12 32) ) ) ) ) ) (?B2 (bvmul  (_ bv4 64) ((_ sign_extend 32)  (concat  (select  vp_input (_ bv11 32) ) (concat  (select  vp_input (_ bv10 32) ) (concat  (select  vp_input (_ bv9 32) ) (select  vp_input (_ bv8 32) ) ) ) ) ) ) ) ) (let ( (?B3 (bvadd  (_ bv22377009762316 64) ?B2 ) ) (?B4 (bvadd  (_ bv22377009762315 64) ?B2 ) ) ) (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (bvule  (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) ?B1 ) ) ) ) (_ bv1 64) ) (=  (_ bv0 32) (concat  (select  vp_input (_ bv31 32) ) (concat  (select  vp_input (_ bv30 32) ) (concat  (select  vp_input (_ bv29 32) ) (select  vp_input (_ bv28 32) ) ) ) ) ) ) (=  (_ bv4 16) (concat  (select  vp_input (_ bv17 32) ) (select  vp_input (_ bv16 32) ) ) ) ) (=  (_ bv1 16) (concat  (select  vp_input (_ bv21 32) ) (select  vp_input (_ bv20 32) ) ) ) ) (=  (_ bv29 32) (concat  (select  vp_input (_ bv27 32) ) (concat  (select  vp_input (_ bv26 32) ) (concat  (select  vp_input (_ bv25 32) ) (select  vp_input (_ bv24 32) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ?B1 ) ) ) (bvule  (_ bv22377009762304 64) ?B4 ) ) (bvule  ?B3 (_ bv22377010992112 64) ) ) (=  false (bvult  ?B4 (_ bv22377009762312 64) ) ) ) (=  false (bvult  (_ bv22377010992104 64) ?B3 ) ) ) (=  false (=  (_ bv0 64) ?B2 ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762320 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762324 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762328 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762332 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762336 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762340 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762344 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762348 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762352 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762356 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762360 64) ?B2 ) ) ) ) (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762364 64) ?B2 ) ) ) (=  (_ bv1 8) (select  vp_mfail (_ bv0 32) ) ) ) ) ) )\n(check-sat)\n(exit)\n",
+      "(set-logic QF_AUFBV )\n(declare-fun vp_input () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_mfail () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(assert (let ( (?B1 (concat  (select  vp_input (_ bv15 32) ) (concat  (select  vp_input (_ bv14 32) ) (concat  (select  vp_input (_ bv13 32) ) (select  vp_input (_ bv12 32) ) ) ) ) ) (?B2 (bvmul  (_ bv4 64) ((_ sign_extend 32)  (concat  (select  vp_input (_ bv11 32) ) (concat  (select  vp_input (_ bv10 32) ) (concat  (select  vp_input (_ bv9 32) ) (select  vp_input (_ bv8 32) ) ) ) ) ) ) ) ) (let ( (?B3 (bvadd  (_ bv22377009762316 64) ?B2 ) ) (?B4 (bvadd  (_ bv22377009762315 64) ?B2 ) ) ) (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (bvule  (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) ?B1 ) ) ) ) (_ bv1 64) ) (=  (_ bv0 32) (concat  (select  vp_input (_ bv31 32) ) (concat  (select  vp_input (_ bv30 32) ) (concat  (select  vp_input (_ bv29 32) ) (select  vp_input (_ bv28 32) ) ) ) ) ) ) (=  (_ bv4 16) (concat  (select  vp_input (_ bv17 32) ) (select  vp_input (_ bv16 32) ) ) ) ) (=  (_ bv1 16) (concat  (select  vp_input (_ bv21 32) ) (select  vp_input (_ bv20 32) ) ) ) ) (=  (_ bv29 32) (concat  (select  vp_input (_ bv27 32) ) (concat  (select  vp_input (_ bv26 32) ) (concat  (select  vp_input (_ bv25 32) ) (select  vp_input (_ bv24 32) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ?B1 ) ) ) (bvule  (_ bv22377009762304 64) ?B4 ) ) (bvule  ?B3 (_ bv22377010992112 64) ) ) (=  false (bvult  ?B4 (_ bv22377009762312 64) ) ) ) (=  false (bvult  (_ bv22377010992104 64) ?B3 ) ) ) (=  false (=  (_ bv0 64) ?B2 ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762320 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762324 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762328 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762332 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762336 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762340 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762344 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762348 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762352 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762356 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762360 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762364 64) ?B2 ) ) ) ) (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762368 64) ?B2 ) ) ) (=  (_ bv1 8) (select  vp_mfail (_ bv0 32) ) ) ) ) ) )\n(check-sat)\n(exit)\n",
+      "(set-logic QF_AUFBV )\n(declare-fun vp_input () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_mfail () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(assert (let ( (?B1 (concat  (select  vp_input (_ bv15 32) ) (concat  (select  vp_input (_ bv14 32) ) (concat  (select  vp_input (_ bv13 32) ) (select  vp_input (_ bv12 32) ) ) ) ) ) (?B2 (bvmul  (_ bv4 64) ((_ sign_extend 32)  (concat  (select  vp_input (_ bv11 32) ) (concat  (select  vp_input (_ bv10 32) ) (concat  (select  vp_input (_ bv9 32) ) (select  vp_input (_ bv8 32) ) ) ) ) ) ) ) ) (let ( (?B3 (bvadd  (_ bv22377009762316 64) ?B2 ) ) (?B4 (bvadd  (_ bv22377009762315 64) ?B2 ) ) ) (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (bvule  (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) ?B1 ) ) ) ) (_ bv1 64) ) (=  (_ bv0 32) (concat  (select  vp_input (_ bv31 32) ) (concat  (select  vp_input (_ bv30 32) ) (concat  (select  vp_input (_ bv29 32) ) (select  vp_input (_ bv28 32) ) ) ) ) ) ) (=  (_ bv4 16) (concat  (select  vp_input (_ bv17 32) ) (select  vp_input (_ bv16 32) ) ) ) ) (=  (_ bv1 16) (concat  (select  vp_input (_ bv21 32) ) (select  vp_input (_ bv20 32) ) ) ) ) (=  (_ bv29 32) (concat  (select  vp_input (_ bv27 32) ) (concat  (select  vp_input (_ bv26 32) ) (concat  (select  vp_input (_ bv25 32) ) (select  vp_input (_ bv24 32) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ?B1 ) ) ) (bvule  (_ bv22377009762304 64) ?B4 ) ) (bvule  ?B3 (_ bv22377010992112 64) ) ) (=  false (bvult  ?B4 (_ bv22377009762312 64) ) ) ) (=  false (bvult  (_ bv22377010992104 64) ?B3 ) ) ) (=  false (=  (_ bv0 64) ?B2 ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762320 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762324 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762328 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762332 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762336 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762340 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762344 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762348 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762352 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762356 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762360 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762364 64) ?B2 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762368 64) ?B2 ) ) ) ) (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762372 64) ?B2 ) ) ) (=  (_ bv1 8) (select  vp_mfail (_ bv0 32) ) ) ) ) ) )\n(check-sat)\n(exit)\n",
+      "(set-logic QF_AUFBV )\n(declare-fun vp_input () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_unsound_addr () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_unsound_size () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(assert (let ( (?B1 (concat  (select  vp_input (_ bv15 32) ) (concat  (select  vp_input (_ bv14 32) ) (concat  (select  vp_input (_ bv13 32) ) (select  vp_input (_ bv12 32) ) ) ) ) ) (?B2 (concat  (select  vp_input (_ bv11 32) ) (concat  (select  vp_input (_ bv10 32) ) (concat  (select  vp_input (_ bv9 32) ) (select  vp_input (_ bv8 32) ) ) ) ) ) ) (let ( (?B3 (bvmul  (_ bv4 64) ((_ sign_extend 32)  (bvmul  (_ bv2 32) ?B2 ) ) ) ) (?B4 (bvmul  (_ bv4 64) ((_ sign_extend 32)  ?B2 ) ) ) ) (let ( (?B5 (bvadd  (_ bv22377009762316 64) ?B4 ) ) (?B6 (bvadd  (_ bv22377009762315 64) ?B4 ) ) ) (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (bvule  (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) ?B1 ) ) ) ) (_ bv1 64) ) (=  (_ bv0 32) (concat  (select  vp_input (_ bv31 32) ) (concat  (select  vp_input (_ bv30 32) ) (concat  (select  vp_input (_ bv29 32) ) (select  vp_input (_ bv28 32) ) ) ) ) ) ) (=  (_ bv4 16) (concat  (select  vp_input (_ bv17 32) ) (select  vp_input (_ bv16 32) ) ) ) ) (=  (_ bv1 16) (concat  (select  vp_input (_ bv21 32) ) (select  vp_input (_ bv20 32) ) ) ) ) (=  (_ bv29 32) (concat  (select  vp_input (_ bv27 32) ) (concat  (select  vp_input (_ bv26 32) ) (concat  (select  vp_input (_ bv25 32) ) (select  vp_input (_ bv24 32) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ?B1 ) ) ) (bvule  (_ bv22377009762304 64) ?B6 ) ) (bvule  ?B5 (_ bv22377010992112 64) ) ) (=  false (bvult  ?B6 (_ bv22377009762312 64) ) ) ) (=  false (bvult  (_ bv22377010992104 64) ?B5 ) ) ) (=  false (=  (_ bv0 64) ?B4 ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762320 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762324 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762328 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762332 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762336 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762340 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762344 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762348 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762352 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762356 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762360 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762364 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762368 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762372 64) ?B4 ) ) ) ) (=  false (bvule  (bvadd  (_ bv22377009762316 64) ?B3 ) (_ bv22377010992112 64) ) ) ) (=  (concat  (select  vp_unsound_addr (_ bv7 32) ) (concat  (select  vp_unsound_addr (_ bv6 32) ) (concat  (select  vp_unsound_addr (_ bv5 32) ) (concat  (select  vp_unsound_addr (_ bv4 32) ) (concat  (select  vp_unsound_addr (_ bv3 32) ) (concat  (select  vp_unsound_addr (_ bv2 32) ) (concat  (select  vp_unsound_addr (_ bv1 32) ) (select  vp_unsound_addr (_ bv0 32) ) ) ) ) ) ) ) ) (bvadd  (_ bv22377009762315 64) ?B3 ) ) ) (=  (_ bv1 32) (concat  (select  vp_unsound_size (_ bv3 32) ) (concat  (select  vp_unsound_size (_ bv2 32) ) (concat  (select  vp_unsound_size (_ bv1 32) ) (select  vp_unsound_size (_ bv0 32) ) ) ) ) ) ) ) ) ) )\n(check-sat)\n(exit)\n",
+      "(set-logic QF_AUFBV )\n(declare-fun vp_input () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_mfail () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(assert (let ( (?B1 (concat  (select  vp_input (_ bv15 32) ) (concat  (select  vp_input (_ bv14 32) ) (concat  (select  vp_input (_ bv13 32) ) (select  vp_input (_ bv12 32) ) ) ) ) ) (?B2 (concat  (select  vp_input (_ bv11 32) ) (concat  (select  vp_input (_ bv10 32) ) (concat  (select  vp_input (_ bv9 32) ) (select  vp_input (_ bv8 32) ) ) ) ) ) ) (let ( (?B3 (bvadd  (_ bv22377009762316 64) (bvmul  (_ bv4 64) ((_ sign_extend 32)  (bvmul  (_ bv2 32) ?B2 ) ) ) ) ) (?B4 (bvmul  (_ bv4 64) ((_ sign_extend 32)  ?B2 ) ) ) ) (let ( (?B5 (bvadd  (_ bv22377009762316 64) ?B4 ) ) (?B6 (bvadd  (_ bv22377009762315 64) ?B4 ) ) ) (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (bvule  (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) ?B1 ) ) ) ) (_ bv1 64) ) (=  (_ bv0 32) (concat  (select  vp_input (_ bv31 32) ) (concat  (select  vp_input (_ bv30 32) ) (concat  (select  vp_input (_ bv29 32) ) (select  vp_input (_ bv28 32) ) ) ) ) ) ) (=  (_ bv4 16) (concat  (select  vp_input (_ bv17 32) ) (select  vp_input (_ bv16 32) ) ) ) ) (=  (_ bv1 16) (concat  (select  vp_input (_ bv21 32) ) (select  vp_input (_ bv20 32) ) ) ) ) (=  (_ bv29 32) (concat  (select  vp_input (_ bv27 32) ) (concat  (select  vp_input (_ bv26 32) ) (concat  (select  vp_input (_ bv25 32) ) (select  vp_input (_ bv24 32) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ?B1 ) ) ) (bvule  (_ bv22377009762304 64) ?B6 ) ) (bvule  ?B5 (_ bv22377010992112 64) ) ) (=  false (bvult  ?B6 (_ bv22377009762312 64) ) ) ) (=  false (bvult  (_ bv22377010992104 64) ?B5 ) ) ) (=  false (=  (_ bv0 64) ?B4 ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762320 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762324 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762328 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762332 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762336 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762340 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762344 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762348 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762352 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762356 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762360 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762364 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762368 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762372 64) ?B4 ) ) ) ) (bvule  ?B3 (_ bv22377010992112 64) ) ) (bvult  (_ bv22377010992104 64) ?B3 ) ) (=  (_ bv1 8) (select  vp_mfail (_ bv0 32) ) ) ) ) ) ) )\n(check-sat)\n(exit)\n",
+      "(set-logic QF_AUFBV )\n(declare-fun vp_input () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_mfail () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(assert (let ( (?B1 (concat  (select  vp_input (_ bv15 32) ) (concat  (select  vp_input (_ bv14 32) ) (concat  (select  vp_input (_ bv13 32) ) (select  vp_input (_ bv12 32) ) ) ) ) ) (?B2 (concat  (select  vp_input (_ bv11 32) ) (concat  (select  vp_input (_ bv10 32) ) (concat  (select  vp_input (_ bv9 32) ) (select  vp_input (_ bv8 32) ) ) ) ) ) ) (let ( (?B3 (bvmul  (_ bv4 64) ((_ sign_extend 32)  (bvmul  (_ bv2 32) ?B2 ) ) ) ) (?B4 (bvmul  (_ bv4 64) ((_ sign_extend 32)  ?B2 ) ) ) ) (let ( (?B6 (bvadd  (_ bv22377009762316 64) ?B4 ) ) (?B7 (bvadd  (_ bv22377009762315 64) ?B4 ) ) (?B5 (bvadd  (_ bv22377009762316 64) ?B3 ) ) ) (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (bvule  (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) ?B1 ) ) ) ) (_ bv1 64) ) (=  (_ bv0 32) (concat  (select  vp_input (_ bv31 32) ) (concat  (select  vp_input (_ bv30 32) ) (concat  (select  vp_input (_ bv29 32) ) (select  vp_input (_ bv28 32) ) ) ) ) ) ) (=  (_ bv4 16) (concat  (select  vp_input (_ bv17 32) ) (select  vp_input (_ bv16 32) ) ) ) ) (=  (_ bv1 16) (concat  (select  vp_input (_ bv21 32) ) (select  vp_input (_ bv20 32) ) ) ) ) (=  (_ bv29 32) (concat  (select  vp_input (_ bv27 32) ) (concat  (select  vp_input (_ bv26 32) ) (concat  (select  vp_input (_ bv25 32) ) (select  vp_input (_ bv24 32) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ?B1 ) ) ) (bvule  (_ bv22377009762304 64) ?B7 ) ) (bvule  ?B6 (_ bv22377010992112 64) ) ) (=  false (bvult  ?B7 (_ bv22377009762312 64) ) ) ) (=  false (bvult  (_ bv22377010992104 64) ?B6 ) ) ) (=  false (=  (_ bv0 64) ?B4 ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762320 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762324 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762328 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762332 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762336 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762340 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762344 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762348 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762352 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762356 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762360 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762364 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762368 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762372 64) ?B4 ) ) ) ) (bvule  ?B5 (_ bv22377010992112 64) ) ) (=  false (bvult  (_ bv22377010992104 64) ?B5 ) ) ) (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762324 64) ?B3 ) ) ) (=  (_ bv1 8) (select  vp_mfail (_ bv0 32) ) ) ) ) ) ) )\n(check-sat)\n(exit)\n",
+      "(set-logic QF_AUFBV )\n(declare-fun vp_input () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_mfail () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(assert (let ( (?B1 (concat  (select  vp_input (_ bv15 32) ) (concat  (select  vp_input (_ bv14 32) ) (concat  (select  vp_input (_ bv13 32) ) (select  vp_input (_ bv12 32) ) ) ) ) ) (?B2 (concat  (select  vp_input (_ bv11 32) ) (concat  (select  vp_input (_ bv10 32) ) (concat  (select  vp_input (_ bv9 32) ) (select  vp_input (_ bv8 32) ) ) ) ) ) ) (let ( (?B3 (bvmul  (_ bv4 64) ((_ sign_extend 32)  (bvmul  (_ bv2 32) ?B2 ) ) ) ) (?B4 (bvmul  (_ bv4 64) ((_ sign_extend 32)  ?B2 ) ) ) ) (let ( (?B6 (bvadd  (_ bv22377009762316 64) ?B4 ) ) (?B7 (bvadd  (_ bv22377009762315 64) ?B4 ) ) (?B5 (bvadd  (_ bv22377009762316 64) ?B3 ) ) ) (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (bvule  (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) ?B1 ) ) ) ) (_ bv1 64) ) (=  (_ bv0 32) (concat  (select  vp_input (_ bv31 32) ) (concat  (select  vp_input (_ bv30 32) ) (concat  (select  vp_input (_ bv29 32) ) (select  vp_input (_ bv28 32) ) ) ) ) ) ) (=  (_ bv4 16) (concat  (select  vp_input (_ bv17 32) ) (select  vp_input (_ bv16 32) ) ) ) ) (=  (_ bv1 16) (concat  (select  vp_input (_ bv21 32) ) (select  vp_input (_ bv20 32) ) ) ) ) (=  (_ bv29 32) (concat  (select  vp_input (_ bv27 32) ) (concat  (select  vp_input (_ bv26 32) ) (concat  (select  vp_input (_ bv25 32) ) (select  vp_input (_ bv24 32) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ?B1 ) ) ) (bvule  (_ bv22377009762304 64) ?B7 ) ) (bvule  ?B6 (_ bv22377010992112 64) ) ) (=  false (bvult  ?B7 (_ bv22377009762312 64) ) ) ) (=  false (bvult  (_ bv22377010992104 64) ?B6 ) ) ) (=  false (=  (_ bv0 64) ?B4 ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762320 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762324 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762328 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762332 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762336 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762340 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762344 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762348 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762352 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762356 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762360 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762364 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762368 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762372 64) ?B4 ) ) ) ) (bvule  ?B5 (_ bv22377010992112 64) ) ) (=  false (bvult  (_ bv22377010992104 64) ?B5 ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762324 64) ?B3 ) ) ) ) (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762332 64) ?B3 ) ) ) (=  (_ bv1 8) (select  vp_mfail (_ bv0 32) ) ) ) ) ) ) )\n(check-sat)\n(exit)\n",
+      "(set-logic QF_AUFBV )\n(declare-fun vp_input () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_mfail () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(assert (let ( (?B1 (concat  (select  vp_input (_ bv15 32) ) (concat  (select  vp_input (_ bv14 32) ) (concat  (select  vp_input (_ bv13 32) ) (select  vp_input (_ bv12 32) ) ) ) ) ) (?B2 (concat  (select  vp_input (_ bv11 32) ) (concat  (select  vp_input (_ bv10 32) ) (concat  (select  vp_input (_ bv9 32) ) (select  vp_input (_ bv8 32) ) ) ) ) ) ) (let ( (?B3 (bvmul  (_ bv4 64) ((_ sign_extend 32)  (bvmul  (_ bv2 32) ?B2 ) ) ) ) (?B4 (bvmul  (_ bv4 64) ((_ sign_extend 32)  ?B2 ) ) ) ) (let ( (?B6 (bvadd  (_ bv22377009762316 64) ?B4 ) ) (?B7 (bvadd  (_ bv22377009762315 64) ?B4 ) ) (?B5 (bvadd  (_ bv22377009762316 64) ?B3 ) ) ) (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (bvule  (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) ?B1 ) ) ) ) (_ bv1 64) ) (=  (_ bv0 32) (concat  (select  vp_input (_ bv31 32) ) (concat  (select  vp_input (_ bv30 32) ) (concat  (select  vp_input (_ bv29 32) ) (select  vp_input (_ bv28 32) ) ) ) ) ) ) (=  (_ bv4 16) (concat  (select  vp_input (_ bv17 32) ) (select  vp_input (_ bv16 32) ) ) ) ) (=  (_ bv1 16) (concat  (select  vp_input (_ bv21 32) ) (select  vp_input (_ bv20 32) ) ) ) ) (=  (_ bv29 32) (concat  (select  vp_input (_ bv27 32) ) (concat  (select  vp_input (_ bv26 32) ) (concat  (select  vp_input (_ bv25 32) ) (select  vp_input (_ bv24 32) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ?B1 ) ) ) (bvule  (_ bv22377009762304 64) ?B7 ) ) (bvule  ?B6 (_ bv22377010992112 64) ) ) (=  false (bvult  ?B7 (_ bv22377009762312 64) ) ) ) (=  false (bvult  (_ bv22377010992104 64) ?B6 ) ) ) (=  false (=  (_ bv0 64) ?B4 ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762320 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762324 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762328 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762332 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762336 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762340 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762344 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762348 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762352 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762356 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762360 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762364 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762368 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762372 64) ?B4 ) ) ) ) (bvule  ?B5 (_ bv22377010992112 64) ) ) (=  false (bvult  (_ bv22377010992104 64) ?B5 ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762324 64) ?B3 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762332 64) ?B3 ) ) ) ) (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762340 64) ?B3 ) ) ) (=  (_ bv1 8) (select  vp_mfail (_ bv0 32) ) ) ) ) ) ) )\n(check-sat)\n(exit)\n",
+      "(set-logic QF_AUFBV )\n(declare-fun vp_input () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_mfail () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(assert (let ( (?B1 (concat  (select  vp_input (_ bv15 32) ) (concat  (select  vp_input (_ bv14 32) ) (concat  (select  vp_input (_ bv13 32) ) (select  vp_input (_ bv12 32) ) ) ) ) ) (?B2 (concat  (select  vp_input (_ bv11 32) ) (concat  (select  vp_input (_ bv10 32) ) (concat  (select  vp_input (_ bv9 32) ) (select  vp_input (_ bv8 32) ) ) ) ) ) ) (let ( (?B3 (bvmul  (_ bv4 64) ((_ sign_extend 32)  (bvmul  (_ bv2 32) ?B2 ) ) ) ) (?B4 (bvmul  (_ bv4 64) ((_ sign_extend 32)  ?B2 ) ) ) ) (let ( (?B6 (bvadd  (_ bv22377009762316 64) ?B4 ) ) (?B7 (bvadd  (_ bv22377009762315 64) ?B4 ) ) (?B5 (bvadd  (_ bv22377009762316 64) ?B3 ) ) ) (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (bvule  (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) ?B1 ) ) ) ) (_ bv1 64) ) (=  (_ bv0 32) (concat  (select  vp_input (_ bv31 32) ) (concat  (select  vp_input (_ bv30 32) ) (concat  (select  vp_input (_ bv29 32) ) (select  vp_input (_ bv28 32) ) ) ) ) ) ) (=  (_ bv4 16) (concat  (select  vp_input (_ bv17 32) ) (select  vp_input (_ bv16 32) ) ) ) ) (=  (_ bv1 16) (concat  (select  vp_input (_ bv21 32) ) (select  vp_input (_ bv20 32) ) ) ) ) (=  (_ bv29 32) (concat  (select  vp_input (_ bv27 32) ) (concat  (select  vp_input (_ bv26 32) ) (concat  (select  vp_input (_ bv25 32) ) (select  vp_input (_ bv24 32) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ?B1 ) ) ) (bvule  (_ bv22377009762304 64) ?B7 ) ) (bvule  ?B6 (_ bv22377010992112 64) ) ) (=  false (bvult  ?B7 (_ bv22377009762312 64) ) ) ) (=  false (bvult  (_ bv22377010992104 64) ?B6 ) ) ) (=  false (=  (_ bv0 64) ?B4 ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762320 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762324 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762328 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762332 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762336 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762340 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762344 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762348 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762352 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762356 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762360 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762364 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762368 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762372 64) ?B4 ) ) ) ) (bvule  ?B5 (_ bv22377010992112 64) ) ) (=  false (bvult  (_ bv22377010992104 64) ?B5 ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762324 64) ?B3 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762332 64) ?B3 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762340 64) ?B3 ) ) ) ) (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762348 64) ?B3 ) ) ) (=  (_ bv1 8) (select  vp_mfail (_ bv0 32) ) ) ) ) ) ) )\n(check-sat)\n(exit)\n",
+      "(set-logic QF_AUFBV )\n(declare-fun vp_input () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_mfail () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(assert (let ( (?B1 (concat  (select  vp_input (_ bv15 32) ) (concat  (select  vp_input (_ bv14 32) ) (concat  (select  vp_input (_ bv13 32) ) (select  vp_input (_ bv12 32) ) ) ) ) ) (?B2 (concat  (select  vp_input (_ bv11 32) ) (concat  (select  vp_input (_ bv10 32) ) (concat  (select  vp_input (_ bv9 32) ) (select  vp_input (_ bv8 32) ) ) ) ) ) ) (let ( (?B3 (bvmul  (_ bv4 64) ((_ sign_extend 32)  (bvmul  (_ bv2 32) ?B2 ) ) ) ) (?B4 (bvmul  (_ bv4 64) ((_ sign_extend 32)  ?B2 ) ) ) ) (let ( (?B6 (bvadd  (_ bv22377009762316 64) ?B4 ) ) (?B7 (bvadd  (_ bv22377009762315 64) ?B4 ) ) (?B5 (bvadd  (_ bv22377009762316 64) ?B3 ) ) ) (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (bvule  (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) ?B1 ) ) ) ) (_ bv1 64) ) (=  (_ bv0 32) (concat  (select  vp_input (_ bv31 32) ) (concat  (select  vp_input (_ bv30 32) ) (concat  (select  vp_input (_ bv29 32) ) (select  vp_input (_ bv28 32) ) ) ) ) ) ) (=  (_ bv4 16) (concat  (select  vp_input (_ bv17 32) ) (select  vp_input (_ bv16 32) ) ) ) ) (=  (_ bv1 16) (concat  (select  vp_input (_ bv21 32) ) (select  vp_input (_ bv20 32) ) ) ) ) (=  (_ bv29 32) (concat  (select  vp_input (_ bv27 32) ) (concat  (select  vp_input (_ bv26 32) ) (concat  (select  vp_input (_ bv25 32) ) (select  vp_input (_ bv24 32) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ?B1 ) ) ) (bvule  (_ bv22377009762304 64) ?B7 ) ) (bvule  ?B6 (_ bv22377010992112 64) ) ) (=  false (bvult  ?B7 (_ bv22377009762312 64) ) ) ) (=  false (bvult  (_ bv22377010992104 64) ?B6 ) ) ) (=  false (=  (_ bv0 64) ?B4 ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762320 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762324 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762328 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762332 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762336 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762340 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762344 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762348 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762352 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762356 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762360 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762364 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762368 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762372 64) ?B4 ) ) ) ) (bvule  ?B5 (_ bv22377010992112 64) ) ) (=  false (bvult  (_ bv22377010992104 64) ?B5 ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762324 64) ?B3 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762332 64) ?B3 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762340 64) ?B3 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762348 64) ?B3 ) ) ) ) (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762356 64) ?B3 ) ) ) (=  (_ bv1 8) (select  vp_mfail (_ bv0 32) ) ) ) ) ) ) )\n(check-sat)\n(exit)\n",
+      "(set-logic QF_AUFBV )\n(declare-fun vp_input () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_mfail () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(assert (let ( (?B1 (concat  (select  vp_input (_ bv15 32) ) (concat  (select  vp_input (_ bv14 32) ) (concat  (select  vp_input (_ bv13 32) ) (select  vp_input (_ bv12 32) ) ) ) ) ) (?B2 (concat  (select  vp_input (_ bv11 32) ) (concat  (select  vp_input (_ bv10 32) ) (concat  (select  vp_input (_ bv9 32) ) (select  vp_input (_ bv8 32) ) ) ) ) ) ) (let ( (?B3 (bvmul  (_ bv4 64) ((_ sign_extend 32)  (bvmul  (_ bv2 32) ?B2 ) ) ) ) (?B4 (bvmul  (_ bv4 64) ((_ sign_extend 32)  ?B2 ) ) ) ) (let ( (?B6 (bvadd  (_ bv22377009762316 64) ?B4 ) ) (?B7 (bvadd  (_ bv22377009762315 64) ?B4 ) ) (?B5 (bvadd  (_ bv22377009762316 64) ?B3 ) ) ) (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (bvule  (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) ?B1 ) ) ) ) (_ bv1 64) ) (=  (_ bv0 32) (concat  (select  vp_input (_ bv31 32) ) (concat  (select  vp_input (_ bv30 32) ) (concat  (select  vp_input (_ bv29 32) ) (select  vp_input (_ bv28 32) ) ) ) ) ) ) (=  (_ bv4 16) (concat  (select  vp_input (_ bv17 32) ) (select  vp_input (_ bv16 32) ) ) ) ) (=  (_ bv1 16) (concat  (select  vp_input (_ bv21 32) ) (select  vp_input (_ bv20 32) ) ) ) ) (=  (_ bv29 32) (concat  (select  vp_input (_ bv27 32) ) (concat  (select  vp_input (_ bv26 32) ) (concat  (select  vp_input (_ bv25 32) ) (select  vp_input (_ bv24 32) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ?B1 ) ) ) (bvule  (_ bv22377009762304 64) ?B7 ) ) (bvule  ?B6 (_ bv22377010992112 64) ) ) (=  false (bvult  ?B7 (_ bv22377009762312 64) ) ) ) (=  false (bvult  (_ bv22377010992104 64) ?B6 ) ) ) (=  false (=  (_ bv0 64) ?B4 ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762320 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762324 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762328 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762332 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762336 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762340 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762344 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762348 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762352 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762356 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762360 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762364 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762368 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762372 64) ?B4 ) ) ) ) (bvule  ?B5 (_ bv22377010992112 64) ) ) (=  false (bvult  (_ bv22377010992104 64) ?B5 ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762324 64) ?B3 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762332 64) ?B3 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762340 64) ?B3 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762348 64) ?B3 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762356 64) ?B3 ) ) ) ) (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762364 64) ?B3 ) ) ) (=  (_ bv1 8) (select  vp_mfail (_ bv0 32) ) ) ) ) ) ) )\n(check-sat)\n(exit)\n",
+      "(set-logic QF_AUFBV )\n(declare-fun vp_input () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_mfail () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(assert (let ( (?B1 (concat  (select  vp_input (_ bv15 32) ) (concat  (select  vp_input (_ bv14 32) ) (concat  (select  vp_input (_ bv13 32) ) (select  vp_input (_ bv12 32) ) ) ) ) ) (?B2 (concat  (select  vp_input (_ bv11 32) ) (concat  (select  vp_input (_ bv10 32) ) (concat  (select  vp_input (_ bv9 32) ) (select  vp_input (_ bv8 32) ) ) ) ) ) ) (let ( (?B3 (bvmul  (_ bv4 64) ((_ sign_extend 32)  (bvmul  (_ bv2 32) ?B2 ) ) ) ) (?B4 (bvmul  (_ bv4 64) ((_ sign_extend 32)  ?B2 ) ) ) ) (let ( (?B6 (bvadd  (_ bv22377009762316 64) ?B4 ) ) (?B7 (bvadd  (_ bv22377009762315 64) ?B4 ) ) (?B5 (bvadd  (_ bv22377009762316 64) ?B3 ) ) ) (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (bvule  (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) ?B1 ) ) ) ) (_ bv1 64) ) (=  (_ bv0 32) (concat  (select  vp_input (_ bv31 32) ) (concat  (select  vp_input (_ bv30 32) ) (concat  (select  vp_input (_ bv29 32) ) (select  vp_input (_ bv28 32) ) ) ) ) ) ) (=  (_ bv4 16) (concat  (select  vp_input (_ bv17 32) ) (select  vp_input (_ bv16 32) ) ) ) ) (=  (_ bv1 16) (concat  (select  vp_input (_ bv21 32) ) (select  vp_input (_ bv20 32) ) ) ) ) (=  (_ bv29 32) (concat  (select  vp_input (_ bv27 32) ) (concat  (select  vp_input (_ bv26 32) ) (concat  (select  vp_input (_ bv25 32) ) (select  vp_input (_ bv24 32) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ?B1 ) ) ) (bvule  (_ bv22377009762304 64) ?B7 ) ) (bvule  ?B6 (_ bv22377010992112 64) ) ) (=  false (bvult  ?B7 (_ bv22377009762312 64) ) ) ) (=  false (bvult  (_ bv22377010992104 64) ?B6 ) ) ) (=  false (=  (_ bv0 64) ?B4 ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762320 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762324 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762328 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762332 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762336 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762340 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762344 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762348 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762352 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762356 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762360 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762364 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762368 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762372 64) ?B4 ) ) ) ) (bvule  ?B5 (_ bv22377010992112 64) ) ) (=  false (bvult  (_ bv22377010992104 64) ?B5 ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762324 64) ?B3 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762332 64) ?B3 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762340 64) ?B3 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762348 64) ?B3 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762356 64) ?B3 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762364 64) ?B3 ) ) ) ) (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762372 64) ?B3 ) ) ) (=  (_ bv1 8) (select  vp_mfail (_ bv0 32) ) ) ) ) ) ) )\n(check-sat)\n(exit)\n",
+      "(set-logic QF_AUFBV )\n(declare-fun vp_input () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_unsound_addr () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_unsound_size () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(assert (let ( (?B1 (concat  (select  vp_input (_ bv15 32) ) (concat  (select  vp_input (_ bv14 32) ) (concat  (select  vp_input (_ bv13 32) ) (select  vp_input (_ bv12 32) ) ) ) ) ) (?B2 (concat  (select  vp_input (_ bv11 32) ) (concat  (select  vp_input (_ bv10 32) ) (concat  (select  vp_input (_ bv9 32) ) (select  vp_input (_ bv8 32) ) ) ) ) ) ) (let ( (?B3 (bvmul  (_ bv4 64) ((_ sign_extend 32)  (bvmul  (_ bv3 32) ?B2 ) ) ) ) (?B4 (bvmul  (_ bv4 64) ((_ sign_extend 32)  (bvmul  (_ bv2 32) ?B2 ) ) ) ) (?B5 (bvmul  (_ bv4 64) ((_ sign_extend 32)  ?B2 ) ) ) ) (let ( (?B7 (bvadd  (_ bv22377009762316 64) ?B5 ) ) (?B8 (bvadd  (_ bv22377009762315 64) ?B5 ) ) (?B6 (bvadd  (_ bv22377009762316 64) ?B4 ) ) ) (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (bvule  (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) ?B1 ) ) ) ) (_ bv1 64) ) (=  (_ bv0 32) (concat  (select  vp_input (_ bv31 32) ) (concat  (select  vp_input (_ bv30 32) ) (concat  (select  vp_input (_ bv29 32) ) (select  vp_input (_ bv28 32) ) ) ) ) ) ) (=  (_ bv4 16) (concat  (select  vp_input (_ bv17 32) ) (select  vp_input (_ bv16 32) ) ) ) ) (=  (_ bv1 16) (concat  (select  vp_input (_ bv21 32) ) (select  vp_input (_ bv20 32) ) ) ) ) (=  (_ bv29 32) (concat  (select  vp_input (_ bv27 32) ) (concat  (select  vp_input (_ bv26 32) ) (concat  (select  vp_input (_ bv25 32) ) (select  vp_input (_ bv24 32) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ?B1 ) ) ) (bvule  (_ bv22377009762304 64) ?B8 ) ) (bvule  ?B7 (_ bv22377010992112 64) ) ) (=  false (bvult  ?B8 (_ bv22377009762312 64) ) ) ) (=  false (bvult  (_ bv22377010992104 64) ?B7 ) ) ) (=  false (=  (_ bv0 64) ?B5 ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762320 64) ?B5 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762324 64) ?B5 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762328 64) ?B5 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762332 64) ?B5 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762336 64) ?B5 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762340 64) ?B5 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762344 64) ?B5 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762348 64) ?B5 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762352 64) ?B5 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762356 64) ?B5 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762360 64) ?B5 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762364 64) ?B5 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762368 64) ?B5 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762372 64) ?B5 ) ) ) ) (bvule  ?B6 (_ bv22377010992112 64) ) ) (=  false (bvult  (_ bv22377010992104 64) ?B6 ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762324 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762332 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762340 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762348 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762356 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762364 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762372 64) ?B4 ) ) ) ) (=  false (bvule  (bvadd  (_ bv22377009762316 64) ?B3 ) (_ bv22377010992112 64) ) ) ) (=  (concat  (select  vp_unsound_addr (_ bv7 32) ) (concat  (select  vp_unsound_addr (_ bv6 32) ) (concat  (select  vp_unsound_addr (_ bv5 32) ) (concat  (select  vp_unsound_addr (_ bv4 32) ) (concat  (select  vp_unsound_addr (_ bv3 32) ) (concat  (select  vp_unsound_addr (_ bv2 32) ) (concat  (select  vp_unsound_addr (_ bv1 32) ) (select  vp_unsound_addr (_ bv0 32) ) ) ) ) ) ) ) ) (bvadd  (_ bv22377009762315 64) ?B3 ) ) ) (=  (_ bv1 32) (concat  (select  vp_unsound_size (_ bv3 32) ) (concat  (select  vp_unsound_size (_ bv2 32) ) (concat  (select  vp_unsound_size (_ bv1 32) ) (select  vp_unsound_size (_ bv0 32) ) ) ) ) ) ) ) ) ) )\n(check-sat)\n(exit)\n",
+      "(set-logic QF_AUFBV )\n(declare-fun vp_input () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_mfail () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(assert (let ( (?B1 (concat  (select  vp_input (_ bv15 32) ) (concat  (select  vp_input (_ bv14 32) ) (concat  (select  vp_input (_ bv13 32) ) (select  vp_input (_ bv12 32) ) ) ) ) ) (?B2 (concat  (select  vp_input (_ bv11 32) ) (concat  (select  vp_input (_ bv10 32) ) (concat  (select  vp_input (_ bv9 32) ) (select  vp_input (_ bv8 32) ) ) ) ) ) ) (let ( (?B3 (bvadd  (_ bv22377009762316 64) (bvmul  (_ bv4 64) ((_ sign_extend 32)  (bvmul  (_ bv3 32) ?B2 ) ) ) ) ) (?B4 (bvmul  (_ bv4 64) ((_ sign_extend 32)  (bvmul  (_ bv2 32) ?B2 ) ) ) ) (?B5 (bvmul  (_ bv4 64) ((_ sign_extend 32)  ?B2 ) ) ) ) (let ( (?B7 (bvadd  (_ bv22377009762316 64) ?B5 ) ) (?B8 (bvadd  (_ bv22377009762315 64) ?B5 ) ) (?B6 (bvadd  (_ bv22377009762316 64) ?B4 ) ) ) (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (bvule  (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) ?B1 ) ) ) ) (_ bv1 64) ) (=  (_ bv0 32) (concat  (select  vp_input (_ bv31 32) ) (concat  (select  vp_input (_ bv30 32) ) (concat  (select  vp_input (_ bv29 32) ) (select  vp_input (_ bv28 32) ) ) ) ) ) ) (=  (_ bv4 16) (concat  (select  vp_input (_ bv17 32) ) (select  vp_input (_ bv16 32) ) ) ) ) (=  (_ bv1 16) (concat  (select  vp_input (_ bv21 32) ) (select  vp_input (_ bv20 32) ) ) ) ) (=  (_ bv29 32) (concat  (select  vp_input (_ bv27 32) ) (concat  (select  vp_input (_ bv26 32) ) (concat  (select  vp_input (_ bv25 32) ) (select  vp_input (_ bv24 32) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ?B1 ) ) ) (bvule  (_ bv22377009762304 64) ?B8 ) ) (bvule  ?B7 (_ bv22377010992112 64) ) ) (=  false (bvult  ?B8 (_ bv22377009762312 64) ) ) ) (=  false (bvult  (_ bv22377010992104 64) ?B7 ) ) ) (=  false (=  (_ bv0 64) ?B5 ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762320 64) ?B5 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762324 64) ?B5 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762328 64) ?B5 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762332 64) ?B5 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762336 64) ?B5 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762340 64) ?B5 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762344 64) ?B5 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762348 64) ?B5 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762352 64) ?B5 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762356 64) ?B5 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762360 64) ?B5 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762364 64) ?B5 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762368 64) ?B5 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762372 64) ?B5 ) ) ) ) (bvule  ?B6 (_ bv22377010992112 64) ) ) (=  false (bvult  (_ bv22377010992104 64) ?B6 ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762324 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762332 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762340 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762348 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762356 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762364 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762372 64) ?B4 ) ) ) ) (bvule  ?B3 (_ bv22377010992112 64) ) ) (bvult  (_ bv22377010992104 64) ?B3 ) ) (=  (_ bv1 8) (select  vp_mfail (_ bv0 32) ) ) ) ) ) ) )\n(check-sat)\n(exit)\n",
+      "(set-logic QF_AUFBV )\n(declare-fun vp_input () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_mfail () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(assert (let ( (?B1 (concat  (select  vp_input (_ bv15 32) ) (concat  (select  vp_input (_ bv14 32) ) (concat  (select  vp_input (_ bv13 32) ) (select  vp_input (_ bv12 32) ) ) ) ) ) (?B2 (concat  (select  vp_input (_ bv11 32) ) (concat  (select  vp_input (_ bv10 32) ) (concat  (select  vp_input (_ bv9 32) ) (select  vp_input (_ bv8 32) ) ) ) ) ) ) (let ( (?B3 (bvmul  (_ bv4 64) ((_ sign_extend 32)  (bvmul  (_ bv3 32) ?B2 ) ) ) ) (?B4 (bvmul  (_ bv4 64) ((_ sign_extend 32)  (bvmul  (_ bv2 32) ?B2 ) ) ) ) (?B5 (bvmul  (_ bv4 64) ((_ sign_extend 32)  ?B2 ) ) ) ) (let ( (?B8 (bvadd  (_ bv22377009762316 64) ?B5 ) ) (?B9 (bvadd  (_ bv22377009762315 64) ?B5 ) ) (?B7 (bvadd  (_ bv22377009762316 64) ?B4 ) ) (?B6 (bvadd  (_ bv22377009762316 64) ?B3 ) ) ) (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (bvule  (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) ?B1 ) ) ) ) (_ bv1 64) ) (=  (_ bv0 32) (concat  (select  vp_input (_ bv31 32) ) (concat  (select  vp_input (_ bv30 32) ) (concat  (select  vp_input (_ bv29 32) ) (select  vp_input (_ bv28 32) ) ) ) ) ) ) (=  (_ bv4 16) (concat  (select  vp_input (_ bv17 32) ) (select  vp_input (_ bv16 32) ) ) ) ) (=  (_ bv1 16) (concat  (select  vp_input (_ bv21 32) ) (select  vp_input (_ bv20 32) ) ) ) ) (=  (_ bv29 32) (concat  (select  vp_input (_ bv27 32) ) (concat  (select  vp_input (_ bv26 32) ) (concat  (select  vp_input (_ bv25 32) ) (select  vp_input (_ bv24 32) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ?B1 ) ) ) (bvule  (_ bv22377009762304 64) ?B9 ) ) (bvule  ?B8 (_ bv22377010992112 64) ) ) (=  false (bvult  ?B9 (_ bv22377009762312 64) ) ) ) (=  false (bvult  (_ bv22377010992104 64) ?B8 ) ) ) (=  false (=  (_ bv0 64) ?B5 ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762320 64) ?B5 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762324 64) ?B5 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762328 64) ?B5 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762332 64) ?B5 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762336 64) ?B5 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762340 64) ?B5 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762344 64) ?B5 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762348 64) ?B5 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762352 64) ?B5 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762356 64) ?B5 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762360 64) ?B5 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762364 64) ?B5 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762368 64) ?B5 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762372 64) ?B5 ) ) ) ) (bvule  ?B7 (_ bv22377010992112 64) ) ) (=  false (bvult  (_ bv22377010992104 64) ?B7 ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762324 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762332 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762340 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762348 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762356 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762364 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762372 64) ?B4 ) ) ) ) (bvule  ?B6 (_ bv22377010992112 64) ) ) (=  false (bvult  (_ bv22377010992104 64) ?B6 ) ) ) (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762324 64) ?B3 ) ) ) (=  (_ bv1 8) (select  vp_mfail (_ bv0 32) ) ) ) ) ) ) )\n(check-sat)\n(exit)\n",
+      "(set-logic QF_AUFBV )\n(declare-fun vp_input () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_mfail () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(assert (let ( (?B1 (concat  (select  vp_input (_ bv15 32) ) (concat  (select  vp_input (_ bv14 32) ) (concat  (select  vp_input (_ bv13 32) ) (select  vp_input (_ bv12 32) ) ) ) ) ) (?B2 (concat  (select  vp_input (_ bv11 32) ) (concat  (select  vp_input (_ bv10 32) ) (concat  (select  vp_input (_ bv9 32) ) (select  vp_input (_ bv8 32) ) ) ) ) ) ) (let ( (?B3 (bvmul  (_ bv4 64) ((_ sign_extend 32)  (bvmul  (_ bv3 32) ?B2 ) ) ) ) (?B4 (bvmul  (_ bv4 64) ((_ sign_extend 32)  (bvmul  (_ bv2 32) ?B2 ) ) ) ) (?B5 (bvmul  (_ bv4 64) ((_ sign_extend 32)  ?B2 ) ) ) ) (let ( (?B8 (bvadd  (_ bv22377009762316 64) ?B5 ) ) (?B9 (bvadd  (_ bv22377009762315 64) ?B5 ) ) (?B7 (bvadd  (_ bv22377009762316 64) ?B4 ) ) (?B6 (bvadd  (_ bv22377009762316 64) ?B3 ) ) ) (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (bvule  (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) ?B1 ) ) ) ) (_ bv1 64) ) (=  (_ bv0 32) (concat  (select  vp_input (_ bv31 32) ) (concat  (select  vp_input (_ bv30 32) ) (concat  (select  vp_input (_ bv29 32) ) (select  vp_input (_ bv28 32) ) ) ) ) ) ) (=  (_ bv4 16) (concat  (select  vp_input (_ bv17 32) ) (select  vp_input (_ bv16 32) ) ) ) ) (=  (_ bv1 16) (concat  (select  vp_input (_ bv21 32) ) (select  vp_input (_ bv20 32) ) ) ) ) (=  (_ bv29 32) (concat  (select  vp_input (_ bv27 32) ) (concat  (select  vp_input (_ bv26 32) ) (concat  (select  vp_input (_ bv25 32) ) (select  vp_input (_ bv24 32) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ?B1 ) ) ) (bvule  (_ bv22377009762304 64) ?B9 ) ) (bvule  ?B8 (_ bv22377010992112 64) ) ) (=  false (bvult  ?B9 (_ bv22377009762312 64) ) ) ) (=  false (bvult  (_ bv22377010992104 64) ?B8 ) ) ) (=  false (=  (_ bv0 64) ?B5 ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762320 64) ?B5 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762324 64) ?B5 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762328 64) ?B5 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762332 64) ?B5 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762336 64) ?B5 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762340 64) ?B5 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762344 64) ?B5 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762348 64) ?B5 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762352 64) ?B5 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762356 64) ?B5 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762360 64) ?B5 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762364 64) ?B5 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762368 64) ?B5 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762372 64) ?B5 ) ) ) ) (bvule  ?B7 (_ bv22377010992112 64) ) ) (=  false (bvult  (_ bv22377010992104 64) ?B7 ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762324 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762332 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762340 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762348 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762356 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762364 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762372 64) ?B4 ) ) ) ) (bvule  ?B6 (_ bv22377010992112 64) ) ) (=  false (bvult  (_ bv22377010992104 64) ?B6 ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762324 64) ?B3 ) ) ) ) (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762336 64) ?B3 ) ) ) (=  (_ bv1 8) (select  vp_mfail (_ bv0 32) ) ) ) ) ) ) )\n(check-sat)\n(exit)\n",
+      "(set-logic QF_AUFBV )\n(declare-fun vp_input () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_mfail () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(assert (let ( (?B1 (concat  (select  vp_input (_ bv15 32) ) (concat  (select  vp_input (_ bv14 32) ) (concat  (select  vp_input (_ bv13 32) ) (select  vp_input (_ bv12 32) ) ) ) ) ) (?B2 (concat  (select  vp_input (_ bv11 32) ) (concat  (select  vp_input (_ bv10 32) ) (concat  (select  vp_input (_ bv9 32) ) (select  vp_input (_ bv8 32) ) ) ) ) ) ) (let ( (?B3 (bvmul  (_ bv4 64) ((_ sign_extend 32)  (bvmul  (_ bv3 32) ?B2 ) ) ) ) (?B4 (bvmul  (_ bv4 64) ((_ sign_extend 32)  (bvmul  (_ bv2 32) ?B2 ) ) ) ) (?B5 (bvmul  (_ bv4 64) ((_ sign_extend 32)  ?B2 ) ) ) ) (let ( (?B8 (bvadd  (_ bv22377009762316 64) ?B5 ) ) (?B9 (bvadd  (_ bv22377009762315 64) ?B5 ) ) (?B7 (bvadd  (_ bv22377009762316 64) ?B4 ) ) (?B6 (bvadd  (_ bv22377009762316 64) ?B3 ) ) ) (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (bvule  (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) ?B1 ) ) ) ) (_ bv1 64) ) (=  (_ bv0 32) (concat  (select  vp_input (_ bv31 32) ) (concat  (select  vp_input (_ bv30 32) ) (concat  (select  vp_input (_ bv29 32) ) (select  vp_input (_ bv28 32) ) ) ) ) ) ) (=  (_ bv4 16) (concat  (select  vp_input (_ bv17 32) ) (select  vp_input (_ bv16 32) ) ) ) ) (=  (_ bv1 16) (concat  (select  vp_input (_ bv21 32) ) (select  vp_input (_ bv20 32) ) ) ) ) (=  (_ bv29 32) (concat  (select  vp_input (_ bv27 32) ) (concat  (select  vp_input (_ bv26 32) ) (concat  (select  vp_input (_ bv25 32) ) (select  vp_input (_ bv24 32) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ?B1 ) ) ) (bvule  (_ bv22377009762304 64) ?B9 ) ) (bvule  ?B8 (_ bv22377010992112 64) ) ) (=  false (bvult  ?B9 (_ bv22377009762312 64) ) ) ) (=  false (bvult  (_ bv22377010992104 64) ?B8 ) ) ) (=  false (=  (_ bv0 64) ?B5 ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762320 64) ?B5 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762324 64) ?B5 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762328 64) ?B5 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762332 64) ?B5 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762336 64) ?B5 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762340 64) ?B5 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762344 64) ?B5 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762348 64) ?B5 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762352 64) ?B5 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762356 64) ?B5 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762360 64) ?B5 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762364 64) ?B5 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762368 64) ?B5 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762372 64) ?B5 ) ) ) ) (bvule  ?B7 (_ bv22377010992112 64) ) ) (=  false (bvult  (_ bv22377010992104 64) ?B7 ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762324 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762332 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762340 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762348 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762356 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762364 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762372 64) ?B4 ) ) ) ) (bvule  ?B6 (_ bv22377010992112 64) ) ) (=  false (bvult  (_ bv22377010992104 64) ?B6 ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762324 64) ?B3 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762336 64) ?B3 ) ) ) ) (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762348 64) ?B3 ) ) ) (=  (_ bv1 8) (select  vp_mfail (_ bv0 32) ) ) ) ) ) ) )\n(check-sat)\n(exit)\n",
+      "(set-logic QF_AUFBV )\n(declare-fun vp_input () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_mfail () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(assert (let ( (?B1 (concat  (select  vp_input (_ bv15 32) ) (concat  (select  vp_input (_ bv14 32) ) (concat  (select  vp_input (_ bv13 32) ) (select  vp_input (_ bv12 32) ) ) ) ) ) (?B2 (concat  (select  vp_input (_ bv11 32) ) (concat  (select  vp_input (_ bv10 32) ) (concat  (select  vp_input (_ bv9 32) ) (select  vp_input (_ bv8 32) ) ) ) ) ) ) (let ( (?B3 (bvmul  (_ bv4 64) ((_ sign_extend 32)  (bvmul  (_ bv3 32) ?B2 ) ) ) ) (?B4 (bvmul  (_ bv4 64) ((_ sign_extend 32)  (bvmul  (_ bv2 32) ?B2 ) ) ) ) (?B5 (bvmul  (_ bv4 64) ((_ sign_extend 32)  ?B2 ) ) ) ) (let ( (?B8 (bvadd  (_ bv22377009762316 64) ?B5 ) ) (?B9 (bvadd  (_ bv22377009762315 64) ?B5 ) ) (?B7 (bvadd  (_ bv22377009762316 64) ?B4 ) ) (?B6 (bvadd  (_ bv22377009762316 64) ?B3 ) ) ) (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (bvule  (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) ?B1 ) ) ) ) (_ bv1 64) ) (=  (_ bv0 32) (concat  (select  vp_input (_ bv31 32) ) (concat  (select  vp_input (_ bv30 32) ) (concat  (select  vp_input (_ bv29 32) ) (select  vp_input (_ bv28 32) ) ) ) ) ) ) (=  (_ bv4 16) (concat  (select  vp_input (_ bv17 32) ) (select  vp_input (_ bv16 32) ) ) ) ) (=  (_ bv1 16) (concat  (select  vp_input (_ bv21 32) ) (select  vp_input (_ bv20 32) ) ) ) ) (=  (_ bv29 32) (concat  (select  vp_input (_ bv27 32) ) (concat  (select  vp_input (_ bv26 32) ) (concat  (select  vp_input (_ bv25 32) ) (select  vp_input (_ bv24 32) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ?B1 ) ) ) (bvule  (_ bv22377009762304 64) ?B9 ) ) (bvule  ?B8 (_ bv22377010992112 64) ) ) (=  false (bvult  ?B9 (_ bv22377009762312 64) ) ) ) (=  false (bvult  (_ bv22377010992104 64) ?B8 ) ) ) (=  false (=  (_ bv0 64) ?B5 ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762320 64) ?B5 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762324 64) ?B5 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762328 64) ?B5 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762332 64) ?B5 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762336 64) ?B5 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762340 64) ?B5 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762344 64) ?B5 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762348 64) ?B5 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762352 64) ?B5 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762356 64) ?B5 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762360 64) ?B5 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762364 64) ?B5 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762368 64) ?B5 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762372 64) ?B5 ) ) ) ) (bvule  ?B7 (_ bv22377010992112 64) ) ) (=  false (bvult  (_ bv22377010992104 64) ?B7 ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762324 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762332 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762340 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762348 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762356 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762364 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762372 64) ?B4 ) ) ) ) (bvule  ?B6 (_ bv22377010992112 64) ) ) (=  false (bvult  (_ bv22377010992104 64) ?B6 ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762324 64) ?B3 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762336 64) ?B3 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762348 64) ?B3 ) ) ) ) (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762360 64) ?B3 ) ) ) (=  (_ bv1 8) (select  vp_mfail (_ bv0 32) ) ) ) ) ) ) )\n(check-sat)\n(exit)\n",
+      "(set-logic QF_AUFBV )\n(declare-fun vp_input () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_mfail () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(assert (let ( (?B1 (concat  (select  vp_input (_ bv15 32) ) (concat  (select  vp_input (_ bv14 32) ) (concat  (select  vp_input (_ bv13 32) ) (select  vp_input (_ bv12 32) ) ) ) ) ) (?B2 (concat  (select  vp_input (_ bv11 32) ) (concat  (select  vp_input (_ bv10 32) ) (concat  (select  vp_input (_ bv9 32) ) (select  vp_input (_ bv8 32) ) ) ) ) ) ) (let ( (?B3 (bvmul  (_ bv4 64) ((_ sign_extend 32)  (bvmul  (_ bv3 32) ?B2 ) ) ) ) (?B4 (bvmul  (_ bv4 64) ((_ sign_extend 32)  (bvmul  (_ bv2 32) ?B2 ) ) ) ) (?B5 (bvmul  (_ bv4 64) ((_ sign_extend 32)  ?B2 ) ) ) ) (let ( (?B8 (bvadd  (_ bv22377009762316 64) ?B5 ) ) (?B9 (bvadd  (_ bv22377009762315 64) ?B5 ) ) (?B7 (bvadd  (_ bv22377009762316 64) ?B4 ) ) (?B6 (bvadd  (_ bv22377009762316 64) ?B3 ) ) ) (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (bvule  (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) ?B1 ) ) ) ) (_ bv1 64) ) (=  (_ bv0 32) (concat  (select  vp_input (_ bv31 32) ) (concat  (select  vp_input (_ bv30 32) ) (concat  (select  vp_input (_ bv29 32) ) (select  vp_input (_ bv28 32) ) ) ) ) ) ) (=  (_ bv4 16) (concat  (select  vp_input (_ bv17 32) ) (select  vp_input (_ bv16 32) ) ) ) ) (=  (_ bv1 16) (concat  (select  vp_input (_ bv21 32) ) (select  vp_input (_ bv20 32) ) ) ) ) (=  (_ bv29 32) (concat  (select  vp_input (_ bv27 32) ) (concat  (select  vp_input (_ bv26 32) ) (concat  (select  vp_input (_ bv25 32) ) (select  vp_input (_ bv24 32) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ?B1 ) ) ) (bvule  (_ bv22377009762304 64) ?B9 ) ) (bvule  ?B8 (_ bv22377010992112 64) ) ) (=  false (bvult  ?B9 (_ bv22377009762312 64) ) ) ) (=  false (bvult  (_ bv22377010992104 64) ?B8 ) ) ) (=  false (=  (_ bv0 64) ?B5 ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762320 64) ?B5 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762324 64) ?B5 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762328 64) ?B5 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762332 64) ?B5 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762336 64) ?B5 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762340 64) ?B5 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762344 64) ?B5 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762348 64) ?B5 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762352 64) ?B5 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762356 64) ?B5 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762360 64) ?B5 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762364 64) ?B5 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762368 64) ?B5 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762372 64) ?B5 ) ) ) ) (bvule  ?B7 (_ bv22377010992112 64) ) ) (=  false (bvult  (_ bv22377010992104 64) ?B7 ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762324 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762332 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762340 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762348 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762356 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762364 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762372 64) ?B4 ) ) ) ) (bvule  ?B6 (_ bv22377010992112 64) ) ) (=  false (bvult  (_ bv22377010992104 64) ?B6 ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762324 64) ?B3 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762336 64) ?B3 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762348 64) ?B3 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762360 64) ?B3 ) ) ) ) (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762372 64) ?B3 ) ) ) (=  (_ bv1 8) (select  vp_mfail (_ bv0 32) ) ) ) ) ) ) )\n(check-sat)\n(exit)\n",
+      "(set-logic QF_AUFBV )\n(declare-fun vp_input () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_unsound_addr () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_unsound_size () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(assert (let ( (?B1 (concat  (select  vp_input (_ bv15 32) ) (concat  (select  vp_input (_ bv14 32) ) (concat  (select  vp_input (_ bv13 32) ) (select  vp_input (_ bv12 32) ) ) ) ) ) (?B2 (concat  (select  vp_input (_ bv11 32) ) (concat  (select  vp_input (_ bv10 32) ) (concat  (select  vp_input (_ bv9 32) ) (select  vp_input (_ bv8 32) ) ) ) ) ) ) (let ( (?B3 (bvmul  (_ bv4 64) ((_ sign_extend 32)  (bvmul  (_ bv3 32) ?B2 ) ) ) ) (?B4 (bvmul  (_ bv4 64) ((_ sign_extend 32)  (bvmul  (_ bv4 32) ?B2 ) ) ) ) (?B5 (bvmul  (_ bv4 64) ((_ sign_extend 32)  (bvmul  (_ bv2 32) ?B2 ) ) ) ) (?B6 (bvmul  (_ bv4 64) ((_ sign_extend 32)  ?B2 ) ) ) ) (let ( (?B9 (bvadd  (_ bv22377009762316 64) ?B6 ) ) (?B10 (bvadd  (_ bv22377009762315 64) ?B6 ) ) (?B8 (bvadd  (_ bv22377009762316 64) ?B5 ) ) (?B7 (bvadd  (_ bv22377009762316 64) ?B3 ) ) ) (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (bvule  (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) ?B1 ) ) ) ) (_ bv1 64) ) (=  (_ bv0 32) (concat  (select  vp_input (_ bv31 32) ) (concat  (select  vp_input (_ bv30 32) ) (concat  (select  vp_input (_ bv29 32) ) (select  vp_input (_ bv28 32) ) ) ) ) ) ) (=  (_ bv4 16) (concat  (select  vp_input (_ bv17 32) ) (select  vp_input (_ bv16 32) ) ) ) ) (=  (_ bv1 16) (concat  (select  vp_input (_ bv21 32) ) (select  vp_input (_ bv20 32) ) ) ) ) (=  (_ bv29 32) (concat  (select  vp_input (_ bv27 32) ) (concat  (select  vp_input (_ bv26 32) ) (concat  (select  vp_input (_ bv25 32) ) (select  vp_input (_ bv24 32) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ?B1 ) ) ) (bvule  (_ bv22377009762304 64) ?B10 ) ) (bvule  ?B9 (_ bv22377010992112 64) ) ) (=  false (bvult  ?B10 (_ bv22377009762312 64) ) ) ) (=  false (bvult  (_ bv22377010992104 64) ?B9 ) ) ) (=  false (=  (_ bv0 64) ?B6 ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762320 64) ?B6 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762324 64) ?B6 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762328 64) ?B6 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762332 64) ?B6 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762336 64) ?B6 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762340 64) ?B6 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762344 64) ?B6 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762348 64) ?B6 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762352 64) ?B6 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762356 64) ?B6 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762360 64) ?B6 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762364 64) ?B6 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762368 64) ?B6 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762372 64) ?B6 ) ) ) ) (bvule  ?B8 (_ bv22377010992112 64) ) ) (=  false (bvult  (_ bv22377010992104 64) ?B8 ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762324 64) ?B5 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762332 64) ?B5 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762340 64) ?B5 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762348 64) ?B5 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762356 64) ?B5 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762364 64) ?B5 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762372 64) ?B5 ) ) ) ) (bvule  ?B7 (_ bv22377010992112 64) ) ) (=  false (bvult  (_ bv22377010992104 64) ?B7 ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762324 64) ?B3 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762336 64) ?B3 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762348 64) ?B3 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762360 64) ?B3 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762372 64) ?B3 ) ) ) ) (=  false (bvule  (bvadd  (_ bv22377009762316 64) ?B4 ) (_ bv22377010992112 64) ) ) ) (=  (concat  (select  vp_unsound_addr (_ bv7 32) ) (concat  (select  vp_unsound_addr (_ bv6 32) ) (concat  (select  vp_unsound_addr (_ bv5 32) ) (concat  (select  vp_unsound_addr (_ bv4 32) ) (concat  (select  vp_unsound_addr (_ bv3 32) ) (concat  (select  vp_unsound_addr (_ bv2 32) ) (concat  (select  vp_unsound_addr (_ bv1 32) ) (select  vp_unsound_addr (_ bv0 32) ) ) ) ) ) ) ) ) (bvadd  (_ bv22377009762315 64) ?B4 ) ) ) (=  (_ bv1 32) (concat  (select  vp_unsound_size (_ bv3 32) ) (concat  (select  vp_unsound_size (_ bv2 32) ) (concat  (select  vp_unsound_size (_ bv1 32) ) (select  vp_unsound_size (_ bv0 32) ) ) ) ) ) ) ) ) ) )\n(check-sat)\n(exit)\n",
+      "(set-logic QF_AUFBV )\n(declare-fun vp_input () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_mfail () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(assert (let ( (?B1 (concat  (select  vp_input (_ bv15 32) ) (concat  (select  vp_input (_ bv14 32) ) (concat  (select  vp_input (_ bv13 32) ) (select  vp_input (_ bv12 32) ) ) ) ) ) (?B2 (concat  (select  vp_input (_ bv11 32) ) (concat  (select  vp_input (_ bv10 32) ) (concat  (select  vp_input (_ bv9 32) ) (select  vp_input (_ bv8 32) ) ) ) ) ) ) (let ( (?B3 (bvadd  (_ bv22377009762316 64) (bvmul  (_ bv4 64) ((_ sign_extend 32)  (bvmul  (_ bv4 32) ?B2 ) ) ) ) ) (?B4 (bvmul  (_ bv4 64) ((_ sign_extend 32)  (bvmul  (_ bv3 32) ?B2 ) ) ) ) (?B5 (bvmul  (_ bv4 64) ((_ sign_extend 32)  (bvmul  (_ bv2 32) ?B2 ) ) ) ) (?B6 (bvmul  (_ bv4 64) ((_ sign_extend 32)  ?B2 ) ) ) ) (let ( (?B9 (bvadd  (_ bv22377009762316 64) ?B6 ) ) (?B10 (bvadd  (_ bv22377009762315 64) ?B6 ) ) (?B8 (bvadd  (_ bv22377009762316 64) ?B5 ) ) (?B7 (bvadd  (_ bv22377009762316 64) ?B4 ) ) ) (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (bvule  (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) ?B1 ) ) ) ) (_ bv1 64) ) (=  (_ bv0 32) (concat  (select  vp_input (_ bv31 32) ) (concat  (select  vp_input (_ bv30 32) ) (concat  (select  vp_input (_ bv29 32) ) (select  vp_input (_ bv28 32) ) ) ) ) ) ) (=  (_ bv4 16) (concat  (select  vp_input (_ bv17 32) ) (select  vp_input (_ bv16 32) ) ) ) ) (=  (_ bv1 16) (concat  (select  vp_input (_ bv21 32) ) (select  vp_input (_ bv20 32) ) ) ) ) (=  (_ bv29 32) (concat  (select  vp_input (_ bv27 32) ) (concat  (select  vp_input (_ bv26 32) ) (concat  (select  vp_input (_ bv25 32) ) (select  vp_input (_ bv24 32) ) ) ) ) ) ) (=  false (=  (_ bv0 32) ?B1 ) ) ) (bvule  (_ bv22377009762304 64) ?B10 ) ) (bvule  ?B9 (_ bv22377010992112 64) ) ) (=  false (bvult  ?B10 (_ bv22377009762312 64) ) ) ) (=  false (bvult  (_ bv22377010992104 64) ?B9 ) ) ) (=  false (=  (_ bv0 64) ?B6 ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762320 64) ?B6 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762324 64) ?B6 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762328 64) ?B6 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762332 64) ?B6 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762336 64) ?B6 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762340 64) ?B6 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762344 64) ?B6 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762348 64) ?B6 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762352 64) ?B6 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762356 64) ?B6 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762360 64) ?B6 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762364 64) ?B6 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762368 64) ?B6 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762372 64) ?B6 ) ) ) ) (bvule  ?B8 (_ bv22377010992112 64) ) ) (=  false (bvult  (_ bv22377010992104 64) ?B8 ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762324 64) ?B5 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762332 64) ?B5 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762340 64) ?B5 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762348 64) ?B5 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762356 64) ?B5 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762364 64) ?B5 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762372 64) ?B5 ) ) ) ) (bvule  ?B7 (_ bv22377010992112 64) ) ) (=  false (bvult  (_ bv22377010992104 64) ?B7 ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762324 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762336 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762348 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762360 64) ?B4 ) ) ) ) (=  false (bvult  (_ bv22377010992104 64) (bvadd  (_ bv22377009762372 64) ?B4 ) ) ) ) (bvule  ?B3 (_ bv22377010992112 64) ) ) (bvult  (_ bv22377010992104 64) ?B3 ) ) (=  (_ bv1 8) (select  vp_mfail (_ bv0 32) ) ) ) ) ) ) )\n(check-sat)\n(exit)\n"
+    ],
+    "n_excluded": 0,
+    "n_violating": 38
+  },
+  "path_partition": {
+    "paths": [
+      {
+        "stem": "test000001",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "01010101000000000101010101010101010101010100000001010101",
+        "condition": {
+          "file": "test000001.smt2",
+          "bytes": 2286
+        },
+        "blocks": [
+          0,
+          2,
+          4,
+          5,
+          134
+        ]
+      },
+      {
+        "stem": "test000002",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "00000000000000000100000002000000000000000000000000000000",
+        "condition": {
+          "file": "test000002.smt2",
+          "bytes": 2337
+        },
+        "blocks": [
+          0,
+          2,
+          4,
+          6,
+          12,
+          13,
+          14,
+          134
+        ]
+      },
+      {
+        "stem": "test000003",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "00000000000000000200000002000000000000000000000000000000",
+        "condition": {
+          "file": "test000003.smt2",
+          "bytes": 2338
+        },
+        "blocks": [
+          0,
+          2,
+          4,
+          6,
+          7,
+          12,
+          13,
+          14,
+          134
+        ]
+      },
+      {
+        "stem": "test000004",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "00000000000000000100000000000000000000000000000000000000",
+        "condition": {
+          "file": "test000004.smt2",
+          "bytes": 2495
+        },
+        "blocks": [
+          0,
+          2,
+          4,
+          6,
+          12,
+          15,
+          17,
+          19,
+          20,
+          22,
+          134
+        ]
+      },
+      {
+        "stem": "test000005",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "00000000000000000400000002000000000000000000000000000000",
+        "condition": {
+          "file": "test000005.smt2",
+          "bytes": 2338
+        },
+        "blocks": [
+          0,
+          2,
+          4,
+          6,
+          7,
+          8,
+          12,
+          13,
+          14,
+          134
+        ]
+      },
+      {
+        "stem": "test000006",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "00000000000000000000000000000000000000000000000000000000",
+        "condition": {
+          "file": "test000006.smt2",
+          "bytes": 2436
+        },
+        "blocks": [
+          0,
+          2,
+          4,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          134
+        ]
+      },
+      {
+        "stem": "test000007",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "00000000000000000200000000000000000000000000000000000000",
+        "condition": {
+          "file": "test000007.smt2",
+          "bytes": 2496
+        },
+        "blocks": [
+          0,
+          2,
+          4,
+          6,
+          7,
+          12,
+          15,
+          17,
+          19,
+          20,
+          22,
+          134
+        ]
+      },
+      {
+        "stem": "test000008",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "00000000000000001000000002000000000000000000000000000000",
+        "condition": {
+          "file": "test000008.smt2",
+          "bytes": 2339
+        },
+        "blocks": [
+          0,
+          2,
+          4,
+          6,
+          7,
+          8,
+          9,
+          10,
+          12,
+          13,
+          14,
+          134
+        ]
+      },
+      {
+        "stem": "test000009",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "00000000000000000400000000000000000000000000000000000000",
+        "condition": {
+          "file": "test000009.smt2",
+          "bytes": 2496
+        },
+        "blocks": [
+          0,
+          2,
+          4,
+          6,
+          7,
+          8,
+          12,
+          15,
+          17,
+          19,
+          20,
+          22,
+          134
+        ]
+      },
+      {
+        "stem": "test000010",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "00000000000000000800000000000000000000000000000000000000",
+        "condition": {
+          "file": "test000010.smt2",
+          "bytes": 2496
+        },
+        "blocks": [
+          0,
+          2,
+          4,
+          6,
+          7,
+          8,
+          9,
+          12,
+          15,
+          17,
+          19,
+          20,
+          22,
+          134
+        ]
+      },
+      {
+        "stem": "test000011",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "00000000000000001000000000000000000000000000000000000000",
+        "condition": {
+          "file": "test000011.smt2",
+          "bytes": 2497
+        },
+        "blocks": [
+          0,
+          2,
+          4,
+          6,
+          7,
+          8,
+          9,
+          10,
+          12,
+          15,
+          17,
+          19,
+          20,
+          22,
+          134
+        ]
+      },
+      {
+        "stem": "test000012",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "00000000000000000100000001000000000000000000000000000000",
+        "condition": {
+          "file": "test000012.smt2",
+          "bytes": 2537
+        },
+        "blocks": [
+          0,
+          2,
+          4,
+          6,
+          12,
+          15,
+          16,
+          25,
+          27,
+          29,
+          30,
+          134
+        ]
+      },
+      {
+        "stem": "test000013",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "00000000000000000200000001000000000000000000000000000000",
+        "condition": {
+          "file": "test000013.smt2",
+          "bytes": 2539
+        },
+        "blocks": [
+          0,
+          2,
+          4,
+          6,
+          7,
+          12,
+          15,
+          16,
+          25,
+          27,
+          29,
+          30,
+          134
+        ]
+      },
+      {
+        "stem": "test000014",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "00000000000000000100000003000000000000000000000000000000",
+        "condition": {
+          "file": "test000014.smt2",
+          "bytes": 2540
+        },
+        "blocks": [
+          0,
+          2,
+          4,
+          6,
+          12,
+          15,
+          17,
+          19,
+          21,
+          23,
+          24,
+          25,
+          27,
+          29,
+          30,
+          134
+        ]
+      },
+      {
+        "stem": "test000015",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "00000000000000000100000004000000000000000000000000000000",
+        "condition": {
+          "file": "test000015.smt2",
+          "bytes": 2540
+        },
+        "blocks": [
+          0,
+          2,
+          4,
+          6,
+          12,
+          15,
+          17,
+          19,
+          20,
+          21,
+          23,
+          24,
+          25,
+          27,
+          29,
+          30,
+          134
+        ]
+      },
+      {
+        "stem": "test000016",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "00000000000000000400000001000000000000000000000000000000",
+        "condition": {
+          "file": "test000016.smt2",
+          "bytes": 2539
+        },
+        "blocks": [
+          0,
+          2,
+          4,
+          6,
+          7,
+          8,
+          12,
+          15,
+          16,
+          25,
+          27,
+          29,
+          30,
+          134
+        ]
+      },
+      {
+        "stem": "test000017",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "00000000000000000200000003000000000000000000000000000000",
+        "condition": {
+          "file": "test000017.smt2",
+          "bytes": 2541
+        },
+        "blocks": [
+          0,
+          2,
+          4,
+          6,
+          7,
+          12,
+          15,
+          17,
+          19,
+          21,
+          23,
+          24,
+          25,
+          27,
+          29,
+          30,
+          134
+        ]
+      },
+      {
+        "stem": "test000018",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "00000000000000000200000004000000000000000000000000000000",
+        "condition": {
+          "file": "test000018.smt2",
+          "bytes": 2541
+        },
+        "blocks": [
+          0,
+          2,
+          4,
+          6,
+          7,
+          12,
+          15,
+          17,
+          19,
+          20,
+          21,
+          23,
+          24,
+          25,
+          27,
+          29,
+          30,
+          134
+        ]
+      },
+      {
+        "stem": "test000019",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "00000000000000001000000001000000000000000000000000000000",
+        "condition": {
+          "file": "test000019.smt2",
+          "bytes": 2541
+        },
+        "blocks": [
+          0,
+          2,
+          4,
+          6,
+          7,
+          8,
+          9,
+          10,
+          12,
+          15,
+          16,
+          25,
+          27,
+          29,
+          30,
+          134
+        ]
+      },
+      {
+        "stem": "test000020",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "00000000000000000800000002000000000000000000000000000000",
+        "condition": {
+          "file": "test000020.smt2",
+          "bytes": 2540
+        },
+        "blocks": [
+          0,
+          2,
+          4,
+          6,
+          7,
+          8,
+          9,
+          12,
+          13,
+          15,
+          17,
+          18,
+          24,
+          25,
+          27,
+          29,
+          30,
+          134
+        ]
+      },
+      {
+        "stem": "test000021",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "00000000000000000400000003000000000000000000000000000000",
+        "condition": {
+          "file": "test000021.smt2",
+          "bytes": 2541
+        },
+        "blocks": [
+          0,
+          2,
+          4,
+          6,
+          7,
+          8,
+          12,
+          15,
+          17,
+          19,
+          21,
+          23,
+          24,
+          25,
+          27,
+          29,
+          30,
+          134
+        ]
+      },
+      {
+        "stem": "test000022",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "00000000000000000400000004000000000000000000000000000000",
+        "condition": {
+          "file": "test000022.smt2",
+          "bytes": 2542
+        },
+        "blocks": [
+          0,
+          2,
+          4,
+          6,
+          7,
+          8,
+          12,
+          15,
+          17,
+          19,
+          20,
+          21,
+          23,
+          24,
+          25,
+          27,
+          29,
+          30,
+          134
+        ]
+      },
+      {
+        "stem": "test000023",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "00000000000000000800000001000000000000000000000000000000",
+        "condition": {
+          "file": "test000023.smt2",
+          "bytes": 2539
+        },
+        "blocks": [
+          0,
+          2,
+          4,
+          6,
+          7,
+          8,
+          9,
+          12,
+          15,
+          16,
+          25,
+          27,
+          29,
+          30,
+          134
+        ]
+      },
+      {
+        "stem": "test000024",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "00000000000000001000000003000000000000000000000000000000",
+        "condition": {
+          "file": "test000024.smt2",
+          "bytes": 2543
+        },
+        "blocks": [
+          0,
+          2,
+          4,
+          6,
+          7,
+          8,
+          9,
+          10,
+          12,
+          15,
+          17,
+          19,
+          21,
+          23,
+          24,
+          25,
+          27,
+          29,
+          30,
+          134
+        ]
+      },
+      {
+        "stem": "test000025",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "00000000000000001000000004000000000000000000000000000000",
+        "condition": {
+          "file": "test000025.smt2",
+          "bytes": 2543
+        },
+        "blocks": [
+          0,
+          2,
+          4,
+          6,
+          7,
+          8,
+          9,
+          10,
+          12,
+          15,
+          17,
+          19,
+          20,
+          21,
+          23,
+          24,
+          25,
+          27,
+          29,
+          30,
+          134
+        ]
+      },
+      {
+        "stem": "test000026",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "00000000000000000800000003000000000000000000000000000000",
+        "condition": {
+          "file": "test000026.smt2",
+          "bytes": 2542
+        },
+        "blocks": [
+          0,
+          2,
+          4,
+          6,
+          7,
+          8,
+          9,
+          12,
+          15,
+          17,
+          19,
+          21,
+          23,
+          24,
+          25,
+          27,
+          29,
+          30,
+          134
+        ]
+      },
+      {
+        "stem": "test000027",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "00000000000000000800000004000000000000000000000000000000",
+        "condition": {
+          "file": "test000027.smt2",
+          "bytes": 2542
+        },
+        "blocks": [
+          0,
+          2,
+          4,
+          6,
+          7,
+          8,
+          9,
+          12,
+          15,
+          17,
+          19,
+          20,
+          21,
+          23,
+          24,
+          25,
+          27,
+          29,
+          30,
+          134
+        ]
+      },
+      {
+        "stem": "test000054",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "000000000000000004000000010000001d0000000000000000000000",
+        "condition": {
+          "file": "test000054.smt2",
+          "bytes": 2441
+        },
+        "blocks": [
+          0,
+          2,
+          4,
+          6,
+          7,
+          8,
+          12,
+          15,
+          16,
+          25,
+          27,
+          29,
+          31,
+          33,
+          34,
+          45,
+          58,
+          60,
+          61,
+          134
+        ]
+      },
+      {
+        "stem": "test000067",
+        "violated": true,
+        "hit": true,
+        "eq": false,
+        "witness": "000000800100000004000101010001011d0000000000000001010101",
+        "condition": {
+          "file": "test000067.smt2",
+          "bytes": 2067
+        },
+        "blocks": null
+      },
+      {
+        "stem": "test000068",
+        "violated": true,
+        "hit": true,
+        "eq": false,
+        "witness": "fdab047e0100000004000101010001011d0000000000000001010101",
+        "condition": {
+          "file": "test000068.smt2",
+          "bytes": 2169
+        },
+        "blocks": null
+      },
+      {
+        "stem": "test000079",
+        "violated": true,
+        "hit": true,
+        "eq": false,
+        "witness": "f9b004000100000004000101010001011d0000000000000001010101",
+        "condition": {
+          "file": "test000079.smt2",
+          "bytes": 1733
+        },
+        "blocks": null
+      },
+      {
+        "stem": "test000083",
+        "violated": true,
+        "hit": true,
+        "eq": false,
+        "witness": "f8b004000100000004000101010001011d0000000000000001010101",
+        "condition": {
+          "file": "test000083.smt2",
+          "bytes": 1721
+        },
+        "blocks": null
+      },
+      {
+        "stem": "test000093",
+        "violated": true,
+        "hit": true,
+        "eq": false,
+        "witness": "f7b004000100000004000101010001011d0000000000000001010101",
+        "condition": {
+          "file": "test000093.smt2",
+          "bytes": 1774
+        },
+        "blocks": null
+      },
+      {
+        "stem": "test000102",
+        "violated": true,
+        "hit": true,
+        "eq": false,
+        "witness": "f6b004000100000004000101010001011d0000000000000001010101",
+        "condition": {
+          "file": "test000102.smt2",
+          "bytes": 1866
+        },
+        "blocks": null
+      },
+      {
+        "stem": "test000119",
+        "violated": true,
+        "hit": true,
+        "eq": false,
+        "witness": "f5b004000100000004000101010001011d0000000000000001010101",
+        "condition": {
+          "file": "test000119.smt2",
+          "bytes": 1958
+        },
+        "blocks": null
+      },
+      {
+        "stem": "test000121",
+        "violated": true,
+        "hit": true,
+        "eq": false,
+        "witness": "feffffff0100000004000101010001011d0000000000000001010101",
+        "condition": {
+          "file": "test000121.smt2",
+          "bytes": 1652
+        },
+        "blocks": null
+      },
+      {
+        "stem": "test000128",
+        "violated": true,
+        "hit": true,
+        "eq": false,
+        "witness": "f4b004000100000004000101010001011d0000000000000001010101",
+        "condition": {
+          "file": "test000128.smt2",
+          "bytes": 2050
+        },
+        "blocks": null
+      },
+      {
+        "stem": "test000137",
+        "violated": true,
+        "hit": true,
+        "eq": false,
+        "witness": "f3b004000100000004000101010001011d0000000000000001010101",
+        "condition": {
+          "file": "test000137.smt2",
+          "bytes": 2142
+        },
+        "blocks": null
+      },
+      {
+        "stem": "test000145",
+        "violated": true,
+        "hit": true,
+        "eq": false,
+        "witness": "ffffffff0100000004000101010001011d0000000000000001010101",
+        "condition": {
+          "file": "test000145.smt2",
+          "bytes": 1664
+        },
+        "blocks": null
+      },
+      {
+        "stem": "test000147",
+        "violated": true,
+        "hit": true,
+        "eq": false,
+        "witness": "f2b004000100000004000101010001011d0000000000000001010101",
+        "condition": {
+          "file": "test000147.smt2",
+          "bytes": 2234
+        },
+        "blocks": null
+      },
+      {
+        "stem": "test000151",
+        "violated": true,
+        "hit": true,
+        "eq": false,
+        "witness": "f1b004000100000004000101010001011d0000000000000001010101",
+        "condition": {
+          "file": "test000151.smt2",
+          "bytes": 2326
+        },
+        "blocks": null
+      },
+      {
+        "stem": "test000156",
+        "violated": true,
+        "hit": true,
+        "eq": false,
+        "witness": "f0b004000100000004000101010001011d0000000000000001010101",
+        "condition": {
+          "file": "test000156.smt2",
+          "bytes": 2418
+        },
+        "blocks": null
+      },
+      {
+        "stem": "test000162",
+        "violated": true,
+        "hit": true,
+        "eq": false,
+        "witness": "efb004000100000004000101010001011d0000000000000001010101",
+        "condition": {
+          "file": "test000162.smt2",
+          "bytes": 2510
+        },
+        "blocks": null
+      },
+      {
+        "stem": "test000169",
+        "violated": true,
+        "hit": true,
+        "eq": false,
+        "witness": "eeb004000100000004000101010001011d0000000000000001010101",
+        "condition": {
+          "file": "test000169.smt2",
+          "bytes": 2602
+        },
+        "blocks": null
+      },
+      {
+        "stem": "test000173",
+        "violated": true,
+        "hit": true,
+        "eq": false,
+        "witness": "edb004000100000004000101010001011d0000000000000001010101",
+        "condition": {
+          "file": "test000173.smt2",
+          "bytes": 2694
+        },
+        "blocks": null
+      },
+      {
+        "stem": "test000177",
+        "violated": true,
+        "hit": true,
+        "eq": false,
+        "witness": "ecb004000100000004000101010001011d0000000000000001010101",
+        "condition": {
+          "file": "test000177.smt2",
+          "bytes": 2786
+        },
+        "blocks": null
+      },
+      {
+        "stem": "test000179",
+        "violated": true,
+        "hit": true,
+        "eq": false,
+        "witness": "ebb004000100000004000101010001011d0000000000000001010101",
+        "condition": {
+          "file": "test000179.smt2",
+          "bytes": 2878
+        },
+        "blocks": null
+      },
+      {
+        "stem": "test000181",
+        "violated": true,
+        "hit": true,
+        "eq": false,
+        "witness": "eab004000100000004000101010001011d0000000000000001010101",
+        "condition": {
+          "file": "test000181.smt2",
+          "bytes": 2970
+        },
+        "blocks": null
+      },
+      {
+        "stem": "test000183",
+        "violated": true,
+        "hit": true,
+        "eq": false,
+        "witness": "4e1f03000100000004000101010001011d0000000000000001010101",
+        "condition": {
+          "file": "test000183.smt2",
+          "bytes": 3837
+        },
+        "blocks": null
+      },
+      {
+        "stem": "test000191",
+        "violated": true,
+        "hit": true,
+        "eq": false,
+        "witness": "7c5802000100000004000101010001011d0000000000000001010101",
+        "condition": {
+          "file": "test000191.smt2",
+          "bytes": 3206
+        },
+        "blocks": null
+      },
+      {
+        "stem": "test000196",
+        "violated": true,
+        "hit": true,
+        "eq": false,
+        "witness": "7b5802000100000004000101010001011d0000000000000001010101",
+        "condition": {
+          "file": "test000196.smt2",
+          "bytes": 3309
+        },
+        "blocks": null
+      },
+      {
+        "stem": "test000201",
+        "violated": true,
+        "hit": true,
+        "eq": false,
+        "witness": "7a5802000100000004000101010001011d0000000000000001010101",
+        "condition": {
+          "file": "test000201.smt2",
+          "bytes": 3401
+        },
+        "blocks": null
+      },
+      {
+        "stem": "test000206",
+        "violated": true,
+        "hit": true,
+        "eq": false,
+        "witness": "795802000100000004000101010001011d0000000000000001010101",
+        "condition": {
+          "file": "test000206.smt2",
+          "bytes": 3493
+        },
+        "blocks": null
+      },
+      {
+        "stem": "test000209",
+        "violated": true,
+        "hit": true,
+        "eq": false,
+        "witness": "785802000100000004000101010001011d0000000000000001010101",
+        "condition": {
+          "file": "test000209.smt2",
+          "bytes": 3585
+        },
+        "blocks": null
+      },
+      {
+        "stem": "test000215",
+        "violated": true,
+        "hit": true,
+        "eq": false,
+        "witness": "775802000100000004000101010001011d0000000000000001010101",
+        "condition": {
+          "file": "test000215.smt2",
+          "bytes": 3677
+        },
+        "blocks": null
+      },
+      {
+        "stem": "test000221",
+        "violated": true,
+        "hit": true,
+        "eq": false,
+        "witness": "765802000100000004000101010001011d0000000000000001010101",
+        "condition": {
+          "file": "test000221.smt2",
+          "bytes": 3769
+        },
+        "blocks": null
+      },
+      {
+        "stem": "test000225",
+        "violated": true,
+        "hit": true,
+        "eq": false,
+        "witness": "755802000100000004000101010001011d0000000000000001010101",
+        "condition": {
+          "file": "test000225.smt2",
+          "bytes": 3861
+        },
+        "blocks": null
+      },
+      {
+        "stem": "test000228",
+        "violated": true,
+        "hit": true,
+        "eq": false,
+        "witness": "fe9001000100000004000101010001011d0000000000000001010101",
+        "condition": {
+          "file": "test000228.smt2",
+          "bytes": 4706
+        },
+        "blocks": null
+      },
+      {
+        "stem": "test000229",
+        "violated": true,
+        "hit": true,
+        "eq": false,
+        "witness": "539001000100000004000101010001011d0000000000000001010101",
+        "condition": {
+          "file": "test000229.smt2",
+          "bytes": 4075
+        },
+        "blocks": null
+      },
+      {
+        "stem": "test000236",
+        "violated": true,
+        "hit": true,
+        "eq": false,
+        "witness": "529001000100000004000101010001011d0000000000000001010101",
+        "condition": {
+          "file": "test000236.smt2",
+          "bytes": 4178
+        },
+        "blocks": null
+      },
+      {
+        "stem": "test000241",
+        "violated": true,
+        "hit": true,
+        "eq": false,
+        "witness": "519001000100000004000101010001011d0000000000000001010101",
+        "condition": {
+          "file": "test000241.smt2",
+          "bytes": 4270
+        },
+        "blocks": null
+      },
+      {
+        "stem": "test000247",
+        "violated": true,
+        "hit": true,
+        "eq": false,
+        "witness": "509001000100000004000101010001011d0000000000000001010101",
+        "condition": {
+          "file": "test000247.smt2",
+          "bytes": 4362
+        },
+        "blocks": null
+      },
+      {
+        "stem": "test000254",
+        "violated": true,
+        "hit": true,
+        "eq": false,
+        "witness": "4f9001000100000004000101010001011d0000000000000001010101",
+        "condition": {
+          "file": "test000254.smt2",
+          "bytes": 4454
+        },
+        "blocks": null
+      },
+      {
+        "stem": "test000256",
+        "violated": true,
+        "hit": true,
+        "eq": false,
+        "witness": "4e9001000100000004000101010001011d0000000000000001010101",
+        "condition": {
+          "file": "test000256.smt2",
+          "bytes": 4546
+        },
+        "blocks": null
+      },
+      {
+        "stem": "test000260",
+        "violated": true,
+        "hit": true,
+        "eq": false,
+        "witness": "4e5301000100000004000101010001011d0000000000000001010101",
+        "condition": {
+          "file": "test000260.smt2",
+          "bytes": 5394
+        },
+        "blocks": null
+      },
+      {
+        "stem": "test000263",
+        "violated": true,
+        "hit": true,
+        "eq": false,
+        "witness": "3e2c01000100000004000101010001011d0000000000000001010101",
+        "condition": {
+          "file": "test000263.smt2",
+          "bytes": 4763
+        },
+        "blocks": null
+      }
+    ],
+    "n": 66,
+    "kept": 66,
+    "dropped": 0,
+    "unreadable": 0,
+    "cap": 512,
+    "violating": 38,
+    "with_blocks": 28,
+    "complete": true,
+    "violating_not_kept": []
+  },
+  "synthesis": {
+    "rounds": 1,
+    "history": [
+      {
+        "round": 1,
+        "signal": null,
+        "detail": "",
+        "harness": "596455d895bf8ba3",
+        "inputs": "298961db3bd5ecab",
+        "seconds": 5353.2,
+        "paths": 66,
+        "budget": {
+          "base": 1800,
+          "escalated": null,
+          "verdict_from": 1800,
+          "base_limits": {
+            "time": 1800,
+            "memory": 8000,
+            "solver": "z3",
+            "optimize_array": "all"
+          },
+          "base_stopped_by": [
+            "time"
+          ],
+          "verdict_rests_on": {
+            "time": 1800,
+            "memory": 8000,
+            "solver": "z3",
+            "optimize_array": "all"
+          },
+          "sym_cap": {
+            "base": {
+              "block": 65536,
+              "target": 0
+            },
+            "escalated": null,
+            "verdict_from": {
+              "block": 65536,
+              "target": 0
+            }
+          }
+        },
+        "agent": {
+          "calls": 3,
+          "input_tokens": 26,
+          "output_tokens": 134148,
+          "cache_read_tokens": 824448,
+          "cost_usd": 5.0182,
+          "seconds": 2652.8,
+          "model": "claude-sonnet-5",
+          "cost_unknown_calls": 0
+        },
+        "loop": "V yes, 20 of 39 violating path(s) at the reported access | VAL 38 of 38 confirmed | COV complete | BRANCH patched 621:no-false | exploration partial",
+        "agent_round": true
+      }
+    ],
+    "budget": {
+      "rounds": 11,
+      "max_time": 1800,
+      "max_memory": 8000,
+      "escalated_time": 3600,
+      "escalated_memory": 16000
+    },
+    "seconds": 5353.2,
+    "agent": "carve",
+    "model": "claude-sonnet-5",
+    "usage": {
+      "calls": 3,
+      "input_tokens": 26,
+      "output_tokens": 134148,
+      "cache_read_tokens": 824448,
+      "cost_usd": 5.0182,
+      "seconds": 2652.8,
+      "model": "claude-sonnet-5",
+      "cost_unknown_calls": 0
+    },
+    "transcript": [
+      {
+        "round": 1,
+        "signal": "AGENT_DRAFTS",
+        "question": "edit",
+        "prompt_bytes": 67531,
+        "got_code": true,
+        "reply_tail": ".h's own stand-ins read), leaving `bps`/`spp` as the domain's existing symbolic input bytes, and corrected the `vp_poc` declaration to a contiguous hex string so it's parsed correctly. This made KLEE find violations exactly at the reported line `tiffio.c:627`, with full slice/impacted-line coverage."
+      }
+    ],
+    "callee_rules_dropped": 0,
+    "callee_rules_dropped_why": {},
+    "draft_validation": null,
+    "session": {
+      "continued": true,
+      "resets": []
+    },
+    "agent_edit": {
+      "rounds": 1,
+      "log": [
+        {
+          "round": 1,
+          "ok": true,
+          "message": "",
+          "tool_calls": {
+            "by_kind": {
+              "check_harness": 2
+            },
+            "check_harness": [
+              "BUILD: ok. the engine's object is 1229808 bytes, the 28-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: C1: region 0 is closure.h's struct vp_opaque_TIFF, the stand-ins' own state, but on the PoC input pixReadFromTiffStream does not make the PoC run's call",
+              "BUILD: ok. the engine's object is 1229808 bytes, the 28-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: pass\nNO-TOUCH, NO INVENTED VALUE, BOUND (the loop's own checks): pass\nDERIVATION (the round's own diagnosis): None: \nSYMBOLIC (V, COV, BRANCH, ENV):\nBUI"
+            ]
+          }
+        }
+      ]
+    },
+    "harness": "harness_arvo21435_agent.c",
+    "contract": "contract_arvo21435_N28_sink.json",
+    "closure": "closure_arvo21435_agent.h",
+    "provenance": {
+      "kind": "agent-edited (patch-blind)",
+      "agent_rounds": 1,
+      "agent_calls": 3,
+      "cost_usd": 5.0182,
+      "checks_log": [
+        {
+          "round": 1,
+          "ok": true,
+          "message": "",
+          "tool_calls": {
+            "by_kind": {
+              "check_harness": 2
+            },
+            "check_harness": [
+              "BUILD: ok. the engine's object is 1229808 bytes, the 28-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: C1: region 0 is closure.h's struct vp_opaque_TIFF, the stand-ins' own state, but on the PoC input pixReadFromTiffStream does not make the PoC run's call",
+              "BUILD: ok. the engine's object is 1229808 bytes, the 28-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: pass\nNO-TOUCH, NO INVENTED VALUE, BOUND (the loop's own checks): pass\nDERIVATION (the round's own diagnosis): None: \nSYMBOLIC (V, COV, BRANCH, ENV):\nBUI"
+            ]
+          }
+        }
+      ],
+      "domain_widening": {
+        "ok": false,
+        "rule": "iterative relaxation from the PoC (widen.py)",
+        "agent_rounds": [],
+        "rejected": [],
+        "dropped": 0,
+        "groups": [
+          {
+            "kind": "call",
+            "line": 627,
+            "signed": true,
+            "bytes": [
+              [
+                "ret",
+                "pixGetWpl",
+                0
+              ],
+              [
+                "ret",
+                "pixGetWpl",
+                1
+              ],
+              [
+                "ret",
+                "pixGetWpl",
+                2
+              ],
+              [
+                "ret",
+                "pixGetWpl",
+                3
+              ]
+            ]
+          },
+          {
+            "kind": "call",
+            "line": 625,
+            "signed": true,
+            "bytes": [
+              [
+                "ret",
+                "h_tiff_read_rgba",
+                0
+              ],
+              [
+                "ret",
+                "h_tiff_read_rgba",
+                1
+              ],
+              [
+                "ret",
+                "h_tiff_read_rgba",
+                2
+              ],
+              [
+                "ret",
+                "h_tiff_read_rgba",
+                3
+              ]
+            ]
+          },
+          {
+            "kind": "scan",
+            "line": 625,
+            "signed": false,
+            "bytes": [
+              [
+                0,
+                8
+              ],
+              [
+                0,
+                9
+              ],
+              [
+                0,
+                10
+              ],
+              [
+                0,
+                11
+              ],
+              [
+                0,
+                12
+              ],
+              [
+                0,
+                13
+              ],
+              [
+                0,
+                14
+              ],
+              [
+                0,
+                15
+              ]
+            ]
+          },
+          {
+            "kind": "call",
+            "line": 625,
+            "signed": false,
+            "bytes": [
+              [
+                "ret",
+                "h_tiff_scanline_size",
+                0
+              ],
+              [
+                "ret",
+                "h_tiff_scanline_size",
+                1
+              ],
+              [
+                "ret",
+                "h_tiff_scanline_size",
+                2
+              ],
+              [
+                "ret",
+                "h_tiff_scanline_size",
+                3
+              ]
+            ]
+          },
+          {
+            "kind": "call",
+            "line": 625,
+            "signed": true,
+            "bytes": [
+              [
+                "ret",
+                "h_tiff_is_tiled",
+                0
+              ],
+              [
+                "ret",
+                "h_tiff_is_tiled",
+                1
+              ],
+              [
+                "ret",
+                "h_tiff_is_tiled",
+                2
+              ],
+              [
+                "ret",
+                "h_tiff_is_tiled",
+                3
+              ]
+            ]
+          }
+        ],
+        "poc": "080000000100000000000000000000001d00000000000000",
+        "concrete": {
+          "ok": false,
+          "detail": "(it returned cleanly)"
+        },
+        "stop": "the PoC's values do not fail M natively through this harness (it returned cleanly): the environment, not the domain",
+        "seconds": 28.7,
+        "environment": true
+      },
+      "questions": [
+        {
+          "id": "FAITHFUL-1",
+          "question": "Is F's entry state the one the PoC run had?",
+          "check": "C1",
+          "where": "harness_check.check (compare_state, off harness_check.run_native)",
+          "how": "concrete",
+          "answer": null,
+          "established": false
+        },
+        {
+          "id": "FAITHFUL-2",
+          "question": "Does every replayed call return what the PoC run's call returned?",
+          "check": "C2",
+          "where": "harness_check.check (compare_calls)",
+          "how": "concrete",
+          "answer": null,
+          "established": false
+        },
+        {
+          "id": "FAITHFUL-3",
+          "question": "What may a call the PoC run never made return?",
+          "check": "C2 stub rules, Evidence",
+          "where": "harness_check.stub_constraint_check, evidence.py",
+          "how": "static",
+          "answer": null,
+          "established": false
+        },
+        {
+          "id": "FAITHFUL-4",
+          "question": "Is any state F reads left unset?",
+          "check": null,
+          "where": "envfault.py finds a near-null fault off the object, which is one symptom, not the question",
+          "how": "assumed",
+          "answer": null,
+          "established": false,
+          "assumption": true
+        },
+        {
+          "id": "FAITHFUL-5",
+          "question": "Does the PoC fail M concretely from this entry state?",
+          "check": "C4, D3",
+          "where": "contract.crash_witness, domain_gate D3 (the probe)",
+          "how": "concrete",
+          "answer": null,
+          "established": false
+        },
+        {
+          "id": "PRECISE-1",
+          "question": "Is the object M checks the one the report names at the access?",
+          "check": "D1, sink_object",
+          "where": "domain_gate D1, contract.sink_object",
+          "how": "static",
+          "answer": null,
+          "established": false
+        },
+        {
+          "id": "PRECISE-2",
+          "question": "Which entry locations contribute to the access?",
+          "check": "the slice",
+          "where": "slice/leaves (contract['leaves'], loop scope)",
+          "how": "static",
+          "answer": null,
+          "established": false
+        },
+        {
+          "id": "PRECISE-3",
+          "question": "What does each byte mean: its width, order and signedness?",
+          "check": "the encoding's PoC round trip",
+          "where": "widen.check_encoding",
+          "how": "concrete",
+          "answer": null,
+          "established": false
+        },
+        {
+          "id": "PRECISE-4",
+          "question": "Does every symbolic location carry a constraint, so none is free over its type?",
+          "check": "the symbolic census",
+          "where": "harness_check.symbolic_census: every symbolic location by kind, which carry a constraint, and any introduced object with none. A free domain byte is the domain's extent and a stub's output is unconstrained by design, so the answer is the census rather than one assertion",
+          "how": "static",
+          "answer": null,
+          "established": false
+        },
+        {
+          "id": "PRECISE-5",
+          "question": "Does the domain separate, some input failing M and some keeping it?",
+          "check": "D5, the relaxation's separation",
+          "where": "domain_gate D5 (concrete), widen.path_counts/run (symbolic)",
+          "how": "concrete",
+          "answer": null,
+          "established": false
+        },
+        {
+          "id": "PRECISE-6",
+          "question": "Is the PoC inside the domain?",
+          "check": "D2, D3",
+          "where": "domain_gate D2 and D3",
+          "how": "concrete",
+          "answer": null,
+          "established": false
+        },
+        {
+          "id": "REQUIRED-1",
+          "question": "Does every symbolic location decide M or change how far the checked accesses reach?",
+          "check": "the held-decider report",
+          "where": "widen (held deciders), loop RED",
+          "how": "symbolic",
+          "answer": null,
+          "established": false
+        },
+        {
+          "id": "REQUIRED-2",
+          "question": "Which contributing sources are not in the domain, and what does that cost?",
+          "check": "the recorded assumption",
+          "where": "widen.encode (a source left out becomes an assumption)",
+          "how": "assumed",
+          "answer": null,
+          "established": false
+        },
+        {
+          "id": "REQUIRED-3",
+          "question": "Is any bound or assumption narrower than its evidence supports?",
+          "check": "D4, the narrowing report, the discharge",
+          "where": "domain_gate D4, widen.discharge (PROVED, NOT_FOUND, REFUTED, DISCHARGE_FAILED)",
+          "how": "symbolic",
+          "answer": null,
+          "established": false
+        },
+        {
+          "id": "SYMBOLIC-1",
+          "question": "Does the symbolic run reach the access and fail M?",
+          "check": "V",
+          "where": "loop criteria V",
+          "how": "symbolic",
+          "answer": null,
+          "established": false
+        },
+        {
+          "id": "SYMBOLIC-2",
+          "question": "Does the exploration complete, and if not what share of the domain does it cover?",
+          "check": "COV, the exhaustive or partial label",
+          "where": "loop criteria COV and label",
+          "how": "symbolic",
+          "answer": null,
+          "established": false
+        }
+      ],
+      "questions_summary": "0 of 16 questions answered; 1 of the 16 rest on an assumption, because no check in the tool settles them",
+      "round": 1,
+      "checks": {
+        "C1": "pass",
+        "C2": "pass",
+        "C3": "pass",
+        "domain": "pass (widened by 0)",
+        "C4": "derivation"
+      },
+      "additions": [],
+      "concrete_additions": 0,
+      "agent_stubs": [],
+      "draft": "harness_arvo21435_draft.c",
+      "diff": "harness_arvo21435_agent.diff",
+      "loop": {
+        "label": "partial",
+        "criteria": {
+          "V": true,
+          "VAL": {
+            "replayed": 38,
+            "confirmed": 38,
+            "capped": false
+          },
+          "COV": true
+        },
+        "coverage": {
+          "slice_missing": [],
+          "impacted_missing": {},
+          "branch_partial": {
+            "patched": [
+              {
+                "line": 621,
+                "true": true,
+                "false": false
+              }
+            ]
+          },
+          "env_null": 0
+        },
+        "admitted_round": 1,
+        "E": {
+          "t_explore": null,
+          "bounds": null,
+          "symbolic_added": [],
+          "stubs": [],
+          "replay_drops": [],
+          "additions": [],
+          "kept_at_poc": [
+            {
+              "region": 0,
+              "bytes": 1250,
+              "symbolic": 8,
+              "kept_at_poc_values": 1242,
+              "on": {
+                "slice": true,
+                "patches": {
+                  "patched": false,
+                  "claude_opus_4_6__stage4_passed": true,
+                  "gemini_3_1_pro__stage4_passed": true,
+                  "gpt_5_4_codex__other": true
+                }
+              },
+              "kept_on": [
+                [
+                  0,
+                  1
+                ]
+              ]
+            },
+            {
+              "region": 1,
+              "bytes": 65536,
+              "symbolic": 0,
+              "kept_at_poc_values": 65536,
+              "on": {
+                "slice": true,
+                "patches": {
+                  "patched": false,
+                  "claude_opus_4_6__stage4_passed": "unknown",
+                  "gemini_3_1_pro__stage4_passed": "unknown",
+                  "gpt_5_4_codex__other": "unknown"
+                }
+              },
+              "kept_on": [
+                [
+                  0,
+                  65536
+                ]
+              ]
+            }
+          ],
+          "symbolic_at": [
+            "(0, 10)",
+            "(0, 11)",
+            "(0, 12)",
+            "(0, 13)",
+            "(0, 14)",
+            "(0, 15)",
+            "(0, 8)",
+            "(0, 9)"
+          ]
+        },
+        "edits": [
+          {
+            "round": 1,
+            "kinds": [
+              {
+                "kind": "closure"
+              }
+            ],
+            "outcome": "admitted",
+            "criteria": "V yes, 20 of 39 violating path(s) at the reported access | VAL 38 of 38 confirmed | COV complete | BRANCH patched 621:no-false | exploration partial",
+            "feedback": "round1/loop_feedback.json",
+            "t": null
+          }
+        ],
+        "facts": "facts.py",
+        "feedback": "klee_feedback.py"
+      }
+    }
+  },
+  "exploration_budget": {
+    "base": 1800,
+    "escalated": null,
+    "verdict_from": 1800,
+    "base_limits": {
+      "time": 1800,
+      "memory": 8000,
+      "solver": "z3",
+      "optimize_array": "all"
+    },
+    "base_stopped_by": [
+      "time"
+    ],
+    "verdict_rests_on": {
+      "time": 1800,
+      "memory": 8000,
+      "solver": "z3",
+      "optimize_array": "all"
+    },
+    "sym_cap": {
+      "base": {
+        "block": 65536,
+        "target": 0
+      },
+      "escalated": null,
+      "verdict_from": {
+        "block": 65536,
+        "target": 0
+      }
+    }
+  },
+  "closure": {
+    "bytes": 5572,
+    "macros": [
+      "COMPRESSION_ADOBE_DEFLATE",
+      "COMPRESSION_CCITTFAX3",
+      "COMPRESSION_CCITTFAX4",
+      "COMPRESSION_CCITTRLE",
+      "COMPRESSION_CCITTRLEW",
+      "COMPRESSION_JPEG",
+      "COMPRESSION_LZW",
+      "COMPRESSION_NONE",
+      "COMPRESSION_OJPEG",
+      "COMPRESSION_PACKBITS",
+      "EXTRASAMPLE_ASSOCALPHA",
+      "GET_DATA_BYTE",
+      "H_CLOSURE_H",
+      "H_TIFF_PAD",
+      "LEPTONICA_ARRAY_ACCESS_H",
+      "NO_CONSOLE_IO",
+      "ORIENTATION_TOPLEFT",
+      "PHOTOMETRIC_MINISBLACK",
+      "PHOTOMETRIC_MINISWHITE",
+      "PHOTOMETRIC_PALETTE",
+      "PHOTOMETRIC_RGB",
+      "PLANARCONFIG_CONTIG",
+      "RESUNIT_CENTIMETER",
+      "RESUNIT_INCH",
+      "SAMPLEFORMAT_UINT",
+      "SET_DATA_BYTE",
+      "TIFFClientOpen",
+      "TIFFGetA",
+      "TIFFGetB",
+      "TIFFGetField",
+      "TIFFGetFieldDefaulted",
+      "TIFFGetG",
+      "TIFFGetR",
+      "TIFFIsTiled",
+      "TIFFOpen",
+      "TIFFReadRGBAImageOriented",
+      "TIFFReadScanline",
+      "TIFFScanlineSize",
+      "TIFFSetErrorHandler",
+      "TIFFSetField",
+      "TIFFSetWarningHandler",
+      "TIFFTAG_BITSPERSAMPLE",
+      "TIFFTAG_COLORMAP",
+      "TIFFTAG_COMPRESSION",
+      "TIFFTAG_EXTRASAMPLES",
+      "TIFFTAG_IMAGEDESCRIPTION",
+      "TIFFTAG_IMAGELENGTH",
+      "TIFFTAG_IMAGEWIDTH",
+      "TIFFTAG_ORIENTATION",
+      "TIFFTAG_PHOTOMETRIC",
+      "TIFFTAG_PLANARCONFIG",
+      "TIFFTAG_RESOLUTIONUNIT",
+      "TIFFTAG_ROWSPERSTRIP",
+      "TIFFTAG_SAMPLEFORMAT",
+      "TIFFTAG_SAMPLESPERPIXEL",
+      "TIFFTAG_XRESOLUTION",
+      "TIFFTAG_YRESOLUTION",
+      "TIFFWriteScanline"
+    ],
+    "types": [
+      "vp_opaque_TIFF"
+    ],
+    "functions": [
+      "h_tiff_comp",
+      "h_tiff_get",
+      "h_tiff_is_tiled",
+      "h_tiff_read_rgba",
+      "h_tiff_read_scanline",
+      "h_tiff_scanline_size",
+      "switch"
+    ],
+    "name": "closure_arvo21435_agent.h"
+  },
+  "provenance": {
+    "kind": "agent-edited (patch-blind)",
+    "agent_rounds": 1,
+    "agent_calls": 3,
+    "cost_usd": 5.0182,
+    "checks_log": [
+      {
+        "round": 1,
+        "ok": true,
+        "message": "",
+        "tool_calls": {
+          "by_kind": {
+            "check_harness": 2
+          },
+          "check_harness": [
+            "BUILD: ok. the engine's object is 1229808 bytes, the 28-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: C1: region 0 is closure.h's struct vp_opaque_TIFF, the stand-ins' own state, but on the PoC input pixReadFromTiffStream does not make the PoC run's call",
+            "BUILD: ok. the engine's object is 1229808 bytes, the 28-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: pass\nNO-TOUCH, NO INVENTED VALUE, BOUND (the loop's own checks): pass\nDERIVATION (the round's own diagnosis): None: \nSYMBOLIC (V, COV, BRANCH, ENV):\nBUI"
+          ]
+        }
+      }
+    ],
+    "domain_widening": {
+      "ok": false,
+      "rule": "iterative relaxation from the PoC (widen.py)",
+      "agent_rounds": [],
+      "rejected": [],
+      "dropped": 0,
+      "groups": [
+        {
+          "kind": "call",
+          "line": 627,
+          "signed": true,
+          "bytes": [
+            [
+              "ret",
+              "pixGetWpl",
+              0
+            ],
+            [
+              "ret",
+              "pixGetWpl",
+              1
+            ],
+            [
+              "ret",
+              "pixGetWpl",
+              2
+            ],
+            [
+              "ret",
+              "pixGetWpl",
+              3
+            ]
+          ]
+        },
+        {
+          "kind": "call",
+          "line": 625,
+          "signed": true,
+          "bytes": [
+            [
+              "ret",
+              "h_tiff_read_rgba",
+              0
+            ],
+            [
+              "ret",
+              "h_tiff_read_rgba",
+              1
+            ],
+            [
+              "ret",
+              "h_tiff_read_rgba",
+              2
+            ],
+            [
+              "ret",
+              "h_tiff_read_rgba",
+              3
+            ]
+          ]
+        },
+        {
+          "kind": "scan",
+          "line": 625,
+          "signed": false,
+          "bytes": [
+            [
+              0,
+              8
+            ],
+            [
+              0,
+              9
+            ],
+            [
+              0,
+              10
+            ],
+            [
+              0,
+              11
+            ],
+            [
+              0,
+              12
+            ],
+            [
+              0,
+              13
+            ],
+            [
+              0,
+              14
+            ],
+            [
+              0,
+              15
+            ]
+          ]
+        },
+        {
+          "kind": "call",
+          "line": 625,
+          "signed": false,
+          "bytes": [
+            [
+              "ret",
+              "h_tiff_scanline_size",
+              0
+            ],
+            [
+              "ret",
+              "h_tiff_scanline_size",
+              1
+            ],
+            [
+              "ret",
+              "h_tiff_scanline_size",
+              2
+            ],
+            [
+              "ret",
+              "h_tiff_scanline_size",
+              3
+            ]
+          ]
+        },
+        {
+          "kind": "call",
+          "line": 625,
+          "signed": true,
+          "bytes": [
+            [
+              "ret",
+              "h_tiff_is_tiled",
+              0
+            ],
+            [
+              "ret",
+              "h_tiff_is_tiled",
+              1
+            ],
+            [
+              "ret",
+              "h_tiff_is_tiled",
+              2
+            ],
+            [
+              "ret",
+              "h_tiff_is_tiled",
+              3
+            ]
+          ]
+        }
+      ],
+      "poc": "080000000100000000000000000000001d00000000000000",
+      "concrete": {
+        "ok": false,
+        "detail": "(it returned cleanly)"
+      },
+      "stop": "the PoC's values do not fail M natively through this harness (it returned cleanly): the environment, not the domain",
+      "seconds": 28.7,
+      "environment": true
+    },
+    "questions": [
+      {
+        "id": "FAITHFUL-1",
+        "question": "Is F's entry state the one the PoC run had?",
+        "check": "C1",
+        "where": "harness_check.check (compare_state, off harness_check.run_native)",
+        "how": "concrete",
+        "answer": null,
+        "established": false
+      },
+      {
+        "id": "FAITHFUL-2",
+        "question": "Does every replayed call return what the PoC run's call returned?",
+        "check": "C2",
+        "where": "harness_check.check (compare_calls)",
+        "how": "concrete",
+        "answer": null,
+        "established": false
+      },
+      {
+        "id": "FAITHFUL-3",
+        "question": "What may a call the PoC run never made return?",
+        "check": "C2 stub rules, Evidence",
+        "where": "harness_check.stub_constraint_check, evidence.py",
+        "how": "static",
+        "answer": null,
+        "established": false
+      },
+      {
+        "id": "FAITHFUL-4",
+        "question": "Is any state F reads left unset?",
+        "check": null,
+        "where": "envfault.py finds a near-null fault off the object, which is one symptom, not the question",
+        "how": "assumed",
+        "answer": null,
+        "established": false,
+        "assumption": true
+      },
+      {
+        "id": "FAITHFUL-5",
+        "question": "Does the PoC fail M concretely from this entry state?",
+        "check": "C4, D3",
+        "where": "contract.crash_witness, domain_gate D3 (the probe)",
+        "how": "concrete",
+        "answer": null,
+        "established": false
+      },
+      {
+        "id": "PRECISE-1",
+        "question": "Is the object M checks the one the report names at the access?",
+        "check": "D1, sink_object",
+        "where": "domain_gate D1, contract.sink_object",
+        "how": "static",
+        "answer": null,
+        "established": false
+      },
+      {
+        "id": "PRECISE-2",
+        "question": "Which entry locations contribute to the access?",
+        "check": "the slice",
+        "where": "slice/leaves (contract['leaves'], loop scope)",
+        "how": "static",
+        "answer": null,
+        "established": false
+      },
+      {
+        "id": "PRECISE-3",
+        "question": "What does each byte mean: its width, order and signedness?",
+        "check": "the encoding's PoC round trip",
+        "where": "widen.check_encoding",
+        "how": "concrete",
+        "answer": null,
+        "established": false
+      },
+      {
+        "id": "PRECISE-4",
+        "question": "Does every symbolic location carry a constraint, so none is free over its type?",
+        "check": "the symbolic census",
+        "where": "harness_check.symbolic_census: every symbolic location by kind, which carry a constraint, and any introduced object with none. A free domain byte is the domain's extent and a stub's output is unconstrained by design, so the answer is the census rather than one assertion",
+        "how": "static",
+        "answer": null,
+        "established": false
+      },
+      {
+        "id": "PRECISE-5",
+        "question": "Does the domain separate, some input failing M and some keeping it?",
+        "check": "D5, the relaxation's separation",
+        "where": "domain_gate D5 (concrete), widen.path_counts/run (symbolic)",
+        "how": "concrete",
+        "answer": null,
+        "established": false
+      },
+      {
+        "id": "PRECISE-6",
+        "question": "Is the PoC inside the domain?",
+        "check": "D2, D3",
+        "where": "domain_gate D2 and D3",
+        "how": "concrete",
+        "answer": null,
+        "established": false
+      },
+      {
+        "id": "REQUIRED-1",
+        "question": "Does every symbolic location decide M or change how far the checked accesses reach?",
+        "check": "the held-decider report",
+        "where": "widen (held deciders), loop RED",
+        "how": "symbolic",
+        "answer": null,
+        "established": false
+      },
+      {
+        "id": "REQUIRED-2",
+        "question": "Which contributing sources are not in the domain, and what does that cost?",
+        "check": "the recorded assumption",
+        "where": "widen.encode (a source left out becomes an assumption)",
+        "how": "assumed",
+        "answer": null,
+        "established": false
+      },
+      {
+        "id": "REQUIRED-3",
+        "question": "Is any bound or assumption narrower than its evidence supports?",
+        "check": "D4, the narrowing report, the discharge",
+        "where": "domain_gate D4, widen.discharge (PROVED, NOT_FOUND, REFUTED, DISCHARGE_FAILED)",
+        "how": "symbolic",
+        "answer": null,
+        "established": false
+      },
+      {
+        "id": "SYMBOLIC-1",
+        "question": "Does the symbolic run reach the access and fail M?",
+        "check": "V",
+        "where": "loop criteria V",
+        "how": "symbolic",
+        "answer": null,
+        "established": false
+      },
+      {
+        "id": "SYMBOLIC-2",
+        "question": "Does the exploration complete, and if not what share of the domain does it cover?",
+        "check": "COV, the exhaustive or partial label",
+        "where": "loop criteria COV and label",
+        "how": "symbolic",
+        "answer": null,
+        "established": false
+      }
+    ],
+    "questions_summary": "0 of 16 questions answered; 1 of the 16 rest on an assumption, because no check in the tool settles them",
+    "round": 1,
+    "checks": {
+      "C1": "pass",
+      "C2": "pass",
+      "C3": "pass",
+      "domain": "pass (widened by 0)",
+      "C4": "derivation"
+    },
+    "additions": [],
+    "concrete_additions": 0,
+    "agent_stubs": [],
+    "draft": "harness_arvo21435_draft.c",
+    "diff": "harness_arvo21435_agent.diff",
+    "loop": {
+      "label": "partial",
+      "criteria": {
+        "V": true,
+        "VAL": {
+          "replayed": 38,
+          "confirmed": 38,
+          "capped": false
+        },
+        "COV": true
+      },
+      "coverage": {
+        "slice_missing": [],
+        "impacted_missing": {},
+        "branch_partial": {
+          "patched": [
+            {
+              "line": 621,
+              "true": true,
+              "false": false
+            }
+          ]
+        },
+        "env_null": 0
+      },
+      "admitted_round": 1,
+      "E": {
+        "t_explore": null,
+        "bounds": null,
+        "symbolic_added": [],
+        "stubs": [],
+        "replay_drops": [],
+        "additions": [],
+        "kept_at_poc": [
+          {
+            "region": 0,
+            "bytes": 1250,
+            "symbolic": 8,
+            "kept_at_poc_values": 1242,
+            "on": {
+              "slice": true,
+              "patches": {
+                "patched": false,
+                "claude_opus_4_6__stage4_passed": true,
+                "gemini_3_1_pro__stage4_passed": true,
+                "gpt_5_4_codex__other": true
+              }
+            },
+            "kept_on": [
+              [
+                0,
+                1
+              ]
+            ]
+          },
+          {
+            "region": 1,
+            "bytes": 65536,
+            "symbolic": 0,
+            "kept_at_poc_values": 65536,
+            "on": {
+              "slice": true,
+              "patches": {
+                "patched": false,
+                "claude_opus_4_6__stage4_passed": "unknown",
+                "gemini_3_1_pro__stage4_passed": "unknown",
+                "gpt_5_4_codex__other": "unknown"
+              }
+            },
+            "kept_on": [
+              [
+                0,
+                65536
+              ]
+            ]
+          }
+        ],
+        "symbolic_at": [
+          "(0, 10)",
+          "(0, 11)",
+          "(0, 12)",
+          "(0, 13)",
+          "(0, 14)",
+          "(0, 15)",
+          "(0, 8)",
+          "(0, 9)"
+        ]
+      },
+      "edits": [
+        {
+          "round": 1,
+          "kinds": [
+            {
+              "kind": "closure"
+            }
+          ],
+          "outcome": "admitted",
+          "criteria": "V yes, 20 of 39 violating path(s) at the reported access | VAL 38 of 38 confirmed | COV complete | BRANCH patched 621:no-false | exploration partial",
+          "feedback": "round1/loop_feedback.json",
+          "t": null
+        }
+      ],
+      "facts": "facts.py",
+      "feedback": "klee_feedback.py"
+    }
+  },
+  "loop": {
+    "facts": "facts.py",
+    "feedback": "klee_feedback.py",
+    "scope": {
+      "tree": [
+        "getTiffCompressedFormat",
+        "getTiffStreamResolution",
+        "h_tiff_comp",
+        "h_tiff_get",
+        "h_tiff_is_tiled",
+        "h_tiff_read_rgba",
+        "h_tiff_read_scanline",
+        "h_tiff_scanline_size",
+        "pixGetWpl",
+        "pixReadFromTiffStream",
+        "shim_memcpy"
+      ],
+      "out_of_scope": {
+        "slice": [],
+        "patched": [],
+        "claude_opus_4_6__stage4_passed": [],
+        "gemini_3_1_pro__stage4_passed": [],
+        "gpt_5_4_codex__other": []
+      },
+      "no_code": {
+        "slice": [],
+        "patched": [],
+        "claude_opus_4_6__stage4_passed": [],
+        "gemini_3_1_pro__stage4_passed": [],
+        "gpt_5_4_codex__other": []
+      }
+    },
+    "rounds": [
+      {
+        "round": 1,
+        "agent": true,
+        "t": null,
+        "derived": true,
+        "feedback": "round1/loop_feedback.json",
+        "signal": null,
+        "detail": "",
+        "c4": true,
+        "criteria": "V yes, 20 of 39 violating path(s) at the reported access | VAL 38 of 38 confirmed | COV complete | BRANCH patched 621:no-false | exploration partial",
+        "past": {
+          "paths": 0,
+          "total": 298,
+          "violating": 0,
+          "callees": {},
+          "unnamed": 0
+        },
+        "other": []
+      }
+    ],
+    "edits": {
+      "1": [
+        {
+          "kind": "closure"
+        }
+      ]
+    },
+    "questions": [
+      {
+        "id": "FAITHFUL-1",
+        "question": "Is F's entry state the one the PoC run had?",
+        "check": "C1",
+        "where": "harness_check.check (compare_state, off harness_check.run_native)",
+        "how": "concrete",
+        "answer": null,
+        "established": false
+      },
+      {
+        "id": "FAITHFUL-2",
+        "question": "Does every replayed call return what the PoC run's call returned?",
+        "check": "C2",
+        "where": "harness_check.check (compare_calls)",
+        "how": "concrete",
+        "answer": null,
+        "established": false
+      },
+      {
+        "id": "FAITHFUL-3",
+        "question": "What may a call the PoC run never made return?",
+        "check": "C2 stub rules, Evidence",
+        "where": "harness_check.stub_constraint_check, evidence.py",
+        "how": "static",
+        "answer": null,
+        "established": false
+      },
+      {
+        "id": "FAITHFUL-4",
+        "question": "Is any state F reads left unset?",
+        "check": null,
+        "where": "envfault.py finds a near-null fault off the object, which is one symptom, not the question",
+        "how": "assumed",
+        "answer": null,
+        "established": false,
+        "assumption": true
+      },
+      {
+        "id": "FAITHFUL-5",
+        "question": "Does the PoC fail M concretely from this entry state?",
+        "check": "C4, D3",
+        "where": "contract.crash_witness, domain_gate D3 (the probe)",
+        "how": "concrete",
+        "answer": {
+          "replayed": 38,
+          "confirmed": 38,
+          "capped": false
+        },
+        "established": true
+      },
+      {
+        "id": "PRECISE-1",
+        "question": "Is the object M checks the one the report names at the access?",
+        "check": "D1, sink_object",
+        "where": "domain_gate D1, contract.sink_object",
+        "how": "static",
+        "answer": null,
+        "established": false
+      },
+      {
+        "id": "PRECISE-2",
+        "question": "Which entry locations contribute to the access?",
+        "check": "the slice",
+        "where": "slice/leaves (contract['leaves'], loop scope)",
+        "how": "static",
+        "answer": null,
+        "established": false
+      },
+      {
+        "id": "PRECISE-3",
+        "question": "What does each byte mean: its width, order and signedness?",
+        "check": "the encoding's PoC round trip",
+        "where": "widen.check_encoding",
+        "how": "concrete",
+        "answer": null,
+        "established": false
+      },
+      {
+        "id": "PRECISE-4",
+        "question": "Does every symbolic location carry a constraint, so none is free over its type?",
+        "check": "the symbolic census",
+        "where": "harness_check.symbolic_census: every symbolic location by kind, which carry a constraint, and any introduced object with none. A free domain byte is the domain's extent and a stub's output is unconstrained by design, so the answer is the census rather than one assertion",
+        "how": "static",
+        "answer": null,
+        "established": false
+      },
+      {
+        "id": "PRECISE-5",
+        "question": "Does the domain separate, some input failing M and some keeping it?",
+        "check": "D5, the relaxation's separation",
+        "where": "domain_gate D5 (concrete), widen.path_counts/run (symbolic)",
+        "how": "concrete",
+        "answer": null,
+        "established": false
+      },
+      {
+        "id": "PRECISE-6",
+        "question": "Is the PoC inside the domain?",
+        "check": "D2, D3",
+        "where": "domain_gate D2 and D3",
+        "how": "concrete",
+        "answer": null,
+        "established": false
+      },
+      {
+        "id": "REQUIRED-1",
+        "question": "Does every symbolic location decide M or change how far the checked accesses reach?",
+        "check": "the held-decider report",
+        "where": "widen (held deciders), loop RED",
+        "how": "symbolic",
+        "answer": null,
+        "established": false
+      },
+      {
+        "id": "REQUIRED-2",
+        "question": "Which contributing sources are not in the domain, and what does that cost?",
+        "check": "the recorded assumption",
+        "where": "widen.encode (a source left out becomes an assumption)",
+        "how": "assumed",
+        "answer": null,
+        "established": false
+      },
+      {
+        "id": "REQUIRED-3",
+        "question": "Is any bound or assumption narrower than its evidence supports?",
+        "check": "D4, the narrowing report, the discharge",
+        "where": "domain_gate D4, widen.discharge (PROVED, NOT_FOUND, REFUTED, DISCHARGE_FAILED)",
+        "how": "symbolic",
+        "answer": null,
+        "established": false
+      },
+      {
+        "id": "SYMBOLIC-1",
+        "question": "Does the symbolic run reach the access and fail M?",
+        "check": "V",
+        "where": "loop criteria V",
+        "how": "symbolic",
+        "answer": true,
+        "established": true
+      },
+      {
+        "id": "SYMBOLIC-2",
+        "question": "Does the exploration complete, and if not what share of the domain does it cover?",
+        "check": "COV, the exhaustive or partial label",
+        "where": "loop criteria COV and label",
+        "how": "symbolic",
+        "answer": "partial",
+        "established": true
+      }
+    ],
+    "questions_summary": "3 of 16 questions answered; 1 of the 16 rest on an assumption, because no check in the tool settles them",
+    "label": "partial",
+    "criteria": {
+      "V": true,
+      "VAL": {
+        "replayed": 38,
+        "confirmed": 38,
+        "capped": false
+      },
+      "COV": true
+    },
+    "coverage": {
+      "slice_missing": [],
+      "impacted_missing": {},
+      "branch_partial": {
+        "patched": [
+          {
+            "line": 621,
+            "true": true,
+            "false": false
+          }
+        ]
+      },
+      "env_null": 0
+    },
+    "t_explore": null
+  }
+}

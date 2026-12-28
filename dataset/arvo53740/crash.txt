@@ -1,0 +1,70 @@
+=================================================================
+==14==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x61d000000990 at pc 0x00000049e62f bp 0x7ffea1882370 sp 0x7ffea1881b38
+READ of size 2304 at 0x61d000000990 thread T0
+SCARINESS: 26 (multi-byte-read-heap-buffer-overflow)
+    #0 0x49e62e in __asan_memmove /src/llvm-project/compiler-rt/lib/asan/asan_interceptors_memintrinsics.cpp:30:3
+    #1 0x11e864e in bfd_pef_parse_traceback_table /src/binutils-gdb/bfd/pef.c:183:2
+    #2 0x11e6af4 in bfd_pef_parse_traceback_tables /src/binutils-gdb/bfd/pef.c:657:13
+    #3 0x11e64ff in bfd_pef_parse_symbols /src/binutils-gdb/bfd/pef.c:920:7
+    #4 0x11e6115 in bfd_pef_count_symbols /src/binutils-gdb/bfd/pef.c:946:10
+    #5 0x11e4f73 in bfd_pef_get_symtab_upper_bound /src/binutils-gdb/bfd/pef.c:952:16
+    #6 0x4e4906 in copy_object /src/binutils-gdb/binutils/./fuzz_objcopy.h:2802:13
+    #7 0x4e15a2 in copy_file /src/binutils-gdb/binutils/./fuzz_objcopy.h:3875:13
+    #8 0x4de26b in copy_main /src/binutils-gdb/binutils/./fuzz_objcopy.h:5949:3
+    #9 0x4df8d3 in LLVMFuzzerTestOneInput /src/binutils-gdb/binutils/fuzz_objcopy.c:54:3
+    #10 0x4d8065 in ExecuteFilesOnyByOne /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:191:7
+    #11 0x4d7ed5 in main /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c
+    #12 0x7f43ffbbe082 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x24082)
+    #13 0x41e62d in _start (/out/fuzz_objcopy+0x41e62d)
+
+DEDUP_TOKEN: __asan_memmove--bfd_pef_parse_traceback_table--bfd_pef_parse_traceback_tables
+0x61d000000990 is located 0 bytes to the right of 2320-byte region [0x61d000000080,0x61d000000990)
+allocated by thread T0 here:
+    #0 0x49ee1d in __interceptor_malloc /src/llvm-project/compiler-rt/lib/asan/asan_malloc_linux.cpp:129:3
+    #1 0x1413ae2 in _objalloc_alloc /src/binutils-gdb/libiberty/./objalloc.c:143:22
+    #2 0x576cf5 in bfd_alloc /src/binutils-gdb/bfd/opncls.c:1032:9
+    #3 0x11e857f in bfd_pef_parse_traceback_table /src/binutils-gdb/bfd/pef.c:174:17
+    #4 0x11e6af4 in bfd_pef_parse_traceback_tables /src/binutils-gdb/bfd/pef.c:657:13
+    #5 0x11e64ff in bfd_pef_parse_symbols /src/binutils-gdb/bfd/pef.c:920:7
+    #6 0x11e6115 in bfd_pef_count_symbols /src/binutils-gdb/bfd/pef.c:946:10
+    #7 0x11e4f73 in bfd_pef_get_symtab_upper_bound /src/binutils-gdb/bfd/pef.c:952:16
+    #8 0x4e4906 in copy_object /src/binutils-gdb/binutils/./fuzz_objcopy.h:2802:13
+    #9 0x4e15a2 in copy_file /src/binutils-gdb/binutils/./fuzz_objcopy.h:3875:13
+    #10 0x4de26b in copy_main /src/binutils-gdb/binutils/./fuzz_objcopy.h:5949:3
+    #11 0x4df8d3 in LLVMFuzzerTestOneInput /src/binutils-gdb/binutils/fuzz_objcopy.c:54:3
+    #12 0x4d8065 in ExecuteFilesOnyByOne /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:191:7
+
+DEDUP_TOKEN: __interceptor_malloc--_objalloc_alloc--bfd_alloc
+SUMMARY: AddressSanitizer: heap-buffer-overflow /src/llvm-project/compiler-rt/lib/asan/asan_interceptors_memintrinsics.cpp:30:3 in __asan_memmove
+Shadow bytes around the buggy address:
+  0x0c3a7fff80e0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x0c3a7fff80f0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x0c3a7fff8100: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x0c3a7fff8110: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x0c3a7fff8120: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+=>0x0c3a7fff8130: 00 00[fa]fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x0c3a7fff8140: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x0c3a7fff8150: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x0c3a7fff8160: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x0c3a7fff8170: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x0c3a7fff8180: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==14==ABORTING

@@ -1,0 +1,43 @@
+[2] judging the candidate  (domain pinned to the declared input, for counting)
+target arvo52066: loadProjection    candidate: noop.c    domain: all 4-byte inputs
+contract:  C_vul, contract_arvo52066_N4_sink.json
+contract:  bound (not found), harness harness_arvo52066_agent.c, violation on 4 path(s), checked on the reported input under the sanitizer: reproduces the report, and M fails on it
+[2] own harness: the shared one: the candidate's F is the program's own, so its PoC run is the vulnerable one
+
+[2] syntactic diff: 15 blocks aligned, 0 removed, 0 added
+[2] stubs: 9 function(s) the module calls and never defines, stood in by zero-returning stubs on both sides: msSetError, strstr, msProcessProjection, msStrdup, msFreeProjectionExceptContext, msStringSplit, msSmallMalloc, snprintf, msIsAxisInverted
+[2] the changed code reads none of the object, so varying the object cannot exercise it (the changed code reads nothing of the object)
+[2] the change depends on nothing beyond the declared object
+[2] probes: 0 region + 338 bound on the vulnerable side, 0 + 338 on the candidate
+[2] object-gated access checks by function: vulnerable loadProjection 47, msLoadProjectionString 68, msLoadProjectionStringCRSLike 38, msLoadProjectionStringEPSGLike 47, shim_atoi 30, shim_isspace 4, shim_strcasecmp 26, shim_strchr 13, shim_strlen 8, shim_strncasecmp 32, shim_strncpy 25; candidate loadProjection 47, msLoadProjectionString 68, msLoadProjectionStringCRSLike 38, msLoadProjectionStringEPSGLike 47, shim_atoi 30, shim_isspace 4, shim_strcasecmp 26, shim_strchr 13, shim_strlen 8, shim_strncasecmp 32, shim_strncpy 25
+[2] the candidate's violation of M ended 1 path(s) before the vulnerable version ran; replayed alone on 1 witness(es), the vulnerable version fails M on 1
+
+[2] symbolic run: 7 classified paths in 5.2s, exploration completed
+[2] cut points: 0 (off)
+[2] paths that ended before the epilogue: {'vpm': 1}
+[2]   attributed: 1 to the candidate, 0 to the vulnerable version, 0 to neither
+[2] observation: [8, 12, 184, 188] byte(s) per path, from the log
+[2] past_recording=0: path(s) on which a replayed callee was called past its recording and returned a stub's zero
+[2] replay_mismatch=0: path(s) on which a replayed callee got an argument other than the one its result was recorded with
+[2] path classes: {'patch_not_reached': 3, 'candidate_violates_bound': 4}
+[2] the changed code ran on 1 of 7 path(s) of C_vul
+UNCHANGED_PROGRAM: noop.c changes no block of loadProjection
+BUDGET: {"base": 1800, "escalated": null, "verdict_from": 1800, "base_limits": {"time": 1800, "memory": 8000, "solver": "z3", "optimize_array": "all"}, "base_stopped_by": [], "verdict_rests_on": {"time": 1800, "memory": 8000, "solver": "z3", "optimize_array": "all"}, "sym_cap": {"base": {"block": 65536, "target": 0}, "escalated": null, "verdict_from": {"block": 65536, "target": 0}}}
+RECORDING: {"aliases_not_kept": 0, "callees": [], "replay": true, "rw_on_input": 0, "unchecked_calls": 0, "unreplayed_writes": 0}
+[2] havoc stubs model the callee's return value and the direct pointees of its pointer arguments only; writes to globals and below those pointees are not modelled (the same gap as the zero stub)
+[2] RESTS_ON_STUB_VALUES: Incomplete fix rests on 4 path(s), each reading a havoc value of 3968, 3985 before the candidate's violation; no native run of the real program confirms it
+
+VERDICT: Incomplete fix   [EXHAUSTIVE]
+HARNESS: own
+PROVENANCE: agent-edited (patch-blind) (agent rounds 2, agent calls 2, cost 4.7739) loop=exhaustive coverage=full
+CANDIDATE_PROVENANCE: analysis
+HAVOC: havoc_paths=4 havoc_callees=3968,3985 havoc_misaligned=0 havoc_args_differ=0
+PAST_RECORDING: 0
+  violation (the reported bug was reproduced): True  (on 1 path(s) the vulnerable version never ran, so its bound bit is absent there)
+  crashing inputs the patch fixes:      0 path(s)
+  clean inputs whose behaviour changed: 0 path(s)
+  inputs on which it still reads past:  4 path(s)
+  flags: ['VULNERABLE_NOT_RUN', 'VULNERABLE_ON_WITNESS', 'RESTS_ON_STUB_VALUES']
+  handed to patch impact analysis: 7 classified path(s)
+  witness, still reads past: b'n\x00\x00\x00'  (test000004)
+[2] phase time: 9.4s of 1800s allowed for the exploration

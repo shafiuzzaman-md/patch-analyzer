@@ -1,0 +1,23 @@
+stubval_DERIVE - arvo30800 N=10 2026-12-06T23:02:26+00:00 S=$RUNS_ROOT/tmp/stubval/scratch/derive_arvo30800
+specification run for iasecc_process_fci (arvo30800), domain = all 10-byte inputs
+harness: harness_arvo30800_agent.c  exploration budget 300s
+
+  native enumeration does not apply: no PoC of the domain's length (10 byte(s)) to hold the dead bytes at
+[exploration]      42 paths, 30377633 solver queries, exploration PARTIAL  (the run hit its limit and dumped remaining states; 474 state(s) terminated early)
+[precondition]     NOT COUNTED: the harness evaluates a klee_assume and the domain is too large to run through it in full; its size is what the counter measures over the paths
+[write set]        the call writes [12, 22] byte(s), read off the undo log
+[coverage]         the domain reaches 31 of the function's 46 basic blocks (67%)
+[poc]              the reported crashing input b'\x01\x1d\x95\x0fC\x95\x95\x95\x95\x95' (found by the search through the harness): faults under the guard page: yes; the declared bound fires on it: yes; 142 check(s) inside the function
+[reachability]     the crash is reproduced; the symbolic run violates the bound on 6 path(s)
+[sink object]      engine-owned, 277 byte(s): a redzone of 8, 261 byte(s) at offset 8, the input elsewhere, a redzone of 8; declared E at offset 269
+[bounds checks]    391 access check(s) over 9 function(s): iasecc_process_fci 142, closure_sc_asn1_read_tag 105, iasecc_se_get_info 78, closure_sc_asn1_find_tag 49, closure_iso_process_fci 8, iasecc_se_get_info_from_cache 4, iasecc_se_cache_info 4, vpic.0 1, vp_rr_arg 0
+[stubs]            7 function(s) the module calls and never defines, stood in by zero-returning stubs: sc_do_log, sc_dump_hex, sc_file_add_acl_entry, sc_format_apdu, sc_transmit_apdu, sc_check_sw, iasecc_se_parse
+
+[bound validation] the harness declares a span of 261 byte(s) for an object of 10
+                   replayed the reported input under the sanitizer: reproduces the report, and M fails on it through both oracles
+                   the declared bound fires on 1 of them
+                   reads past the end that it misses:    0
+                   reads it flags that never went past:  0
+                   every path replayed on its own witness: 42 path(s), 0 disagreeing with the symbolic run
+
+contract ADMITTED, written to contract_arvo30800_N10_sink.json  (321.1s)

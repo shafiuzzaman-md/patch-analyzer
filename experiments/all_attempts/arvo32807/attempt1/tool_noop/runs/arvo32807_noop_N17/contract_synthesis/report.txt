@@ -1,0 +1,19 @@
+[1] contract already admitted, reusing contract_arvo32807_N17_sink.json
+
+[1] C: extending contract_arvo32807_N17_sink.json once with the bytes 1 candidate(s)' changes decide on
+[1] C: noop: unchanged program
+[1] C: no candidate changes the function, so C is C_vul
+[1] C: noop is judged on contract_arvo32807_N17_sink.json
+[1] PoC on the candidate: the report reproduces (heap-buffer-overflow in sc_pkcs15emu_oberthur_add_data): Incomplete fix, witnessed by the PoC
+
+contract for sc_pkcs15emu_oberthur_add_data  (harness harness_arvo32807_agent.c, admitted: True)
+  bound         (not found)
+  exploration   83 paths, completed: True
+  domain        87112285931760246646623899502532662132736 of 87112285931760246646623899502532662132736 17-byte inputs admitted, 0 excluded, counted: True
+  coverage      38 of 44 blocks
+  poc           b'\r\x00\x00\x00  \x00\x02  \x00\x02  \x00\x01\x06': faulted True, declared bound fired True
+  violation        present True, on 1 path(s)
+  validation    bound fires on 1 of 84 replayed, missed 0, spurious 0
+  stubs         5 function(s) the module never defines, stood in: snprintf, h_free, sc_format_path, sc_asn1_decode_object_id, sc_pkcs15emu_add_data_object
+  closure       1513 byte(s) from the agent: 13 macro(s), 0 type(s), 0 function(s)
+  synthesis     9 round(s): 1: HARNESS_CHECK_FAILED; 2: COVERAGE_INCOMPLETE; 3: COVERAGE_INCOMPLETE; 4: COVERAGE_INCOMPLETE; 5: COVERAGE_INCOMPLETE; 6: COVERAGE_INCOMPLETE; 7: COVERAGE_INCOMPLETE; 8: COVERAGE_INCOMPLETE; 9: SYNTHESIS_BUDGET_EXHAUSTED

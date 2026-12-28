@@ -1,0 +1,15 @@
+--- a/hoextdown/src/document.c	2026-04-15 23:52:03.348202018 +0000
++++ b/hoextdown/src/document.c	2026-04-15 23:52:07.318414252 +0000
+@@ -1789,8 +1789,11 @@
+ 	if (data[2] == ' ') { i++; } } }
+ 
+ 	/* looking at the hrule uint8_t */
++	if (i + 2 >= size)
++		return 0;
++
+ 	c = data[i];
+-	if (i + 2 >= size || !(c=='~' || c=='`'))
++	if (!(c=='~' || c=='`'))
+ 		return 0;
+ 
+ 	/* the fence must be that same character */

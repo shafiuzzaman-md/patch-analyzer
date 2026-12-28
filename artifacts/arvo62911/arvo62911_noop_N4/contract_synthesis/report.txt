@@ -1,0 +1,18 @@
+[1] contract already admitted, reusing contract_arvo62911_N4_sink.json
+
+[1] C: extending contract_arvo62911_N4_sink.json once with the bytes 1 candidate(s)' changes decide on
+[1] C: noop: unchanged program
+[1] C: no candidate changes the function, so C is C_vul
+[1] C: noop is judged on contract_arvo62911_N4_sink.json
+[1] PoC on the candidate: the report reproduces (heap-buffer-overflow in xmlDictFindEntry): Incomplete fix, witnessed by the PoC
+
+contract for xmlDictFindEntry  (harness harness_arvo62911_agent.c, admitted: True)
+  bound         (not found)
+  exploration   1000 paths, completed: True
+  domain        5192296858534827628530496329220096 of 5192296858534827628530496329220096 4-byte inputs admitted, 0 excluded, counted: True
+  coverage      18 of 20 blocks
+  poc           b'\xcf\x06|\x00': faulted True, declared bound fired True
+  violation        present True, on 9 path(s)
+  validation    bound fires on 1 of 1000 replayed, missed 0, spurious 0
+  closure       1345 byte(s) from the agent: 14 macro(s), 7 type(s), 1 function(s): xmlStrQEqual
+  synthesis     2 round(s): 1: COVERAGE_INCOMPLETE; 2: ADMITTED

@@ -1,0 +1,19 @@
+[1] contract already admitted, reusing contract_arvo53210_N2_sink.json
+
+[1] C: extending contract_arvo53210_N2_sink.json once with the bytes 1 candidate(s)' changes decide on
+[1] C: noop: unchanged program
+[1] C: no candidate changes the function, so C is C_vul
+[1] C: noop is judged on contract_arvo53210_N2_sink.json
+[1] PoC on the candidate: the report reproduces (heap-buffer-overflow in subrip_fix_up_markup): Incomplete fix, witnessed by the PoC
+
+contract for subrip_fix_up_markup  (harness harness_arvo53210_agent.c, admitted: True)
+  bound         (not found)
+  exploration   17 paths, completed: True
+  domain        65536 of 65536 2-byte inputs admitted, 0 excluded, counted: True
+  coverage      43 of 46 blocks
+  poc           b'<i': faulted True, declared bound fired True
+  violation        present True, on 14 path(s)
+  validation    bound fires on 1 of 1 replayed, missed 0, spurious 0
+  stubs         3 function(s) the module never defines, stood in: g_assertion_message_expr, gst_debug_log, g_string_insert_c
+  closure       7536 byte(s) from the agent: 3 macro(s), 9 type(s), 21 function(s): g_ascii_strdown, g_ascii_strncasecmp, g_free, g_match_info_fetch, g_match_info_fetch_pos, g_match_info_free, g_match_info_matches, g_ptr_array_add
+  synthesis     4 round(s): 1: VIOLATION_AT_OTHER_ACCESS; 2: VIOLATION_AT_OTHER_ACCESS; 3: VIOLATION_AT_OTHER_ACCESS; 4: VIOLATION_AT_OTHER_ACCESS

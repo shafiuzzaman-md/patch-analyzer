@@ -1,0 +1,45 @@
+contract synthesis: synthesising a harness for dotnet_parse_us, domain = chosen by the agent, up to 11 rounds
+proposer: carve
+
+  loop: facts from facts.py; F's call tree 2 function(s); COV asks for slice lines 208 213, claude_opus_4_6__stage4_passed 206 208 209 213, gemini_3_1_pro__stage4_passed 206 208 209 213, gpt_5_4_codex__stage4_passed 206 208 209 213 218 220 222 228 232, patched 206 208 209 213
+  encoding round 1: 4 source(s) translated, 4 admitted
+  encoding: 1 contributing source(s) of the reported access are not in the domain (source 3 at line 213): the domain holds no byte for them, so inputs that decide M through them are outside it
+  relaxation: the PoC's values fail M natively through this harness 
+  relaxation step 1, the PoC path alone (every location held at its PoC value): violating (1 of 1 path(s) fail M)
+  native enumeration does not apply: the module passes pointers to __assert_fail, which the gate does not see, so every one of the 24 domain bytes counts as live: 6277101735386680763835789423207666416102355444464034512896 inputs
+  relaxation step 2, the agent's domain: 24 free location(s), 0 constraint(s): violating (1 of 561 path(s) fail M)
+  native enumeration does not apply: the module passes pointers to __assert_fail, which the gate does not see, so every one of the 24 domain bytes counts as live: 6277101735386680763835789423207666416102355444464034512896 inputs
+  relaxation: 24 deciding byte(s) (region 0 offset 8, region 0 offset 9, region 0 offset 10, region 0 offset 11, region 0 offset 12, region 0 offset 13, region 0 offset 14, region 0 offset 15, argument 1 byte 0, argument 1 byte 1, argument 1 byte 2, argument 1 byte 3 ...), 0 held
+  round 1: DOMAIN_WIDTH -- the domain agent's gated plan has 24 deciding byte(s), the run's input 2: synthesis runs again at N=24
+
+DOMAIN_WIDTH: the domain agent's gated plan has 24 deciding byte(s), the run's input 2: synthesis runs again at N=24
+contract synthesis: synthesising a harness for dotnet_parse_us, domain = all 24-byte inputs, up to 11 rounds
+proposer: carve
+
+  loop: facts from facts.py; F's call tree 2 function(s); COV asks for slice lines 208 213, claude_opus_4_6__stage4_passed 206 208 209 213, gemini_3_1_pro__stage4_passed 206 208 209 213, gpt_5_4_codex__stage4_passed 206 208 209 213 218 220 222 228 232, patched 206 208 209 213
+  domain agent: the gated plan of 24 deciding byte(s) from the run at another width does not fit this carve (D7: the plan names 24 location(s); at most 8 keep the exploration and the count tractable); the analysis's plan stands
+  encoding round 1: 4 source(s) translated, 4 admitted
+  encoding: 1 contributing source(s) of the reported access are not in the domain (source 3 at line 213): the domain holds no byte for them, so inputs that decide M through them are outside it
+  relaxation: the PoC's values fail M natively through this harness 
+  relaxation step 1, the PoC path alone (every location held at its PoC value): violating (1 of 1 path(s) fail M)
+  native enumeration does not apply: the module passes pointers to __assert_fail, which the gate does not see, so every one of the 24 domain bytes counts as live: 6277101735386680763835789423207666416102355444464034512896 inputs
+  relaxation step 2, the agent's domain: 24 free location(s), 0 constraint(s): violating (1 of 562 path(s) fail M)
+  native enumeration does not apply: the module passes pointers to __assert_fail, which the gate does not see, so every one of the 24 domain bytes counts as live: 6277101735386680763835789423207666416102355444464034512896 inputs
+  relaxation: 24 deciding byte(s) (region 0 offset 8, region 0 offset 9, region 0 offset 10, region 0 offset 11, region 0 offset 12, region 0 offset 13, region 0 offset 14, region 0 offset 15, argument 1 byte 0, argument 1 byte 1, argument 1 byte 2, argument 1 byte 3 ...), 0 held
+  agent edit: the agent drafts the harness from the facts and the analysis's draft, up to 8 round(s)
+  agent edit round 1: C1-C3 and the domain lock pass (0 addition(s), domain widened by 0); derivation checks C4
+  round 1: contract ADMITTED (1927 paths, 3272.7s)
+  loop: V yes, 1 of 1 violating path(s) at the reported access | VAL 1 of 1 confirmed | COV complete | BRANCH gpt_5_4_codex__stage4_passed 225:no-true 225:no-true | exploration exhaustive
+  domain: the agent's submitted domain, 0 location(s) free, 0 held, 2 step(s)
+  PROVENANCE: agent-edited (patch-blind) (agent rounds 1, agent calls 3, cost 1.9569) label=exhaustive
+  frontier: off, 108 path(s) of the specification run end at a call the PoC run never reached
+
+contract admitted after 1 round(s)
+  bound declared by the harness: (not found)
+  domain: 1927 paths, exploration completed
+  violation: 1 path(s), witness b'\x00\x04\x00\x00\x00\x00\x00\x00\x01\x02\x00\x00\x00\x00\x00\x00\xff\x01\x00\x00\x00\x00\x00\x00'
+  bound checked on the reported input under the sanitizer: reproduces the report, and M fails on it, 0 missed, 0 spurious
+  loop: exploration exhaustive; V, VAL and C4 hold; COV complete
+  harness kept as harness_arvo11945m_agent.c, contract as contract_arvo11945m_N24_sink.json
+  budget: 1 of 11 round(s), 3272.7s; agent: 3 call(s), 1615.7s, 36 in / 58378 out tokens, $1.9569
+DOMAIN_DERIVED arvo11945m N=24 (declared by contract synthesis, not given) 2026-12-04T16:32:25+00:00

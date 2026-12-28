@@ -1,0 +1,117 @@
+{
+ "ok": true,
+ "additions": [],
+ "evidence": {
+  "range": [],
+  "replay": [
+   {
+    "callee": "heap_add_entry",
+    "bound": "return == 0 || return == -30, return == 0 || return == -30). The call's index is the only match available (no comparable scalar argument exists): occurrences 0 and 1 are the recorded ones and return the recorded value unchanged",
+    "ok": true,
+    "why": "cited: src-vul/libarchive/libarchive/archive_read_support_format_xar.c:1239",
+    "cites": [
+     {
+      "cite": "src-vul/libarchive/libarchive/archive_read_support_format_xar.c:1239",
+      "text": "return (ARCHIVE_FATAL);"
+     }
+    ],
+    "leaf": true
+   }
+  ]
+ },
+ "advice": [],
+ "constrained": {
+  "objects": [],
+  "by_kind": {},
+  "unrecorded": [],
+  "assumes": 3,
+  "domain": {
+   "bytes": 9,
+   "constrained": 4,
+   "free": 5
+  }
+ },
+ "stub_plan": {
+  "entries": {
+   "__archive_read_ahead": {
+    "influences": "vulnerability",
+    "preserves": "summary",
+    "constraint": "definition archive_read.c:1315-1319",
+    "writes": "none (its avail argument is NULL on the slice's call, line 996)",
+    "how": "kept in vp_rr_names",
+    "its own recorded argument (min": "step) is recomputed here from the same arithmetic read_children uses (archive_read_support_format_iso9660.c:994-995)"
+   },
+   "heap_add_entry": {
+    "influences": "vulnerability",
+    "preserves": "summary",
+    "constraint": "source archive_read_support_format_xar.c:1239,1246,1268,1276",
+    "bound": "return == 0 || return == -30, return == 0 || return == -30). The call's index is the only match available (no comparable scalar argument exists): occurrences 0 and 1 are the recorded ones and return the recorded value unchanged",
+    "writes": "the recorded heap-bookkeeping bytes in regions 2/3 that read_children itself never reads back on the slice, applied only when the symbolic return is ARCHIVE_OK (the real function performs no such write before either of its two ARCHIVE_FATAL returns at 1239/1246)",
+    "how": "this call carries no comparable scalar argument, so (mirroring __archive_read_ahead's own rule, \"the call's index and its recorded non-pointer arguments\") the call's index is the match: its leaf vprr__heap_add_entry below returns the recorded result (0) unchanged for the two recorded occurrences (k=0,1), which is what the PoC's own concrete path takes",
+    "for any occurrence past the recording (k>": "2, wired through the same leaf instead of falling to the generic past-recording zero) it makes the return klee_make_symbolic and narrows it with klee_assume to {ARCHIVE_OK(0), ARCHIVE_FATAL(-30)}, the only two literals the cited lines ever return."
+   },
+   "parse_file_info": {
+    "influences": "vulnerability",
+    "preserves": "real",
+    "constraint": "none",
+    "writes": "none from this harness (the module's own code performs its own writes, as the real program does)",
+    "how": "parse_file_info is defined in read_children's own file"
+   }
+  },
+  "checked": [
+   {
+    "callee": "vprr__heap_add_entry",
+    "kind": "stub",
+    "influence": "none",
+    "evidence": [
+     "what the tool could not trace in read_children"
+    ],
+    "plan": {
+     "influences": "vulnerability",
+     "preserves": "summary",
+     "constraint": "source archive_read_support_format_xar.c:1239,1246,1268,1276",
+     "bound": "return == 0 || return == -30, return == 0 || return == -30). The call's index is the only match available (no comparable scalar argument exists): occurrences 0 and 1 are the recorded ones and return the recorded value unchanged",
+     "writes": "the recorded heap-bookkeeping bytes in regions 2/3 that read_children itself never reads back on the slice, applied only when the symbolic return is ARCHIVE_OK (the real function performs no such write before either of its two ARCHIVE_FATAL returns at 1239/1246)",
+     "how": "this call carries no comparable scalar argument, so (mirroring __archive_read_ahead's own rule, \"the call's index and its recorded non-pointer arguments\") the call's index is the match: its leaf vprr__heap_add_entry below returns the recorded result (0) unchanged for the two recorded occurrences (k=0,1), which is what the PoC's own concrete path takes",
+     "for any occurrence past the recording (k>": "2, wired through the same leaf instead of falling to the generic past-recording zero) it makes the return klee_make_symbolic and narrows it with klee_assume to {ARCHIVE_OK(0), ARCHIVE_FATAL(-30)}, the only two literals the cited lines ever return."
+    },
+    "ok": true,
+    "failures": []
+   }
+  ]
+ },
+ "C3": {
+  "ok": true,
+  "failures": []
+ },
+ "C1": {
+  "ok": true,
+  "failures": [],
+  "additions": [],
+  "stub_state": {}
+ },
+ "C2": {
+  "ok": true,
+  "failures": []
+ },
+ "domain": {
+  "ok": true,
+  "failures": [],
+  "locations_draft": 8,
+  "locations_agent": 8,
+  "widened": 0,
+  "widened_at": [],
+  "agent_at": [
+   "(1, 56)",
+   "(1, 57)",
+   "(1, 58)",
+   "(1, 59)",
+   "(1, 60)",
+   "(1, 61)",
+   "(1, 62)",
+   "(1, 63)"
+  ]
+ },
+ "stub_state": {},
+ "message": ""
+}

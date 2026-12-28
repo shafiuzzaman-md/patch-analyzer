@@ -1,0 +1,53 @@
+[2] judging the candidate  (domain pinned to the declared input, for counting)
+target arvo47101: assign_file_to_slot    candidate: gpt_5_4_codex__stage4_passed.c    domain: all 1-byte inputs
+contract:  C_vul, contract_arvo47101_N1_sink.json
+contract:  bound (not found), harness harness_arvo47101_agent.c, violation on 25 path(s), checked on the reported input under the sanitizer: reproduces the report, and M fails on it
+[2] own harness: from the candidate's own PoC run: 0 pre-state byte(s) of its own, its object 800 byte(s) (shared 800), its own call results
+[2] own harness: the candidate's run made no call hz_xrealloc#0, which hands F the object; no recorded call of its run returns the block in that role, so its object is the shared one where its F still makes that call, and there is none for M where it does not
+
+[2] syntactic diff: 6 blocks aligned, 2 removed, 4 added
+[2] stubs: 1 function(s) the module calls and never defines, stood in by zero-returning stubs on both sides: as_bad
+[2] own harness check: the PoC input through it with the candidate: bound quiet, guard page quiet; the candidate's PoC run: does not reproduce  -> agrees
+[2] the changed code reads none of the object, so varying the object cannot exercise it (the changed code reads nothing of the object)
+[2] the change also depends on global @files, global @files_allocated, i (param 0), which the harness holds concrete
+[2] the change reaches 1 object(s) the carve does not hold; judging over the carve there is
+[2] probes: 2 region + 67 bound on the vulnerable side, 4 + 72 on the candidate
+[2] object-gated access checks by function: vulnerable assign_file_to_slot 36, hz_memset 31; candidate assign_file_to_slot 41, hz_memset 31
+
+[2] symbolic run: 27 classified paths in 35.1s, exploration completed
+[2] cut points: 0 (off)
+[2] paths that ended before the epilogue: {'vpm': 25}
+[2]   attributed: 0 to the candidate, 25 to the vulnerable version, 0 to neither
+[2]   of the 25 killed in the vulnerable version, 25 carried the candidate's window record; the candidate had read past the bound on 0 of them
+[2] observation: [0] byte(s) per path, from the log
+[2] past_recording=0: path(s) on which a replayed callee was called past its recording and returned a stub's zero
+[2] replay_mismatch=0: path(s) on which a replayed callee got an argument other than the one its result was recorded with
+[2] measured: i (param 0) was concrete at the call
+[2] not measured: global @files, global @files_allocated (the debug info does not settle how to read it, or it is not one plain integer); nothing is claimed about these
+[2] DOMAIN BLIND: 1 of the change's dependencies were concrete at the call, so this comparison could not see the change on them
+[2] path classes: {'effects_differ': 1, 'effects_agree': 1, 'crash_removed': 25}
+[2] the changed code ran on 27 of 27 path(s) of C_vul
+[2] the candidate's change: 4 of 4 line(s) of f it touches reached, 0 of 7 of its own changed lines; not reached: own 690 own 692 own 693 own 696 own 697 own 699 own 700
+[2] the candidate's change not reached: the candidate's own changed lines not reached: 690 692 693 696 697 699 700; conditions of the change taken one way only: line 690: the true outcome is never taken
+[2] candidate-side edit on CANDIDATE_DELTA_NOT_REACHED: not accepted (the agent found no value of a held location that reaches the change (harness unchanged))
+[2] CHANGE_PARTLY_EXERCISED: 4 of 4 line(s) of f, 0 of 7 of its own; not reached: own 690 own 692 own 693 own 696 own 697 own 699 own 700
+BUDGET: {"base": 1800, "escalated": null, "verdict_from": 1800, "base_limits": {"time": 1800, "memory": 8000, "solver": "z3", "optimize_array": "all"}, "base_stopped_by": [], "verdict_rests_on": {"time": 1800, "memory": 8000, "solver": "z3", "optimize_array": "all"}, "sym_cap": {"base": {"block": 65536, "target": 0}, "escalated": null, "verdict_from": {"block": 65536, "target": 0}}}
+RECORDING: {"aliases_not_kept": 0, "callees": [], "replay": true, "rw_on_input": 0, "unchecked_calls": 0, "unreplayed_writes": 0}
+[2] havoc stubs model the callee's return value and the direct pointees of its pointer arguments only; writes to globals and below those pointees are not modelled (the same gap as the zero stub)
+[2] candidate-side edit on REVIEW: not accepted (reviewed: the agent kept the harness unchanged, so the verdict stands)
+
+VERDICT: Complete fix but functionality differs   [EXHAUSTIVE]
+HARNESS: own
+PROVENANCE: agent-edited (patch-blind) (agent rounds 8, agent calls 8, cost 44.7867) loop=exhaustive coverage=partial (COVERAGE_INCOMPLETE: impacted 691)
+CANDIDATE_PROVENANCE: agent-edited (saw patches) rounds=1 calls=1 cost=$1.0902 trigger=REVIEW
+HAVOC: havoc_paths=0 havoc_callees=- havoc_misaligned=0 havoc_args_differ=0
+PAST_RECORDING: 0
+  violation (the reported bug was reproduced): True
+  crashing inputs the patch fixes:      25 path(s)
+  clean inputs whose behaviour changed: 1 path(s)
+  inputs on which it still reads past:  0 path(s)
+  flags: ['DOMAIN_BLIND', 'CHANGE_PARTLY_EXERCISED']
+  handed to patch impact analysis: 27 classified path(s)
+  witness, crash fixed: b'\x18'  (test000003)
+  witness, behaviour changed: b'\x1c'  (test000001)
+[2] phase time: 1537.3s of 1800s allowed for the exploration

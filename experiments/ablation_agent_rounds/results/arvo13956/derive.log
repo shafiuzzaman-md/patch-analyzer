@@ -1,0 +1,29 @@
+contract synthesis: synthesising a harness for str_table_entry, domain = chosen by the agent, up to 11 rounds
+proposer: carve
+
+  loop: facts from facts.py; F's call tree 2 function(s); COV asks for slice lines 92, claude_opus_4_6__stage4_passed 88 92, gemini_3_1_pro__stage4_passed 88 92 95, gpt_5_4_codex__stage4_passed 88 92 95 98 101 104, patched 88 92 95 98
+  encoding round 1: 0 source(s) translated, 0 admitted
+  encoding round 2: 0 source(s) translated, 0 admitted
+  relaxation: no domain (the dependency analysis of the reported access marks no contributing byte); the analysis's plan stands
+  domain agent round 2: region 0 offset 33 -- D2: 1 location(s) change nothing F does, first region 0 offset 33 (varied alone or with the others, M's outcome and the checked accesses' reach stay the PoC's);
+  domain agent round 3: region 0 offset 33 -- D2: 1 location(s) change nothing F does, first region 0 offset 33 (varied alone or with the others, M's outcome and the checked accesses' reach stay the PoC's);
+  agent edit: the agent drafts the harness from the facts and the analysis's draft, up to 8 round(s)
+  agent edit round 1: C1-C3 and the domain lock pass (0 addition(s), domain widened by 0); derivation checks C4
+  round 1: COVERAGE_INCOMPLETE -- not reached: lines 101 104
+  loop: V yes, 1 of 1 violating path(s) at the reported access | VAL 1 of 1 confirmed | COV missing gpt_5_4_codex__stage4_passed 101 104 | exploration exhaustive
+  cost: $7.93 spent on this task by every agent, of which $7.93 by this one
+  agent edit round 2: C1-C3 and the domain lock pass (0 addition(s), domain widened by 1); derivation checks C4
+  round 2: contract ADMITTED (30 paths, 694.2s)
+  loop: V yes, 2 of 2 violating path(s) at the reported access | VAL 2 of 2 confirmed | COV complete | BRANCH gemini_3_1_pro__stage4_passed 90:no-true; gpt_5_4_codex__stage4_passed 91:no-true | exploration exhaustive
+  domain: the agent's domain, accepted after 2 round(s), 0 location(s) free, 0 held, 0 step(s)
+  PROVENANCE: agent-edited (patch-blind) (agent rounds 2, agent calls 7, cost 11.0731) label=exhaustive
+
+contract admitted after 2 round(s)
+  bound declared by the harness: (not found)
+  domain: 30 paths, exploration completed
+  violation: 2 path(s), witness b'\x82\x00'
+  bound checked on the reported input under the sanitizer: reproduces the report, and M fails on it, 0 missed, 0 spurious
+  loop: exploration exhaustive; V, VAL and C4 hold; COV complete
+  harness kept as harness_arvo13956_agent.c, contract as contract_arvo13956_N2_sink.json
+  budget: 2 of 11 round(s), 3675.2s; agent: 7 call(s), 1800.7s, 76 in / 144805 out tokens, $11.0731
+DOMAIN_DERIVED arvo13956 N=2 (declared by contract synthesis, not given) 2026-11-28T23:16:15+00:00

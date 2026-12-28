@@ -1,0 +1,52 @@
+{
+ "feedback": {
+  "signal": "CANDIDATE_HARNESS_NOT_ADMITTED",
+  "detail": "region 7, which the candidate's replayed results point into, is not laid down by the harness (vp_r7 is not declared; an edit of the harness may have removed it); the candidate-side layout edit: no edit passed the checks in 3 round(s)",
+  "agent_visible": false,
+  "recheckable": false,
+  "completeness": "",
+  "counts": {},
+  "witness": ""
+ },
+ "harness": {
+  "harness": "shared_harness",
+  "why": "region 7, which the candidate's replayed results point into, is not laid down by the harness (vp_r7 is not declared; an edit of the harness may have removed it); the candidate-side layout edit: no edit passed the checks in 3 round(s)",
+  "equal": false,
+  "cause": "CANDIDATE_HARNESS_NOT_ADMITTED",
+  "provenance": {
+   "kind": "analysis",
+   "trigger": "OWN_HARNESS_NOT_LAID",
+   "rounds": 3,
+   "calls": 3,
+   "cost_usd": 13.4337,
+   "checks": {
+    "last": "C1: the harness differs from the draft outside the candidate's own stubs (the shared harness's state is locked): draft `static void *vp_a0;`, edit `static const unsigned char vp_r7_bytes[4280] = { 0 };`; LAYOUT: region 7 is not a region of the candidate's own view; LAYOUT: vp_r7 is not a variable of vp_harness_setup"
+   },
+   "tool_calls": [
+    {
+     "by_kind": {
+      "build": 2,
+      "concrete": 1,
+      "static": 1,
+      "reach": 2
+     },
+     "check_harness": []
+    },
+    {
+     "by_kind": {
+      "build": 1,
+      "concrete": 1
+     },
+     "check_harness": []
+    },
+    {
+     "by_kind": {
+      "build": 2
+     },
+     "check_harness": []
+    }
+   ]
+  }
+ },
+ "paths": []
+}

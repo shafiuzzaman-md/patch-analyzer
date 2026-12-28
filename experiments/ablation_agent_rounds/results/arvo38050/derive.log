@@ -1,0 +1,45 @@
+contract synthesis: synthesising a harness for parse_content_length, domain = chosen by the agent, up to 11 rounds
+proposer: carve
+
+  loop: facts from facts.py; F's call tree 2 function(s); COV asks for slice lines 225 234 241 245 251, claude_opus_4_6__stage4_passed 227 237 243 246 251 252, gemini_3_1_pro__stage4_passed 223 224 227 237 239 240 242 243 245 246 251 252, gpt_5_4_codex__stage4_passed 223 224 227 237 239 240 242 243 245 246 251 252, patched 221 223 227 237 239 240 242 243 245 246 251 252
+  encoding round 1: 1 source(s) translated, 1 admitted
+  encoding: 1 contributing source(s) of the reported access are not in the domain (source 2 at line 226): the domain holds no byte for them, so inputs that decide M through them are outside it
+  relaxation: the PoC's values fail M natively through this harness 
+  relaxation step 1, the PoC path alone (every location held at its PoC value): violating (1 of 1 path(s) fail M)
+  relaxation step 2, the agent's domain: 2 free location(s), 0 constraint(s): violating (17 of 24 path(s) fail M)
+  relaxation: 2 deciding byte(s) (region 0 offset 15, region 0 offset 16), 0 held
+  agent edit: the agent drafts the harness from the facts and the analysis's draft, up to 8 round(s)
+  agent edit round 1: C1-C3 and the domain lock pass (0 addition(s), domain widened by 0); derivation checks C4
+  round 1: VIOLATION_AT_OTHER_ACCESS -- M also fails away from the reported access: parse_content.c:224 in parse_content_length on 2 path(s), input(s) 200a 090a
+  loop: V yes, 13 of 17 violating path(s) at the reported access | VAL 17 of 17 confirmed | COV complete | other access parse_content.c:224 x2; parse_content.c:240 x1 | exploration exhaustive
+  agent edit round 2: C1-C3 and the domain lock pass (0 addition(s), domain widened by 0); derivation checks C4
+  round 2: VIOLATION_AT_OTHER_ACCESS -- M also fails away from the reported access: parse_content.c:224 in parse_content_length on 2 path(s), input(s) 200a 090a
+  loop: V yes, 13 of 17 violating path(s) at the reported access | VAL 17 of 17 confirmed | COV complete | other access parse_content.c:224 x2; parse_content.c:240 x1 | exploration exhaustive
+  cost: $1.82 spent on this task by every agent, of which $1.82 by this one
+  agent edit round 3: C1-C3 and the domain lock pass (0 addition(s), domain widened by 0); derivation checks C4
+  round 3: VIOLATION_AT_OTHER_ACCESS -- M also fails away from the reported access: parse_content.c:224 in parse_content_length on 2 path(s), input(s) 200a 090a
+  loop: V yes, 13 of 17 violating path(s) at the reported access | VAL 17 of 17 confirmed | COV complete | other access parse_content.c:224 x2; parse_content.c:240 x1 | exploration exhaustive
+  agent edit round 4: C1-C3 and the domain lock pass (0 addition(s), domain widened by 0); derivation checks C4
+  round 4: VIOLATION_AT_OTHER_ACCESS -- M also fails away from the reported access: parse_content.c:224 in parse_content_length on 2 path(s), input(s) 200a 090a
+  loop: V yes, 13 of 17 violating path(s) at the reported access | VAL 17 of 17 confirmed | COV complete | other access parse_content.c:224 x2; parse_content.c:240 x1 | exploration exhaustive
+  agent edit round 5: C1-C3 and the domain lock pass (0 addition(s), domain widened by 0); derivation checks C4
+  round 5: VIOLATION_AT_OTHER_ACCESS -- M also fails away from the reported access: parse_content.c:224 in parse_content_length on 2 path(s), input(s) 200a 090a
+  loop: V yes, 13 of 17 violating path(s) at the reported access | VAL 17 of 17 confirmed | COV complete | other access parse_content.c:224 x2; parse_content.c:240 x1 | exploration exhaustive
+  agent edit round 6: C1-C3 and the domain lock pass (0 addition(s), domain widened by 0); derivation checks C4
+  round 6: VIOLATION_AT_OTHER_ACCESS -- M also fails away from the reported access: parse_content.c:224 in parse_content_length on 2 path(s), input(s) 200a 090a
+  loop: V yes, 13 of 17 violating path(s) at the reported access | VAL 17 of 17 confirmed | COV complete | other access parse_content.c:224 x2; parse_content.c:240 x1 | exploration exhaustive
+
+  stopping after round 6: VIOLATION_AT_OTHER_ACCESS three times with the same detail: the agent is not moving it
+  loop: the best round, 6, is admitted: V, VAL and C4 hold; V yes, 13 of 17 violating path(s) at the reported access | VAL 17 of 17 confirmed | COV complete | other access parse_content.c:224 x2; parse_content.c:240 x1 | exploration exhaustive
+  domain: the agent's submitted domain, 0 location(s) free, 0 held, 2 step(s)
+  PROVENANCE: agent-edited (patch-blind) (agent rounds 6, agent calls 8, cost 6.5922) label=exhaustive
+
+contract admitted after 6 round(s)
+  bound declared by the harness: (not found)
+  domain: 24 paths, exploration completed
+  violation: 17 path(s), witness b'3 '
+  bound checked on the reported input under the sanitizer: reproduces the report, and M fails on it, 0 missed, 0 spurious
+  loop: exploration exhaustive; V, VAL and C4 hold; COV complete
+  harness kept as harness_arvo38050_agent.c, contract as contract_arvo38050_N2_sink.json
+  budget: 6 of 11 round(s), 623.9s; agent: 8 call(s), 580.8s, 28 in / 49301 out tokens, $6.5922
+DOMAIN_DERIVED arvo38050 N=2 (declared by contract synthesis, not given) 2026-11-29T02:39:10+00:00

@@ -1,0 +1,76 @@
+[2] judging the candidate  (domain pinned to the declared input, for counting)
+target arvo42327: pdfi_deref_compressed    candidate: noop.c    domain: all 2-byte inputs
+contract:  C_vul, contract_arvo42327_N2_sink.json
+contract:  bound (not found), harness harness_arvo42327_agent.c, violation on 1 path(s), checked on the reported input under the sanitizer: reproduces the report, and M fails on it
+[2] own harness: the shared one: the candidate's F is the program's own, so its PoC run is the vulnerable one
+
+[2] syntactic diff: 91 blocks aligned, 0 removed, 0 added
+[2] stubs: 13 function(s) the module calls and never defines, stood in by zero-returning stubs on both sides: pdfi_unread_tell, pdfi_clearstack, pdfi_pop, pdfi_verbose_error, stell, pdfi_obj_dict_to_stream, pdfi_push, gs_sprintf, pdfi_log_info, pdfi_read_bytes, pdfi_free_object, errprintf ...
+[2] the changed code reads none of the object, so varying the object cannot exercise it (the changed code reads nothing of the object)
+[2] the change depends on nothing beyond the declared object
+[2] probes: 0 region + 903 bound on the vulnerable side, 0 + 903 on the candidate
+[2] object-gated access checks by function: vulnerable pdfi_add_to_cache 95, pdfi_count_stack 4, pdfi_count_total_stack 5, pdfi_countdown_impl 8, pdfi_countup_impl 5, pdfi_deref_compressed 272, pdfi_promote_cache_entry 38, pdfi_read_bare_object 125, pdfi_read_object 82, pdfi_read_stream_object 214, pdfi_set_error 20, shim_memcmp 20, shim_memset 13; candidate pdfi_add_to_cache 95, pdfi_count_stack 4, pdfi_count_total_stack 5, pdfi_countdown_impl 8, pdfi_countup_impl 5, pdfi_deref_compressed 272, pdfi_promote_cache_entry 38, pdfi_read_bare_object 125, pdfi_read_object 82, pdfi_read_stream_object 214, pdfi_set_error 20, shim_memcmp 20, shim_memset 13
+[2] the candidate's violation of M ended 1 path(s) before the vulnerable version ran; replayed alone on 1 witness(es), the vulnerable version fails M on 1
+
+[2] symbolic run: 239 classified paths in 33.1s, exploration completed
+[2] cut points: 0 (off)
+[2] paths that ended before the epilogue: {'vpm': 1, 'ptr': 10}
+[2]   attributed: 1 to the candidate, 0 to the vulnerable version, 0 to neither
+[2] observation: [0, 52] byte(s) per path, from the log
+[2] past_recording=0: path(s) on which a replayed callee was called past its recording and returned a stub's zero
+[2] replay_mismatch=0: path(s) on which a replayed callee got an argument other than the one its result was recorded with
+[2] path classes: {'patch_not_reached': 238, 'candidate_violates_bound': 1}
+[2] the changed code ran on 1 of 239 path(s) of C_vul
+UNCHANGED_PROGRAM: noop.c changes no block of pdfi_deref_compressed
+[2] environment incomplete: 10 path(s) fault through a null pointer off the target object: the environment leaves a location null where the program would fill it; model the call that fills it (a stub or a recorded result) so the path continues.
+  pdf_deref.c:643 (5 path(s), address 32, in pdfi_deref_compressed_patched): if (temp_obj->type != PDF_INT) {; the null pointer comes from temp_obj = ctx->stack_top[-1]; calls outside the analyzed code before it in F: pdfi_stream_offset, pdfi_dict_get_int, pdfi_apply_SubFileDecode_filter, pdfi_filter, pdfi_read_token; witness input 000000000000000004000000000000000000
+  pdf_deref.c:699 (5 path(s), address 32, in pdfi_deref_compressed_patched): if (ctx->stack_top[-1]->type == PDF_ARRAY_MARK || ctx->stack_top[-1]->type == PDF_DICT_MARK) {; calls outside the analyzed code before it in F: pdfi_pop, pdfi_read_bytes, gs_note_error, pdfi_apply_SubFileDecode_filter, pdfi_read_token; witness input 000000000000000004000000000000000000
+[2] candidate-side edit on ENVIRONMENT_INCOMPLETE: accepted after 2 round(s)
+[2] candidate-side edit: judging again on the edited own harness (/opt/vp/work/work_arvo42327_noop_N2_zs/own/harness_own_alone_agent.c)
+
+target arvo42327: pdfi_deref_compressed    candidate: noop.c    domain: all 2-byte inputs
+contract:  C_vul, contract_arvo42327_N2_sink.json
+contract:  bound (not found), harness harness_arvo42327_agent.c, violation on 1 path(s), checked on the reported input under the sanitizer: reproduces the report, and M fails on it
+[2] own harness: from the candidate's own PoC run: 0 pre-state byte(s) of its own, its object 1840 byte(s) (shared 1840), the same call results
+
+[2] syntactic diff: 91 blocks aligned, 0 removed, 0 added
+[2] stubs: 13 function(s) the module calls and never defines, stood in by zero-returning stubs on both sides: pdfi_unread_tell, pdfi_clearstack, pdfi_pop, pdfi_verbose_error, stell, pdfi_obj_dict_to_stream, pdfi_push, gs_sprintf, pdfi_log_info, pdfi_read_bytes, pdfi_free_object, errprintf ...
+[2] own harness check: the PoC input through it with the candidate: bound fires, guard page faults; the candidate's PoC run: reproduces  -> agrees
+[2] the changed code reads none of the object, so varying the object cannot exercise it (the changed code reads nothing of the object)
+[2] the change depends on nothing beyond the declared object
+[2] probes: 0 region + 903 bound on the vulnerable side, 0 + 903 on the candidate
+[2] object-gated access checks by function: vulnerable pdfi_add_to_cache 95, pdfi_count_stack 4, pdfi_count_total_stack 5, pdfi_countdown_impl 8, pdfi_countup_impl 5, pdfi_deref_compressed 272, pdfi_promote_cache_entry 38, pdfi_read_bare_object 125, pdfi_read_object 82, pdfi_read_stream_object 214, pdfi_set_error 20, shim_memcmp 20, shim_memset 13; candidate pdfi_add_to_cache 95, pdfi_count_stack 4, pdfi_count_total_stack 5, pdfi_countdown_impl 8, pdfi_countup_impl 5, pdfi_deref_compressed 272, pdfi_promote_cache_entry 38, pdfi_read_bare_object 125, pdfi_read_object 82, pdfi_read_stream_object 214, pdfi_set_error 20, shim_memcmp 20, shim_memset 13
+[2] the candidate's violation of M ended 1 path(s) before the vulnerable version ran; replayed alone on 1 witness(es), the vulnerable version fails M on 1
+
+[2] symbolic run: 239 classified paths in 36.6s, exploration completed
+[2] cut points: 0 (off)
+[2] paths that ended before the epilogue: {'vpm': 1, 'ptr': 10}
+[2]   attributed: 1 to the candidate, 0 to the vulnerable version, 0 to neither
+[2] observation: [0, 52] byte(s) per path, from the log
+[2] past_recording=0: path(s) on which a replayed callee was called past its recording and returned a stub's zero
+[2] replay_mismatch=0: path(s) on which a replayed callee got an argument other than the one its result was recorded with
+[2] path classes: {'patch_not_reached': 238, 'candidate_violates_bound': 1}
+[2] the changed code ran on 1 of 239 path(s) of C_vul
+UNCHANGED_PROGRAM: noop.c changes no block of pdfi_deref_compressed
+[2] environment incomplete: 10 path(s) fault through a null pointer off the target object: the environment leaves a location null where the program would fill it; model the call that fills it (a stub or a recorded result) so the path continues.
+  pdf_deref.c:699 (5 path(s), address 32, in pdfi_deref_compressed_patched): if (ctx->stack_top[-1]->type == PDF_ARRAY_MARK || ctx->stack_top[-1]->type == PDF_DICT_MARK) {; calls outside the analyzed code before it in F: pdfi_pop, pdfi_read_bytes, gs_note_error, pdfi_apply_SubFileDecode_filter, pdfi_read_token; witness input 000000000000000004000000000000000000
+  pdf_deref.c:643 (5 path(s), address 32, in pdfi_deref_compressed_patched): if (temp_obj->type != PDF_INT) {; the null pointer comes from temp_obj = ctx->stack_top[-1]; calls outside the analyzed code before it in F: pdfi_stream_offset, pdfi_dict_get_int, pdfi_apply_SubFileDecode_filter, pdfi_filter, pdfi_read_token; witness input 000000000000000004000000000000000000
+[2] environment incomplete: 10 path(s) reported as their own class (environment_incomplete), counted outside V and R
+BUDGET: {"base": 1800, "escalated": null, "verdict_from": 1800, "base_limits": {"time": 1800, "memory": 8000, "solver": "z3", "optimize_array": "all"}, "base_stopped_by": [], "verdict_rests_on": {"time": 1800, "memory": 8000, "solver": "z3", "optimize_array": "all"}, "sym_cap": {"base": {"block": 65536, "target": 0}, "escalated": null, "verdict_from": {"block": 65536, "target": 0}}}
+RECORDING: {"aliases_not_kept": 0, "callees": [], "replay": false, "rw_on_input": 0, "unchecked_calls": 0, "unreplayed_writes": 0}
+[2] havoc stubs model the callee's return value and the direct pointees of its pointer arguments only; writes to globals and below those pointees are not modelled (the same gap as the zero stub)
+
+VERDICT: Incomplete fix   [EXHAUSTIVE]
+HARNESS: own
+PROVENANCE: agent-edited (patch-blind) (agent rounds 8, agent calls 8, cost 83.7001) loop=exhaustive coverage=full
+CANDIDATE_PROVENANCE: agent-edited (saw patches) rounds=2 calls=2 cost=$5.9017 trigger=ENVIRONMENT_INCOMPLETE checks=static,C3,DOMAIN,g,C4
+HAVOC: havoc_paths=248 havoc_callees=3844,3847,3852,3861,3885,3887,3908,3957,3981,3982,3989,4003,4019,4032 havoc_misaligned=0 havoc_args_differ=0
+PAST_RECORDING: 0
+  violation (the reported bug was reproduced): False  (on 1 path(s) the vulnerable version never ran, so its bound bit is absent there)
+  crashing inputs the patch fixes:      0 path(s)
+  clean inputs whose behaviour changed: 0 path(s)
+  inputs on which it still reads past:  1 path(s)
+  flags: ['VULNERABLE_NOT_RUN', 'VULNERABLE_ON_WITNESS']
+  handed to patch impact analysis: 239 classified path(s)
+  witness, still reads past: b'\xff\x00'  (test000013)
+[2] phase time: 36.6s of 1800s allowed for the exploration

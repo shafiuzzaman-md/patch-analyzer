@@ -1,0 +1,22 @@
+stubval_DERIVE - arvo23215 N=28 2026-12-06T22:59:07+00:00 S=$RUNS_ROOT/tmp/stubval/scratch/derive_arvo23215
+specification run for piv_cache_internal_data (arvo23215), domain = all 28-byte inputs
+harness: harness_arvo23215_agent.c  exploration budget 300s
+
+[exploration]      9 paths, 3245012 solver queries, exploration completed
+[precondition]     NOT COUNTED: the harness evaluates a klee_assume and the domain is too large to run through it in full; its size is what the counter measures over the paths
+[write set]        the call writes [0, 16] byte(s), read off the undo log
+[coverage]         the domain reaches 20 of the function's 43 basic blocks (46%)
+[poc]              the reported crashing input b'Z\x02\x00\x00\x00\x00\x00\x00\x02\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x02\x02\x02\x02\x02\x02\x02\x02' (found by the search through the harness): faults under the guard page: yes; the declared bound fires on it: yes; 134 check(s) inside the fu
+[reachability]     the crash is reproduced; the symbolic run violates the bound on 2 path(s)
+[sink object]      engine-owned, 618 byte(s): a redzone of 8, 602 byte(s) at offset 8, the input elsewhere, a redzone of 8; declared E at offset 610
+[bounds checks]    303 access check(s) over 4 function(s): piv_cache_internal_data 134, closure_sc_asn1_read_tag 105, closure_sc_asn1_find_tag 49, shim_memcpy 15
+[stubs]            1 function(s) the module calls and never defines, stood in by zero-returning stubs: sc_do_log
+
+[bound validation] the harness declares a span of 602 byte(s) for an object of 28
+                   replayed the reported input under the sanitizer: reproduces the report, and M fails on it through both oracles
+                   the declared bound fires on 1 of them
+                   reads past the end that it misses:    0
+                   reads it flags that never went past:  0
+                   every path replayed on its own witness: 9 path(s), 0 disagreeing with the symbolic run
+
+contract ADMITTED, written to contract_arvo23215_N28_sink.json  (9.4s)

@@ -1,0 +1,25 @@
+stubval_DERIVE - ossfuzz42537168 N=2 2026-12-06T23:27:27+00:00 S=$RUNS_ROOT/tmp/stubval/scratch/derive_ossfuzz42537168
+specification run for nest_layer_clip (ossfuzz42537168), domain = all 2-byte inputs
+harness: harness_ossfuzz42537168_agent.c  exploration budget 300s
+
+[exploration]      257 paths, 853080 solver queries, exploration completed
+[precondition]     257 of 65536 2-byte inputs admitted by the harness (65279 excluded by klee_assume)
+[precondition]       excluded 4096 by not attributed (clang-14 -O0 -g -no-pie
+/usr/bin/ld: /opt/vp/work/tmp/harness_ossfuzz42537168_agent-cd2778.o: in function `vp_harness_setup':
+harness_ossfuzz42537168_agent.c:(.text+0x9): undefined reference to `vp_si)
+[write set]        the call writes [8] byte(s), read off the undo log
+[coverage]         the domain reaches 1 of the function's 1 basic blocks (100%)
+[poc]              the reported crashing input b'\x01\x00' (found by the search through the harness): faults under the guard page: yes; the declared bound fires on it: yes; 7 check(s) inside the function
+[reachability]     the crash is reproduced; the symbolic run violates the bound on 1 path(s)
+[sink object]      engine-owned, 2056 byte(s): a redzone of 8, 2040 byte(s) at offset 8, the input elsewhere, a redzone of 8; declared E at offset 2048
+[bounds checks]    16 access check(s) over 3 function(s): nest_layer_clip 7, fz_default_error_callback 5, fz_default_warning_callback 4
+[stubs]            3 function(s) the module calls and never defines, stood in by zero-returning stubs: fputs, fputc, fprintf
+
+[bound validation] the harness declares a span of 2040 byte(s) for an object of 2
+                   replayed the reported input under the sanitizer: reproduces the report, and M fails on it through both oracles
+                   the declared bound fires on 1 of them
+                   reads past the end that it misses:    0
+                   reads it flags that never went past:  0
+                   every path replayed on its own witness: 257 path(s), 0 disagreeing with the symbolic run
+
+contract ADMITTED, written to contract_ossfuzz42537168_N2_sink.json  (30.9s)

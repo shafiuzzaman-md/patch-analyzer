@@ -1,0 +1,11 @@
+--- a/opensc/src/libopensc/card-setcos.c
++++ b/opensc/src/libopensc/card-setcos.c
+@@ -789,7 +789,7 @@
+ 	/* Check all sub-AC definitions within the total AC */
+ 	while (len > 1) {				/* minimum length = 2 */
+ 		size_t iACLen   = buf[iOffset] & 0x0F;
+-		if (iACLen > len)
++		if (iACLen + 1 > len)
+ 			break;
+
+ 		iMethod = SC_AC_NONE;		/* default no authentication required */

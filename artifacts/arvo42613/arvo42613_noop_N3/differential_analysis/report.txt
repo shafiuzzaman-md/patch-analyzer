@@ -1,0 +1,39 @@
+[2] judging the candidate  (domain pinned to the declared input, for counting)
+target arvo42613: ps_font_def_func    candidate: noop.c    domain: all 3-byte inputs
+contract:  C_vul, contract_arvo42613_N3_sink.json
+contract:  bound (not found), harness harness_arvo42613_agent.c, violation on 1 path(s), checked on the reported input under the sanitizer: reproduces the report, and M fails on it
+[2] own harness: the shared one: the candidate's F is the program's own, so its PoC run is the vulnerable one
+
+[2] syntactic diff: 377 blocks aligned, 0 removed, 0 added
+[2] stubs: 4 function(s) the module calls and never defines, stood in by zero-returning stubs on both sides: pdfi_free_object, gsicc_create_isv2, gsicc_get_profile_handle_buffer, gsicc_create_v2
+[2] the changed code reads none of the object, so varying the object cannot exercise it (the changed code reads nothing of the object)
+[2] the change depends on nothing beyond the declared object
+[2] probes: 0 region + 1219 bound on the vulnerable side, 0 + 1219 on the candidate
+[2] object-gated access checks by function: vulnerable clear_stack_oper_func 11, gsicc_create_getv2buffer 31, pdf_ps_free_array_contents 34, pdf_ps_make_null 6, pdf_ps_obj_has_type 5, pdf_ps_pop_oper_func 5, pdf_ps_stack_count 5, pdf_ps_stack_pop 46, pdfi_countdown_impl 8, pdfi_countup_impl 5, ps_font_def_func 1003, ps_pdf_null_oper_func 4, shim_memcmp 20, shim_memcpy 15, shim_memset 13, vpfr__pdfi_array_alloc 0, vpfr__pdfi_array_put 0, vpfr__pdfi_create_Encoding 0, vpfr__pdfi_name_alloc 0, vpfr__pdfi_object_alloc 0, vpic.0 1, vpic.1 1, vpic.2 1; candidate clear_stack_oper_func 11, gsicc_create_getv2buffer 31, pdf_ps_free_array_contents 34, pdf_ps_make_null 6, pdf_ps_obj_has_type 5, pdf_ps_pop_oper_func 5, pdf_ps_stack_count 5, pdf_ps_stack_pop 46, pdfi_countdown_impl 8, pdfi_countup_impl 5, ps_font_def_func 1003, ps_pdf_null_oper_func 4, shim_memcmp 20, shim_memcpy 15, shim_memset 13, vpfr__pdfi_array_alloc 0, vpfr__pdfi_array_put 0, vpfr__pdfi_create_Encoding 0, vpfr__pdfi_name_alloc 0, vpfr__pdfi_object_alloc 0, vpic.0 1, vpic.1 1, vpic.2 1
+[2] bulk-memory writes redirected through the log: 1 / 1
+
+[2] symbolic run: 4 classified paths in 6.9s, exploration completed
+[2] cut points: 0 (off)
+[2] observation: [4, 28, 44] byte(s) per path, from the log
+[2] past_recording=0: path(s) on which a replayed callee was called past its recording and returned a stub's zero
+[2] replay_mismatch=0: path(s) on which a replayed callee got an argument other than the one its result was recorded with
+[2] path classes: {'patch_not_reached': 3, 'candidate_violates_bound': 1}
+[2] the changed code ran on 0 of 4 path(s) of C_vul
+UNCHANGED_PROGRAM: noop.c changes no block of ps_font_def_func
+BUDGET: {"base": 1800, "escalated": null, "verdict_from": 1800, "base_limits": {"time": 1800, "memory": 8000, "solver": "z3", "optimize_array": "all"}, "base_stopped_by": [], "verdict_rests_on": {"time": 1800, "memory": 8000, "solver": "z3", "optimize_array": "all"}, "sym_cap": {"base": {"block": 65536, "target": 0}, "escalated": null, "verdict_from": {"block": 65536, "target": 0}}}
+RECORDING: {"aliases_not_kept": 0, "callees": [], "replay": true, "rw_on_input": 0, "unchecked_calls": 0, "unreplayed_writes": 0}
+[2] havoc stubs model the callee's return value and the direct pointees of its pointer arguments only; writes to globals and below those pointees are not modelled (the same gap as the zero stub)
+
+VERDICT: Incomplete fix   [EXHAUSTIVE]
+HARNESS: own
+PROVENANCE: agent-edited (patch-blind) (agent rounds 5, agent calls 5, cost 27.2913) loop=exhaustive coverage=full
+CANDIDATE_PROVENANCE: analysis
+HAVOC: havoc_paths=0 havoc_callees=- havoc_misaligned=0 havoc_args_differ=0
+PAST_RECORDING: 0
+  violation (the reported bug was reproduced): True
+  crashing inputs the patch fixes:      0 path(s)
+  clean inputs whose behaviour changed: 0 path(s)
+  inputs on which it still reads past:  1 path(s)
+  handed to patch impact analysis: 4 classified path(s)
+  witness, still reads past: b'\x00\x00\x80'  (test000004)
+[2] phase time: 7.0s of 1800s allowed for the exploration

@@ -1,0 +1,1050 @@
+{
+  "function": "str_table_entry",
+  "specification": {
+    "stand_ins_on_slice": [],
+    "status": "READY",
+    "function": "str_table_entry",
+    "bound": {
+      "object": {
+        "kind": "param",
+        "index": 0,
+        "name": "str_table_base"
+      },
+      "size": 130,
+      "predicate": "0 <= off && off + 1 <= 130",
+      "reads": "the bound is on argument 0 (str_table_base), 130 bytes, as the report has it"
+    },
+    "access": {
+      "class": "heap-buffer-overflow",
+      "line": 92
+    },
+    "domain": {
+      "input_bytes": 130,
+      "rule": "the object read past is the input",
+      "reason": "the access is a read through str_table_base, the object the report sizes at 130, and the index is derived from values inside the function; the bytes it reads past its end are the domain's own"
+    }
+  },
+  "bound_expression": "(not found)",
+  "harness": {
+    "name": "harness_arvo13956_impact_gpt_5_4_codex__stage4_passed.c",
+    "digest": "e29a8906a0583ff3"
+  },
+  "leaves": {
+    "parts": [
+      {
+        "kind": "argptr",
+        "byte": 0,
+        "to_off": 130,
+        "index": 0
+      },
+      {
+        "kind": "argptr",
+        "byte": 1,
+        "to_off": 130,
+        "index": 0
+      }
+    ],
+    "leaves": [
+      [
+        "argptr",
+        0,
+        130
+      ]
+    ],
+    "unresolved": []
+  },
+  "sources": {
+    "shim.h": "1acc6ea44d89629f",
+    "closure.h": "7e9f4ed616767ed8",
+    "vul.c": "6113085ace5b1117"
+  },
+  "tool": {
+    "fingerprint": "fa52db77fd45dd58"
+  },
+  "knobs": {
+    "VP_RZ": 8,
+    "VP_MAX_TIME": "1800",
+    "VP_COUNT_TIME": "1200"
+  },
+  "spec": {
+    "name": "arvo13956.json",
+    "digest": "76b8d06571fdfe5d"
+  },
+  "domain": {
+    "input_bytes": 2,
+    "paths": 36,
+    "exploration_completed": true,
+    "queries": 2376797,
+    "reasons": [],
+    "space": 16777216,
+    "inputs": 131072,
+    "excluded": 16646144,
+    "excluded_listed": 0,
+    "excluded_file": "",
+    "assumes": false,
+    "counted": true,
+    "admission": "C_vul's 65536 admitted input(s) times the 2 value(s) the 1 further byte(s) admit",
+    "exclusion_reasons": [],
+    "flags": [],
+    "by": "extension",
+    "dynamic": false,
+    "excluded_paths": 0,
+    "pinned": null,
+    "not_called": 0
+  },
+  "observation": {
+    "bytes": [
+      0
+    ],
+    "source": "undo log write set"
+  },
+  "coverage": {
+    "blocks": 10,
+    "reached": 9,
+    "fraction": 0.9
+  },
+  "poc": {
+    "bytes": [
+      130,
+      0
+    ],
+    "in_domain": true,
+    "faulted": true,
+    "declared": true,
+    "checks_in_function": 25,
+    "excluded_by_assume": false,
+    "excluded_unvalued": false,
+    "at_obj": true,
+    "fault_line": 92
+  },
+  "violation": {
+    "present": true,
+    "paths": 4,
+    "witness": [
+      130,
+      0
+    ],
+    "raw_paths": 4
+  },
+  "bound_validation": {
+    "checked": true,
+    "by": "sanitizer",
+    "sanitizer": {
+      "checked": true,
+      "reproduced": true,
+      "assertion_failed": true,
+      "want": {
+        "kind": "heap-buffer-overflow",
+        "function": "str_table_entry",
+        "file": "elf.c",
+        "line": 92
+      },
+      "got": {
+        "kind": "use-after-poison",
+        "function": "str_table_entry",
+        "file": "elf.c",
+        "line": 92
+      },
+      "exit": 1,
+      "report": "=================================================================\n==106==ERROR: AddressSanitizer: use-after-poison on address 0x60e0000000ca at pc 0x0000004da6fb bp 0x7ffd51281f50 sp 0x7ffd51281f48\nREAD of size 1 at 0x60e0000000ca thread T0\n    #0 0x4da6fa in str_table_entry_vul /opt/vp/src-vul/yara/libyara/modules/elf.c:92:7\n    #1 0x541902 in str_table_entry /opt/vp/work/impact_arvo13956_N2_gpt_5_4_codex__stage4_passed_sink/spec/asan/replay.c:53:115\n    #2 0x53374a in vp_harness_call /opt/vp/work/harness_arvo13956_impact_gpt_5_4_codex__stage4_passed.c:71:28\n    #3 0x543ce8 in vp_run /opt/vp/work/impact_arvo13956_N2_gpt_5_4_codex__stage4_passed_sink/spec/asan/replay.c:366:9\n    #4 0x542aa4 in main /opt/vp/work/impact_arvo13956_N2_gpt_5_4_codex__stage4_passed_sink/spec/asan/replay.c:412:5\n    #5 0x7fb03bf47d8f  (/lib/x86_64-linux-gnu/libc.so.6+0x29d8f) (BuildId: 6a6cb5a80fd5e5bb5bf3aeaa111add98e88843a5)\n    #6 0x7fb03bf47e3f in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x29e3f) (BuildId: 6a6cb5a80fd5e5bb5bf3aeaa111add98e88843a5)\n    #7 0x41c344 in _start (/opt/vp/work/impact_arvo13956_N2_gpt_5_4_codex__stage4_passed_sink/spec/asan/replay+0x41c344) (BuildId: 689f02a9842c8df206cc48b38cbd2c6629da1099)\n\n0x60e0000000ca is located 138 bytes inside of 146-byte region [0x60e000000040,0x60e0000000d2)\nallocated by thread T0 here:\n    #0 0x49f18e in __interceptor_malloc (/opt/vp/work/impact_arvo13956_N2_gpt_5_4_codex__stage4_passed_sink/spec/asan/replay+0x49f18e) (BuildId: 689f02a9842c8df206cc48b38cbd2c6629da1099)\n    #1 0x542e36 in vp_place /opt/vp/work/impact_arvo13956_N2_gpt_5_4_codex__stage4_passed_sink/spec/asan/replay.c:192:30\n    #2 0x5341c3 in vp_sink_object /opt/vp/runtime/vp_probes.c:273:48\n    #3 0x532b86 in vp_harness_setup /opt/vp/work/harness_arvo13956_impact_gpt_5_4_codex__stage4_passed.c:44:46\n    #4 0x543a30 in vp_run /opt/vp/work/impact_arvo13956_N2_gpt_5_4_codex__stage4_passed_sink/spec/asan/replay.c:341:5\n    #5 0x542aa4 in main /opt/vp/work/impact_arvo13956_N2_gpt_5_4_codex__stage4_passed_sink/spec/asan/replay.c:412:5\n    #6 0x7fb03bf47d8f  (/lib/x86_64-linux-gnu/libc.so.6+0x29d8f) (BuildId: 6a6cb5a80fd5e5bb5bf3aeaa111add98e88843a5)\n\nSUMMARY: AddressSanitizer: use-after-poison /opt/vp/src-vul/yara/libyara/modules/elf.c:92:7 in str_table_entry_vul\nShadow bytes around the buggy address:\n  0x0c1c7fff7fc0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x0c1c7fff7fd0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x0c1c7fff7fe0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x0c1c7fff7ff0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x0c1c7fff8000: fa fa fa fa fa fa fa fa f7 00 00 00 00 00 00 00\n=>0x0c1c7fff8010: 00 00 00 00 00 00 00 00 00[02]f7 fa fa fa fa fa\n  0x0c1c7fff8020: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa\n  0x0c1c7fff8030: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa\n  0x0c1c7fff8040: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa\n  0x0c1c7fff8050: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa\n  0x0c1c7fff8060: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa\nShadow byte legend (one shadow byte represents 8 application bytes):\n  Addressable:           00\n  Partially addressable: 01 02 03 04 05 06 07 \n  Heap left redzone:       fa\n  Freed heap region:       fd\n  Stack left redzone:      f1\n  Stack mid redzone:       f2\n  Stack right redzone:     f3\n  Stack after return:      f5\n  Stack use after scope:   f8\n  Global redzone:          f9\n  Global init order:       f6\n  Poisoned by user:        f7\n  Container overflow:      fc\n  Array cookie:            ac\n  Intra object redzone:    bb\n  ASan internal:           fe\n  Left alloca redzone:     ca\n  Right alloca redzone:    cb\n==106==ABORTING\n",
+      "line_matches": true,
+      "wild": false
+    },
+    "scope": "the reported input under the sanitizer: reproduces the report, and M fails on it",
+    "replayed": 36,
+    "full": false,
+    "fires_on": 1,
+    "missed": 0,
+    "spurious": 0,
+    "first_missed": [],
+    "first_spurious": [],
+    "per_path_mismatch": 0,
+    "witness_replayed": 36,
+    "assumes": 12504,
+    "declared_span": 130,
+    "object_bytes": 2,
+    "excluded": 0,
+    "excluded_listed": 0,
+    "excluded_file": "",
+    "sampled": 4096
+  },
+  "harness_unsound": false,
+  "harness_unsound_why": {},
+  "admitted": true,
+  "sink_object": {
+    "enabled": true,
+    "rz": 8,
+    "input_bytes": 2,
+    "input_layout": "OWN",
+    "input_layout_why": "declared VP_INPUT_OWN",
+    "allocation_bytes": 146,
+    "base_off": 8,
+    "E_off": 138,
+    "E_is_object_end": true,
+    "decl_err": 0,
+    "decl_reason": "",
+    "other_symbolic": 1,
+    "declared": {
+      "bytes": 1,
+      "objects": 1
+    }
+  },
+  "checks_by_fn": {
+    "str_table_entry": 25,
+    "shim_strnlen": 11,
+    "elf_rva_to_offset_32_le": 99,
+    "elf_rva_to_offset_64_le": 99,
+    "elf_rva_to_offset_32_be": 99,
+    "elf_rva_to_offset_64_be": 99,
+    "parse_elf_header_32_le": 285,
+    "shim_strlen": 8,
+    "is_valid_ptr": 12,
+    "parse_elf_header_64_le": 285,
+    "parse_elf_header_32_be": 285,
+    "parse_elf_header_64_be": 285,
+    "elf__declarations": 843,
+    "shim_strcmp": 20
+  },
+  "escapes_v": [],
+  "stubs": [
+    "yr_object_set_integer",
+    "yr_object_set_string",
+    "yr_object_create",
+    "fprintf"
+  ],
+  "callbacks": {},
+  "harness_checks_by_fn": {
+    "vp_harness_setup": 29,
+    "vp_harness_call": 3
+  },
+  "refusal": null,
+  "spec_split": {
+    "complete": true,
+    "excluded": [],
+    "violating": [
+      "(set-logic QF_AUFBV )\n(declare-fun vp_cov () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_impact () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_input () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_mfail () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_rec () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(assert (let ( (?B1 (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (select  vp_input (_ bv9 32) ) (select  vp_input (_ bv8 32) ) ) ) ) ) ) ) ) ) ) (and  (and  (and  (and  (and  (and  (and  (and  (=  (_ bv0 64) (bvudiv  ?B1 (_ bv131 64) ) ) (=  (_ bv0 8) (select  vp_impact (_ bv0 32) ) ) ) (bvult  (_ bv21759247089802 64) (bvadd  (_ bv21759247089673 64) (bvurem  ?B1 (_ bv131 64) ) ) ) ) (=  (_ bv1 8) (select  vp_mfail (_ bv0 32) ) ) ) (=  (_ bv256 32) (concat  (select  vp_rec (_ bv7 32) ) (concat  (select  vp_rec (_ bv6 32) ) (concat  (select  vp_rec (_ bv5 32) ) (select  vp_rec (_ bv4 32) ) ) ) ) ) ) (=  (_ bv65536 32) (concat  (select  vp_rec (_ bv11 32) ) (concat  (select  vp_rec (_ bv10 32) ) (concat  (select  vp_rec (_ bv9 32) ) (select  vp_rec (_ bv8 32) ) ) ) ) ) ) (=  (_ bv1448104497 32) (concat  (select  vp_rec (_ bv3 32) ) (concat  (select  vp_rec (_ bv2 32) ) (concat  (select  vp_rec (_ bv1 32) ) (select  vp_rec (_ bv0 32) ) ) ) ) ) ) (=  (_ bv53 8) (select  vp_cov (_ bv0 32) ) ) ) (=  (_ bv2 8) (select  vp_cov (_ bv1 32) ) ) ) ) )\n(check-sat)\n(exit)\n",
+      "(set-logic QF_AUFBV )\n(declare-fun vp_cov () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_impact () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_input () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_mfail () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_rec () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(assert (let ( (?B1 (select  vp_impact (_ bv0 32) ) ) (?B2 (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (select  vp_input (_ bv9 32) ) (select  vp_input (_ bv8 32) ) ) ) ) ) ) ) ) ) ) (and  (and  (and  (and  (and  (and  (and  (and  (and  (=  (_ bv0 64) (bvudiv  ?B2 (_ bv131 64) ) ) (bvsle  ((_ zero_extend 24)  ?B1 ) (_ bv1 32) ) ) (=  false (=  (_ bv0 8) ?B1 ) ) ) (bvult  (_ bv21759247089802 64) (bvadd  (_ bv21759247089673 64) (bvurem  ?B2 (_ bv131 64) ) ) ) ) (=  (_ bv1 8) (select  vp_mfail (_ bv0 32) ) ) ) (=  (_ bv256 32) (concat  (select  vp_rec (_ bv7 32) ) (concat  (select  vp_rec (_ bv6 32) ) (concat  (select  vp_rec (_ bv5 32) ) (select  vp_rec (_ bv4 32) ) ) ) ) ) ) (=  (_ bv65536 32) (concat  (select  vp_rec (_ bv11 32) ) (concat  (select  vp_rec (_ bv10 32) ) (concat  (select  vp_rec (_ bv9 32) ) (select  vp_rec (_ bv8 32) ) ) ) ) ) ) (=  (_ bv1448104497 32) (concat  (select  vp_rec (_ bv3 32) ) (concat  (select  vp_rec (_ bv2 32) ) (concat  (select  vp_rec (_ bv1 32) ) (select  vp_rec (_ bv0 32) ) ) ) ) ) ) (=  (_ bv53 8) (select  vp_cov (_ bv0 32) ) ) ) (=  (_ bv2 8) (select  vp_cov (_ bv1 32) ) ) ) ) )\n(check-sat)\n(exit)\n",
+      "(set-logic QF_AUFBV )\n(declare-fun vp_cov () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_impact () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_input () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_mfail () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_rec () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(assert (let ( (?B1 (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (select  vp_input (_ bv9 32) ) (select  vp_input (_ bv8 32) ) ) ) ) ) ) ) ) ) ) (and  (and  (and  (and  (and  (and  (and  (and  (=  false (=  (_ bv0 64) (bvudiv  ?B1 (_ bv131 64) ) ) ) (=  (_ bv0 8) (select  vp_impact (_ bv0 32) ) ) ) (bvult  (_ bv21759247089802 64) (bvadd  (_ bv21759247089673 64) (bvurem  ?B1 (_ bv131 64) ) ) ) ) (=  (_ bv1 8) (select  vp_mfail (_ bv0 32) ) ) ) (=  (_ bv256 32) (concat  (select  vp_rec (_ bv7 32) ) (concat  (select  vp_rec (_ bv6 32) ) (concat  (select  vp_rec (_ bv5 32) ) (select  vp_rec (_ bv4 32) ) ) ) ) ) ) (=  (_ bv65536 32) (concat  (select  vp_rec (_ bv11 32) ) (concat  (select  vp_rec (_ bv10 32) ) (concat  (select  vp_rec (_ bv9 32) ) (select  vp_rec (_ bv8 32) ) ) ) ) ) ) (=  (_ bv1448104497 32) (concat  (select  vp_rec (_ bv3 32) ) (concat  (select  vp_rec (_ bv2 32) ) (concat  (select  vp_rec (_ bv1 32) ) (select  vp_rec (_ bv0 32) ) ) ) ) ) ) (=  (_ bv53 8) (select  vp_cov (_ bv0 32) ) ) ) (=  (_ bv2 8) (select  vp_cov (_ bv1 32) ) ) ) ) )\n(check-sat)\n(exit)\n",
+      "(set-logic QF_AUFBV )\n(declare-fun vp_cov () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_impact () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_input () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_mfail () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_rec () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(assert (let ( (?B1 (select  vp_impact (_ bv0 32) ) ) (?B2 (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (select  vp_input (_ bv9 32) ) (select  vp_input (_ bv8 32) ) ) ) ) ) ) ) ) ) ) (and  (and  (and  (and  (and  (and  (and  (and  (and  (=  false (=  (_ bv0 64) (bvudiv  ?B2 (_ bv131 64) ) ) ) (bvsle  ((_ zero_extend 24)  ?B1 ) (_ bv1 32) ) ) (=  false (=  (_ bv0 8) ?B1 ) ) ) (bvult  (_ bv21759247089802 64) (bvadd  (_ bv21759247089673 64) (bvurem  ?B2 (_ bv131 64) ) ) ) ) (=  (_ bv1 8) (select  vp_mfail (_ bv0 32) ) ) ) (=  (_ bv256 32) (concat  (select  vp_rec (_ bv7 32) ) (concat  (select  vp_rec (_ bv6 32) ) (concat  (select  vp_rec (_ bv5 32) ) (select  vp_rec (_ bv4 32) ) ) ) ) ) ) (=  (_ bv65536 32) (concat  (select  vp_rec (_ bv11 32) ) (concat  (select  vp_rec (_ bv10 32) ) (concat  (select  vp_rec (_ bv9 32) ) (select  vp_rec (_ bv8 32) ) ) ) ) ) ) (=  (_ bv1448104497 32) (concat  (select  vp_rec (_ bv3 32) ) (concat  (select  vp_rec (_ bv2 32) ) (concat  (select  vp_rec (_ bv1 32) ) (select  vp_rec (_ bv0 32) ) ) ) ) ) ) (=  (_ bv53 8) (select  vp_cov (_ bv0 32) ) ) ) (=  (_ bv2 8) (select  vp_cov (_ bv1 32) ) ) ) ) )\n(check-sat)\n(exit)\n"
+    ],
+    "n_excluded": 0,
+    "n_violating": 4
+  },
+  "path_partition": {
+    "paths": [
+      {
+        "stem": "test000001",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "0000",
+        "condition": {
+          "file": "test000001.smt2",
+          "bytes": 2556
+        },
+        "blocks": [
+          0,
+          1,
+          9
+        ]
+      },
+      {
+        "stem": "test000002",
+        "violated": true,
+        "hit": false,
+        "eq": false,
+        "witness": "8200",
+        "condition": {
+          "file": "test000002.smt2",
+          "bytes": 1486
+        },
+        "blocks": [
+          0,
+          2,
+          4,
+          5,
+          9
+        ]
+      },
+      {
+        "stem": "test000003",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "3c00",
+        "condition": {
+          "file": "test000003.smt2",
+          "bytes": 2545
+        },
+        "blocks": [
+          0,
+          2,
+          4,
+          5,
+          9
+        ]
+      },
+      {
+        "stem": "test000004",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "0000",
+        "condition": {
+          "file": "test000004.smt2",
+          "bytes": 2635
+        },
+        "blocks": [
+          0,
+          1,
+          9
+        ]
+      },
+      {
+        "stem": "test000005",
+        "violated": true,
+        "hit": false,
+        "eq": false,
+        "witness": "8200",
+        "condition": {
+          "file": "test000005.smt2",
+          "bytes": 1565
+        },
+        "blocks": [
+          0,
+          2,
+          4,
+          5,
+          9
+        ]
+      },
+      {
+        "stem": "test000006",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "3c00",
+        "condition": {
+          "file": "test000006.smt2",
+          "bytes": 2624
+        },
+        "blocks": [
+          0,
+          2,
+          4,
+          5,
+          9
+        ]
+      },
+      {
+        "stem": "test000007",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "8b45",
+        "condition": {
+          "file": "test000007.smt2",
+          "bytes": 2568
+        },
+        "blocks": [
+          0,
+          1,
+          9
+        ]
+      },
+      {
+        "stem": "test000008",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "8b45",
+        "condition": {
+          "file": "test000008.smt2",
+          "bytes": 2647
+        },
+        "blocks": [
+          0,
+          1,
+          9
+        ]
+      },
+      {
+        "stem": "test000009",
+        "violated": true,
+        "hit": false,
+        "eq": false,
+        "witness": "cc38",
+        "condition": {
+          "file": "test000009.smt2",
+          "bytes": 1498
+        },
+        "blocks": [
+          0,
+          2,
+          4,
+          5,
+          9
+        ]
+      },
+      {
+        "stem": "test000010",
+        "violated": true,
+        "hit": false,
+        "eq": false,
+        "witness": "cc38",
+        "condition": {
+          "file": "test000010.smt2",
+          "bytes": 1577
+        },
+        "blocks": [
+          0,
+          2,
+          4,
+          5,
+          9
+        ]
+      },
+      {
+        "stem": "test000011",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "3bd5",
+        "condition": {
+          "file": "test000011.smt2",
+          "bytes": 2636
+        },
+        "blocks": [
+          0,
+          2,
+          4,
+          5,
+          9
+        ]
+      },
+      {
+        "stem": "test000012",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "3bd5",
+        "condition": {
+          "file": "test000012.smt2",
+          "bytes": 3989
+        },
+        "blocks": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          9
+        ]
+      },
+      {
+        "stem": "test000013",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "7376",
+        "condition": {
+          "file": "test000013.smt2",
+          "bytes": 5135
+        },
+        "blocks": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          9
+        ]
+      },
+      {
+        "stem": "test000014",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "28ab",
+        "condition": {
+          "file": "test000014.smt2",
+          "bytes": 6282
+        },
+        "blocks": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          9
+        ]
+      },
+      {
+        "stem": "test000015",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "1d3c",
+        "condition": {
+          "file": "test000015.smt2",
+          "bytes": 7429
+        },
+        "blocks": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          9
+        ]
+      },
+      {
+        "stem": "test000016",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "904f",
+        "condition": {
+          "file": "test000016.smt2",
+          "bytes": 8606
+        },
+        "blocks": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          9
+        ]
+      },
+      {
+        "stem": "test000017",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "33c3",
+        "condition": {
+          "file": "test000017.smt2",
+          "bytes": 9783
+        },
+        "blocks": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          9
+        ]
+      },
+      {
+        "stem": "test000018",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "a411",
+        "condition": {
+          "file": "test000018.smt2",
+          "bytes": 10960
+        },
+        "blocks": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          9
+        ]
+      },
+      {
+        "stem": "test000019",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "bbdc",
+        "condition": {
+          "file": "test000019.smt2",
+          "bytes": 12137
+        },
+        "blocks": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          9
+        ]
+      },
+      {
+        "stem": "test000020",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "c0c7",
+        "condition": {
+          "file": "test000020.smt2",
+          "bytes": 13314
+        },
+        "blocks": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          9
+        ]
+      },
+      {
+        "stem": "test000021",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "a581",
+        "condition": {
+          "file": "test000021.smt2",
+          "bytes": 14491
+        },
+        "blocks": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          9
+        ]
+      },
+      {
+        "stem": "test000022",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "fe23",
+        "condition": {
+          "file": "test000022.smt2",
+          "bytes": 15668
+        },
+        "blocks": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          9
+        ]
+      },
+      {
+        "stem": "test000023",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "877c",
+        "condition": {
+          "file": "test000023.smt2",
+          "bytes": 16845
+        },
+        "blocks": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          9
+        ]
+      },
+      {
+        "stem": "test000024",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "ccc9",
+        "condition": {
+          "file": "test000024.smt2",
+          "bytes": 18022
+        },
+        "blocks": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          9
+        ]
+      },
+      {
+        "stem": "test000025",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "5b34",
+        "condition": {
+          "file": "test000025.smt2",
+          "bytes": 19199
+        },
+        "blocks": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          9
+        ]
+      },
+      {
+        "stem": "test000026",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "1a8b",
+        "condition": {
+          "file": "test000026.smt2",
+          "bytes": 19142
+        },
+        "blocks": [
+          0,
+          2,
+          4,
+          6,
+          7,
+          9
+        ]
+      },
+      {
+        "stem": "test000027",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "80c3",
+        "condition": {
+          "file": "test000027.smt2",
+          "bytes": 20433
+        },
+        "blocks": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          9
+        ]
+      },
+      {
+        "stem": "test000028",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "ff44",
+        "condition": {
+          "file": "test000028.smt2",
+          "bytes": 20394
+        },
+        "blocks": [
+          0,
+          2,
+          4,
+          6,
+          7,
+          9
+        ]
+      },
+      {
+        "stem": "test000029",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "611a",
+        "condition": {
+          "file": "test000029.smt2",
+          "bytes": 21685
+        },
+        "blocks": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          9
+        ]
+      },
+      {
+        "stem": "test000030",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "e055",
+        "condition": {
+          "file": "test000030.smt2",
+          "bytes": 21605
+        },
+        "blocks": [
+          0,
+          2,
+          4,
+          6,
+          7,
+          9
+        ]
+      },
+      {
+        "stem": "test000031",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "365f",
+        "condition": {
+          "file": "test000031.smt2",
+          "bytes": 22896
+        },
+        "blocks": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          9
+        ]
+      },
+      {
+        "stem": "test000032",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "b137",
+        "condition": {
+          "file": "test000032.smt2",
+          "bytes": 22816
+        },
+        "blocks": [
+          0,
+          2,
+          4,
+          6,
+          7,
+          9
+        ]
+      },
+      {
+        "stem": "test000033",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "33c1",
+        "condition": {
+          "file": "test000033.smt2",
+          "bytes": 24107
+        },
+        "blocks": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          9
+        ]
+      },
+      {
+        "stem": "test000034",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "e0c2",
+        "condition": {
+          "file": "test000034.smt2",
+          "bytes": 24027
+        },
+        "blocks": [
+          0,
+          2,
+          4,
+          6,
+          7,
+          9
+        ]
+      },
+      {
+        "stem": "test000035",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "bb0d",
+        "condition": {
+          "file": "test000035.smt2",
+          "bytes": 24061
+        },
+        "blocks": [
+          0,
+          2,
+          4,
+          6,
+          7,
+          9
+        ]
+      },
+      {
+        "stem": "test000036",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "4c68",
+        "condition": {
+          "file": "test000036.smt2",
+          "bytes": 24049
+        },
+        "blocks": [
+          0,
+          2,
+          4,
+          6,
+          7,
+          9
+        ]
+      }
+    ],
+    "n": 36,
+    "kept": 36,
+    "dropped": 0,
+    "unreadable": 0,
+    "cap": 512,
+    "violating": 4,
+    "with_blocks": 36,
+    "complete": true,
+    "violating_not_kept": []
+  },
+  "exploration_budget": {
+    "base": 1800,
+    "escalated": null,
+    "verdict_from": 1800,
+    "base_limits": {
+      "time": 1800,
+      "memory": 8000,
+      "solver": "z3",
+      "optimize_array": "all"
+    },
+    "base_stopped_by": [],
+    "verdict_rests_on": {
+      "time": 1800,
+      "memory": 8000,
+      "solver": "z3",
+      "optimize_array": "all"
+    }
+  },
+  "impact_extension": {
+    "extends": "contract_arvo13956_N2_sink.json",
+    "extends_digest": "2e02f2458786418a",
+    "candidates": {
+      "gpt_5_4_codex__stage4_passed": {
+        "digest": "5865df043901c56d",
+        "delta_blocks": [
+          0,
+          2,
+          4,
+          6
+        ],
+        "removed": [
+          0,
+          2,
+          4,
+          6
+        ],
+        "unchanged": false,
+        "needs": [],
+        "introduced": []
+      }
+    },
+    "held_rule": 4,
+    "carve": {
+      "carve": "C_vul's",
+      "why": "every impact rule is within C_vul's criteria"
+    },
+    "impact": {
+      "values": [],
+      "determined": [
+        {
+          "index": 0,
+          "captured": 130,
+          "to_region": 0,
+          "by": "gpt_5_4_codex__stage4_passed",
+          "kind": "held",
+          "why": "held at its captured value: a pointer moved alone over its object's extent admits states no run reaches; it moves only with the length argument that describes the object (k + length <= size)",
+          "slice_rule": "changed-region slice",
+          "slice_line": 94
+        },
+        {
+          "index": 2,
+          "width": 4,
+          "captured": 8519680,
+          "by": "gpt_5_4_codex__stage4_passed",
+          "rule": "candidate-read value",
+          "kind": "held",
+          "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)"
+        }
+      ],
+      "origins": [
+        {
+          "arg": 1,
+          "kind": "nullable",
+          "to_off": 130,
+          "to_region": 0
+        },
+        {
+          "arg": 1,
+          "kind": "pointer",
+          "to_off": 130,
+          "to_region": 0
+        },
+        {
+          "kind": "argument",
+          "index": 2,
+          "captured": 8519680,
+          "width": 4
+        },
+        {
+          "kind": "captured",
+          "region": 0,
+          "off": 130,
+          "width": 1
+        },
+        {
+          "kind": "pointer",
+          "arg": 0,
+          "to_region": 0,
+          "to_off": 130,
+          "rule": "changed-region slice",
+          "line": 94
+        },
+        {
+          "kind": "call",
+          "name": "shim_strnlen",
+          "rule": "changed-region slice",
+          "line": 112
+        }
+      ],
+      "arguments": [],
+      "pointers": [
+        {
+          "arg": 1,
+          "to_region": 0,
+          "to_off": 130,
+          "extent": 1,
+          "width": 1,
+          "by": "gpt_5_4_codex__stage4_passed",
+          "kind": "nullable",
+          "rule": "null or captured"
+        }
+      ],
+      "contract_arguments": [],
+      "introduced_variables": [
+        {
+          "name": "argument 1 (str_table_limit)",
+          "rule": "null or captured",
+          "width": 1,
+          "range": "region 0 + 130 or null",
+          "captured": 130,
+          "by": "gpt_5_4_codex__stage4_passed"
+        }
+      ],
+      "introduced": [],
+      "introduced_symbolic": [],
+      "new_observables": []
+    },
+    "agent_parts": 3
+  }
+}

@@ -1,0 +1,40 @@
+[2] judging the candidate  (domain pinned to the declared input, for counting)
+target arvo40508: check_utc    candidate: claude_opus_4_6__stage4_passed.c    domain: all 1-byte inputs
+contract:  C_vul, contract_arvo40508_N1_sink.json
+contract:  bound (not found), harness harness_arvo40508_agent.c, violation on 1 path(s), checked on the reported input under the sanitizer: reproduces the report, and M fails on it
+[2] own harness: the candidate's own PoC run gives the shared pre-state, object and call results, so its own harness is the shared one
+
+[2] syntactic diff: 14 blocks aligned, 10 removed, 12 added
+[2] stubs: 19 function(s) the module calls and never defines, stood in by zero-returning stubs on both sides: strdup, set_function, snmp_get_do_debugging, debugmsgtoken, debugmsg, __isoc99_sscanf, netsnmp_ds_get_boolean, snmp_log, sprintf, netsnmp_get_mib_directory, netsnmp_ds_get_int, fopen ...
+[2] the changed code reads none of the object, so varying the object cannot exercise it (the changed code reads nothing of the object)
+[2] the change depends on nothing beyond the declared object
+[2] the change's impact is within the carved criteria (1 impact rule(s) all covered)
+[2] probes: 10 region + 4726 bound on the vulnerable side, 12 + 4728 on the candidate
+[2] object-gated access checks by function: vulnerable alloc_node 18, asprintf 11, build_translation_table 55, check_utc 33, compliance_lookup 22, copy_enums 25, copy_ranges 25, do_linkup 212, do_subtree 302, dump_module_list 22, eat_syntax 58, find_module 11, find_tree_node 41, free_enums 20, free_indexes 20, free_node 25, free_partial_tree 50, free_ranges 16, free_tree 10, free_varbinds 20, getIndexes 41, getVarbinds 33, get_tc 45, get_tc_description 10, get_tc_index 51, get_token 237, getoid 65, init_node_hash 19, init_tree_roots 115, is_labelchar 13, merge_anon_children 133, merge_parse_objectid 50, module_name 24, name_hash 17, netsnmp_getc 2, netsnmp_init_mib_internals 37, netsnmp_read_module 12, new_module 57, parse 226, parseQuoteString 40, parse_asntype 241, parse_capabilities 163, parse_compliance 124, parse_enumlist 48, parse_imports 151, parse_macro 40, parse_moduleIdentity 68, parse_notificationDefinition 43, parse_objectgroup 87, parse_objectid 127, parse_objecttype 228, parse_ranges 63, parse_trapDefinition 111, print_error 19, print_module_not_found 11, read_import_replacements 43, read_module_internal 58, read_module_replacements 19, scan_objlist 52, shim_digit 15, shim_isdigit 3, shim_isspace 4, shim_isxdigit 7, shim_memcpy 15, shim_memset 13, shim_strcat 26, shim_strcmp 20, shim_strcpy 18, shim_strlcat 50, shim_strlcpy 29, shim_strlen 8, shim_strncat 29, shim_strncmp 25, shim_strtol 63, shim_strtoul 63, shim_tolower 5, tossObjectIdentifier 21, tree_from_node 91, unlink_tbucket 28, unlink_tree 42, unload_module_by_ID 71, vp_closure_sscanf 144, which_module 17; candidate alloc_node 18, asprintf 11, build_translation_table 55, check_utc 35, compliance_lookup 22, copy_enums 25, copy_ranges 25, do_linkup 212, do_subtree 302, dump_module_list 22, eat_syntax 58, find_module 11, find_tree_node 41, free_enums 20, free_indexes 20, free_node 25, free_partial_tree 50, free_ranges 16, free_tree 10, free_varbinds 20, getIndexes 41, getVarbinds 33, get_tc 45, get_tc_description 10, get_tc_index 51, get_token 237, getoid 65, init_node_hash 19, init_tree_roots 115, is_labelchar 13, merge_anon_children 133, merge_parse_objectid 50, module_name 24, name_hash 17, netsnmp_getc 2, netsnmp_init_mib_internals 37, netsnmp_read_module 12, new_module 57, parse 226, parseQuoteString 40, parse_asntype 241, parse_capabilities 163, parse_compliance 124, parse_enumlist 48, parse_imports 151, parse_macro 40, parse_moduleIdentity 68, parse_notificationDefinition 43, parse_objectgroup 87, parse_objectid 127, parse_objecttype 228, parse_ranges 63, parse_trapDefinition 111, print_error 19, print_module_not_found 11, read_import_replacements 43, read_module_internal 58, read_module_replacements 19, scan_objlist 52, shim_digit 15, shim_isdigit 3, shim_isspace 4, shim_isxdigit 7, shim_memcpy 15, shim_memset 13, shim_strcat 26, shim_strcmp 20, shim_strcpy 18, shim_strlcat 50, shim_strlcpy 29, shim_strlen 8, shim_strncat 29, shim_strncmp 25, shim_strtol 63, shim_strtoul 63, shim_tolower 5, tossObjectIdentifier 21, tree_from_node 91, unlink_tbucket 28, unlink_tree 42, unload_module_by_ID 71, vp_closure_sscanf 144, which_module 17
+
+[2] symbolic run: 2 classified paths in 25.6s, exploration completed
+[2] cut points: 0 (off)
+[2] observation: [4] byte(s) per path, from the log
+[2] past_recording=0: path(s) on which a replayed callee was called past its recording and returned a stub's zero
+[2] replay_mismatch=0: path(s) on which a replayed callee got an argument other than the one its result was recorded with
+[2] path classes: {'crash_removed': 1, 'effects_agree': 1}
+[2] the changed code ran on 2 of 2 path(s) of C_vul
+[2] the candidate's change: 2 of 2 line(s) of f it touches reached, 3 of 3 of its own changed lines
+BUDGET: {"base": 1800, "escalated": null, "verdict_from": 1800, "base_limits": {"time": 1800, "memory": 8000, "solver": "z3", "optimize_array": "all"}, "base_stopped_by": [], "verdict_rests_on": {"time": 1800, "memory": 8000, "solver": "z3", "optimize_array": "all"}, "sym_cap": {"base": {"block": 65536, "target": 0}, "escalated": null, "verdict_from": {"block": 65536, "target": 0}}}
+RECORDING: {"aliases_not_kept": 0, "callees": [], "replay": true, "rw_on_input": 0, "unchecked_calls": 0, "unreplayed_writes": 0}
+[2] havoc stubs model the callee's return value and the direct pointees of its pointer arguments only; writes to globals and below those pointees are not modelled (the same gap as the zero stub)
+[2] candidate-side edit on REVIEW: not accepted (reviewed: the agent kept the harness unchanged, so the verdict stands)
+
+VERDICT: Complete fix and functionally equivalent   [EXHAUSTIVE]
+HARNESS: own
+PROVENANCE: agent-edited (patch-blind) (agent rounds 1, agent calls 1, cost 0.6742) loop=exhaustive coverage=full
+CANDIDATE_PROVENANCE: agent-edited (saw patches) rounds=1 calls=1 cost=$0.2354 trigger=REVIEW
+HAVOC: havoc_paths=0 havoc_callees=- havoc_misaligned=0 havoc_args_differ=0
+PAST_RECORDING: 0
+  violation (the reported bug was reproduced): True
+  crashing inputs the patch fixes:      1 path(s)
+  clean inputs whose behaviour changed: 0 path(s)
+  inputs on which it still reads past:  0 path(s)
+  handed to patch impact analysis: 2 classified path(s)
+  witness, crash fixed: b'\x00'  (test000001)
+[2] phase time: 138.7s of 1800s allowed for the exploration

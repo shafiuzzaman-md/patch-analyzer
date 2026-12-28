@@ -1,0 +1,11 @@
+--- a/md4c/src/md4c.c
++++ b/md4c/src/md4c.c
+@@ -5684,7 +5684,7 @@
+         off++;
+     }
+     if(off > beg  &&
+-       (CH(off) == _T('.') || CH(off) == _T(')'))  &&
++       off < ctx->size  &&  (CH(off) == _T('.') || CH(off) == _T(')'))  &&
+        (off+1 >= ctx->size || ISBLANK(off+1) || ISNEWLINE(off+1)))
+     {
+         p_container->ch = CH(off);

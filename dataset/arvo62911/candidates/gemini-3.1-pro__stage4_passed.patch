@@ -1,0 +1,13 @@
+diff --git a/libxml2/dict.c b/libxml2/dict.c
+index 36b4954..69fa9f4 100644
+--- a/libxml2/dict.c
++++ b/libxml2/dict.c
+@@ -538,7 +538,7 @@ xmlDictFindEntry(const xmlDict *dict, const xmlChar *prefix,
+                     /*
+                      * name is not necessarily null-terminated.
+                      */
+-                    if ((memcmp(entry->name, name, len) == 0) &&
++                    if ((strncmp((const char *)entry->name, (const char *)name, len) == 0) &&
+                         (entry->name[len] == 0)) {
+                         found = 1;
+                         break;

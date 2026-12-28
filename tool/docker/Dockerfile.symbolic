@@ -1,0 +1,73 @@
+# The tool with KLEE, for the symbolic phases.
+#
+# Not layered on the klee/klee images: they are built against LLVM 13, and the LLVM 13
+# bitcode reader rejects the LLVM 14 product programs this tool emits.
+#
+# KLEE is built here against LLVM 14; the build is long and pulls in LLVM, STP and z3.
+FROM ubuntu:22.04
+ENV DEBIAN_FRONTEND=noninteractive
+
+# autoconf through meson are the targets' build systems, used to run a project's configure
+# step so its generated headers (config.h and the like) exist.
+RUN apt-get update && apt-get install -y --no-install-recommends \
+      build-essential cmake git curl python3 python3-pip python3-venv \
+      autoconf automake libtool pkg-config meson flex bison \
+      libssl-dev zlib1g-dev libbz2-dev liblzma-dev \
+      libgcrypt20-dev libpcsclite-dev libglib2.0-dev \
+      clang-14 llvm-14 llvm-14-dev llvm-14-tools libllvm14 \
+      libz3-dev libz3-4 libsqlite3-dev libsqlite3-0 libtcmalloc-minimal4 \
+      libgoogle-perftools-dev zlib1g-dev libcap-dev ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+RUN ln -sf /usr/bin/llvm-dis-14  /usr/bin/llvm-dis \
+ && ln -sf /usr/bin/llvm-as-14   /usr/bin/llvm-as \
+ && ln -sf /usr/bin/llvm-link-14 /usr/bin/llvm-link
+
+# KLEE pinned to a revision that builds against LLVM 14 (master requires LLVM 15).
+# uclibc and the POSIX runtime are left out, since the generated harnesses call no libc.
+ARG KLEE_REV=1c9fbc1013a6000b39615cc9a5aba83e43a4bf75
+RUN git init -q /opt/klee_src \
+ && git -C /opt/klee_src remote add origin https://github.com/klee/klee.git \
+ && git -C /opt/klee_src fetch --depth 1 -q origin "$KLEE_REV" \
+ && git -C /opt/klee_src checkout -q FETCH_HEAD \
+ && cmake -S /opt/klee_src -B /opt/klee_build \
+      -DCMAKE_BUILD_TYPE=RelWithDebInfo \
+      -DLLVM_CONFIG_BINARY=/usr/bin/llvm-config-14 \
+      -DENABLE_SOLVER_Z3=ON -DENABLE_UNIT_TESTS=OFF -DENABLE_SYSTEM_TESTS=OFF \
+      -DENABLE_KLEE_UCLIBC=OFF -DENABLE_POSIX_RUNTIME=OFF \
+ && cmake --build /opt/klee_build -j"$(nproc)" \
+ && /opt/klee_build/bin/klee --version
+
+ENV VP_KLEE=/opt/klee_build/bin/klee
+ENV VP_KLEE_INC=/opt/klee_src/include
+
+ENV VP_VENV=/opt/counting
+RUN python3 -m venv $VP_VENV \
+ && $VP_VENV/bin/pip install --no-cache-dir --quiet z3-solver pyapproxmc pyganak
+ENV VP_PYTHON=$VP_VENV/bin/python
+ENV VP_IMAGE=patch-analyzer:symbolic
+
+# The agent's default runner, the claude CLI, as one binary on everyone's PATH. The
+# login is not baked in; ./vp mounts the host's. VP_AGENT names any other model.
+RUN curl -fsSL https://claude.ai/install.sh | bash \
+ && install -m 755 "$(readlink -f /root/.local/bin/claude)" /usr/local/bin/claude \
+ && rm -rf /root/.local/share/claude /root/.local/bin/claude \
+ && claude --version
+ENV DISABLE_AUTOUPDATER=1
+
+WORKDIR /opt/vp
+COPY . /opt/vp/
+
+# Contracts are derived per machine; contract synthesis re-derives on first use.
+RUN rm -f /opt/vp/work/contract_*.json
+
+# The build fails unless the test suite passes; its log stays in the image.
+RUN bash /opt/vp/run_tests.sh > /opt/vp/build-test.log 2>&1 \
+    || (echo "TESTS FAILED AT BUILD TIME"; tail -60 /opt/vp/build-test.log; exit 1)
+
+# The whole pipeline, one command. The second example runs the test suite.
+#
+#   docker run --rm patch-analyzer:symbolic --target strntol --candidate halffix --n 2 --count
+#   docker run --rm --entrypoint bash patch-analyzer:symbolic /opt/vp/run_tests.sh
+#
+ENTRYPOINT ["python3", "/opt/vp/verify.py"]
+CMD ["--help"]

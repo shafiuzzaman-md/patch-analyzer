@@ -1,0 +1,75 @@
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 1462529830
+INFO: Loaded 1 modules   (41638 inline 8-bit counters): 41638 [0xf53b30, 0xf5ddd6), 
+INFO: Loaded 1 PC tables (41638 PCs): 41638 [0xd7f570,0xe21fd0), 
+/out/fuzz_pkcs15init: Running 1 inputs 1 time(s) each.
+Running: /tmp/poc
+=================================================================
+==14==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x62d00001c3ff at pc 0x000000530d01 bp 0x7fffe9d31650 sp 0x7fffe9d30e20
+READ of size 1224 at 0x62d00001c3ff thread T0
+SCARINESS: 26 (multi-byte-read-heap-buffer-overflow)
+    #0 0x530d00 in __asan_memcpy /src/llvm-project/compiler-rt/lib/asan/asan_interceptors_memintrinsics.cpp:22:3
+    #1 0x9a1b41 in sc_hsm_write_ef /src/opensc/src/libopensc/card-sc-hsm.c:878:4
+    #2 0x994bae in sc_hsm_update_binary /src/opensc/src/libopensc/card-sc-hsm.c:906:9
+    #3 0x6165b5 in sc_update_binary /src/opensc/src/libopensc/card.c:763:7
+    #4 0x5a3503 in sc_pkcs15init_update_file /src/opensc/src/tests/fuzzing/../../../src/pkcs15init/pkcs15-lib.c:4175:7
+    #5 0x580258 in sc_pkcs15init_update_tokeninfo /src/opensc/src/tests/fuzzing/../../../src/pkcs15init/pkcs15-lib.c:3148:8
+    #6 0x5731d8 in sc_pkcs15init_update_lastupdate /src/opensc/src/tests/fuzzing/../../../src/pkcs15init/pkcs15-lib.c:3201:6
+    #7 0x572179 in sc_pkcs15init_unbind /src/opensc/src/tests/fuzzing/../../../src/pkcs15init/pkcs15-lib.c:441:7
+    #8 0x5bba76 in LLVMFuzzerTestOneInput /src/opensc/src/tests/fuzzing/fuzz_pkcs15init.c:356:3
+    #9 0x4407e3 in fuzzer::Fuzzer::ExecuteCallback(unsigned char const*, unsigned long) /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerLoop.cpp:611:15
+    #10 0x42bf42 in fuzzer::RunOneTest(fuzzer::Fuzzer*, char const*, unsigned long) /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerDriver.cpp:324:6
+    #11 0x4317ec in fuzzer::FuzzerDriver(int*, char***, int (*)(unsigned char const*, unsigned long)) /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerDriver.cpp:860:9
+    #12 0x45ad22 in main /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerMain.cpp:20:10
+    #13 0x7f9ae2d43082 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x24082) (BuildId: 87b331c034a6458c64ce09c03939e947212e18ce)
+    #14 0x42210d in _start (/out/fuzz_pkcs15init+0x42210d)
+
+DEDUP_TOKEN: __asan_memcpy--sc_hsm_write_ef--sc_hsm_update_binary
+0x62d00001c3ff is located 0 bytes to the right of 32767-byte region [0x62d000014400,0x62d00001c3ff)
+allocated by thread T0 here:
+    #0 0x531b4e in __interceptor_calloc /src/llvm-project/compiler-rt/lib/asan/asan_malloc_linux.cpp:77:3
+    #1 0x5a32e1 in sc_pkcs15init_update_file /src/opensc/src/tests/fuzzing/../../../src/pkcs15init/pkcs15-lib.c:4162:10
+    #2 0x580258 in sc_pkcs15init_update_tokeninfo /src/opensc/src/tests/fuzzing/../../../src/pkcs15init/pkcs15-lib.c:3148:8
+    #3 0x5731d8 in sc_pkcs15init_update_lastupdate /src/opensc/src/tests/fuzzing/../../../src/pkcs15init/pkcs15-lib.c:3201:6
+    #4 0x572179 in sc_pkcs15init_unbind /src/opensc/src/tests/fuzzing/../../../src/pkcs15init/pkcs15-lib.c:441:7
+    #5 0x5bba76 in LLVMFuzzerTestOneInput /src/opensc/src/tests/fuzzing/fuzz_pkcs15init.c:356:3
+    #6 0x4407e3 in fuzzer::Fuzzer::ExecuteCallback(unsigned char const*, unsigned long) /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerLoop.cpp:611:15
+    #7 0x42bf42 in fuzzer::RunOneTest(fuzzer::Fuzzer*, char const*, unsigned long) /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerDriver.cpp:324:6
+    #8 0x4317ec in fuzzer::FuzzerDriver(int*, char***, int (*)(unsigned char const*, unsigned long)) /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerDriver.cpp:860:9
+    #9 0x45ad22 in main /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerMain.cpp:20:10
+    #10 0x7f9ae2d43082 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x24082) (BuildId: 87b331c034a6458c64ce09c03939e947212e18ce)
+
+DEDUP_TOKEN: __interceptor_calloc--sc_pkcs15init_update_file--sc_pkcs15init_update_tokeninfo
+SUMMARY: AddressSanitizer: heap-buffer-overflow /src/llvm-project/compiler-rt/lib/asan/asan_interceptors_memintrinsics.cpp:22:3 in __asan_memcpy
+Shadow bytes around the buggy address:
+  0x0c5a7fffb820: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x0c5a7fffb830: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x0c5a7fffb840: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x0c5a7fffb850: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x0c5a7fffb860: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+=>0x0c5a7fffb870: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00[07]
+  0x0c5a7fffb880: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x0c5a7fffb890: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x0c5a7fffb8a0: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x0c5a7fffb8b0: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x0c5a7fffb8c0: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==14==ABORTING

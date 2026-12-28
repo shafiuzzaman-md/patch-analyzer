@@ -1,0 +1,77 @@
+{
+ "ok": true,
+ "additions": [],
+ "evidence": {
+  "range": [],
+  "replay": []
+ },
+ "advice": [],
+ "constrained": {
+  "objects": [],
+  "by_kind": {},
+  "unrecorded": [],
+  "assumes": 0,
+  "domain": {
+   "bytes": 2,
+   "constrained": 0,
+   "free": 2
+  }
+ },
+ "stub_plan": {
+  "entries": {
+   "gf_dynstrcat": {
+    "influences": "vulnerability",
+    "preserves": "summary",
+    "constraint": "definition src-vul/gpac/src/utils/error.c:2170-2180",
+    "writes": "solved_template (out param, arg 0): its content is a copy of to_append and its allocation is strlen(to_append)+lsep+1 when *str==NULL (l1=0, sep NULL so lsep=0), exactly gf_realloc(*str, l2+1) then strcat(*str,to_append)",
+    "how": "the target object (region 1) is pre-filled in vp_harness_setup with the 2 symbolic input bytes followed by a forced NUL, modeling to_append's content directly",
+    "vp_rr_out points solved_template at that same object, and vp_sym_extent declares the checked extent as strlen(content)+1, matching the real allocation gf_dynstrcat would have made for this *str": "=NULL call. Every call this round stays within its recorded count (1), so vp_rr_ret's past-recording fallback is never taken on any reachable path"
+   },
+   "closure_strrchr": {
+    "influences": "none (callee_effects: influence class none",
+    "preserves": "real",
+    "constraint": "type (its own code, unchanged)",
+    "writes": "nothing gf_dash_group_get_template reads on the path to the access: ext is whatever closure_strrchr's real code finds in the real (concrete, carved) first_seg->media buffer (\".\"), and `if (ext) ext[0]=0",
+    "` / `ext[0]": "'.'` only ever touch that carved buffer, never solved_template, whose content is set directly by the gf_dynstrcat summary above"
+   },
+   "gf_list_get": {
+    "influences": "vulnerability (gates reaching the access only",
+    "preserves": "real",
+    "constraint": "recorded",
+    "writes": "group, rep, first_seg and the fields gf_dash_group_get_template reads at lines 10302,10349,10354,10359,10360,10361 (adaptation_set, segment_template, segment_list, first_seg->media, first_seg->media_range)",
+    "how": "replayed with the PoC-captured object trees unchanged (vp_rr_b2_0/1/2 chains), since the input domain here is solved_template's content, not which structural path is taken. Every call this round stays within its recorded count (3), so the fallback is never taken here either."
+   }
+  },
+  "checked": []
+ },
+ "C3": {
+  "ok": true,
+  "failures": []
+ },
+ "C1": {
+  "ok": true,
+  "failures": [],
+  "additions": [],
+  "stub_state": {}
+ },
+ "C2": {
+  "ok": true,
+  "failures": []
+ },
+ "domain": {
+  "ok": true,
+  "failures": [],
+  "locations_draft": 4,
+  "locations_agent": 4,
+  "widened": 0,
+  "widened_at": [],
+  "agent_at": [
+   "('ret', 2, 0)",
+   "('ret', 2, 1)",
+   "('ret', 2, 2)",
+   "(1, 0)"
+  ]
+ },
+ "stub_state": {},
+ "message": ""
+}

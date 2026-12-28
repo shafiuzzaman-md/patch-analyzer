@@ -1,0 +1,12 @@
+--- a/ghostpdl/pdf/pdf_font.c
++++ b/ghostpdl/pdf/pdf_font.c
+@@ -331,6 +331,9 @@ pdfi_open_CIDFont_substitute_file(pdf_context * ctx, pdf_dict *font_dict, pdf_di
+         if (cidname == NULL || cidname->type != PDF_NAME)
+             goto exit;
+
++        if (fsprefixlen + cidname->length >= gp_file_name_sizeof)
++            goto exit;
++
+         memcpy(fontfname, fsprefix, fsprefixlen);
+         memcpy(fontfname + fsprefixlen, cidname->data, cidname->length);
+         fontfname[fsprefixlen + cidname->length] = '\0';

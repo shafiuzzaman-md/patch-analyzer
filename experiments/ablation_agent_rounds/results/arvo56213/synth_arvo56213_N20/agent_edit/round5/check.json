@@ -1,0 +1,276 @@
+{
+ "ok": true,
+ "additions": [],
+ "evidence": {
+  "range": [
+   {
+    "argument": 2,
+    "name": "idx",
+    "values": [
+     "any",
+     null
+    ],
+    "sites": [
+     {
+      "cite": "src-vul/opensc/src/libopensc/card.c:730",
+      "text": "int sc_update_binary(sc_card_t *card, unsigned int idx,"
+     },
+     {
+      "cite": "src-vul/opensc/src/libopensc/card.c:763",
+      "text": "r = card->ops->update_binary(card, idx, buf, chunk, flags);"
+     }
+    ],
+    "ok": true,
+    "cited_only": [
+     "src-vul/opensc/src/libopensc/card.c:730",
+     "src-vul/opensc/src/libopensc/card.c:763"
+    ]
+   },
+   {
+    "argument": 4,
+    "name": "count",
+    "values": [
+     "any",
+     null
+    ],
+    "sites": [
+     {
+      "cite": "src-vul/opensc/src/libopensc/card-sc-hsm.c:902",
+      "text": "static int sc_hsm_update_binary(sc_card_t *card,"
+     },
+     {
+      "cite": "src-vul/opensc/src/libopensc/card-sc-hsm.c:1302",
+      "text": "r = sc_pkcs15_encode_tokeninfo(ctx, &ti, &p, &tilen);"
+     },
+     {
+      "cite": "src-vul/opensc/src/libopensc/card-sc-hsm.c:1405",
+      "text": "static int sc_hsm_unwrap_key(sc_card_t *card, sc_cardctl_sc_hsm_wrapped_key_t *params)"
+     }
+    ],
+    "ok": true,
+    "cited_only": [
+     "src-vul/opensc/src/libopensc/card-sc-hsm.c:902",
+     "src-vul/opensc/src/libopensc/card-sc-hsm.c:1302",
+     "src-vul/opensc/src/libopensc/card-sc-hsm.c:1405"
+    ]
+   }
+  ],
+  "replay": []
+ },
+ "advice": [],
+ "constrained": {
+  "objects": [
+   {
+    "object": "VP_APDU",
+    "name": "sc_format_apdu_apdu",
+    "kind": "other",
+    "constrained": false
+   },
+   {
+    "object": "VP_APDU",
+    "name": "sc_transmit_apdu_apdu",
+    "kind": "other",
+    "constrained": false
+   }
+  ],
+  "by_kind": {
+   "other": {
+    "n": 2,
+    "constrained": 0
+   }
+  },
+  "unrecorded": [],
+  "assumes": 0,
+  "domain": {
+   "bytes": 20,
+   "constrained": 0,
+   "free": 20
+  }
+ },
+ "stub_plan": {
+  "entries": {
+   "malloc": {
+    "influences": "vulnerability",
+    "preserves": "symbolic",
+    "constraint": "definition (malloc's own contract, C11 7.22.3: returns either a pointer to a block of at least the requested size, or NULL on failure)",
+    "writes": "cmdbuff (either NULL, or a fresh 4096-byte block -- a symbolic object the stub pushes, per the rule's \"a symbolic object where it pushes or stores one\" -- large enough for the header plus to_send on the overwhelming majority of explored paths)",
+    "how": "kept in vp_rr_names (vp_rr_arg is restored exactly as the draft has it, comparing the live size argument against the recorded 0x4d8 and calling vp_rr_mismatch on divergence, so a mismatched call is reported unexplored, not judged, as the loop's own check asks) and vp_rr_ret, for malloc's single recorded call, chooses via a fresh symbolic flag between NULL (exercising the `if (!cmdbuff)` branch at card-sc-hsm.c:843, whose body at card-sc-hsm.c:844 always returns before its closing brace at 845 -- confirmed unreachable: enabling this branch still leaves 845 uncovered) and a fresh fixed-size allocation (the non-failing branch, matching the PoC's own call in kind, not in exact size, since a stub's output is constrained only by malloc's type, not the live argument)"
+   },
+   "free": {
+    "influences": "none",
+    "preserves": "real",
+    "constraint": "none",
+    "writes": "none",
+    "how": "the real libc free() runs unmodified on the pointer the stub above returned (and is never called on the NULL branch, since that path returns at card-sc-hsm.c:844 before reaching free)"
+   },
+   "sc_format_apdu": {
+    "influences": "vulnerability (card.c:53-65: writes apdu, reached by line 889's branch through sc_check_sw's argument at line 888)",
+    "preserves": "symbolic",
+    "constraint": "definition (card.c:53-65: memsets *apdu to 0 then sets cla/cse/ins/p1/p2",
+    "writes": "apdu directly, by klee_make_symbolic(apdu, sizeof(sc_apdu_t), ...) (exactly the base address+size of sc_hsm_write_ef's local `apdu`, the only legal target for klee_make_symbolic), then apdu->cse/ins/p1/p2 are written back to the deterministic values the real function computes from its own arguments, leaving apdu->sw1/apdu->sw2 symbolic",
+    "how": "mirrors card.c:53-65's layout without dereferencing card->cla (card is frontier-cut)"
+   },
+   "sc_transmit_apdu": {
+    "influences": "vulnerability (apdu.c:543-643: branch at line 887 and 889, argument of sc_check_sw at line 888)",
+    "preserves": "symbolic",
+    "constraint": "definition (apdu.c:543-643: return is SC_ERROR_INVALID_ARGUMENTS or an open `r`",
+    "writes": "apdu directly, by klee_make_symbolic(apdu, sizeof(sc_apdu_t), ...) on the apdu pointer itself (legal: apdu is exactly the base of that object), immediately followed by restoring every field sc_hsm_write_ef itself set (cse/ins/p1/p2/data/datalen/lc/...) from a value saved just before the call, except sw1/sw2 which are then set once more to two freshly symbolic locals (klee_make_symbolic on each local, then a plain store -- a plain store carries no base-of-object restriction)",
+    "how": "returns a fresh symbolic int and leaves apdu->sw1/apdu->sw2 freshly symbolic, unconstrained since the real values depend only on the unresolved card->ops/card->reader, while every field sc_hsm_write_ef itself wrote between the sc_format_apdu and sc_transmit_apdu calls (card-sc-hsm.c:882-884) is preserved unchanged"
+   },
+   "sc_check_sw": {
+    "influences": "vulnerability (card.c:44-51: branch at line 889)",
+    "preserves": "symbolic",
+    "constraint": "definition (card.c:44-51: return is SC_ERROR_INVALID_ARGUMENTS, SC_ERROR_NOT_SUPPORTED or card->ops->check_sw(card,sw1,sw2) -- card->ops is a frontier-cut unresolved pointer, unreachable)",
+    "writes": "none",
+    "how": "returns a fresh symbolic int (klee_make_symbolic on a local, via the vp_symbolic_int helper below), independent of its sw1/sw2 arguments since the real function's result depends only on the unresolved card->ops"
+   },
+   "sc_do_log": {
+    "influences": "none (only reached on the idx>0xffff early-return path, off the slice)",
+    "preserves": "bypass",
+    "constraint": "none",
+    "writes": "none",
+    "how": "left to the runtime's existing default (confirmed by run_harness: idx=0xffffffff returns cleanly, no null-pointer fault through card->ctx)"
+   },
+   "vp_symbolic_int": {
+    "influences": "none on its own",
+    "preserves": "n/a",
+    "constraint": "none",
+    "writes": "none",
+    "how": "wraps klee_make_symbolic on a local int it owns (legal, since that local is the base of its own object) and returns it, used by sc_check_sw, sc_transmit_apdu's return and malloc's failure flag above"
+   }
+  },
+  "checked": [
+   {
+    "callee": "sc_check_sw",
+    "kind": "stub",
+    "influence": "vulnerability",
+    "evidence": [
+     "line 889: a branch that decides reaching the vulnerable statement"
+    ],
+    "plan": {
+     "influences": "vulnerability (card.c:44-51: branch at line 889)",
+     "preserves": "symbolic",
+     "constraint": "definition (card.c:44-51: return is SC_ERROR_INVALID_ARGUMENTS, SC_ERROR_NOT_SUPPORTED or card->ops->check_sw(card,sw1,sw2) -- card->ops is a frontier-cut unresolved pointer, unreachable)",
+     "writes": "none",
+     "how": "returns a fresh symbolic int (klee_make_symbolic on a local, via the vp_symbolic_int helper below), independent of its sw1/sw2 arguments since the real function's result depends only on the unresolved card->ops"
+    },
+    "constraint_evidence": {
+     "stated": "definition (card.c:44-51: return is SC_ERROR_INVALID_ARGUMENTS, SC_ERROR_NOT_SUPPORTED or card->ops->check_sw(card,sw1,sw2) -- card->ops is a frontier-cut unresolved pointer, unreachable)",
+     "ok": true,
+     "why": "definition: card.c:44-51",
+     "evidence": {
+      "source": "definition",
+      "cites": [
+       "card.c:44-51"
+      ],
+      "text": "int sc_check_sw(sc_card_t *card, unsigned int sw1, unsigned int sw2)\n{\n\tif (card == NULL)\n\t\treturn SC_ERROR_INVALID_ARGUMENTS;\n\tif (card->ops->check_sw == NULL)\n\t\treturn SC_ERROR_NOT_SUPPORTED;\n\treturn card->ops->check_sw(card, sw1, sw2);\n}"
+     }
+    },
+    "ok": true,
+    "failures": []
+   },
+   {
+    "callee": "sc_format_apdu",
+    "kind": "stub",
+    "influence": "vulnerability",
+    "evidence": [
+     "line 889: a branch that decides reaching the vulnerable statement",
+     "line 888: an argument of the call to sc_check_sw"
+    ],
+    "plan": {
+     "influences": "vulnerability (card.c:53-65: writes apdu, reached by line 889's branch through sc_check_sw's argument at line 888)",
+     "preserves": "symbolic",
+     "constraint": "definition (card.c:53-65: memsets *apdu to 0 then sets cla/cse/ins/p1/p2",
+     "writes": "apdu directly, by klee_make_symbolic(apdu, sizeof(sc_apdu_t), ...) (exactly the base address+size of sc_hsm_write_ef's local `apdu`, the only legal target for klee_make_symbolic), then apdu->cse/ins/p1/p2 are written back to the deterministic values the real function computes from its own arguments, leaving apdu->sw1/apdu->sw2 symbolic",
+     "how": "mirrors card.c:53-65's layout without dereferencing card->cla (card is frontier-cut)"
+    },
+    "ok": true,
+    "failures": []
+   },
+   {
+    "callee": "sc_transmit_apdu",
+    "kind": "stub",
+    "influence": "vulnerability",
+    "evidence": [
+     "line 887: a branch that decides reaching the vulnerable statement",
+     "line 889: a branch that decides reaching the vulnerable statement",
+     "line 888: an argument of the call to sc_check_sw"
+    ],
+    "plan": {
+     "influences": "vulnerability (apdu.c:543-643: branch at line 887 and 889, argument of sc_check_sw at line 888)",
+     "preserves": "symbolic",
+     "constraint": "definition (apdu.c:543-643: return is SC_ERROR_INVALID_ARGUMENTS or an open `r`",
+     "writes": "apdu directly, by klee_make_symbolic(apdu, sizeof(sc_apdu_t), ...) on the apdu pointer itself (legal: apdu is exactly the base of that object), immediately followed by restoring every field sc_hsm_write_ef itself set (cse/ins/p1/p2/data/datalen/lc/...) from a value saved just before the call, except sw1/sw2 which are then set once more to two freshly symbolic locals (klee_make_symbolic on each local, then a plain store -- a plain store carries no base-of-object restriction)",
+     "how": "returns a fresh symbolic int and leaves apdu->sw1/apdu->sw2 freshly symbolic, unconstrained since the real values depend only on the unresolved card->ops/card->reader, while every field sc_hsm_write_ef itself wrote between the sc_format_apdu and sc_transmit_apdu calls (card-sc-hsm.c:882-884) is preserved unchanged"
+    },
+    "constraint_evidence": {
+     "stated": "definition (apdu.c:543-643: return is SC_ERROR_INVALID_ARGUMENTS or an open `r`",
+     "ok": true,
+     "why": "definition: apdu.c:543-643",
+     "evidence": {
+      "source": "definition",
+      "cites": [
+       "apdu.c:543-643"
+      ],
+      "text": "int sc_transmit_apdu(sc_card_t *card, sc_apdu_t *apdu)\n{\n\tint r = SC_SUCCESS;\n\n\tif (card == NULL || apdu == NULL)\n\t\treturn SC_ERROR_INVALID_ARGUMENTS;\n\n\tLOG_FUNC_CALLED(card->ctx);\n\n\t/* determine the APDU type if necessary, i.e. to use\n\t * short or extended APDUs  */\n\tsc_detect_apdu_cse(card, apdu);\n\t/* basic APDU consistency check */\n\tr = sc_check_apdu(card, apdu);\n\tif (r != SC_SUCCESS)\n\t\treturn SC_ERROR_INVALID_ARGUMENTS;\n\n\tr = sc_lock(card);\t/* acquire card lock*/\n\tif (r != SC_SUCCESS) {\n\t\tsc_log(card->ctx, \"unable to acquire lock\");\n\t\treturn r;\n\t}\n\n\tif ((apdu->flags & SC_APDU_FLAGS_CHAINING) != 0) {\n\t\t/* divide et impera: transmit APDU in chunks with Lc <= max_send_size\n\t\t * bytes using command chaining */\n\t\tsize_t    len  = apdu->datalen;\n\t\tconst u8  *buf = apdu->data;\n\t\tsize_t    max_send_size = sc_get_max_send_size(card);\n\n\t\twhile (len != 0) {\n\t\t\tsize_t    plen;\n\t\t\tsc_apdu_t tapdu;\n\t\t\tint       last = 0;\n\n\t\t\ttapdu = *apdu;\n\t\t\t/* clear chaining flag */\n\t\t\ttapdu.flags &= ~SC_APDU_FLAGS_CHAINING;\n\t\t\tif (len > max_send_size) {\n\t\t\t\t/* adjust APDU case: in case of CASE 4 APDU\n\t\t\t\t * the intermediate APDU are of CASE 3 */\n\t\t\t\tif ((tapdu.cse & SC_APDU_SHORT_MASK) == SC_APDU_CASE_4_SHORT)\n\t\t\t\t\ttapdu.cse--;\n\t\t\t\t/* XXX: the chunk size must be adjusted when\n\t\t\t\t *      secure messaging is used */\n\t\t\t\tplen          = max_send_size;\n\t\t\t\ttapdu.cla    |= 0x10;\n\t\t\t\ttapdu.le      = 0;\n\t\t\t\t/* the intermediate APDU don't expect data */\n\t\t\t\ttapdu.lc      = 0;\n\t\t\t\ttapdu.resplen = 0;\n\t\t\t\ttapdu.resp    = NULL;\n\t\t\t} else {\n\t\t\t\tplen = len;\n\t\t\t\tlast = 1;\n\t\t\t}\n\t\t\ttapdu.data    = buf;\n\t\t\ttapdu.datalen = tapdu.lc = plen;\n\n\t\t\tr = sc_check_apdu(card, &tapdu);\n\t\t\tif (r != SC_SUCCESS) {\n\t\t\t\tsc_log(card->ctx, \"inconsistent APDU while chaining\");\n\t\t\t\tbreak;\n\t\t\t}\n\n\t\t\tr = sc_transmit(card, &tapdu);\n\t\t\tif (r != SC_SUCCESS)\n\t\t\t\tbreak;\n\t\t\tif (last != 0) {\n\t\t\t\t/* in case of the last APDU set the SW1\n\t\t\t\t * and SW2 bytes in the original APDU */\n\t\t\t\tapdu->sw1 = tapdu.sw1;\n\t\t\t\tapdu->sw2 = tapdu.sw2;\n\t\t\t\tapdu->resplen = tapdu.resplen;\n\t\t\t} else {\n\t\t\t\t/* otherwise check the status bytes */\n\t\t\t\tr = sc_check_sw(card, tapdu.sw1, tapdu.sw2);\n\t\t\t\tif (r != SC_SUCCESS)\n\t\t\t\t\tbreak;\n\t\t\t}\n\t\t\tlen -= plen;\n\t\t\tbuf += plen;\n\t\t}\n\t} else {\n\t\t/* transmit single APDU */\n\t\tr = sc_transmit(card, apdu);\n\t}\n\n\tif (r == SC_ERROR_CARD_RESET || r == SC_ERROR_READER_REATTACHED) {\n\t\tsc_invalidate_cache(card);\n\t\t/* give card driver a chance to react on resets */\n\t\tif (card->ops->card_reader_lock_obtained)\n\t\t\tcard->ops->card_reader_lock_obtained(card, 1);\n\t}\n\n\t/* all done => release lock */\n\tif (sc_unlock(card) != SC_SUCCESS)\n\t\tsc_log(card->ctx, \"sc_unlock failed\");\n\n\treturn r;\n}\n#define LOG_FUNC_CALLED(ctx) SC_FUNC_CALLED((ctx), SC_LOG_DEBUG_NORMAL)"
+     }
+    },
+    "ok": true,
+    "failures": []
+   },
+   {
+    "callee": "vp_symbolic_int",
+    "kind": "stub",
+    "influence": "none",
+    "evidence": [
+     "what the tool could not trace in sc_hsm_write_ef"
+    ],
+    "plan": {
+     "influences": "none on its own",
+     "preserves": "n/a",
+     "constraint": "none",
+     "writes": "none",
+     "how": "wraps klee_make_symbolic on a local int it owns (legal, since that local is the base of its own object) and returns it, used by sc_check_sw, sc_transmit_apdu's return and malloc's failure flag above"
+    },
+    "ok": true,
+    "failures": []
+   }
+  ]
+ },
+ "C3": {
+  "ok": true,
+  "failures": []
+ },
+ "C1": {
+  "ok": true,
+  "failures": [],
+  "additions": [],
+  "stub_state": {}
+ },
+ "C2": {
+  "ok": true,
+  "failures": []
+ },
+ "domain": {
+  "ok": true,
+  "failures": [],
+  "locations_draft": 10,
+  "locations_agent": 10,
+  "widened": 0,
+  "widened_at": [],
+  "agent_at": [
+   "('arg', 2)",
+   "('arg', 4)",
+   "(1, 120)",
+   "(1, 121)",
+   "(1, 122)",
+   "(1, 123)",
+   "(1, 124)",
+   "(1, 125)",
+   "(1, 126)",
+   "(1, 127)"
+  ]
+ },
+ "stub_state": {},
+ "message": ""
+}

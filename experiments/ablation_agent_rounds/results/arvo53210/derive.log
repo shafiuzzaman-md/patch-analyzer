@@ -1,0 +1,47 @@
+contract synthesis: synthesising a harness for subrip_fix_up_markup, domain = chosen by the agent, up to 11 rounds
+proposer: carve
+
+  loop: facts from facts.py; F's call tree 25 function(s); COV asks for slice lines 736 739 740 741 742 755 758 775 781 789 790 797, claude_opus_4_6__stage4_passed 780 781 782, gemini_3_1_pro__stage4_passed 725 726 728 734 736 780 781 782 783 784 785 786 787 788 806, gpt_5_4_codex__stage4_passed 780 781 782, patched 780 781 782
+  encoding round 1: 4 source(s) translated, 4 admitted
+  encoding: 4 contributing source(s) of the reported access are not in the domain (source 1 at line 789, source 0 at line 789, source 4 at line 789, source 6 at line 789): the domain holds no byte for them, so inputs that decide M through them are outside it
+  relaxation: the PoC's values fail M natively through this harness 
+  relaxation step 1, the PoC path alone (every location held at its PoC value): the run did not happen: BuildError: clang-14 -O0 -DVP_N=20 -DVP_SINK_OBJECT=1
+/usr/bin/ld: /opt/vp/work/tmp/harness-b65738.o: in function `vp_extent_vec':
+harness.c:(.text+0x60be): undefined reference to `klee_is_symbolic'
+/
+  relaxation: no domain (the PoC path did not run: the run did not happen: BuildError: clang-14 -O0 -DVP_N=20 -DVP_SINK_OBJECT=1
+/usr/bin/ld: /opt/vp/work/tmp/harness-b65738.o: in function `vp_extent_vec':
+harness.c:(.text+0x60be): undefined reference to `klee_is_symbolic'
+/); the analysis's plan stands
+  domain agent round 1: region 2 offset 22, region 2 offset 23 -- the gate passes
+  agent edit: the agent drafts the harness from the facts and the analysis's draft, up to 8 round(s)
+  agent edit round 1: C1-C3 and the domain lock pass (0 addition(s), domain widened by 0); derivation checks C4
+  round 1: VIOLATION_AT_OTHER_ACCESS -- M also fails away from the reported access: gstsubparse.c:740 in subrip_fix_up_markup on 13 path(s), input(s) 3eef dfef 
+  loop: V yes, 1 of 14 violating path(s) at the reported access | VAL 14 of 14 confirmed | COV complete | other access gstsubparse.c:740 x13 | exploration exhaustive
+  cost: $4.04 spent on this task by every agent, of which $4.04 by this one
+  agent edit round 2: C1-C3 and the domain lock pass (0 addition(s), domain widened by 0); derivation checks C4
+  round 2: VIOLATION_AT_OTHER_ACCESS -- M also fails away from the reported access: gstsubparse.c:740 in subrip_fix_up_markup on 13 path(s), input(s) 3eef dfef 
+  loop: V yes, 1 of 14 violating path(s) at the reported access | VAL 14 of 14 confirmed | COV complete | other access gstsubparse.c:740 x13 | exploration exhaustive
+  agent edit round 3: C1-C3 and the domain lock pass (0 addition(s), domain widened by 0); derivation checks C4
+  round 3: VIOLATION_AT_OTHER_ACCESS -- M also fails away from the reported access: gstsubparse.c:740 in subrip_fix_up_markup on 13 path(s), input(s) 3eef dfef 
+  loop: V yes, 1 of 14 violating path(s) at the reported access | VAL 14 of 14 confirmed | COV complete | other access gstsubparse.c:740 x13 | exploration exhaustive
+  cost: $14.62 spent on this task by every agent, of which $14.62 by this one
+  agent edit round 4: C1-C3 and the domain lock pass (0 addition(s), domain widened by 0); derivation checks C4
+  round 4: VIOLATION_AT_OTHER_ACCESS -- M also fails away from the reported access: gstsubparse.c:740 in subrip_fix_up_markup on 13 path(s), input(s) 3eef dfef 
+  loop: V yes, 1 of 14 violating path(s) at the reported access | VAL 14 of 14 confirmed | COV complete | other access gstsubparse.c:740 x13 | exploration exhaustive
+
+  stopping after round 4: VIOLATION_AT_OTHER_ACCESS three times with the same detail: the agent is not moving it
+  loop: the best round, 4, is admitted: V, VAL and C4 hold; V yes, 1 of 14 violating path(s) at the reported access | VAL 14 of 14 confirmed | COV complete | other access gstsubparse.c:740 x13 | exploration exhaustive
+  domain: the agent's domain, accepted after 1 round(s), 0 location(s) free, 0 held, 0 step(s)
+  PROVENANCE: agent-edited (patch-blind) (agent rounds 4, agent calls 6, cost 21.2891) label=exhaustive
+  frontier: on, the specification run has the same 17 path(s) with it and none ends at a call the PoC run never reached (g_assertion_message_expr, g_ptr_array_free, g_string_append, g_string_append_c_inline, g_string_free, g_string_new); a candidate's path that runs on to such a call ends there
+
+contract admitted after 4 round(s)
+  bound declared by the harness: (not found)
+  domain: 17 paths, exploration completed
+  violation: 14 path(s), witness b'<i'
+  bound checked on the reported input under the sanitizer: reproduces the report, and M fails on it, 0 missed, 0 spurious
+  loop: exploration exhaustive; V, VAL and C4 hold; COV complete
+  harness kept as harness_arvo53210_agent.c, contract as contract_arvo53210_N2_sink.json
+  budget: 4 of 11 round(s), 3851.3s; agent: 6 call(s), 2639.6s, 44 in / 331438 out tokens, $21.2891
+DOMAIN_DERIVED arvo53210 N=2 (declared by contract synthesis, not given) 2026-11-29T06:50:54+00:00

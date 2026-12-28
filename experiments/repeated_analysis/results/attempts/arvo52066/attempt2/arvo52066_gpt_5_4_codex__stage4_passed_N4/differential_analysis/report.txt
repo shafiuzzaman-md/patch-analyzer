@@ -1,0 +1,48 @@
+[2] judging the candidate  (domain pinned to the declared input, for counting)
+target arvo52066: loadProjection    candidate: gpt_5_4_codex__stage4_passed.c    domain: all 4-byte inputs
+contract:  C_vul, contract_arvo52066_N4_sink.json
+contract:  bound (not found), harness harness_arvo52066_agent.c, violation on 4 path(s), checked on the reported input under the sanitizer: reproduces the report, and M fails on it
+[2] own harness: from the candidate's own PoC run: 0 pre-state byte(s) of its own, its object 160 byte(s) (shared 160), its own call results
+
+[2] syntactic diff: 14 blocks aligned, 1 removed, 3 added
+[2] stubs: 9 function(s) the module calls and never defines, stood in by zero-returning stubs on both sides: msSetError, strstr, msProcessProjection, msStrdup, msFreeProjectionExceptContext, msStringSplit, msSmallMalloc, snprintf, msIsAxisInverted
+[2] own harness check: the PoC input through it with the candidate: bound quiet, guard page quiet; the candidate's PoC run: does not reproduce  -> agrees
+[2] the changed code reads none of the object, so varying the object cannot exercise it (the changed code reads nothing of the object)
+[2] the change also depends on global @msyylineno, global @msyystring_buffer, p->numargs (param 0.0.3), which the harness holds concrete
+[2] the change reaches 2 object(s) the carve does not hold; judging over the carve there is
+[2] probes: 1 region + 338 bound on the vulnerable side, 3 + 344 on the candidate
+[2] object-gated access checks by function: vulnerable loadProjection 47, msLoadProjectionString 68, msLoadProjectionStringCRSLike 38, msLoadProjectionStringEPSGLike 47, shim_atoi 30, shim_isspace 4, shim_strcasecmp 26, shim_strchr 13, shim_strlen 8, shim_strncasecmp 32, shim_strncpy 25; candidate loadProjection 53, msLoadProjectionString 68, msLoadProjectionStringCRSLike 38, msLoadProjectionStringEPSGLike 47, shim_atoi 30, shim_isspace 4, shim_strcasecmp 26, shim_strchr 13, shim_strlen 8, shim_strncasecmp 32, shim_strncpy 25
+
+[2] symbolic run: 7 classified paths in 4.6s, exploration completed
+[2] cut points: 0 (off)
+[2] paths that ended before the epilogue: {'vpm': 1}
+[2]   attributed: 0 to the candidate, 1 to the vulnerable version, 0 to neither
+[2]   of the 1 killed in the vulnerable version, 1 carried the candidate's window record; the candidate had read past the bound on 0 of them
+[2] observation: [8, 12, 180] byte(s) per path, from the log
+[2] past_recording=0: path(s) on which a replayed callee was called past its recording and returned a stub's zero
+[2] replay_mismatch=0: path(s) on which a replayed callee got an argument other than the one its result was recorded with
+[2] measured: p->numargs (param 0.0.3) was concrete at the call
+[2] not measured: global @msyylineno, global @msyystring_buffer (the debug info does not settle how to read it, or it is not one plain integer); nothing is claimed about these
+[2] DOMAIN BLIND: 1 of the change's dependencies were concrete at the call, so this comparison could not see the change on them
+[2] path classes: {'patch_not_reached': 2, 'effects_agree': 1, 'crash_removed': 4}
+[2] the changed code ran on 5 of 7 path(s) of C_vul
+[2] the candidate's change: 1 of 1 line(s) of f it touches reached, 5 of 5 of its own changed lines
+BUDGET: {"base": 1800, "escalated": null, "verdict_from": 1800, "base_limits": {"time": 1800, "memory": 8000, "solver": "z3", "optimize_array": "all"}, "base_stopped_by": [], "verdict_rests_on": {"time": 1800, "memory": 8000, "solver": "z3", "optimize_array": "all"}, "sym_cap": {"base": {"block": 65536, "target": 0}, "escalated": null, "verdict_from": {"block": 65536, "target": 0}}}
+RECORDING: {"aliases_not_kept": 0, "callees": [], "replay": true, "rw_on_input": 0, "unchecked_calls": 0, "unreplayed_writes": 0}
+[2] havoc stubs model the callee's return value and the direct pointees of its pointer arguments only; writes to globals and below those pointees are not modelled (the same gap as the zero stub)
+[2] candidate-side edit on REVIEW: not accepted (reviewed: the agent kept the harness unchanged, so the verdict stands)
+
+VERDICT: Complete fix and functionally equivalent   [EXHAUSTIVE]
+HARNESS: own
+PROVENANCE: agent-edited (patch-blind) (agent rounds 3, agent calls 3, cost 5.7765) loop=exhaustive coverage=full
+CANDIDATE_PROVENANCE: agent-edited (saw patches) rounds=1 calls=1 cost=$0.4675 trigger=REVIEW
+HAVOC: havoc_paths=4 havoc_callees=3889,4068 havoc_misaligned=0 havoc_args_differ=0
+PAST_RECORDING: 0
+  violation (the reported bug was reproduced): True
+  crashing inputs the patch fixes:      4 path(s)
+  clean inputs whose behaviour changed: 0 path(s)
+  inputs on which it still reads past:  0 path(s)
+  flags: ['DOMAIN_BLIND']
+  handed to patch impact analysis: 7 classified path(s)
+  witness, crash fixed: b'n\x00\x00\x00'  (test000004)
+[2] phase time: 222.5s of 1800s allowed for the exploration

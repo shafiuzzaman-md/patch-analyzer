@@ -1,0 +1,25 @@
+boundary: the program's own fz_default_error_callback, fz_default_warning_callback, fz_lock_default, fz_unlock_default appended
+contract synthesis: synthesising a harness for nest_layer_clip, domain = chosen by the agent, up to 11 rounds
+proposer: carve
+
+  loop: facts from facts.py; F's call tree 1 function(s); COV asks for slice lines 214, claude_opus_4_6__stage4_passed 214 215, gemini_3_1_pro__stage4_passed 214 215, gpt_5_4_codex__stage4_passed 214 215, patched 214 215
+  agent edit: the agent drafts the harness from the facts and the analysis's draft, up to 8 round(s)
+  tool bound round 1: region 1 offset 1012 (4 byte(s)), made symbolic by the agent, holds at most 256 (count bound carried from the analysis)
+  agent edit round 1: C1-C3 and the domain lock pass (0 addition(s), domain widened by 4); derivation checks C4
+  round 1: POC_OUTSIDE_DOMAIN -- the crashing input is of another byte(s); supplied lengths [2, 3, 4]
+  cost: $1.51 spent on this task by every agent, of which $1.51 by this one
+  tool bound round 2: region 1 offset 1012 (4 byte(s)), made symbolic by the agent, holds at most 256 (count bound carried from the analysis)
+  agent edit round 2: C1-C3 and the domain lock pass (0 addition(s), domain widened by 2); derivation checks C4
+  round 2: contract ADMITTED (257 paths, 873.3s)
+  loop: V yes, 1 of 1 violating path(s) at the reported access | VAL 1 of 1 confirmed | COV complete | exploration exhaustive
+  PROVENANCE: agent-edited (patch-blind) (agent rounds 2, agent calls 2, cost 3.6236) label=exhaustive
+
+contract admitted after 2 round(s)
+  bound declared by the harness: (not found)
+  domain: 257 paths, exploration completed
+  violation: 1 path(s), witness b'\x01\x00'
+  bound checked on the reported input under the sanitizer: reproduces the report, and M fails on it, 0 missed, 0 spurious
+  loop: exploration exhaustive; V, VAL and C4 hold; COV complete
+  harness kept as harness_ossfuzz42537171_agent.c, contract as contract_ossfuzz42537171_N2_sink.json
+  budget: 2 of 11 round(s), 2126.9s; agent: 2 call(s), 1276.6s, 52 in / 103882 out tokens, $3.6236
+DOMAIN_DERIVED ossfuzz42537171 N=2 (declared by contract synthesis, not given) 2026-11-29T08:55:31+00:00

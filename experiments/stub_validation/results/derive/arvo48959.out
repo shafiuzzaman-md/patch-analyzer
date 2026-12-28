@@ -1,0 +1,22 @@
+stubval_DERIVE - arvo48959 N=18 2026-12-06T23:19:08+00:00 S=$RUNS_ROOT/tmp/stubval/scratch/derive_arvo48959
+specification run for huffman_tree_create_lengths (arvo48959), domain = all 18-byte inputs
+harness: harness_arvo48959_agent.c  exploration budget 300s
+
+  native enumeration does not apply: no PoC of the domain's length (18 byte(s)) to hold the dead bytes at
+[exploration]      31 paths, 340883 solver queries, exploration PARTIAL  (the engine did not stop at its time limit and was killed; the engine exited with status -9, so it did not finish on its own terms)
+[precondition]     all 22300745198530623141535718272648361505980416 18-byte inputs admitted by the harness (no assume evaluated on any of the 0 witnesses or 0 sampled inputs, so nothing is excluded)
+[write set]        the call writes [0] byte(s), read off the undo log
+[coverage]         the domain reaches 16 of the function's 42 basic blocks (38%)
+[poc]              the reported crashing input b'aaaaaaaaaaaaaaaaaa' (found by the search through the harness): faults under the guard page: yes; the declared bound fires on it: yes; 133 check(s) inside the function
+[reachability]     the crash is reproduced; the symbolic run violates the bound on 30 path(s)
+[sink object]      engine-owned, 76 byte(s): a redzone of 8, 60 byte(s) at offset 8, the input elsewhere, a redzone of 8; declared E at offset 68
+[bounds checks]    146 access check(s) over 2 function(s): huffman_tree_create_lengths 133, shim_memset 13
+
+[bound validation] the harness declares a span of 60 byte(s) for an object of 18
+                   replayed the reported input under the sanitizer: reproduces the report, and M fails on it through both oracles
+                   the declared bound fires on 1 of them
+                   reads past the end that it misses:    0
+                   reads it flags that never went past:  0
+                   every path replayed on its own witness: 0 path(s), 0 disagreeing with the symbolic run
+
+contract ADMITTED, written to contract_arvo48959_N18_sink.json  (363.4s)

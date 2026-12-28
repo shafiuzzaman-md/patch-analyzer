@@ -1,0 +1,26 @@
+target arvo48959: huffman_tree_create_lengths  fault_line=253 is_write=False sink_arg=0
+  vul.ll: 43179 bytes (compiled in patch-verifier:symbolic-tools)
+  slice: ok (column 24)
+  capture: 0 rule(s) from F's callees' reads (Step 9), 1 from F's own reads on every path (Step 10)
+  capture: huffman_tree_create_lengths(htree_t * tree, const unsigned * bitlen)
+  capture: criteria-directed (4 follow-rule(s)); off-criteria words left as a null frontier
+  capture: the probed project builds
+  capture: the PoC reached huffman_tree_create_lengths; 2 call(s) before the fault
+  capture: run 1: 0s, 1 regions, 3032 bytes
+  capture: recorded 0 call result(s) of 1 callee(s) after the carved entry
+
+== arvo48959 carve ==
+regions: 1, total bytes: 3032
+  [0] target tree size=3032 alloc=3032 own=True ptrs=3 unres=2
+target_region: 0  object_size(report)=3032
+target region alloc_size matches report object size: True
+fault_addr: 140377781677996 in_region=None
+args:
+  0 tree ptr {'to_region': 0, 'to_off': 2808}
+  1 bitlen ptr {'to_region': 0, 'to_off': 76}
+  capture: carved 1 region(s) into <run root>/stage/attempt1/targets_arvo48959/arvo48959/carve.json (target region 0); CarveProposer builds the harness from it
+
+=== CARVE SUMMARY ===
+regions=1 total_bytes=3032 target_region=0 object_size(report)=3032 n_rules=4
+  [0] target size=3032 alloc=3032 ptrs=3 unres=2
+faulting={'fault_addr': '140377781677996', 'in_region': None, 'in_region_off': None} args=[{'index': 0, 'name': 'tree', 'kind': 'ptr', 'to_region': 0, 'to_off': 2808}, {'index': 1, 'name': 'bitlen', 'kind': 'ptr', 'to_region': 0, 'to_off': 76}]

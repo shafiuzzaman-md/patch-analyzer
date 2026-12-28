@@ -1,0 +1,48 @@
+--- a/src/irc/core/irc.c
++++ b/src/irc/core/irc.c
+@@ -395,6 +395,10 @@
+ 	for (; *tmp != '\0'; tmp++, tag++) {
+ 		if (*tmp == '\\') {
+ 			tmp++;
++			if (*tmp == '\0') {
++				*tag++ = '\\';
++				break;
++			}
+ 			switch (*tmp) {
+ 			case ':':
+ 				*tag = ';';
+--- a/tests/irc/core/test-irc.c
++++ b/tests/irc/core/test-irc.c
+@@ -179,6 +179,7 @@
+ };
+ 
+ static void test_event_get_params(const event_get_params_test_case *test);
++static void test_irc_parse_message_tags_trailing_backslash(void);
+ 
+ int main(int argc, char **argv)
+ {
+@@ -196,6 +197,8 @@
+ 		g_test_add_data_func(name, &event_get_param_fixtures[i], (GTestDataFunc)test_event_get_param);
+ 		g_free(name);
+ 	}
++	g_test_add_func("/irc/parse_message_tags/trailing_backslash",
++			test_irc_parse_message_tags_trailing_backslash);
+ 
+ 	#if GLIB_CHECK_VERSION(2,38,0)
+ 		g_test_set_nonfatal_assertions();
+@@ -231,3 +234,15 @@
+ 
+ 	g_free(params);
+ }
++
++static void test_irc_parse_message_tags_trailing_backslash(void)
++{
++	GHashTable *tags;
++
++	tags = irc_parse_message_tags("aaa=bbb\\");
++
++	g_assert_nonnull(tags);
++	g_assert_cmpstr(g_hash_table_lookup(tags, "aaa"), ==, "bbb\\");
++
++	g_hash_table_destroy(tags);
++}

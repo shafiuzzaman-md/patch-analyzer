@@ -1,0 +1,22 @@
+stubval_DERIVE - arvo29769 N=16 2026-12-06T23:02:13+00:00 S=$RUNS_ROOT/tmp/stubval/scratch/derive_arvo29769
+specification run for ecdh_sha2_nistp (arvo29769), domain = all 16-byte inputs
+harness: harness_arvo29769_agent.c  exploration budget 300s
+
+[exploration]      4 paths, 838818 solver queries, exploration completed
+[precondition]     NOT COUNTED: the harness evaluates a klee_assume and the domain is too large to run through it in full; its size is what the counter measures over the paths
+[write set]        the call writes [0, 12] byte(s), read off the undo log
+[coverage]         the domain reaches 10 of the function's 382 basic blocks (3%)
+[poc]              the reported crashing input b'\x06\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x06\x06\x06\x06' (found by the search through the harness): faults under the guard page: yes; the declared bound fires on it: yes; 1395 check(s) inside the function
+[reachability]     the crash is reproduced; the symbolic run violates the bound on 2 path(s)
+[sink object]      engine-owned, 40 byte(s): a redzone of 8, 24 byte(s) at offset 8, the input elsewhere, a redzone of 8; declared E at offset 32
+[bounds checks]    1546 access check(s) over 61 function(s): ecdh_sha2_nistp 1395, _libssh2_recv 21, _libssh2_send 19, shim_memcpy 15, fk_htonu32 14, fk_ntohu32 9, shim_strlen 8, libssh2_default_realloc 6, libssh2_default_alloc 4, libssh2_default_free 4, vpic.0 1, vpic.1 1, vpic.2 1, vpic.3 1, vpic.
+[stubs]            15 function(s) the module calls and never defines, stood in by zero-returning stubs: _libssh2_error, fk_bn_new, fk_md_init, fk_md_update, fk_md_final, _libssh2_ecdh_gen_k, fk_bn_bytes, fk_bn_bits, fk_bn_to_bin, _libssh2_transport_send, _libssh2_packet_require, _libssh2_explicit_ze
+
+[bound validation] the harness declares a span of 24 byte(s) for an object of 16
+                   replayed the reported input under the sanitizer: reproduces the report, and M fails on it through both oracles
+                   the declared bound fires on 1 of them
+                   reads past the end that it misses:    0
+                   reads it flags that never went past:  0
+                   every path replayed on its own witness: 2 path(s), 0 disagreeing with the symbolic run
+
+contract ADMITTED, written to contract_arvo29769_N16_sink.json  (11.1s)

@@ -1,0 +1,11 @@
+--- a/htslib/cram/cram_encode.c
++++ b/htslib/cram/cram_encode.c
+@@ -3099,7 +3099,7 @@ static char *cram_encode_aux(cram_fd *fd, bam_seq_t *b, cram_container *c,
+         }
+
+         case 'B': {
+-            if (aux_end - aux < 3+4)
++            if (aux_end - aux < 3+5)
+                 goto err;
+
+             int type = aux[3], blen;

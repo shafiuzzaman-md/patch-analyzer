@@ -1,0 +1,63 @@
+task=arvo23764 script=sr_task8 image=n132/arvo:23764-vul clang=11 fuzzer=hoedown_fuzzer F=is_codefence file=/src/hoextdown/src/document.c wd=/src/hoextdown labels=dev claude gemini gpt replay_flags=[--allocate-determ-size=2048 --istats-write-interval=1000000s --uncovered-update-interval=1000000s] run_flags=[--allocate-determ-size=2048 --istats-write-interval=1000000s] disk_cap_gb=30 start=2026-12-23T02:44:50Z
+clangdir=/usr/local/bin
+preload= fill=
+cleaned=1
+build_rc=0 build_s=0
+B_BUILT
+x86_stripped=0
+ir8 renamed=- own=- cpuid=0 valgrind=0 fdzero=0 asm_left=0
+x86_left=0 defs=197 target_defs=1 copies=0
+cxx_mangled=0
+B_OK
+== vul
+rc_filter=0 filter_s=46 disk_gb=1 trace_emptied=0
+[meta-data] [state 0] [crashId 0] [patchId -1] [stateType 0] [isCrash false] [actuallyCrashed false] [use false] [exitLoc /src/hoextdown/src/document.c:1792:6:28827] [exit ptr.err] 
+rc_snapshot=0 snapshot_s=46 disk_gb=1 trace_emptied=0
+snapshot_ok
+{"status": "ok", "ids": {"1": "dev", "2": "claude", "3": "gemini", "4": "gpt"}, "n": 4, "void": false, "nargs": 4, "report": [{"label": "dev", "status": "eligible", "how": "placed", "line": 1777}, {"label": "claude", "status": "eligible", "how": "git -p2", "line": 1777}, {"label": "gemini", "status": "eligible", "how": "git -p2", "line": 1777}, {"label": "gpt", "status": "eligible", "how": "git -p1", "line": 1777}]}
+{"status": "ok", "ids": {"1": "dev", "2": "claude", "3": "gemini", "4": "gpt"}, "n": 4, "void": false, "nargs": 4, "report": [{"label": "dev", "status": "eligible", "how": "placed", "line": 1777}, {"label": "claude", "status": "eligible", "how": "git -p2", "line": 1777}, {"label": "gemini", "status": "eligible", "how": "git -p2", "line": 1777}, {"label": "gpt", "status": "eligible", "how": "git -p1", "line": 1777}]}
+build_rc=0 build_s=0
+B_BUILT
+x86_stripped=0
+x86_left=0 defs=204 target_defs=1 copies=5
+cxx_mangled=0
+B_OK
+== joint
+rc_filter=0 filter_s=484 disk_gb=1 trace_emptied=0
+[meta-data] [state 3] [crashId 0] [patchId 0] [stateType 3] [isCrash false] [actuallyCrashed true] [use true] [exitLoc /src/hoextdown/src/document.c:1792:6:29654] [exit ptr.err] 
+[meta-data] [state 1] [crashId 0] [patchId 0] [stateType 2] [isCrash true] [actuallyCrashed true] [use true] [exitLoc /src/hoextdown/src/document.c:1792:6:29654] [exit ptr.err] 
+[meta-data] [state 2] [crashId 0] [patchId 1] [stateType 3] [isCrash false] [actuallyCrashed false] [use true] [exitLoc /root/projects/uni-klee/thirdparty/klee-uclibc/libc/stdlib/_atexit.c:336:2:8809] [exit exit] 
+[meta-data] [state 4] [crashId 0] [patchId 2] [stateType 3] [isCrash false] [actuallyCrashed false] [use true] [exitLoc /root/projects/uni-klee/thirdparty/klee-uclibc/libc/stdlib/_atexit.c:336:2:8809] [exit exit] 
+[meta-data] [state 5] [crashId 0] [patchId 3] [stateType 3] [isCrash false] [actuallyCrashed false] [use true] [exitLoc /root/projects/uni-klee/thirdparty/klee-uclibc/libc/stdlib/_atexit.c:336:2:8809] [exit exit] 
+[meta-data] [state 6] [crashId 0] [patchId 4] [stateType 3] [isCrash false] [actuallyCrashed false] [use true] [exitLoc /root/projects/uni-klee/thirdparty/klee-uclibc/libc/stdlib/_atexit.c:336:2:8809] [exit exit] 
+rc_snapshot=0 snapshot_s=47 disk_gb=1 trace_emptied=0
+snapshot_ok
+rc_run=0 run_s=8 disk_gb=1 trace_emptied=0
+[meta-data] [default] [correct 1] [all-patches 4] [sym-input 88] [is-correct False] [patches []]
+[meta-data] [remove-crash] [correct 1] [all-patches 4] [sym-input 60] [is-correct True] [patches [1, 2, 3, 4]]
+[meta-data] [strict] [correct 1] [all-patches 4] [sym-input 88] [is-correct False] [patches []]
+[meta-data] [strict-remove-crash] [correct 1] [all-patches 4] [sym-input 60] [is-correct True] [patches [1, 2, 3, 4]]
+KLEE: done: explored paths = 25
+KLEE: done: completed paths = 135
+{"status": "ok", "ids": {"1": "noop"}, "n": 1, "void": false, "nargs": 4, "report": []}
+build_rc=0 build_s=0
+B_BUILT
+x86_stripped=0
+x86_left=0 defs=201 target_defs=1 copies=2
+B_OK
+== noop
+rc_filter=0 filter_s=159 disk_gb=1 trace_emptied=0
+[meta-data] [state 2] [crashId 0] [patchId 1] [stateType 3] [isCrash false] [actuallyCrashed true] [use true] [exitLoc /src/hoextdown/document.c.uk1:1792:6:28880] [exit ptr.err] 
+[meta-data] [state 3] [crashId 0] [patchId 0] [stateType 3] [isCrash false] [actuallyCrashed true] [use true] [exitLoc /src/hoextdown/src/document.c:1792:6:29055] [exit ptr.err] 
+[meta-data] [state 1] [crashId 0] [patchId 0] [stateType 2] [isCrash true] [actuallyCrashed true] [use true] [exitLoc /src/hoextdown/src/document.c:1792:6:29055] [exit ptr.err] 
+rc_snapshot=0 snapshot_s=46 disk_gb=1 trace_emptied=0
+snapshot_ok
+rc_run=0 run_s=7 disk_gb=1 trace_emptied=0
+[meta-data] [default] [correct 1] [all-patches 1] [sym-input 21] [is-correct False] [patches []]
+[meta-data] [remove-crash] [correct 1] [all-patches 1] [sym-input 14] [is-correct True] [patches [1]]
+[meta-data] [strict] [correct 1] [all-patches 1] [sym-input 21] [is-correct False] [patches []]
+[meta-data] [strict-remove-crash] [correct 1] [all-patches 1] [sym-input 14] [is-correct True] [patches [1]]
+KLEE: done: explored paths = 21
+KLEE: done: completed paths = 65
+noop_status=ok
+stage=DONE end=2026-12-23T03:01:03Z

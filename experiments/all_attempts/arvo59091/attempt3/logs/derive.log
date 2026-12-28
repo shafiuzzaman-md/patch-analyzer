@@ -1,0 +1,39 @@
+boundary: the program's own _dwarf_memcpy_noswap_bytes appended
+contract synthesis: synthesising a harness for _dwarf_read_line_table_header, domain = chosen by the agent, up to 11 rounds
+proposer: carve
+
+  loop: facts from facts.py; F's call tree 5 function(s); COV asks for slice lines 192 203 206 214 223 224 225 228 232 236 241 247 260 266 277 285 292 298 303 308 323 399 406 416 423 429 431 433 436 448 449 451 456 473 478 490 491 492 502 503 505 511 513 516 517 518 527 529 536 540 549 553 563 574 575 580 587 592 596 612 616 621 622 624 628 629 630 632 637 638 640 647 649 656 662 663 677 679 681 685 687 692 709 735 740 744 745 747 751 752 753 755 759 760 761 762 769 771 778 779 780 787 790 792 801 807 815 821 830 832 835 837 844 846 849 851 858 860 863 865 872 878 886 889 892 899 902 905 912 919 920 921 923 925 944 957 966 970, claude_opus_4_6__stage4_passed 957 958 959 960 961 962 963 964 966, gemini_3_1_pro__stage4_passed 957 958 959 960 961 962 963 964 966, gpt_5_4_codex__stage4_passed 957 958 959 960 961 962 963 964 966, patched 957 958 959 960 961 962 963 964 966
+  encoding round 1: 11 source(s) translated, 11 admitted
+  encoding: 10 contributing source(s) of the reported access are not in the domain (source 0 at line 970, source 15 at line 574, source 18 at line 676, source 20 at line 776, source 9 at line 428, source 14 at line 536): the domain holds no byte for them, so inputs that decide M through them are outside it
+  relaxation: the PoC's values fail M natively through this harness 
+  relaxation step 1, the PoC path alone (every location held at its PoC value): the run did not happen: BuildError: clang-14 -O0 -g -S
+/opt/vp/work/synth_arvo59091/relax/p1/s01/derive/spec/wrapper_spec.c:140:39: error: unknown type name 'Dwarf_Debug'
+/opt/vp/work/synth_arvo59091/relax/p1/s01/derive/spec
+  relaxation: no domain (the PoC path did not run: the run did not happen: BuildError: clang-14 -O0 -g -S
+/opt/vp/work/synth_arvo59091/relax/p1/s01/derive/spec/wrapper_spec.c:140:39: error: unknown type name 'Dwarf_Debug'
+/opt/vp/work/synth_arvo59091/relax/p1/s01/derive/spec); the analysis's plan stands
+  domain agent round 1: region 0 offset 0 -- the gate passes
+  round 1: DOMAIN_WIDTH -- the domain agent's gated plan has 1 deciding byte(s), the run's input 2: synthesis runs again at N=1
+
+DOMAIN_WIDTH: the domain agent's gated plan has 1 deciding byte(s), the run's input 2: synthesis runs again at N=1
+boundary: the program's own _dwarf_memcpy_noswap_bytes appended
+contract synthesis: synthesising a harness for _dwarf_read_line_table_header, domain = all 1-byte inputs, up to 11 rounds
+proposer: carve
+
+  loop: facts from facts.py; F's call tree 5 function(s); COV asks for slice lines 192 203 206 214 223 224 225 228 232 236 241 247 260 266 277 285 292 298 303 308 323 399 406 416 423 429 431 433 436 448 449 451 456 473 478 490 491 492 502 503 505 511 513 516 517 518 527 529 536 540 549 553 563 574 575 580 587 592 596 612 616 621 622 624 628 629 630 632 637 638 640 647 649 656 662 663 677 679 681 685 687 692 709 735 740 744 745 747 751 752 753 755 759 760 761 762 769 771 778 779 780 787 790 792 801 807 815 821 830 832 835 837 844 846 849 851 858 860 863 865 872 878 886 889 892 899 902 905 912 919 920 921 923 925 944 957 966 970, claude_opus_4_6__stage4_passed 957 958 959 960 961 962 963 964 966, gemini_3_1_pro__stage4_passed 957 958 959 960 961 962 963 964 966, gpt_5_4_codex__stage4_passed 957 958 959 960 961 962 963 964 966, patched 957 958 959 960 961 962 963 964 966
+  domain agent: the gated plan of 1 deciding byte(s) from the run at another width (region 0 offset 0)
+  agent edit: the agent drafts the harness from the facts and the analysis's draft, up to 8 round(s)
+  agent edit round 1: HARNESS_CHECK_FAILED -- C3: vp_pair_bound differs from the draft's (the length bound beside its pointer is locked); C3: the closure #defines STANDARD_OPERAND_COUNT_DWARF3, which _dwarf
+  round 1: HARNESS_CHECK_FAILED -- C3: vp_pair_bound differs from the draft's (the length bound beside its pointer is locked); C3: the closure #defines STA
+  cost: $5.75 spent on this task by every agent, of which $4.62 by this one
+  agent edit round 2: HARNESS_CHECK_FAILED -- DOMAIN: klee_assume with no evidence from the vulnerable version (klee_assume(r == 0 || r == 1), klee_assume(r == 0 || r == 1), klee_assume(delta <= avail)); a 
+  round 2: HARNESS_CHECK_FAILED -- DOMAIN: klee_assume with no evidence from the vulnerable version (klee_assume(r == 0 || r == 1), klee_assume(r == 0 || r
+  cost: $15.34 spent on this task by every agent, of which $14.21 by this one
+  agent edit round 3: HARNESS_CHECK_FAILED -- C2: the stub _dwarf_decode_line_string_form forces its outputs by its argument return_str_io, which cuts off line 203: a branch that decides reaching the vulner
+  round 3: HARNESS_CHECK_FAILED -- C2: the stub _dwarf_decode_line_string_form forces its outputs by its argument return_str_io, which cuts off line 203: a
+  cost: $28.42 spent on this task by every agent, of which $27.29 by this one
+  round 4: the agent gave no reply: [agent rate limited] You've hit your weekly limit · resets Dec 5, 1am (UTC)
+
+
+AGENT_RATE_LIMITED: You've hit your weekly limit · resets Dec 5, 1am (UTC)
+DOMAIN_DERIVED arvo59091 N=1 (declared by contract synthesis, not given) 2026-11-29T11:10:24+00:00

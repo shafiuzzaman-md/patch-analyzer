@@ -1,0 +1,44 @@
+--- a/libyara/modules/dotnet.c
++++ b/libyara/modules/dotnet.c
+@@ -204,28 +204,39 @@
+ {
+   BLOB_PARSE_RESULT blob_result;
+   int i = 0;
++  size_t remaining;
+ 
+   const uint8_t* offset = pe->data + metadata_root + us_header->Offset;
+   const uint8_t* end_of_header = offset + us_header->Size;
+ 
+   // Make sure end of header is not past end of PE, and the first entry MUST be
+   // a single NULL byte.
+-  if (!fits_in_pe(pe, offset, us_header->Size) || *offset != 0x00)
++  if (us_header->Size < 1 || !fits_in_pe(pe, offset, us_header->Size) ||
++      *offset != 0x00)
+     return;
+ 
+   offset++;
+ 
+   while (offset < end_of_header)
+   {
++    remaining = (size_t) (end_of_header - offset);
+     blob_result = dotnet_parse_blob_entry(pe, offset);
+ 
+-    if (blob_result.size == 0 || !fits_in_pe(pe, offset, blob_result.length))
++    if (blob_result.size == 0 || blob_result.size > remaining)
+     {
+       set_integer(i, pe->object, "number_of_user_strings");
+       return;
+     }
+ 
+     offset += blob_result.size;
++    remaining = (size_t) (end_of_header - offset);
++
++    if (blob_result.length > remaining)
++    {
++      set_integer(i, pe->object, "number_of_user_strings");
++      return;
++    }
++
+     // Avoid empty strings, which usually happen as padding at the end of the
+     // stream.
+ 

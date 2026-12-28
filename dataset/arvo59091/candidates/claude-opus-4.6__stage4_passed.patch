@@ -1,0 +1,29 @@
+diff --git a/src/lib/libdwarf/dwarf_line.c b/src/lib/libdwarf/dwarf_line.c
+index 5bcde8ad..ccc8c59f 100644
+--- a/src/lib/libdwarf/dwarf_line.c
++++ b/src/lib/libdwarf/dwarf_line.c
+@@ -2382,6 +2382,11 @@ _dwarf_decode_line_udata_form(Dwarf_Debug dbg,
+             ltype != DW_LNCT_size) {
+             break;
+         }
++        if (lp >= line_end_ptr) {
++            _dwarf_error(dbg, error,
++                DW_DLE_LINE_TABLE_BAD);
++            return DW_DLV_ERROR;
++        }
+         *return_val = *lp;
+         *line_ptr = lp+1;
+         return DW_DLV_OK;
+diff --git a/src/lib/libdwarf/dwarf_line_table_reader_common.h b/src/lib/libdwarf/dwarf_line_table_reader_common.h
+index b4d24abf..54875698 100644
+--- a/src/lib/libdwarf/dwarf_line_table_reader_common.h
++++ b/src/lib/libdwarf/dwarf_line_table_reader_common.h
+@@ -1060,7 +1060,7 @@ _dwarf_read_line_table_header(Dwarf_Debug dbg,
+         Dwarf_Unsigned j = 0;
+         int dres = 0;
+ 
+-        if (line_ptr > line_ptr_end) {
++        if (line_ptr >= line_ptr_end) {
+             _dwarf_error(dbg, err, DW_DLE_LINE_NUMBER_HEADER_ERROR);
+             return DW_DLV_ERROR;
+         }

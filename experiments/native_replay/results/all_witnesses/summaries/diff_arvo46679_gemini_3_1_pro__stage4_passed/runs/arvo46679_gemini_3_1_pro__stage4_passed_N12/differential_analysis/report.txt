@@ -1,0 +1,54 @@
+[2] judging the candidate  (domain pinned to the declared input, for counting)
+target arvo46679: sc_hsm_list_files    candidate: gemini_3_1_pro__stage4_passed.c    domain: the 12-byte inputs the harness admits, of 79228162514264337593543950336, as the counter measures them
+contract:  C_vul, contract_arvo46679_N12_sink.json
+contract:  bound (not found), harness harness_arvo46679_agent.c, violation on 9 path(s), checked on the reported input under the sanitizer: reproduces the report, and M fails on it
+[2] recvbuf, a local of sc_hsm_list_files, takes the engine's object in both versions (local_rewrite.py)
+[2] own harness: from the candidate's own PoC run: 286 pre-state byte(s) of its own, its object 1014 byte(s) (shared 1014), the same call results
+[2] own harness: region 0: the vulnerable run's pointer word(s) at [60600, 60608, 60680, 60696, 61040, 62392, 62400, 62472, 62488, 62584, 62600, 62608, 62912, 64136, 64248, 64256, 64344, 64360, 64440, 64456, 64464] have no pointee in the candidate's run; H's are kept there
+[2] own harness: two runs of the vulnerable program differ on 118 carved byte(s), argument(s) none and 0 recorded result(s): the environment's, kept as the shared harness has them
+
+[2] syntactic diff: 10 blocks aligned, 6 removed, 9 added
+[2] stubs: 4 function(s) the module calls and never defines, stood in by zero-returning stubs on both sides: sc_format_apdu, sc_do_log, sc_strerror, sc_do_log_color
+[2] own harness check: the PoC input through it with the candidate: bound quiet, guard page quiet; the candidate's PoC run: does not reproduce  -> agrees
+[2] the changed code reads none of the object, so varying the object cannot exercise it (the changed code reads nothing of the object)
+[2] the change also depends on card (param 0), card->ctx (param 0.0.0), card->max_send_size (param 0.0.8), buflen (param 2), which the harness holds concrete
+[2] the change reaches 3 object(s) the carve does not hold; judging over the carve there is
+[2] probes: 6 region + 74 bound on the vulnerable side, 9 + 79 on the candidate
+[2] object-gated access checks by function: vulnerable sc_hsm_list_files 57, shim_memcpy 15; candidate sc_hsm_list_files 62, shim_memcpy 15
+
+[2] symbolic run: 33 classified paths in 23.8s, exploration PARTIAL  (the run hit its limit and dumped remaining states; 97 state(s) terminated early)
+[2] cut points: 0 (off)
+[2] paths that ended before the epilogue: {'vpm': 1, 'early': 97}
+[2]   attributed: 0 to the candidate, 1 to the vulnerable version, 0 to neither
+[2]   of the 1 killed in the vulnerable version, 1 carried the candidate's window record; the candidate had read past the bound on 0 of them
+[2] observation: [8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 255] byte(s) per path, from the log
+[2] past_recording=0: path(s) on which a replayed callee was called past its recording and returned a stub's zero
+[2] replay_mismatch=0: path(s) on which a replayed callee got an argument other than the one its result was recorded with
+[2] measured: buflen (param 2) was symbolic at the call
+[2] measured: card->max_send_size (param 0.0.8) was concrete at the call
+[2] not measured: card (param 0), card->ctx (param 0.0.0) (the debug info does not settle how to read it, or it is not one plain integer); nothing is claimed about these
+[2] DOMAIN BLIND: 1 of the change's dependencies were concrete at the call, so this comparison could not see the change on them
+[2] path classes: {'effects_agree': 2, 'effects_differ': 28, 'crash_removed': 3}
+[2] the changed code ran on 33 of 33 path(s) of C_vul
+[2] native enumeration does not apply: 4 live domain byte(s), 4294967296 inputs, more than 65536
+ANALYSIS_BUDGET_EXHAUSTED: the exploration stopped at its time or memory limit after 33 classified path(s); what follows rests on the paths seen
+[2] the candidate's change: 3 of 3 line(s) of f it touches reached, 4 of 4 of its own changed lines
+BUDGET: {"base": 20, "escalated": null, "verdict_from": 20, "base_limits": {"time": 20, "memory": 8000, "solver": "z3", "optimize_array": "all"}, "base_stopped_by": ["time"], "verdict_rests_on": {"time": 20, "memory": 8000, "solver": "z3", "optimize_array": "all"}, "sym_cap": {"base": {"block": 65536, "target": 0}, "escalated": null, "verdict_from": {"block": 65536, "target": 0}}}
+RECORDING: {"aliases_not_kept": 0, "callees": [], "replay": true, "rw_on_input": 0, "unchecked_calls": 0, "unreplayed_writes": 0}
+[2] havoc stubs model the callee's return value and the direct pointees of its pointer arguments only; writes to globals and below those pointees are not modelled (the same gap as the zero stub)
+
+VERDICT: Complete fix but functionality differs   [PARTIAL]
+HARNESS: own
+PROVENANCE: agent-edited (patch-blind) (agent rounds 1, agent calls 1, cost 1.8335) loop=exhaustive coverage=full
+HAVOC: havoc_paths=0 havoc_callees=- havoc_misaligned=0 havoc_args_differ=0
+PAST_RECORDING: 0
+  domain: the 12-byte inputs the harness admits, of 79228162514264337593543950336; the counter measures how many, and the verdict is over those
+  violation (the reported bug was reproduced): True
+  crashing inputs the patch fixes:      3 path(s)
+  clean inputs whose behaviour changed: 28 path(s)
+  inputs on which it still reads past:  0 path(s)
+  flags: ['DOMAIN_BLIND']
+  handed to patch impact analysis: 33 classified path(s)
+  witness, crash fixed: b'\x00\x00\x01\x00\x00\x00\x00\x00\x00\x00\x00\x00'  (test000024)
+  witness, behaviour changed: b'\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'  (test000003)
+[2] phase time: 26.1s of 20s allowed for the exploration

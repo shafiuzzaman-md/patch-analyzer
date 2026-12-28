@@ -1,0 +1,19 @@
+[1] contract already admitted, reusing contract_arvo53740_N14_sink.json
+
+[1] C: extending contract_arvo53740_N14_sink.json once with the bytes 1 candidate(s)' changes decide on
+[1] C: noop: unchanged program
+[1] C: no candidate changes the function, so C is C_vul
+[1] C: noop is judged on contract_arvo53740_N14_sink.json
+[1] PoC on the candidate: the report reproduces (heap-buffer-overflow in bfd_pef_parse_traceback_table): Incomplete fix, witnessed by the PoC
+
+contract for bfd_pef_parse_traceback_table  (harness harness_arvo53740_agent.c, admitted: True)
+  bound         (not found)
+  exploration   7 paths, completed: False
+  domain        None of 5192296858534827628530496329220096 14-byte inputs admitted, None excluded, counted: True
+  coverage      39 of 58 blocks
+  poc           b'\xff\x08\xe3.\x00\x00\x00\xb8\x00\x00\x00\x00\x00\x00': faulted True, declared bound fired True
+  violation        present True, on 1 path(s)
+  validation    bound fires on 1 of 8 replayed, missed 0, spurious 0
+  stubs         2 function(s) the module never defines, stood in: fprintf, vprr__bfd_alloc
+  closure       9263 byte(s) from the agent: 53 macro(s), 22 type(s), 19 function(s): _bfd_bool_bfd_false_error, _bfd_bool_bfd_true, _bfd_dummy_target, _bfd_malloc_and_read, _bfd_no_cleanup, bfd_alloc, bfd_bread, bfd_get_file_size
+  synthesis     2 round(s): 1: HARNESS_CHECK_FAILED; 2: ADMITTED

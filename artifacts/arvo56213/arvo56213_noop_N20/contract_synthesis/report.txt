@@ -1,0 +1,19 @@
+[1] contract already admitted, reusing contract_arvo56213_N20_sink.json
+
+[1] C: extending contract_arvo56213_N20_sink.json once with the bytes 1 candidate(s)' changes decide on
+[1] C: noop: unchanged program
+[1] C: no candidate changes the function, so C is C_vul
+[1] C: noop is judged on contract_arvo56213_N20_sink.json
+[1] PoC on the candidate: the report reproduces (heap-buffer-overflow in sc_hsm_write_ef): Incomplete fix, witnessed by the PoC
+
+contract for sc_hsm_write_ef  (harness harness_arvo56213_agent.c, admitted: True)
+  bound         (not found)
+  exploration   3063 paths, completed: False
+  domain        1461501637330902918203684832716283019655932542976 of 1461501637330902918203684832716283019655932542976 20-byte inputs admitted, 0 excluded, counted: True
+  coverage      31 of 31 blocks
+  poc           b'\x90>\x00\x00\xd0\x04\x00\x00\x00\x00\x00\x00\xd0\x04\x00\x00\x00\x00\x00\x00': faulted True, declared bound fired True
+  violation        present True, on 2784 path(s)
+  validation    bound fires on 1 of 1 replayed, missed 0, spurious 0
+  stubs         1 function(s) the module never defines, stood in: sc_do_log
+  closure       2076 byte(s) from the agent: 12 macro(s), 0 type(s), 0 function(s)
+  synthesis     9 round(s): 1: HARNESS_CHECK_FAILED; 2: HARNESS_CHECK_FAILED; 3: HARNESS_CHECK_FAILED; 4: COVERAGE_INCOMPLETE; 5: COVERAGE_INCOMPLETE; 6: COVERAGE_INCOMPLETE; 7: COVERAGE_INCOMPLETE; 8: COVERAGE_INCOMPLETE; 9: SYNTHESIS_BUDGET_EXHAUSTED

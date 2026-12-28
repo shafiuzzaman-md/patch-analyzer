@@ -1,0 +1,19 @@
+[1] contract already admitted, reusing contract_arvo23433_N24_sink.json
+
+[1] C: extending contract_arvo23433_N24_sink.json once with the bytes 1 candidate(s)' changes decide on
+[1] C: noop: unchanged program
+[1] C: no candidate changes the function, so C is C_vul
+[1] C: noop is judged on contract_arvo23433_N24_sink.json
+[1] PoC on the candidate: the report reproduces (heap-buffer-overflow in findNextBorderPixel): Incomplete fix, witnessed by the PoC
+
+contract for findNextBorderPixel  (harness harness_arvo23433_agent.c, admitted: True)
+  bound         (not found)
+  exploration   683 paths, completed: False
+  domain        None of 6277101735386680763835789423207666416102355444464034512896 24-byte inputs admitted, None excluded, counted: True
+  coverage      8 of 8 blocks
+  poc           b'\x1f\x02\x00\x00\x7f\xff\xff\xff\xff\x02\xff\xff\x12\x00\x00\x00\x03\x00\x00\x00\x04\x00\x00\x00': faulted True, declared bound fired True
+  violation        present True, on 289 path(s)
+  validation    bound fires on 1 of 655 replayed, missed 0, spurious 0
+  stubs         21 function(s) the module never defines, stood in: pixGetDepth, returnErrorPtr, pixClone, boxaCreate, ptaCreate, ptaaCreate, lept_stderr, pixDestroy, boxaDestroy, ptaDestroy, ptaaDestroy, numaaDestroy
+  closure       95 byte(s) from the agent: 0 macro(s), 0 type(s), 0 function(s)
+  synthesis     2 round(s): 1: DOMAIN_ALL_CRASHING; 2: ADMITTED

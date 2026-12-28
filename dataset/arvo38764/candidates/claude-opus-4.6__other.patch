@@ -1,0 +1,11 @@
+--- a/libarchive/libarchive/archive_read_support_format_iso9660.c
++++ b/libarchive/libarchive/archive_read_support_format_iso9660.c
+@@ -1007,7 +1007,7 @@
+ 		p = b;
+ 		b += iso9660->logical_block_size;
+ 		step -= iso9660->logical_block_size;
+-		for (; *p != 0 && p < b && p + *p <= b; p += *p) {
++		for (; *p != 0 && p < b && p + *p <= b && *p > DR_name_offset; p += *p) {
+ 			struct file_info *child;
+ 
+ 			/* N.B.: these special directory identifiers

@@ -1,0 +1,81 @@
+$ cd /opt/vp
+$ VP_TARGET=arvo34652 VP_SINK_OBJECT=1 /usr/bin/python3 /opt/vp/verify.py --target arvo34652 --candidate noop --n 14 --max-time 1800 --max-memory 8000 --count-time 1200 --rounds 1 --model claude-sonnet-5 --candidates patched,claude_opus_4_6__stage4_passed,gemini_3_1_pro__stage4_passed,gpt_5_4_codex__stage4_passed,noop --count
+# 2026-11-29T09:58:15+0000  exit 0  6596.0s
+# ----------------------------------------------------------------------
+=== mrb_format_float, candidate noop, all 14-byte inputs ===
+
+[1] contract already admitted, reusing contract_arvo34652_N14_sink.json
+
+[1] C: extending contract_arvo34652_N14_sink.json once with the bytes 1 candidate(s)' changes decide on
+[1] C: noop: unchanged program
+[1] C: no candidate changes the function, so C is C_vul
+[1] C: noop is judged on contract_arvo34652_N14_sink.json
+[1] PoC on the candidate: the report reproduces (heap-buffer-overflow in mrb_format_float): Incomplete fix, witnessed by the PoC
+[2] judging the candidate  (domain pinned to the declared input, for counting)
+target arvo34652: mrb_format_float    candidate: noop.c    domain: the 14-byte inputs the harness admits, of 5192296858534827628530496329220096, as the counter measures them
+contract:  C_vul, contract_arvo34652_N14_sink.json
+contract:  bound (not found), harness harness_arvo34652_agent.c, violation on 12 path(s), checked on the reported input under the sanitizer: reproduces the report, and M fails on it
+[2] own harness: the shared one: the candidate's F is the program's own, so its PoC run is the vulnerable one
+
+[2] syntactic diff: 152 blocks aligned, 0 removed, 0 added
+[2] the changed code reads none of the object, so varying the object cannot exercise it (the changed code reads nothing of the object)
+[2] the change depends on nothing beyond the declared object
+[2] probes: 0 region + 351 bound on the vulnerable side, 0 + 351 on the candidate
+[2] object-gated access checks by function: vulnerable mrb_format_float 351; candidate mrb_format_float 351
+[2] the candidate's violation of M ended 8 path(s) before the vulnerable version ran; replayed alone on 8 witness(es), the vulnerable version fails M on 8
+
+[2] symbolic run: 5840 classified paths in 1794.4s, exploration completed
+[2] cut points: 0 (off)
+[2] paths that ended before the epilogue: {'vpm': 8}
+[2]   attributed: 8 to the candidate, 0 to the vulnerable version, 0 to neither
+[2] observation: [0, 1, 2, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 129] byte(s) per path, from the log
+[2] past_recording=0: path(s) on which a replayed callee was called past its recording and returned a stub's zero
+[2] replay_mismatch=0: path(s) on which a replayed callee got an argument other than the one its result was recorded with
+[2] path classes: {'patch_not_reached': 5828, 'candidate_violates_bound': 12}
+[2] the changed code ran on 8 of 5840 path(s) of C_vul
+UNCHANGED_PROGRAM: noop.c changes no block of mrb_format_float
+BUDGET: {"base": 1800, "escalated": null, "verdict_from": 1800, "base_limits": {"time": 1800, "memory": 8000, "solver": "z3", "optimize_array": "all"}, "base_stopped_by": [], "verdict_rests_on": {"time": 1800, "memory": 8000, "solver": "z3", "optimize_array": "all"}, "sym_cap": {"base": {"block": 65536, "target": 0}, "escalated": null, "verdict_from": {"block": 65536, "target": 0}}}
+RECORDING: {"aliases_not_kept": 0, "callees": [], "replay": false, "rw_on_input": 0, "unchecked_calls": 0, "unreplayed_writes": 0}
+[2] havoc stubs model the callee's return value and the direct pointees of its pointer arguments only; writes to globals and below those pointees are not modelled (the same gap as the zero stub)
+[2] RESTS_ON_CITED_SOURCE: fmt at src-vul/mruby/mrbgems/mruby-sprintf/src/sprintf.c:147; prec at src-vul/mruby/mrbgems/mruby-sprintf/src/sprintf.c:786, src-vul/mruby/mrbgems/mruby-sprintf/src/sprintf.c:789, src-vul/mruby/mrbgems/mruby-sprintf/src/sprintf.c:797; buf_size, prec at src-vul/mruby/mrbgems/mruby-sprintf/src/sprintf.c:1149, src-vul/mruby/mrbgems/mruby-sprintf/src/sprintf.c:1158, src-vul/mruby/mrbgems/mruby-sprintf
+
+VERDICT: Incomplete fix   [EXHAUSTIVE]
+HARNESS: own
+PROVENANCE: agent-edited (patch-blind) (agent rounds 5, agent calls 5, cost 8.6952) loop=exhaustive coverage=partial (COVERAGE_INCOMPLETE: slice 108 109 176 194)
+CANDIDATE_PROVENANCE: analysis
+HAVOC: havoc_paths=0 havoc_callees=- havoc_misaligned=0 havoc_args_differ=0
+PAST_RECORDING: 0
+  domain: the 14-byte inputs the harness admits, of 5192296858534827628530496329220096; the counter measures how many, and the verdict is over those
+  violation (the reported bug was reproduced): True  (on 8 path(s) the vulnerable version never ran, so its bound bit is absent there)
+  crashing inputs the patch fixes:      0 path(s)
+  clean inputs whose behaviour changed: 0 path(s)
+  inputs on which it still reads past:  12 path(s)
+  flags: ['VULNERABLE_NOT_RUN', 'VULNERABLE_ON_WITNESS', 'RESTS_ON_CITED_SOURCE']
+  handed to patch impact analysis: 5840 classified path(s)
+  witness, still reads past: b'x\x00\x00\x00\x00\x00\x00\x00f+\x00\x00\x00\x00'  (test000062)
+[2] phase time: 1794.4s of 1800s allowed for the exploration
+
+[3] quantifying the impact  (under /opt/counting/bin/python)
+target arvo34652, candidate noop, counting with ganak over vp_cut:1B, vp_input:30B, vp_mfail:1B, vp_mfail_1:1B, vp_rec:12B, vp_unsound_addr:8B, vp_unsound_size:4B, vp_win:12B; projected onto vp_input; symbolic on some paths only, counted as a havoc stub's values are: vp_unsound_addr, vp_unsound_size
+  worst-cell assignment: {}
+verdict Incomplete fix [EXHAUSTIVE], 5840 classified path(s) from differential analysis
+  the domain is the 0 inputs the harness admits, of 5192296858534827628530496329220096, counted here: every path's constraint carries the harness's klee_assume
+  vulnerability impact
+    removed                     0   crashing inputs the patch removes
+    remaining                   0   crashing inputs that remain, the fix is incomplete
+  functionality impact
+    introduced                  0   clean inputs it makes violate the bound
+    divergent                   0   the observable effects differ
+    equivalent                  0   observationally equivalent
+    1 path(s) not counted, so every cell is a lower bound and the cells do not sum to the domain
+    total                       0   None% of the domain counted; an absence claim reaches no further
+cells removed=0 remaining=0 introduced=0 divergent=0 equivalent=0 trivially_equivalent=0 environment_incomplete=0 candidate_off_object=0 total=0 domain=0 uncounted=1 counting=exact
+counting time: 4800.6s, 1200s allowed per path, 4800s in all
+
+COUNT_BUDGET_EXHAUSTED: 1 of 5840 path(s) could not be counted, 1 at the counter's time limit: the worst-cell count under the havoc stubs failed: grouping the paths did not return in time (the phase's 4800s are spent; 5461435 pair(s) of 5840 path
+  Some paths could not be counted: their constraints were not written, or the counter did not return. The cells therefore do not partition the domain, and the impact cannot be read as covering it.
+CONTRACT: {"added": [], "built_from": ["noop"], "contract": "contract_arvo34652_N14_sink.json", "determined": [], "domain": {"agent": {"gate": null, "locations": null, "ok": null}, "held_rule": 4, "input_bytes": 14, "rule": null}, "introduced_variables": [], "new_observables": [], "status": "UNCHANGED_PROGRAM", "unresolved": [], "vulnerability_part": "contract_arvo34652_N14_sink.json", "why_C_vul": "no candidate's change adds a deciding byte"}
+
+total time 6595.9s
+=== verification output: Incomplete fix   [EXHAUSTIVE] ===
+=== impact output: partial, COUNT_BUDGET_EXHAUSTED: 1 of 5840 path(s) could not be counted, 1 at the counter's time limit: the worst-cell count under the havoc stubs failed: grouping the paths did not return in time (the phase's 4800s are spent; 5461435 pair(s) of 5840 path   removed=0 remaining=0 introduced=0 divergent=0 equivalent=0 trivially_equivalent=0 environment_incomplete=0 candidate_off_object=0 total=0 domain=0 uncounted=1 counting=exact ===

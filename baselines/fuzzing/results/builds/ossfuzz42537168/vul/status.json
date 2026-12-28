@@ -1,0 +1,31 @@
+{
+ "task": "ossfuzz42537168",
+ "cand": "vul",
+ "rc": 0,
+ "seconds": 85,
+ "fuzzer": "pdf_fuzzer",
+ "apply": "none",
+ "compile_rc": "0",
+ "sha_before": "24230912b7bc629e47143dc0500fb81e439fad3994c04553001e9c3fa10eeb5a",
+ "sha_after": "24230912b7bc629e47143dc0500fb81e439fad3994c04553001e9c3fa10eeb5a",
+ "poc_rc": "1",
+ "engine": "libf",
+ "patch_source": "original diff",
+ "rebuilt": false,
+ "poc": {
+  "error": "==1916==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x51d000001288 at pc 0x55be49b8f8d6 bp 0x7ffe69248930 sp 0x7ffe69248928",
+  "summary": "SUMMARY: AddressSanitizer: heap-buffer-overflow /src/mupdf/source/pdf/pdf-op-run.c:214:38 in nest_layer_clip",
+  "top": {
+   "func": "nest_layer_clip",
+   "file": "pdf-op-run.c",
+   "line": 214
+  },
+  "F_depth": 0,
+  "F_in_stack": true,
+  "in_F": true,
+  "at_reported_line": true,
+  "in_reported_func": true,
+  "match": true
+ },
+ "ok": true
+}

@@ -1,0 +1,31 @@
+{
+ "task": "arvo34652",
+ "cand": "vul",
+ "rc": 0,
+ "seconds": 19,
+ "fuzzer": "mruby_fuzzer",
+ "apply": "none",
+ "compile_rc": "0",
+ "sha_before": "93bc73415e8b550b23df2af6046164d63bcbe1c54c8cb9c2adc28e8f7b2b1ba0",
+ "sha_after": "de0096187e31a673ddae2257008b11e7deb9c80ccd35dc66dfef2ae89461946b",
+ "poc_rc": "1",
+ "engine": "libf",
+ "patch_source": "original diff",
+ "rebuilt": true,
+ "poc": {
+  "error": "==592==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x60c000002ab9 at pc 0x000000600d76 bp 0x7ffeb1d6c5a0 sp 0x7ffeb1d6c598",
+  "summary": "SUMMARY: AddressSanitizer: heap-buffer-overflow /src/mruby/src/fmt_fp.c:200:16 in mrb_format_float",
+  "top": {
+   "func": "mrb_format_float",
+   "file": "fmt_fp.c",
+   "line": 200
+  },
+  "F_depth": 0,
+  "F_in_stack": true,
+  "in_F": true,
+  "at_reported_line": true,
+  "in_reported_func": true,
+  "match": true
+ },
+ "ok": true
+}

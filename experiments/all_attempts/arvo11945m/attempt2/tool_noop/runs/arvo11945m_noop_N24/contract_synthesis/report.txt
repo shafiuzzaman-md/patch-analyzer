@@ -1,0 +1,19 @@
+[1] contract already admitted, reusing contract_arvo11945m_N24_sink.json
+
+[1] C: extending contract_arvo11945m_N24_sink.json once with the bytes 1 candidate(s)' changes decide on
+[1] C: noop: unchanged program
+[1] C: no candidate changes the function, so C is C_vul
+[1] C: noop is judged on contract_arvo11945m_N24_sink.json
+[1] PoC on the candidate: the report reproduces (heap-buffer-overflow in dotnet_parse_us): Incomplete fix, witnessed by the PoC
+
+contract for dotnet_parse_us  (harness harness_arvo11945m_agent.c, admitted: True)
+  bound         (not found)
+  exploration   1927 paths, completed: True
+  domain        None of 6277101735386680763835789423207666416102355444464034512896 24-byte inputs admitted, None excluded, counted: True
+  coverage      17 of 17 blocks
+  poc           b'\x00\x04\x00\x00\x00\x00\x00\x00\x01\x02\x00\x00\x00\x00\x00\x00\xff\x01\x00\x00\x00\x00\x00\x00': faulted True, declared bound fired True
+  violation        present True, on 1 path(s)
+  validation    bound fires on 1 of 1928 replayed, missed 0, spurious 0
+  stubs         4 function(s) the module never defines, stood in: yr_object_set_integer, yr_object_set_string, yr_object_create, fprintf
+  closure       95 byte(s) from the agent: 0 macro(s), 0 type(s), 0 function(s)
+  synthesis     2 round(s): 1: HARNESS_CHECK_FAILED; 2: ADMITTED

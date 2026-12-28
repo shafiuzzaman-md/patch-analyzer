@@ -1,0 +1,22 @@
+--- a/gstreamer/subprojects/gst-plugins-base/gst/subparse/gstsubparse.c	2026-04-15 06:10:31.375539152 +0000
++++ b/gstreamer/subprojects/gst-plugins-base/gst/subparse/gstsubparse.c	2026-04-15 06:08:47.871994577 +0000
+@@ -776,13 +776,16 @@
+     }
+ 
+     if (*next_tag == '<' && *(next_tag + 1) == '/') {
+-      end_tag = strchr (cur, '>');
++      end_tag = strchr (next_tag, '>');
+       if (end_tag) {
+         const gchar *last = NULL;
+-        if (num_open_tags > 0)
++        gsize last_len = 0;
++        if (num_open_tags > 0) {
+           last = g_ptr_array_index (open_tags, num_open_tags - 1);
++          last_len = strlen (last);
++        }
+         if (num_open_tags == 0
+-            || g_ascii_strncasecmp (end_tag - 1, last, strlen (last))) {
++            || g_ascii_strncasecmp (next_tag + 2, last, last_len) != 0) {
+           GST_LOG ("broken input, closing tag '%s' is not open", next_tag);
+           /* Move everything after the tag end, including closing \0 */
+           memmove (next_tag, end_tag + 1, strlen (end_tag));

@@ -1,0 +1,60 @@
+{
+ "ok": true,
+ "additions": [],
+ "evidence": {
+  "range": [],
+  "replay": []
+ },
+ "advice": [],
+ "constrained": {
+  "objects": [],
+  "by_kind": {},
+  "unrecorded": [],
+  "assumes": 0,
+  "domain": {
+   "bytes": 1,
+   "constrained": 0,
+   "free": 1
+  }
+ },
+ "stub_plan": {
+  "entries": {
+   "hz_xrealloc": {
+    "influences": "vulnerability",
+    "preserves": "real",
+    "constraint": "recorded, definition libiberty/xmalloc.c:176-177, citing the NULL-oldmem branch) passes STUB PLAN/DOMAIN but loses V entirely -- M's precise bound enforcement is tied to vp_sink_object()'s own region, not to generic vp_track()'d buffers, so once files no longer points at vp_obj, every path degrades to an engine-level \"out of bound pointer\" with zero M violations (confirmed via check_harness). Returning vp_obj directly is therefore required to keep V/VAL/C4. REQUIRED-2 (recorded assumption): a_i (dwarf2dbg.c argument 0) is a contributing source that is NOT in this contract's domain. Its callers are dwarf2dbg.c:758 (i = a bounded internal loop variable, <= files_in_use) and dwarf2dbg.c:925 (i = num, values=any per the",
+    "writes": "files (the base pointer the memset at line 690 writes through)",
+    "how": "replay the PoC's recorded return (vp_rr_reg[3], the target object, 800 bytes)",
+    "the realloc's size argument (sizeof(struct file_entry)*files_allocated) is set from a_i alone (dwarf2dbg.c:681), which is concrete and does not depend on the input, so this call neither reads the domain nor decides whether line 690 is reached. tried and empirically rejected: an unconditional fresh-allocator form (preserves": "summary"
+   }
+  },
+  "checked": []
+ },
+ "C3": {
+  "ok": true,
+  "failures": []
+ },
+ "C1": {
+  "ok": true,
+  "failures": [],
+  "additions": [],
+  "stub_state": {}
+ },
+ "C2": {
+  "ok": true,
+  "failures": []
+ },
+ "domain": {
+  "ok": true,
+  "failures": [],
+  "locations_draft": 1,
+  "locations_agent": 1,
+  "widened": 0,
+  "widened_at": [],
+  "agent_at": [
+   "(2, 0)"
+  ]
+ },
+ "stub_state": {},
+ "message": ""
+}

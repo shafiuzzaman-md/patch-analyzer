@@ -1,0 +1,41 @@
+contract synthesis: synthesising a harness for md_is_container_mark, domain = chosen by the agent, up to 11 rounds
+proposer: carve
+
+  loop: facts from facts.py; F's call tree 2 function(s); COV asks for slice lines 5623 5627 5639 5656 5658 5659, claude_opus_4_6__stage4_passed 5658, gemini_3_1_pro__stage4_passed 5658, gpt_5_4_codex__stage4_passed 5658, patched 5658
+  encoding round 1: 5 source(s) translated, 5 admitted
+  relaxation: the PoC's values fail M natively through this harness 
+  relaxation step 1, the PoC path alone (every location held at its PoC value): violating (1 of 1 path(s) fail M)
+  relaxation step 2, discharge: inputs outside vp_in[0] >= 0x30 && vp_in[0] <= 0x39: no violation, the exploration stopped at its time limit (0 of 0 path(s) fail M)
+    discharge of vp_in[0] >= 0x30 && vp_in[0] <= 0x39: no violating input outside the constraint was found, but the exploration stopped at its time limit
+  relaxation step 3, discharge: inputs outside (vp_in[13] | (vp_in[14]<<8) | (vp_in[15]<<16) | (vp_in[16]<<: no violation, the exploration stopped at its time limit (0 of 0 path(s) fail M)
+    discharge of (vp_in[13] | (vp_in[14]<<8) | (vp_in[15]<<16) | (v: no violating input outside the constraint was found, but the exploration stopped at its time limit
+  relaxation step 4, the agent's domain: 9 free location(s), 2 constraint(s): violating (1 of 3 path(s) fail M)
+  relaxation step 5, discharge: inputs outside the hold of captured (line 5659), location(s) [1, 2, 3, 4]: no violation, the exploration stopped at its time limit (0 of 0 path(s) fail M)
+    discharge of the hold of captured (line 5659), location(s) [1, 2, 3, 4]: no violating input outside the constraint was found, but the exploration stopped at its time limit
+  relaxation step 6, discharge: inputs outside the hold of argument (line 5659), location(s) [5, 6, 7, 8]: no violation, the exploration stopped at its time limit (0 of 0 path(s) fail M)
+    discharge of the hold of argument (line 5659), location(s) [5, 6, 7, 8]: no violating input outside the constraint was found, but the exploration stopped at its time limit
+  relaxation: 9 deciding byte(s) (region 3 offset 8, region 0 offset 592, region 0 offset 593, region 0 offset 594, region 0 offset 595, argument 1 byte 0, argument 1 byte 1, argument 1 byte 2, argument 1 byte 3), 8 held
+  round 1: DOMAIN_WIDTH -- the domain agent's gated plan has 9 deciding byte(s), the run's input 2: synthesis runs again at N=9
+
+DOMAIN_WIDTH: the domain agent's gated plan has 9 deciding byte(s), the run's input 2: synthesis runs again at N=9
+contract synthesis: synthesising a harness for md_is_container_mark, domain = all 9-byte inputs, up to 11 rounds
+proposer: carve
+
+  loop: facts from facts.py; F's call tree 2 function(s); COV asks for slice lines 5623 5627 5639 5656 5658 5659, claude_opus_4_6__stage4_passed 5658, gemini_3_1_pro__stage4_passed 5658, gpt_5_4_codex__stage4_passed 5658, patched 5658
+  domain agent: the gated plan of 9 deciding byte(s) from the run at another width (region 3 offset 8, region 0 offset 592, region 0 offset 593, region 0 offset 594, region 0 offset 595, argument 1 byte 0, argument 1 byte 1, argument 1 byte 2, argument 1 byte 3)
+  agent edit: the agent drafts the harness from the facts and the analysis's draft, up to 8 round(s)
+  agent edit round 1: C1-C3 and the domain lock pass (0 addition(s), domain widened by 0); derivation checks C4
+  round 1: contract ADMITTED (9 paths, 624.0s)
+  loop: V yes, 1 of 1 violating path(s) at the reported access | VAL 1 of 1 confirmed | COV complete | BRANCH claude_opus_4_6__stage4_passed 5659:no-true 5659:no-true 5659:no-true; gemini_3_1_pro__stage4_passed 5658:no-true 5658:no-true; gpt_5_4_codex__stage4_passed 5658:no-true 5658:no-true; patched 5659:no-true | exploration exhaustive
+  domain: not recorded, 0 location(s) free, 8 held, 6 step(s)
+  PROVENANCE: agent-edited (patch-blind) (agent rounds 1, agent calls 1, cost 1.1354) label=exhaustive
+
+contract admitted after 1 round(s)
+  bound declared by the harness: (not found)
+  domain: 9 paths, exploration completed
+  violation: 1 path(s), witness b'1\x04\x00\x00\x00\x00\x00\x00\x00'
+  bound checked on the reported input under the sanitizer: reproduces the report, and M fails on it, 0 missed, 0 spurious
+  loop: exploration exhaustive; V, VAL and C4 hold; COV complete
+  harness kept as harness_arvo31332w_agent.c, contract as contract_arvo31332w_N9_sink.json
+  budget: 1 of 11 round(s), 624.0s; agent: 1 call(s), 607.4s, 36 in / 58438 out tokens, $1.1354
+DOMAIN_DERIVED arvo31332w N=9 (declared by contract synthesis, not given) 2026-11-29T01:54:55+00:00

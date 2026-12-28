@@ -1,0 +1,29 @@
+--- a/libarchive/archive_read_support_format_iso9660.c
++++ b/libarchive/archive_read_support_format_iso9660.c
+@@ -1007,8 +1007,16 @@
+ 		p = b;
+ 		b += iso9660->logical_block_size;
+ 		step -= iso9660->logical_block_size;
+-		for (; *p != 0 && p < b && p + *p <= b; p += *p) {
++		for (; p < b && *p != 0; p += *p) {
+ 			struct file_info *child;
++			size_t dr_len = (size_t)*p;
++
++			if (dr_len < 34 || p + dr_len > b) {
++				archive_set_error(&a->archive, ARCHIVE_ERRNO_MISC,
++				    "Invalid length of directory record");
++				__archive_read_consume(a, skip_size);
++				return (ARCHIVE_FATAL);
++			}
+ 
+ 			/* N.B.: these special directory identifiers
+ 			 * are 8 bit "values" even on a
+@@ -1023,7 +1031,7 @@
+ 			if (*(p + DR_name_len_offset) == 1
+ 			    && *(p + DR_name_offset) == '\001')
+ 				continue;
+-			child = parse_file_info(a, parent, p, b - p);
++			child = parse_file_info(a, parent, p, dr_len);
+ 			if (child == NULL) {
+ 				__archive_read_consume(a, skip_size);
+ 				return (ARCHIVE_FATAL);

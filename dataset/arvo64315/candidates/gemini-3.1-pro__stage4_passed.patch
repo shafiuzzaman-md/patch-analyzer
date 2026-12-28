@@ -1,0 +1,17 @@
+diff --git a/net-snmp/snmplib/read_config.c b/net-snmp/snmplib/read_config.c
+index 422878a..777f0a2 100644
+--- a/net-snmp/snmplib/read_config.c
++++ b/net-snmp/snmplib/read_config.c
+@@ -948,7 +948,11 @@ read_config(const char *filename,
+                             fname[0] = '\0';
+                         else
+                             *(++cp) = '\0';
+-                        strlcat(fname, cptr, SNMP_MAXPATH);
++
++                        size_t len = strlen(fname);
++                        if (len < SNMP_MAXPATH) {
++                            strlcpy(fname + len, cptr, SNMP_MAXPATH - len);
++                        }
+                     }
+                     if (read_config(fname, line_handler, when) !=
+                         SNMPERR_SUCCESS && when != PREMIB_CONFIG)

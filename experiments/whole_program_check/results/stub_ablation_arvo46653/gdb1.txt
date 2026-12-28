@@ -1,0 +1,16 @@
+Dwarf Error: DW_FORM_strx1 found in non-DWO CU [in module /out/fuzz_pkcs15init]
+Breakpoint 1 at 0x4e3224
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+Reading 130885 bytes from /tmp/poc
+
+Breakpoint 1, 0x00000000004e3224 in sc_pkcs15init_delete_by_path ()
+#0  0x00000000004e3224 in sc_pkcs15init_delete_by_path ()
+#1  0x000000000050db61 in sc_pkcs15init_store_data ()
+#2  0x0000000000514190 in sc_pkcs15init_store_data_object ()
+#3  0x00000000005320f7 in do_store_data_object ()
+#4  0x000000000053484a in LLVMFuzzerTestOneInput ()
+#5  0x000000000054ca66 in ExecuteFilesOnyByOne ()
+#6  0x000000000054c8d6 in main ()
+/w/cmds.gdb:6: Error in sourced command file:
+No symbol "file_path" in current context.

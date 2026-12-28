@@ -1,0 +1,23 @@
+stubval_DERIVE - arvo23433 N=24 2026-12-06T22:59:20+00:00 S=$RUNS_ROOT/tmp/stubval/scratch/derive_arvo23433
+specification run for findNextBorderPixel (arvo23433), domain = all 24-byte inputs
+harness: harness_arvo23433_agent.c  exploration budget 300s
+
+  native enumeration does not apply: no PoC of the domain's length (24 byte(s)) to hold the dead bytes at
+[exploration]      68 paths, 488052 solver queries, exploration PARTIAL  (the run hit its limit and dumped remaining states; 470 state(s) terminated early)
+[precondition]     NOT COUNTED: the harness evaluates a klee_assume and the domain is too large to run through it in full; its size is what the counter measures over the paths
+[write set]        the call writes [0, 12] byte(s), read off the undo log
+[coverage]         the domain reaches 8 of the function's 8 basic blocks (100%)
+[poc]              the reported crashing input b'\x00\x00\x00\x00\x10\x10\x10\x10\x10\x10\x10\x10\x10\x00\x00\x00\x00\x00\x00\x00\x10\x10\x10\x10' (found by the search through the harness): faults under the guard page: yes; the declared bound fires on it: yes; 50 check(s) inside the function
+[reachability]     the crash is reproduced; the symbolic run violates the bound on 45 path(s)
+[sink object]      engine-owned, 304 byte(s): a redzone of 8, 288 byte(s) at offset 8, the input elsewhere, a redzone of 8; declared E at offset 296
+[bounds checks]    208 access check(s) over 4 function(s): pixGetOuterBorder 84, findNextBorderPixel 50, ccbDestroy 38, ccbCreate 36
+[stubs]            21 function(s) the module calls and never defines, stood in by zero-returning stubs: pixGetDepth, returnErrorPtr, pixClone, boxaCreate, ptaCreate, ptaaCreate, lept_stderr, pixDestroy, boxaDestroy, ptaDestroy, ptaaDestroy, numaaDestroy ...
+
+[bound validation] the harness declares a span of 288 byte(s) for an object of 24
+                   replayed the reported input under the sanitizer: reproduces the report, and M fails on it through both oracles
+                   the declared bound fires on 1 of them
+                   reads past the end that it misses:    0
+                   reads it flags that never went past:  0
+                   every path replayed on its own witness: 53 path(s), 0 disagreeing with the symbolic run
+
+contract ADMITTED, written to contract_arvo23433_N24_sink.json  (317.6s)

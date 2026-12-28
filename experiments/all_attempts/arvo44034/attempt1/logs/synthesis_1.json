@@ -1,0 +1,455 @@
+{
+ "rounds": 3,
+ "history": [
+  {
+   "round": 1,
+   "signal": "HARNESS_CHECK_FAILED",
+   "detail": "C3: the draft's bound `if (!q[i]) { klee_assume(v < (unsigned long long)n); return; }` is missing or changed; a length or count holds at most the extent of the object it describes, so restore the line; C2: the stub gp_getenv forces its outputs by its argument plen, which cuts off line 233: a branch; give it a symbolic return and write symbolic values into what it fills, constrained only by what gp",
+   "harness": null,
+   "seconds": 2107.3,
+   "paths": 0,
+   "agent": {
+    "calls": 2,
+    "input_tokens": 74,
+    "output_tokens": 194414,
+    "cache_read_tokens": 5387707,
+    "cost_usd": 4.1971,
+    "seconds": 2096.2,
+    "model": "claude-sonnet-5",
+    "cost_unknown_calls": 0
+   },
+   "agent_round": true
+  },
+  {
+   "round": 2,
+   "signal": "HARNESS_CHECK_FAILED",
+   "detail": "DOMAIN: pdfi_open_CIDFont_substitute_file's integer argument(s) 3 follow the input with no VP_RANGE_PLAN line. List pdfi_open_CIDFont_substitute_file's callers (callers) and state for each, in /* VP_RANGE_PLAN ... */, either `<name> (argument K): values={...} or [lo, hi]; callers=<file:line>, ...` with a klee_assume over vp_aK, or `<name> (argument K): values=any; source=<file:line>, ...` where a ",
+   "harness": null,
+   "seconds": 1834.2,
+   "paths": 0,
+   "agent": {
+    "calls": 1,
+    "input_tokens": 24,
+    "output_tokens": 55968,
+    "cache_read_tokens": 3808898,
+    "cost_usd": 5.7369,
+    "seconds": 1828.2,
+    "model": "claude-sonnet-5",
+    "cost_unknown_calls": 0
+   },
+   "agent_round": true
+  },
+  {
+   "round": 3,
+   "signal": "HARNESS_UNSOUND",
+   "detail": "the runtime could not restore the pre-state: store outside the registered pre-state on 51 input(s) (0x154a7e3d1008 +4, 0x154a7e3d1008 +4, 0x154a7e3d1008 +4, 0x154a7e3d1008 +4)",
+   "harness": "546f189ef0ecf4aa",
+   "inputs": "d5f3fe407ad8f884",
+   "seconds": 3656.5,
+   "paths": 56,
+   "budget": {
+    "base": 1800,
+    "escalated": null,
+    "verdict_from": 1800,
+    "base_limits": {
+     "time": 1800,
+     "memory": 8000,
+     "solver": "z3",
+     "optimize_array": "all"
+    },
+    "base_stopped_by": [
+     "time",
+     "solver"
+    ],
+    "verdict_rests_on": {
+     "time": 1800,
+     "memory": 8000,
+     "solver": "z3",
+     "optimize_array": "all"
+    },
+    "sym_cap": {
+     "base": {
+      "block": 65536,
+      "target": 0
+     },
+     "escalated": null,
+     "verdict_from": {
+      "block": 65536,
+      "target": 0
+     }
+    }
+   },
+   "agent": {
+    "calls": 2,
+    "input_tokens": 8,
+    "output_tokens": 37416,
+    "cache_read_tokens": 1622841,
+    "cost_usd": 13.5133,
+    "seconds": 1644.9,
+    "model": "claude-sonnet-5",
+    "cost_unknown_calls": 0
+   },
+   "loop": null,
+   "agent_round": true
+  }
+ ],
+ "budget": {
+  "rounds": 11,
+  "max_time": 1800,
+  "max_memory": 8000,
+  "escalated_time": 3600,
+  "escalated_memory": 16000
+ },
+ "seconds": 7598.0,
+ "agent": "carve",
+ "model": "claude-sonnet-5",
+ "usage": {
+  "calls": 9,
+  "input_tokens": 106,
+  "output_tokens": 287798,
+  "cache_read_tokens": 10819446,
+  "cost_usd": 50.9051,
+  "seconds": 5589.2,
+  "model": "claude-sonnet-5",
+  "cost_unknown_calls": 0
+ },
+ "transcript": [
+  {
+   "round": 1,
+   "signal": "AGENT_DRAFTS",
+   "question": "edit",
+   "prompt_bytes": 59761,
+   "got_code": true,
+   "reply_tail": "< mm_n; mm_i++)                                          \\\n\t\tmm_d[mm_i] = mm_s[mm_i];                                         \\\n\tmm_d;                                                                \\\n}))\n\n#endif /* VP_ENGINE_TU */\n#endif /* VP_CLOSURE_H */\n```\n\n/* vp_poc: 000000000800000000000000 */"
+  },
+  {
+   "round": 2,
+   "signal": "HARNESS_CHECK_FAILED",
+   "question": "edit",
+   "prompt_bytes": 78171,
+   "got_code": true,
+   "reply_tail": "< mm_n; mm_i++)                                          \\\n\t\tmm_d[mm_i] = mm_s[mm_i];                                         \\\n\tmm_d;                                                                \\\n}))\n\n#endif /* VP_ENGINE_TU */\n#endif /* VP_CLOSURE_H */\n```\n\n/* vp_poc: 000000000800000000000000 */"
+  },
+  {
+   "round": 3,
+   "signal": "HARNESS_CHECK_FAILED",
+   "question": "edit",
+   "prompt_bytes": 79385,
+   "got_code": true,
+   "reply_tail": "< mm_n; mm_i++)                                          \\\n\t\tmm_d[mm_i] = mm_s[mm_i];                                         \\\n\tmm_d;                                                                \\\n}))\n\n#endif /* VP_ENGINE_TU */\n#endif /* VP_CLOSURE_H */\n```\n\n/* vp_poc: 000000000800000000000000 */"
+  }
+ ],
+ "callee_rules_dropped": 0,
+ "callee_rules_dropped_why": {},
+ "draft_validation": null,
+ "session": {
+  "continued": true,
+  "resets": []
+ },
+ "agent_edit": {
+  "rounds": 4,
+  "log": [
+   {
+    "round": 1,
+    "ok": false,
+    "message": "C3: the draft's bound `if (!q[i]) { klee_assume(v < (unsigned long long)n); return; }` is missing or changed; a length or count holds at most the extent of the object it describes, so restore the line; C2: the stub gp_getenv forces its outputs by its argument plen, which cuts off line 233: a branch; give it a symbolic return and write symbolic values into what it fills, constrained only by what gp",
+    "tool_calls": {
+     "by_kind": {
+      "read_source": 6,
+      "build": 3,
+      "concrete": 5,
+      "symbolic": 5,
+      "static": 10,
+      "callers": 1,
+      "check_harness": 2,
+      "report_tool_defect": 1
+     },
+     "check_harness": [
+      "BUILD: ok. the engine's object is 4112 bytes, the 12-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: C3: the draft's bound `if (!q[i]) { klee_assume(v < (unsigned long long)n); return; }` is missing or changed; a length or count holds at most the extent of",
+      "BUILD: does not build:\ndoes not build:\nclang-14 -O0 -g0 -S\n/opt/vp/work/synth_arvo44034_N12/agent/tools/build37/harness.c:55:12: error: static declaration of 'klee_is_symbolic' follows non-static declaration\n/opt/klee_src/include/klee/klee.h:103:12: note: previous declaration is here\nnot checked fur"
+     ]
+    }
+   },
+   {
+    "round": 2,
+    "ok": false,
+    "message": "DOMAIN: pdfi_open_CIDFont_substitute_file's integer argument(s) 3 follow the input with no VP_RANGE_PLAN line. List pdfi_open_CIDFont_substitute_file's callers (callers) and state for each, in /* VP_RANGE_PLAN ... */, either `<name> (argument K): values={...} or [lo, hi]; callers=<file:line>, ...` with a klee_assume over vp_aK, or `<name> (argument K): values=any; source=<file:line>, ...` where a ",
+    "tool_calls": {
+     "by_kind": {
+      "build": 4,
+      "check_harness": 3,
+      "read_source": 2,
+      "static": 1
+     },
+     "check_harness": [
+      "BUILD: does not build:\ndoes not build:\nclang-14 -O0 -g0 -S\n/opt/vp/work/synth_arvo44034_N12/agent/tools/build10/harness.c:55:27: error: conflicting types for 'klee_is_symbolic'\n/opt/klee_src/include/klee/klee.h:103:12: note: previous declaration is here\nnot checked further: fix the build first",
+      "BUILD: ok. the engine's object is 4112 bytes, the 12-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: C2: the stub gp_getenv forces its outputs by its argument plen, which cuts off line 233: a branch; give it a symbolic return and write symbolic values into",
+      "BUILD: ok. the engine's object is 4112 bytes, the 12-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: C2: the stub gp_getenv forces its outputs by its argument plen, which cuts off line 233: a branch; give it a symbolic return and write symbolic values into"
+     ]
+    }
+   },
+   {
+    "round": 3,
+    "ok": true,
+    "message": "",
+    "tool_calls": {
+     "by_kind": {
+      "check_harness": 2
+     },
+     "check_harness": [
+      "BUILD: ok. the engine's object is 4112 bytes, the 12-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: DOMAIN: klee_assume with no evidence from the vulnerable version (klee_assume((uintptr_t)vp_a3 == 0ULL || (uintptr_t)vp_a3 == 1ULL)); a constraint is admit",
+      "BUILD: ok. the engine's object is 4112 bytes, the 12-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: DOMAIN: klee_assume with no evidence from the vulnerable version (klee_assume((uintptr_t)vp_a3 == 0ULL || (uintptr_t)vp_a3 == 1ULL)); a constraint is admit"
+     ]
+    }
+   }
+  ]
+ },
+ "loop": {
+  "facts": "facts.py",
+  "feedback": "klee_feedback.py",
+  "scope": {
+   "tree": [
+    "pdf_fontmap_lookup_cidfont",
+    "pdfi_countdown_impl",
+    "pdfi_countup_impl",
+    "pdfi_name_alloc",
+    "pdfi_open_CIDFont_substitute_file",
+    "pdfi_open_resource_file",
+    "pdfi_print_font_name",
+    "pdfi_print_string",
+    "sfilename",
+    "shim_strcpy",
+    "shim_strlen"
+   ],
+   "out_of_scope": {
+    "slice": [],
+    "patched": [],
+    "claude_opus_4_6__stage4_passed": [],
+    "gemini_3_1_pro__stage4_passed": [],
+    "gpt_5_4_codex__stage4_passed": []
+   },
+   "no_code": {
+    "slice": [],
+    "patched": [],
+    "claude_opus_4_6__stage4_passed": [],
+    "gemini_3_1_pro__stage4_passed": [],
+    "gpt_5_4_codex__stage4_passed": []
+   }
+  },
+  "rounds": [
+   {
+    "round": 1,
+    "agent": true,
+    "signal": "HARNESS_CHECK_FAILED",
+    "detail": "C3: the draft's bound `if (!q[i]) { klee_assume(v < (unsigned long long)n); return; }` is missing or changed; a length or count holds at most the extent of the object it describes, so restore the line; C2: the stub gp_getenv forces its outputs by its argument plen, which cuts off line 233: a branch;",
+    "c4": false,
+    "t": null
+   },
+   {
+    "round": 2,
+    "agent": true,
+    "signal": "HARNESS_CHECK_FAILED",
+    "detail": "DOMAIN: pdfi_open_CIDFont_substitute_file's integer argument(s) 3 follow the input with no VP_RANGE_PLAN line. List pdfi_open_CIDFont_substitute_file's callers (callers) and state for each, in /* VP_RANGE_PLAN ... */, either `<name> (argument K): values={...} or [lo, hi]; callers=<file:line>, ...` w",
+    "c4": false,
+    "t": null
+   },
+   {
+    "round": 3,
+    "agent": true,
+    "t": null,
+    "derived": true,
+    "feedback": "round3/loop_feedback.json",
+    "signal": "HARNESS_UNSOUND",
+    "detail": "the runtime could not restore the pre-state: store outside the registered pre-state on 51 input(s) (0x154a7e3d1008 +4, 0x154a7e3d1008 +4, 0x154a7e3d1008 +4, 0x154a7e3d1008 +4)",
+    "c4": false
+   }
+  ],
+  "edits": {
+   "1": [
+    {
+     "kind": "stub",
+     "at": [
+      "gp_getenv",
+      "vprr__pdfi_dict_get"
+     ]
+    },
+    {
+     "kind": "closure"
+    }
+   ],
+   "2": [
+    {
+     "kind": "stub",
+     "at": [
+      "gp_getenv",
+      "vprr__pdfi_dict_get"
+     ]
+    },
+    {
+     "kind": "closure"
+    }
+   ],
+   "3": [
+    {
+     "kind": "stub",
+     "at": [
+      "gp_getenv",
+      "vprr__pdfi_dict_get"
+     ]
+    },
+    {
+     "kind": "closure"
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "FAITHFUL-1",
+    "question": "Is F's entry state the one the PoC run had?",
+    "check": "C1",
+    "where": "harness_check.check (compare_state, off harness_check.run_native)",
+    "how": "concrete",
+    "answer": null,
+    "established": false
+   },
+   {
+    "id": "FAITHFUL-2",
+    "question": "Does every replayed call return what the PoC run's call returned?",
+    "check": "C2",
+    "where": "harness_check.check (compare_calls)",
+    "how": "concrete",
+    "answer": null,
+    "established": false
+   },
+   {
+    "id": "FAITHFUL-3",
+    "question": "What may a call the PoC run never made return?",
+    "check": "C2 stub rules, Evidence",
+    "where": "harness_check.stub_constraint_check, evidence.py",
+    "how": "static",
+    "answer": null,
+    "established": false
+   },
+   {
+    "id": "FAITHFUL-4",
+    "question": "Is any state F reads left unset?",
+    "check": null,
+    "where": "envfault.py finds a near-null fault off the object, which is one symptom, not the question",
+    "how": "assumed",
+    "answer": null,
+    "established": false,
+    "assumption": true
+   },
+   {
+    "id": "FAITHFUL-5",
+    "question": "Does the PoC fail M concretely from this entry state?",
+    "check": "C4, D3",
+    "where": "contract.crash_witness, domain_gate D3 (the probe)",
+    "how": "concrete",
+    "answer": null,
+    "established": false
+   },
+   {
+    "id": "PRECISE-1",
+    "question": "Is the object M checks the one the report names at the access?",
+    "check": "D1, sink_object",
+    "where": "domain_gate D1, contract.sink_object",
+    "how": "static",
+    "answer": null,
+    "established": false
+   },
+   {
+    "id": "PRECISE-2",
+    "question": "Which entry locations contribute to the access?",
+    "check": "the slice",
+    "where": "slice/leaves (contract['leaves'], loop scope)",
+    "how": "static",
+    "answer": null,
+    "established": false
+   },
+   {
+    "id": "PRECISE-3",
+    "question": "What does each byte mean: its width, order and signedness?",
+    "check": "the encoding's PoC round trip",
+    "where": "widen.check_encoding",
+    "how": "concrete",
+    "answer": null,
+    "established": false
+   },
+   {
+    "id": "PRECISE-4",
+    "question": "Does every symbolic location carry a constraint, so none is free over its type?",
+    "check": "the symbolic census",
+    "where": "harness_check.symbolic_census: every symbolic location by kind, which carry a constraint, and any introduced object with none. A free domain byte is the domain's extent and a stub's output is unconstrained by design, so the answer is the census rather than one assertion",
+    "how": "static",
+    "answer": null,
+    "established": false
+   },
+   {
+    "id": "PRECISE-5",
+    "question": "Does the domain separate, some input failing M and some keeping it?",
+    "check": "D5, the relaxation's separation",
+    "where": "domain_gate D5 (concrete), widen.path_counts/run (symbolic)",
+    "how": "concrete",
+    "answer": null,
+    "established": false
+   },
+   {
+    "id": "PRECISE-6",
+    "question": "Is the PoC inside the domain?",
+    "check": "D2, D3",
+    "where": "domain_gate D2 and D3",
+    "how": "concrete",
+    "answer": null,
+    "established": false
+   },
+   {
+    "id": "REQUIRED-1",
+    "question": "Does every symbolic location decide M or change how far the checked accesses reach?",
+    "check": "the held-decider report",
+    "where": "widen (held deciders), loop RED",
+    "how": "symbolic",
+    "answer": null,
+    "established": false
+   },
+   {
+    "id": "REQUIRED-2",
+    "question": "Which contributing sources are not in the domain, and what does that cost?",
+    "check": "the recorded assumption",
+    "where": "widen.encode (a source left out becomes an assumption)",
+    "how": "assumed",
+    "answer": null,
+    "established": false
+   },
+   {
+    "id": "REQUIRED-3",
+    "question": "Is any bound or assumption narrower than its evidence supports?",
+    "check": "D4, the narrowing report, the discharge",
+    "where": "domain_gate D4, widen.discharge (PROVED, NOT_FOUND, REFUTED, DISCHARGE_FAILED)",
+    "how": "symbolic",
+    "answer": null,
+    "established": false
+   },
+   {
+    "id": "SYMBOLIC-1",
+    "question": "Does the symbolic run reach the access and fail M?",
+    "check": "V",
+    "where": "loop criteria V",
+    "how": "symbolic",
+    "answer": null,
+    "established": false
+   },
+   {
+    "id": "SYMBOLIC-2",
+    "question": "Does the exploration complete, and if not what share of the domain does it cover?",
+    "check": "COV, the exhaustive or partial label",
+    "where": "loop criteria COV and label",
+    "how": "symbolic",
+    "answer": null,
+    "established": false
+   }
+  ],
+  "questions_summary": "0 of 16 questions answered; 1 of the 16 rest on an assumption, because no check in the tool settles them"
+ },
+ "unavailable": "[agent rate limited] You've hit your weekly limit \u00b7 resets 4am (UTC)"
+}

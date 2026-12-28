@@ -1,0 +1,78 @@
+$ cd /opt/vp
+$ VP_TARGET=arvo45161 VP_SINK_OBJECT=1 /usr/bin/python3 /opt/vp/verify.py --target arvo45161 --candidate gemini_3_1_pro__stage4_passed --n 18 --max-time 1800 --max-memory 8000 --count-time 1200 --rounds 1 --model claude-sonnet-5 --candidates patched,claude_opus_4_6__stage4_passed,gemini_3_1_pro__stage4_passed,gpt_5_4_codex__stage4_passed,noop --count
+# 2026-12-01T00:57:07+0000  exit 0  609.5s
+# ----------------------------------------------------------------------
+=== dotnet_parse_tilde_2, candidate gemini_3_1_pro__stage4_passed, all 18-byte inputs ===
+
+[1] the admitted contract is reused although the engine has changed since it was derived (VP_REUSE_ADMITTED=1; derived under 639376c6b04bdc57, now 9caef81331f47311)
+[1] contract already admitted, reusing contract_arvo45161_N18_sink.json
+
+[1] C: reusing contract_arvo45161_N18_sink_impact_gemini_3_1_pro__stage4_passed.json, built from 1 candidate(s)
+[1] C: gemini_3_1_pro__stage4_passed is judged on contract_arvo45161_N18_sink.json
+[1] PoC on the candidate: no error
+[2] judging the candidate  (domain pinned to the declared input, for counting)
+target arvo45161: dotnet_parse_tilde_2    candidate: gemini_3_1_pro__stage4_passed.c    domain: the 18-byte inputs the harness admits, of 22300745198530623141535718272648361505980416, as the counter measures them
+contract:  C_vul, contract_arvo45161_N18_sink.json
+contract:  bound (not found), harness harness_arvo45161_agent.c, violation on 192 path(s), checked on the reported input under the sanitizer: reproduces the report, and M fails on it
+[2] own harness: not built, ablation: the candidate is judged on H
+
+[2] syntactic diff: 319 blocks aligned, 1 removed, 5 added
+[2] stubs: 3 function(s) the module calls and never defines, stood in by zero-returning stubs on both sides: memmem, yr_object_create, fprintf
+[2] the changed code reads none of the object, so varying the object cannot exercise it (the changed code reads nothing of the object)
+[2] the change also depends on pe (param 0), pe->data (param 0.0.0), pe->data_size (param 0.0.1), metadata_root (param 3), param 7, param 7.0.2, param 7.0.2.0.0, which the harness holds concrete
+[2] the change reaches 2 object(s) the carve does not hold; judging over the carve there is
+[2] probes: 1 region + 1738 bound on the vulnerable side, 5 + 1750 on the candidate
+[2] object-gated access checks by function: vulnerable dotnet__declarations 383, dotnet_parse_blob_entry 70, dotnet_parse_tilde_2 1135, max_rows 30, pe_get_dotnet_string 34, shim_strcmp 20, shim_strlen 8, shim_strncmp 25, shim_strncpy 25, vpfr__pe_rva_to_offset 0, vpfr__yr_object_set_integer 0, vpfr__yr_object_set_string 0; candidate dotnet__declarations 383, dotnet_parse_blob_entry 70, dotnet_parse_tilde_2 1147, max_rows 30, pe_get_dotnet_string 34, shim_strcmp 20, shim_strlen 8, shim_strncmp 25, shim_strncpy 25, vpfr__pe_rva_to_offset 0, vpfr__yr_object_set_integer 0, vpfr__yr_object_set_string 0
+
+[2] symbolic run: 322 classified paths in 20.1s, exploration completed
+[2] cut points: 0 (off)
+[2] observation: [0] byte(s) per path, from the log
+[2] past_recording=0: path(s) on which a replayed callee was called past its recording and returned a stub's zero
+[2] replay_mismatch=0: path(s) on which a replayed callee got an argument other than the one its result was recorded with
+[2] measured: pe->data_size (param 0.0.1) was symbolic at the call
+[2] measured: metadata_root (param 3) was concrete at the call
+[2] not measured: pe (param 0), pe->data (param 0.0.0), param 7, param 7.0.2, param 7.0.2.0.0 (the debug info does not settle how to read it, or it is not one plain integer); nothing is claimed about these
+[2] DOMAIN BLIND: 1 of the change's dependencies were concrete at the call, so this comparison could not see the change on them
+[2] path classes: {'crash_removed': 320, 'effects_agree': 2}
+[2] the changed code ran on 322 of 322 path(s) of C_vul
+BUDGET: {"base": 1800, "escalated": null, "verdict_from": 1800, "base_limits": {"time": 1800, "memory": 8000, "solver": "z3", "optimize_array": "all"}, "base_stopped_by": [], "verdict_rests_on": {"time": 1800, "memory": 8000, "solver": "z3", "optimize_array": "all"}, "sym_cap": {"base": {"block": 65536, "target": 0}, "escalated": null, "verdict_from": {"block": 65536, "target": 0}}}
+RECORDING: {"aliases_not_kept": 0, "callees": [], "replay": false, "rw_on_input": 0, "unchecked_calls": 0, "unreplayed_writes": 0}
+[2] havoc stubs model the callee's return value and the direct pointees of its pointer arguments only; writes to globals and below those pointees are not modelled (the same gap as the zero stub)
+
+VERDICT: Complete fix and functionally equivalent   [EXHAUSTIVE]
+HARNESS: shared_harness (ablation: judged on H, not on its own harness)
+PROVENANCE: agent-edited (patch-blind) (agent rounds 8, agent calls 8, cost 21.1251) loop=exhaustive coverage=partial (COVERAGE_INCOMPLETE: slice 477 494 497 512 513 519 523 528 532 533 538 553 569 572 590 651 694 922 933 948 952 956 960 964 969 984 988 993 997 1009 1021 1052 1056 1068 1069 1074 1101 1105 1109 1114 1185 1189 1193 1198 1199 1285 1289 1293 1297 1312 1326 1398 1402 1414 1426 1441 1449)
+HAVOC: havoc_paths=0 havoc_callees=- havoc_misaligned=0 havoc_args_differ=0
+PAST_RECORDING: 0
+  domain: the 18-byte inputs the harness admits, of 22300745198530623141535718272648361505980416; the counter measures how many, and the verdict is over those
+  violation (the reported bug was reproduced): True
+  crashing inputs the patch fixes:      320 path(s)
+  clean inputs whose behaviour changed: 0 path(s)
+  inputs on which it still reads past:  0 path(s)
+  flags: ['DOMAIN_BLIND']
+  handed to patch impact analysis: 322 classified path(s)
+  witness, crash fixed: b'\x000\x00\x00\x00\x00\x00\x00\x00\x00\x9f\xfep\xb0D\x0f\xf7\x08'  (test000001)
+[2] phase time: 20.1s of 1800s allowed for the exploration
+
+[3] quantifying the impact  (under /opt/counting/bin/python)
+target arvo45161, candidate gemini_3_1_pro__stage4_passed, counting with ganak over vp_cut:1B, vp_dep:16B, vp_input:34B, vp_mfail:1B, vp_reached:1B, vp_rec:12B, vp_ret:20B, vp_win:12B; projected onto vp_input
+verdict Complete fix and functionally equivalent [EXHAUSTIVE], 322 classified path(s) from differential analysis
+  the domain is the 970767433150547227289059328 inputs the harness admits, of 22300745198530623141535718272648361505980416, counted here: every path's constraint carries the harness's klee_assume
+  vulnerability impact
+    removed          970767433150547227236433920   crashing inputs the patch removes
+    remaining                   0   crashing inputs that remain, the fix is incomplete
+  functionality impact
+    introduced                  0   clean inputs it makes violate the bound
+    divergent                   0   the observable effects differ
+    equivalent           52625408   observationally equivalent
+    total            970767433150547227289059328   the whole domain, counted exactly
+  of the 52625408 input(s) that do not crash, 100.0% behave as they did before the patch
+  V = 0.0% of the domain remains or is introduced; the vulnerability space is 99.9999% of it
+  shares of the candidate's own domain: removed 99.9999%, remaining 0.0%
+cells removed=970767433150547227236433920 remaining=0 introduced=0 divergent=0 equivalent=52625408 trivially_equivalent=0 environment_incomplete=0 candidate_off_object=0 capacity_set_aside=0 total=970767433150547227289059328 domain=970767433150547227289059328 uncounted=0 equivalent_pct=100.0 v_pct=0.0 vul_share_pct=99.9999 removed_pct=99.9999 remaining_pct=0.0 counting=exact
+counting time: 588.0s, 1200s allowed per path, 4800s in all
+CONTRACT: {"added": [], "built_from": ["gemini_3_1_pro__stage4_passed"], "contract": "contract_arvo45161_N18_sink.json", "determined": [{"by": "gemini_3_1_pro__stage4_passed", "captured": 0, "kind": "held", "off": 0, "region": 0, "to_region": 1, "why": "held at its captured value: a pointer moved alone over its object's extent admits states no run reaches; it moves only with the length argument that describes the object (k + length <= size)", "width": 8}, {"by": "gemini_3_1_pro__stage4_passed", "captured": 776, "index": 1, "kind": "held", "slice_line": 425, "slice_rule": "changed-region slice", "to_region": 1, "why": "held at its captured value: a pointer moved alone over its object's extent admits states no run reaches; it moves only with the length argument that describes the object (k + length <= size)"}], "domain": {"agent": {"gate": null, "locations": null, "ok": null}, "held_rule": 4, "input_bytes": 18, "rule": null}, "introduced_variables": [], "new_observables": [], "unresolved": [{"kind": "unresolved", "line": 436, "rule": "changed-region slice", "why": "argument 7 is not a carved pointer"}], "vulnerability_part": "contract_arvo45161_N18_sink.json", "why_C_vul": "no candidate's change adds a deciding byte"}
+
+total time 609.4s
+=== verification output: Complete fix and functionally equivalent   [EXHAUSTIVE] ===
+=== impact output: exact   removed=970767433150547227236433920 remaining=0 introduced=0 divergent=0 equivalent=52625408 trivially_equivalent=0 environment_incomplete=0 candidate_off_object=0 capacity_set_aside=0 total=970767433150547227289059328 domain=970767433150547227289059328 uncounted=0 equivalent_pct=100.0 v_pct=0.0 vul_share_pct=99.9999 removed_pct=99.9999 remaining_pct=0.0 counting=exact   V=0 ===

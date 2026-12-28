@@ -1,0 +1,13 @@
+--- ghostpdl/pdf/pdf_cmap.c.orig	2026-04-14 01:51:56.999190125 +0000
++++ ghostpdl/pdf/pdf_cmap.c	2026-04-14 01:52:01.539186572 +0000
+@@ -645,7 +645,9 @@
+     const char *path_pfx = "CMap/";
+     fname[0] = '\0';
+ 
+-    strncat(fname, path_pfx, strlen(path_pfx));
++    strncat(fname, path_pfx, gp_file_name_sizeof - 1);
++    if (cmap_name->size > gp_file_name_sizeof - 1 - strlen(fname))
++        return_error(gs_error_rangecheck);
+     strncat(fname, (char *)cmap_name->data, cmap_name->size);
+     code = pdfi_open_resource_file(ctx, (const char *)fname, (const int)strlen(fname), &s);
+     if (code >= 0) {

@@ -1,0 +1,84 @@
+{
+ "ok": true,
+ "additions": [],
+ "evidence": {
+  "range": [],
+  "replay": []
+ },
+ "advice": [],
+ "constrained": {
+  "objects": [
+   {
+    "object": "p",
+    "name": "hz_alloc_fresh",
+    "kind": "other",
+    "constrained": false
+   }
+  ],
+  "by_kind": {
+   "other": {
+    "n": 1,
+    "constrained": 0
+   }
+  },
+  "unrecorded": [],
+  "assumes": 0,
+  "domain": {
+   "bytes": 3,
+   "constrained": 0,
+   "free": 3
+  }
+ },
+ "stub_plan": {
+  "entries": {
+   "hz_alloc": {
+    "influences": "vulnerability",
+    "preserves": "summary",
+    "constraint": "recorded,type",
+    "writes": "the returned block's bytes (fresh and tracked, symbolic under KLEE, zeroed natively) on any call past the PoC run's two recorded ones",
+    "how": "calls k=0 and k=1 keep the PoC run's recorded blocks (the 145-byte fp_buffer and the 2-byte target object, unchanged, as C2 requires)",
+    "hz_alloc's own definition is not in the program's tree (it is the harness's test allocator), so any further call -- which no real run of f makes, since f's own code calls it at exactly its two static sites, lines 2687 and 2777 -- returns a fresh tracked object of a fixed generous size (its exact argument is not observable here without touching vp_rr_arg's protected comparison, so constraint": "type picks a size the module's own two real call sites never exceed) instead of the stub's zero, never NULL, so no path dies past the recording (CALL_PAST_RECORDING)."
+   }
+  },
+  "checked": [
+   {
+    "callee": "vp_hz_alloc_fresh",
+    "kind": "alloc",
+    "ok": true
+   }
+  ]
+ },
+ "C3": {
+  "ok": true,
+  "failures": []
+ },
+ "C1": {
+  "ok": true,
+  "failures": [],
+  "additions": [],
+  "stub_state": {}
+ },
+ "C2": {
+  "ok": true,
+  "failures": []
+ },
+ "domain": {
+  "ok": true,
+  "failures": [],
+  "locations_draft": 7,
+  "locations_agent": 7,
+  "widened": 0,
+  "widened_at": [],
+  "agent_at": [
+   "('ret', 1, 0)",
+   "('ret', 5, 0)",
+   "('ret', 6, 0)",
+   "('ret', 6, 1)",
+   "('ret', 6, 2)",
+   "(1, 24)",
+   "(1, 40)"
+  ]
+ },
+ "stub_state": {},
+ "message": ""
+}

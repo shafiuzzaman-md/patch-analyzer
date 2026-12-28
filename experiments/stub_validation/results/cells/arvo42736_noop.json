@@ -1,0 +1,111 @@
+{
+ "p": {
+  "mode": "report",
+  "version": "noop.c",
+  "harness": "harness_arvo42736_agent.c",
+  "witnesses": 2,
+  "reproduced": 2,
+  "checked": 2,
+  "callees": [
+   {
+    "callee": "pdfi_open_resource_file",
+    "stub": "defined",
+    "built": true,
+    "added": [
+     "pdfi_open_resource_file",
+     "gp_file_name_is_absolute",
+     "gs_parse_file_name",
+     "sfopen",
+     "errwrite",
+     "file_open_stream",
+     "gs_findiodevice",
+     "gs_getiodevice",
+     "ssetfilename",
+     "file_init_stream",
+     "gs_lib_ctx_get_interp_instance"
+    ],
+    "stood_in": [
+     "file_prepare_stream",
+     "gp_file_name_combine",
+     "gp_file_name_root",
+     "sappend_file",
+     "sclose",
+     "sread_file",
+     "swrite_file"
+    ],
+    "library": [
+     "fflush",
+     "fwrite"
+    ],
+    "inner": [],
+    "globals": [],
+    "recorded": true
+   },
+   {
+    "callee": "sfclose",
+    "stub": "defined",
+    "built": true,
+    "added": [
+     "sfclose"
+    ],
+    "stood_in": [
+     "sclose"
+    ],
+    "library": [],
+    "inner": [],
+    "globals": [],
+    "recorded": true
+   },
+   {
+    "callee": "sfread",
+    "stub": "defined",
+    "built": true,
+    "added": [
+     "sfread"
+    ],
+    "stood_in": [
+     "sgets"
+    ],
+    "library": [],
+    "inner": [],
+    "globals": [],
+    "recorded": true
+   },
+   {
+    "callee": "sfseek",
+    "stub": "defined",
+    "built": true,
+    "added": [
+     "sfseek",
+     "savailable",
+     "spseek",
+     "stell"
+    ],
+    "stood_in": [],
+    "library": [],
+    "inner": [],
+    "globals": [],
+    "recorded": true
+   },
+   {
+    "callee": "sftell",
+    "stub": "defined",
+    "built": true,
+    "added": [
+     "sftell",
+     "stell"
+    ],
+    "stood_in": [],
+    "library": [],
+    "inner": [],
+    "globals": [],
+    "recorded": true
+   }
+  ],
+  "outcomes": {
+   "consistent": 2
+  },
+  "inconsistent": [],
+  "unchecked": []
+ }
+}

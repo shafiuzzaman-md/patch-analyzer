@@ -1,0 +1,307 @@
+--- a/pdf/pdf_fontps.c
++++ b/pdf/pdf_fontps.c
+@@ -387,7 +387,7 @@
+     }
+ 
+     if (pdf_ps_obj_has_type(&s->cur[-1], PDF_PS_OBJ_NAME)) {
+-        if (!memcmp(s->cur[-1].val.name, PDF_PS_OPER_NAME_AND_LEN("FontName"))) {
++        if (pdf_ps_oper_cmp(&s->cur[-1], PDF_PS_OPER_NAME_AND_LEN("FontName"))) {
+             int fnlen = 0;
+             char *pname = NULL;
+ 
+@@ -409,12 +409,12 @@
+                 priv->gsu.gst1.font_name.size = fnlen;
+             }
+         }
+-        else if (!memcmp(s->cur[-1].val.name, PDF_PS_OPER_NAME_AND_LEN("PaintType"))) {
++        else if (pdf_ps_oper_cmp(&s->cur[-1], PDF_PS_OPER_NAME_AND_LEN("PaintType"))) {
+             if (pdf_ps_obj_has_type(&s->cur[0], PDF_PS_OBJ_INTEGER)) {
+                 priv->gsu.gst1.PaintType = s->cur[0].val.i;
+             }
+         }
+-        else if (!memcmp(s->cur[-1].val.name, PDF_PS_OPER_NAME_AND_LEN("StrokeWidth"))) {
++        else if (pdf_ps_oper_cmp(&s->cur[-1], PDF_PS_OPER_NAME_AND_LEN("StrokeWidth"))) {
+             if (pdf_ps_obj_has_type(&s->cur[0], PDF_PS_OBJ_FLOAT)) {
+                 priv->gsu.gst1.StrokeWidth = s->cur[0].val.f;
+             }
+@@ -422,17 +422,17 @@
+                 priv->gsu.gst1.StrokeWidth = (float)s->cur[0].val.i;
+             }
+         }
+-        else if (!memcmp(s->cur[-1].val.name, PDF_PS_OPER_NAME_AND_LEN("WMode"))) {
++        else if (pdf_ps_oper_cmp(&s->cur[-1], PDF_PS_OPER_NAME_AND_LEN("WMode"))) {
+             if (pdf_ps_obj_has_type(&s->cur[0], PDF_PS_OBJ_INTEGER)) {
+                 priv->gsu.gst1.WMode = s->cur[0].val.i;
+             }
+         }
+-        else if (!memcmp(s->cur[-1].val.name, PDF_PS_OPER_NAME_AND_LEN("lenIV"))) {
++        else if (pdf_ps_oper_cmp(&s->cur[-1], PDF_PS_OPER_NAME_AND_LEN("lenIV"))) {
+             if (pdf_ps_obj_has_type(&s->cur[0], PDF_PS_OBJ_INTEGER)) {
+                 priv->gsu.gst1.data.lenIV = s->cur[0].val.i;
+             }
+         }
+-        else if (!memcmp(s->cur[-1].val.name, PDF_PS_OPER_NAME_AND_LEN("UniqueID"))) {
++        else if (pdf_ps_oper_cmp(&s->cur[-1], PDF_PS_OPER_NAME_AND_LEN("UniqueID"))) {
+             /* Ignore UniqueID if we already have a XUID */
+             if (priv->gsu.gst1.UID.id >= 0) {
+                 if (pdf_ps_obj_has_type(&s->cur[0], PDF_PS_OBJ_INTEGER)) {
+@@ -440,7 +440,7 @@
+                 }
+             }
+         }
+-        else if (!memcmp(s->cur[-1].val.name, PDF_PS_OPER_NAME_AND_LEN("XUID"))) {
++        else if (pdf_ps_oper_cmp(&s->cur[-1], PDF_PS_OPER_NAME_AND_LEN("XUID"))) {
+             if (pdf_ps_obj_has_type(&s->cur[0], PDF_PS_OBJ_ARRAY)) {
+                 int i, size = s->cur[0].size;
+                 long *xvals = (long *)gs_alloc_bytes(mem, size *sizeof(long), "ps_font_def_func(xuid vals)");
+@@ -464,7 +464,7 @@
+                 }
+             }
+         }
+-        else if (!memcmp(s->cur[-1].val.name, PDF_PS_OPER_NAME_AND_LEN("FontBBox"))) {
++        else if (pdf_ps_oper_cmp(&s->cur[-1], PDF_PS_OPER_NAME_AND_LEN("FontBBox"))) {
+             if (pdf_ps_obj_has_type(&s->cur[0], PDF_PS_OBJ_ARRAY)) {
+                 int i, j;
+                 double bbox[4] = { 0, 0, 1000, 1000 };
+@@ -528,7 +528,7 @@
+                 }
+             }
+         }
+-        else if (!memcmp(s->cur[-1].val.name, PDF_PS_OPER_NAME_AND_LEN("FontType"))) {
++        else if (pdf_ps_oper_cmp(&s->cur[-1], PDF_PS_OPER_NAME_AND_LEN("FontType"))) {
+             if (pdf_ps_obj_has_type(&s->cur[0], PDF_PS_OBJ_INTEGER)) {
+                 priv->gsu.gst1.FontType = s->cur[0].val.i;
+                 priv->u.t1.pdfi_font_type = s->cur[0].val.i == 1 ? e_pdf_font_type1 : e_pdf_cidfont_type0;
+@@ -538,7 +538,7 @@
+                 priv->u.t1.pdfi_font_type = e_pdf_font_type1;
+             }
+         }
+-        else if (!memcmp(s->cur[-1].val.name, PDF_PS_OPER_NAME_AND_LEN("FontMatrix"))) {
++        else if (pdf_ps_oper_cmp(&s->cur[-1], PDF_PS_OPER_NAME_AND_LEN("FontMatrix"))) {
+             if (pdf_ps_obj_has_type(&s->cur[0], PDF_PS_OBJ_ARRAY) && s->cur[0].size >= 6) {
+                 int i;
+                 double fmat[6] = { 0.001, 0, 0, 0.001, 0, 0 };
+@@ -559,7 +559,7 @@
+                 priv->gsu.gst1.orig_FontMatrix = priv->gsu.gst1.FontMatrix;
+             }
+         }
+-        else if (!memcmp(s->cur[-1].val.name, PDF_PS_OPER_NAME_AND_LEN("BlueValues"))) {
++        else if (pdf_ps_oper_cmp(&s->cur[-1], PDF_PS_OPER_NAME_AND_LEN("BlueValues"))) {
+             if (pdf_ps_obj_has_type(&s->cur[0], PDF_PS_OBJ_ARRAY)) {
+                 int i, size = s->cur[0].size < 14 ? s->cur[0].size : 14;
+ 
+@@ -581,7 +581,7 @@
+                 priv->gsu.gst1.data.BlueValues.count = size;
+             }
+         }
+-        else if (!memcmp(s->cur[-1].val.name, PDF_PS_OPER_NAME_AND_LEN("BlueScale"))) {
++        else if (pdf_ps_oper_cmp(&s->cur[-1], PDF_PS_OPER_NAME_AND_LEN("BlueScale"))) {
+             if (pdf_ps_obj_has_type(&s->cur[0], PDF_PS_OBJ_INTEGER)) {
+                 priv->gsu.gst1.data.BlueScale = (float)s->cur[0].val.i;
+             }
+@@ -589,7 +589,7 @@
+                 priv->gsu.gst1.data.BlueScale = (float)s->cur[0].val.f;
+             }
+         }
+-        else if (!memcmp(s->cur[-1].val.name, PDF_PS_OPER_NAME_AND_LEN("StdHW"))) {
++        else if (pdf_ps_oper_cmp(&s->cur[-1], PDF_PS_OPER_NAME_AND_LEN("StdHW"))) {
+             if (pdf_ps_obj_has_type(&s->cur[0], PDF_PS_OBJ_ARRAY)) {
+                 if (pdf_ps_obj_has_type(&s->cur[0].val.arr[0], PDF_PS_OBJ_INTEGER)) {
+                     priv->gsu.gst1.data.StdHW.values[0] = (float)s->cur[0].val.arr[0].val.i;
+@@ -601,7 +601,7 @@
+                 }
+             }
+         }
+-        else if (!memcmp(s->cur[-1].val.name, PDF_PS_OPER_NAME_AND_LEN("StdVW"))) {
++        else if (pdf_ps_oper_cmp(&s->cur[-1], PDF_PS_OPER_NAME_AND_LEN("StdVW"))) {
+             if (pdf_ps_obj_has_type(&s->cur[0], PDF_PS_OBJ_ARRAY)) {
+                 if (pdf_ps_obj_has_type(&s->cur[0].val.arr[0], PDF_PS_OBJ_INTEGER)) {
+                     priv->gsu.gst1.data.StdVW.values[0] = (float)s->cur[0].val.arr[0].val.i;
+@@ -613,7 +613,7 @@
+                 }
+             }
+         }
+-        else if (!memcmp(s->cur[-1].val.name, PDF_PS_OPER_NAME_AND_LEN("StemSnapH"))) {
++        else if (pdf_ps_oper_cmp(&s->cur[-1], PDF_PS_OPER_NAME_AND_LEN("StemSnapH"))) {
+             if (pdf_ps_obj_has_type(&s->cur[0], PDF_PS_OBJ_ARRAY)) {
+                 int i, size = s->cur[0].size > 12 ? 12 : s->cur[0].size;
+ 
+@@ -628,7 +628,7 @@
+                 priv->gsu.gst1.data.StemSnapH.count = size;
+             }
+         }
+-        else if (!memcmp(s->cur[-1].val.name, PDF_PS_OPER_NAME_AND_LEN("StemSnapV"))) {
++        else if (pdf_ps_oper_cmp(&s->cur[-1], PDF_PS_OPER_NAME_AND_LEN("StemSnapV"))) {
+             if (pdf_ps_obj_has_type(&s->cur[0], PDF_PS_OBJ_ARRAY)) {
+                 int i, size = s->cur[0].size > 12 ? 12 : s->cur[0].size;
+ 
+@@ -643,7 +643,7 @@
+                 priv->gsu.gst1.data.StemSnapH.count = size;
+             }
+         }
+-        else if (!memcmp(s->cur[-1].val.name, PDF_PS_OPER_NAME_AND_LEN("Encoding"))) {
++        else if (pdf_ps_oper_cmp(&s->cur[-1], PDF_PS_OPER_NAME_AND_LEN("Encoding"))) {
+             pdf_array *new_enc = NULL;
+ 
+             if (pdf_ps_obj_has_type(&s->cur[0], PDF_PS_OBJ_NAME)) {
+@@ -692,7 +692,7 @@
+                 }
+             }
+         }
+-        else if (!memcmp(s->cur[-1].val.name, PDF_PS_OPER_NAME_AND_LEN("BlendDesignPositions"))) {
++        else if (pdf_ps_oper_cmp(&s->cur[-1], PDF_PS_OPER_NAME_AND_LEN("BlendDesignPositions"))) {
+             if (pdf_ps_obj_has_type(&s->cur[0], PDF_PS_OBJ_ARRAY)) {
+                 code = pdfi_array_alloc(s->pdfi_ctx, s->cur[0].size, &priv->u.t1.blenddesignpositions);
+                 if (code >= 0) {
+@@ -742,7 +742,7 @@
+ 
+             }
+         }
+-        else if (!memcmp(s->cur[-1].val.name, PDF_PS_OPER_NAME_AND_LEN("BlendAxisTypes"))) {
++        else if (pdf_ps_oper_cmp(&s->cur[-1], PDF_PS_OPER_NAME_AND_LEN("BlendAxisTypes"))) {
+             if (pdf_ps_obj_has_type(&s->cur[0], PDF_PS_OBJ_ARRAY)) {
+                 int i;
+                 code = pdfi_array_alloc(s->pdfi_ctx, s->cur[0].size, &priv->u.t1.blendaxistypes);
+@@ -767,7 +767,7 @@
+                 }
+             }
+         }
+-        else if (!memcmp(s->cur[-1].val.name, PDF_PS_OPER_NAME_AND_LEN("BlendDesignMap"))) {
++        else if (pdf_ps_oper_cmp(&s->cur[-1], PDF_PS_OPER_NAME_AND_LEN("BlendDesignMap"))) {
+             if (pdf_ps_obj_has_type(&s->cur[0], PDF_PS_OBJ_ARRAY)) {
+                 int i, j, k;
+                 pdf_ps_stack_object_t *arr1 = &s->cur[0], *arr2, *arr3;
+@@ -829,7 +829,7 @@
+                 }
+             }
+         }
+-        else if (!memcmp(s->cur[-1].val.name, PDF_PS_OPER_NAME_AND_LEN("WeightVector"))) {
++        else if (pdf_ps_oper_cmp(&s->cur[-1], PDF_PS_OPER_NAME_AND_LEN("WeightVector"))) {
+             if (pdf_ps_obj_has_type(&s->cur[0], PDF_PS_OBJ_ARRAY)) {
+                 int i;
+                 for (i = 0; i < s->cur[0].size; i++) {
+@@ -985,7 +985,7 @@
+     }
+     if (pdf_ps_obj_has_type(&s->cur[-1], PDF_PS_OBJ_NAME) &&
+         pdf_ps_obj_has_type(&s->cur[0], PDF_PS_OBJ_INTEGER) &&
+-        !memcmp(s->cur[-1].val.name, PDF_PS_OPER_NAME_AND_LEN("Subrs"))) {
++        pdf_ps_oper_cmp(&s->cur[-1], PDF_PS_OPER_NAME_AND_LEN("Subrs"))) {
+ 
+         if (s->cur[0].val.i > 0) {
+             if (priv->u.t1.Subrs != NULL) {
+@@ -1007,7 +1007,7 @@
+     }
+     else if (pdf_ps_obj_has_type(&s->cur[-1], PDF_PS_OBJ_NAME) &&
+              pdf_ps_obj_has_type(&s->cur[0], PDF_PS_OBJ_INTEGER) &&
+-             !memcmp(s->cur[-1].val.name, PDF_PS_OPER_NAME_AND_LEN("Encoding"))) {
++             pdf_ps_oper_cmp(&s->cur[-1], PDF_PS_OPER_NAME_AND_LEN("Encoding"))) {
+         /* We're defining a custom encoding array */
+         pdf_ps_stack_object_t *arr = NULL;
+         int size = s->cur[0].val.i;
+@@ -1051,7 +1051,7 @@
+     }
+     if (pdf_ps_obj_has_type(&s->cur[-1], PDF_PS_OBJ_NAME) &&
+         pdf_ps_obj_has_type(&s->cur[0], PDF_PS_OBJ_INTEGER) &&
+-        !memcmp(s->cur[-1].val.name, PDF_PS_OPER_NAME_AND_LEN("CharStrings"))) {
++        pdf_ps_oper_cmp(&s->cur[-1], PDF_PS_OPER_NAME_AND_LEN("CharStrings"))) {
+         int code;
+         pdf_dict *d = NULL;
+ 
+@@ -1173,7 +1173,7 @@
+     }
+ 
+     if (pdf_ps_obj_has_type(&s->cur[-3], PDF_PS_OBJ_NAME) &&
+-        !memcmp(s->cur[-3].val.name, PDF_PS_OPER_NAME_AND_LEN("Encoding")) &&
++        pdf_ps_oper_cmp(&s->cur[-3], PDF_PS_OPER_NAME_AND_LEN("Encoding")) &&
+         pdf_ps_obj_has_type(&s->cur[-2], PDF_PS_OBJ_ARRAY) &&
+         pdf_ps_obj_has_type(&s->cur[-1], PDF_PS_OBJ_INTEGER) &&
+         pdf_ps_obj_has_type(&s->cur[0], PDF_PS_OBJ_NAME)) {
+--- a/pdf/pdf_fontps.h
++++ b/pdf/pdf_fontps.h
+@@ -170,6 +170,12 @@
+     return o->type == t;
+ }
+ 
++static inline bool pdf_ps_oper_cmp(const pdf_ps_stack_object_t *obj, const byte *name, int len)
++{
++    if (obj->size != len) return false;
++    return !memcmp(obj->val.name, name, len);
++}
++
+ /* The stack can grow, but doesn't shrink, just gets destroyed
+    when we're done interpreting
+  */
+--- a/pdf/pdf_cmap.c
++++ b/pdf/pdf_cmap.c
+@@ -494,7 +494,7 @@
+     }
+ 
+     if (pdf_ps_obj_has_type(&s->cur[-1], PDF_PS_OBJ_NAME)) {
+-        if (!memcmp(s->cur[-1].val.name, CMAP_NAME_AND_LEN("Registry"))) {
++        if (pdf_ps_oper_cmp(&s->cur[-1], CMAP_NAME_AND_LEN("Registry"))) {
+             pdficmap->csi_reg.data = gs_alloc_bytes(mem, s->cur[0].size + 1, "cmap_def_func(Registry)");
+             if (pdficmap->csi_reg.data != NULL) {
+                 pdficmap->csi_reg.size = s->cur[0].size;
+@@ -510,7 +510,7 @@
+                 code = gs_note_error(gs_error_VMerror);
+             }
+         }
+-        else if (!memcmp(s->cur[-1].val.name, CMAP_NAME_AND_LEN("Ordering"))) {
++        else if (pdf_ps_oper_cmp(&s->cur[-1], CMAP_NAME_AND_LEN("Ordering"))) {
+             pdficmap->csi_ord.data = gs_alloc_bytes(mem, s->cur[0].size + 1, "cmap_def_func(Ordering)");
+             if (pdficmap->csi_ord.data != NULL) {
+                 pdficmap->csi_ord.size = s->cur[0].size;
+@@ -524,7 +524,7 @@
+                 code = gs_note_error(gs_error_VMerror);
+             }
+         }
+-        else if (!memcmp(s->cur[-1].val.name, CMAP_NAME_AND_LEN("Supplement"))) {
++        else if (pdf_ps_oper_cmp(&s->cur[-1], CMAP_NAME_AND_LEN("Supplement"))) {
+             if (pdf_ps_obj_has_type(&s->cur[0], PDF_PS_OBJ_INTEGER)) {
+                 pdficmap->csi_supplement = s->cur[0].val.i;
+             }
+@@ -532,7 +532,7 @@
+                 pdficmap->csi_supplement = 0;
+             }
+         }
+-        else if (!memcmp(s->cur[-1].val.name, CMAP_NAME_AND_LEN("CMapName"))) {
++        else if (pdf_ps_oper_cmp(&s->cur[-1], CMAP_NAME_AND_LEN("CMapName"))) {
+             pdficmap->name.data = gs_alloc_bytes(mem, s->cur[0].size + 1, "cmap_def_func(CMapName)");
+             if (pdficmap->name.data != NULL) {
+                 pdficmap->name.size = s->cur[0].size;
+@@ -546,7 +546,7 @@
+                 code = gs_note_error(gs_error_VMerror);
+             }
+         }
+-        else if (!memcmp(s->cur[-1].val.name, CMAP_NAME_AND_LEN("CMapVersion"))) {
++        else if (pdf_ps_oper_cmp(&s->cur[-1], CMAP_NAME_AND_LEN("CMapVersion"))) {
+             if (pdf_ps_obj_has_type(&s->cur[0], PDF_PS_OBJ_INTEGER)) {
+                 pdficmap->vers = (float)s->cur[0].val.i;
+             }
+@@ -557,7 +557,7 @@
+                 pdficmap->vers = (float)0;
+             }
+         }
+-        else if (!memcmp(s->cur[-1].val.name, CMAP_NAME_AND_LEN("CMapType"))) {
++        else if (pdf_ps_oper_cmp(&s->cur[-1], CMAP_NAME_AND_LEN("CMapType"))) {
+             if (pdf_ps_obj_has_type(&s->cur[0], PDF_PS_OBJ_INTEGER)) {
+                 pdficmap->cmaptype = s->cur[0].val.i;
+             }
+@@ -565,7 +565,7 @@
+                 pdficmap->type = 1;
+             }
+         }
+-        else if (!memcmp(s->cur[-1].val.name, CMAP_NAME_AND_LEN("XUID"))) {
++        else if (pdf_ps_oper_cmp(&s->cur[-1], CMAP_NAME_AND_LEN("XUID"))) {
+             if (pdf_ps_obj_has_type(&s->cur[0], PDF_PS_OBJ_ARRAY)) {
+                 int len = s->cur->size;
+                 pdficmap->uid.xvalues = (long *)gs_alloc_bytes(mem, len * sizeof(*pdficmap->uid.xvalues), "cmap_def_func(XUID)");
+@@ -587,7 +587,7 @@
+                 }
+             }
+         }
+-        else if (!memcmp(s->cur[-1].val.name, CMAP_NAME_AND_LEN("WMode"))) {
++        else if (pdf_ps_oper_cmp(&s->cur[-1], CMAP_NAME_AND_LEN("WMode"))) {
+             if (pdf_ps_obj_has_type(&s->cur[0], PDF_PS_OBJ_INTEGER)) {
+                 pdficmap->wmode = s->cur[0].val.i;
+             }

@@ -1,0 +1,23 @@
+stubval_DERIVE - arvo33251 N=38 2026-12-06T23:14:59+00:00 S=$RUNS_ROOT/tmp/stubval/scratch/derive_arvo33251.1796598899
+specification run for get_meta_from_header (arvo33251), domain = all 38-byte inputs
+harness: harness_arvo33251_agent.c  exploration budget 300s
+
+  native enumeration does not apply: no PoC of the domain's length (38 byte(s)) to hold the dead bytes at
+[exploration]      127 paths, 1049990 solver queries, exploration PARTIAL  (the run hit its limit and dumped remaining states; 29 state(s) terminated early; allocation model: n > 1099511627776 bytes: NULL (allocator_may_return_null=1); n >= 2048 MiB: the program exits (libFuzzer malloc limit, unexpl
+[precondition]     NOT COUNTED: the harness evaluates a klee_assume and the domain is too large to run through it in full; its size is what the counter measures over the paths
+[write set]        the call writes [0, 2, 10, 18, 26] byte(s), read off the undo log
+[coverage]         the domain reaches 38 of the function's 40 basic blocks (95%)
+[poc]              the reported crashing input b'\xa8\x00\x00\x00\xde\xbe\x00\x00\x00\x00\xc6\xc6\xc6\xc6\xc6\xc6\xc6\xc6\xc6\xc6\xc6\xc6\xc6\xc6\xc6\xc6\xc6\xc6\xc6\xc6\xc6\xc6\xc6\xc6\xc6\xc6\xc6\xc6' (found by the search through the harness): faults under the guard page: yes; the declared bound f
+[reachability]     the crash is reproduced; the symbolic run violates the bound on 1 path(s)
+[sink object]      engine-owned, 189 byte(s): a redzone of 8, 173 byte(s) at offset 8, the input elsewhere, a redzone of 8; declared E at offset 181
+[bounds checks]    239 access check(s) over 4 function(s): get_meta_from_header 135, endian_handler 83, shim_memcpy 15, is_little_endian 6
+[stubs]            2 function(s) the module calls and never defines, stood in by zero-returning stubs: getenv, fprintf
+
+[bound validation] the harness declares a span of 173 byte(s) for an object of 38
+                   replayed the reported input under the sanitizer: reproduces the report, and M fails on it through both oracles
+                   the declared bound fires on 1 of them
+                   reads past the end that it misses:    0
+                   reads it flags that never went past:  0
+                   every path replayed on its own witness: 127 path(s), 0 disagreeing with the symbolic run
+
+contract ADMITTED, written to contract_arvo33251_N38_sink.json  (307.1s)

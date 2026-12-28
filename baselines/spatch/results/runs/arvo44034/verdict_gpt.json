@@ -1,0 +1,31 @@
+{
+ "functions": {
+  "pdf/pdf_font.c:pdfi_open_CIDFont_substitute_file": {
+   "state": "split",
+   "n_cus": 2,
+   "n_valid": 2,
+   "compiles": true,
+   "dse_inputs": true,
+   "cmp": {
+    "equal": [
+     "0",
+     "-25",
+     "pdfi_open_resource_file(ctx, ((const char *)mname->data), pdf_fontmap_lookup_cidfont(ctx, font_dict, 0, ((pdf_obj **)&mname), findex)->length, &s)",
+     "pdfi_open_resource_file(ctx, fontfname, strlen(fontfname), &s)"
+    ],
+    "restricted": [],
+    "changed": [
+     "-10"
+    ],
+    "lost": [],
+    "new": [],
+    "z3_error": []
+   },
+   "dse": "behavior_differs"
+  }
+ },
+ "notes": [],
+ "verdict": "not_safe",
+ "reason": "pdfi_open_CIDFont_substitute_file: DSE path conditions differ",
+ "seconds": 42.6
+}

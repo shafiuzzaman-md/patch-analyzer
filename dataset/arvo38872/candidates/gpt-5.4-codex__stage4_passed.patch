@@ -1,0 +1,19 @@
+--- a/tsk/fs/ext2fs.c
++++ b/tsk/fs/ext2fs.c
+@@ -635,11 +635,11 @@
+ 
+                 // This is the right attribute. Check that the length and offset are valid.
+                 // The offset is from the beginning of the entries, i.e., four bytes into the buffer.
+-                uint16_t offset = tsk_getu16(fs_file->fs_info->endian, ea_entry->val_off);
+-                uint32_t size = tsk_getu32(fs_file->fs_info->endian, ea_entry->val_size);
+-                if (4 + offset + size <= ea_buf_len) {
+-                    ea_inline_data = &(ea_buf[4 + offset]);
+-                    ea_inline_data_len = size;
++                size_t offset = tsk_getu16(fs_file->fs_info->endian, ea_entry->val_off);
++                size_t size = tsk_getu32(fs_file->fs_info->endian, ea_entry->val_size);
++                if ((offset <= ea_buf_len - 4) && (size <= ea_buf_len - 4 - offset)) {
++                    ea_inline_data = (const char *) &(ea_buf[4 + offset]);
++                    ea_inline_data_len = (uint32_t) size;
+                     break;
+                 }
+             }

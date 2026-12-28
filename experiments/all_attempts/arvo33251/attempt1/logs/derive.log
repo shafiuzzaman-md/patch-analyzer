@@ -1,0 +1,48 @@
+contract synthesis: synthesising a harness for get_meta_from_header, domain = chosen by the agent, up to 11 rounds
+proposer: carve
+
+  loop: facts from facts.py; F's call tree 4 function(s); COV asks for slice lines 1104 1105 1111 1112 1113 1116 1119 1121 1122 1126 1127 1133 1134 1135 1138 1145 1146 1147 1148 1154 1159 1160 1163 1166 1168 1169 1173 1174 1179 1180 1186 1187 1191 1197 1198 1202, claude_opus_4_6__stage4_passed 1174 1190 1191 1194 1197 1198, gemini_3_1_pro__stage4_passed 1174 1179 1180 1181 1186 1187 1190 1191 1194 1197 1198, gpt_5_4_codex__stage4_passed 1174 1179 1180 1181 1186 1187 1190 1191 1194 1197 1198, patched 1174 1179 1180 1181 1186 1187 1190 1191 1194 1197 1198
+  encoding round 1: 4 source(s) translated, 4 admitted
+  encoding: 2 contributing source(s) of the reported access are not in the domain (source 0 at line 1202, source 5 at line 1133): the domain holds no byte for them, so inputs that decide M through them are outside it
+  relaxation: the PoC's values DO NOT fail M natively through this harness (it returned cleanly)
+  round 1: DOMAIN_WIDTH -- the marked plan has 37 deciding byte(s), the run's input 2: synthesis runs again at N=37
+
+DOMAIN_WIDTH: the marked plan has 37 deciding byte(s), the run's input 2: synthesis runs again at N=37
+contract synthesis: synthesising a harness for get_meta_from_header, domain = all 37-byte inputs, up to 11 rounds
+proposer: carve
+
+  loop: facts from facts.py; F's call tree 4 function(s); COV asks for slice lines 1104 1105 1111 1112 1113 1116 1119 1121 1122 1126 1127 1133 1134 1135 1138 1145 1146 1147 1148 1154 1159 1160 1163 1166 1168 1169 1173 1174 1179 1180 1186 1187 1191 1197 1198 1202, claude_opus_4_6__stage4_passed 1174 1190 1191 1194 1197 1198, gemini_3_1_pro__stage4_passed 1174 1179 1180 1181 1186 1187 1190 1191 1194 1197 1198, gpt_5_4_codex__stage4_passed 1174 1179 1180 1181 1186 1187 1190 1191 1194 1197 1198, patched 1174 1179 1180 1181 1186 1187 1190 1191 1194 1197 1198
+  encoding round 1: 7 source(s) translated, 7 admitted
+  encoding: 1 contributing source(s) of the reported access are not in the domain (source 0 at line 1202): the domain holds no byte for them, so inputs that decide M through them are outside it
+  relaxation: the PoC's values DO NOT fail M natively through this harness (it returned cleanly)
+  round 1: DOMAIN_WIDTH -- the marked plan has 38 deciding byte(s), the run's input 37: synthesis runs again at N=38
+
+DOMAIN_WIDTH: the marked plan has 38 deciding byte(s), the run's input 37: synthesis runs again at N=38
+contract synthesis: synthesising a harness for get_meta_from_header, domain = all 38-byte inputs, up to 11 rounds
+proposer: carve
+
+  loop: facts from facts.py; F's call tree 4 function(s); COV asks for slice lines 1104 1105 1111 1112 1113 1116 1119 1121 1122 1126 1127 1133 1134 1135 1138 1145 1146 1147 1148 1154 1159 1160 1163 1166 1168 1169 1173 1174 1179 1180 1186 1187 1191 1197 1198 1202, claude_opus_4_6__stage4_passed 1174 1190 1191 1194 1197 1198, gemini_3_1_pro__stage4_passed 1174 1179 1180 1181 1186 1187 1190 1191 1194 1197 1198, gpt_5_4_codex__stage4_passed 1174 1179 1180 1181 1186 1187 1190 1191 1194 1197 1198, patched 1174 1179 1180 1181 1186 1187 1190 1191 1194 1197 1198
+  encoding round 1: 4 source(s) translated, 4 admitted
+  encoding: 2 contributing source(s) of the reported access are not in the domain (source 0 at line 1202, source 5 at line 1133): the domain holds no byte for them, so inputs that decide M through them are outside it
+  relaxation: the PoC's values DO NOT fail M natively through this harness (it returned cleanly)
+  relaxation: the PoC's values do not fail M natively through this harness (it returned cleanly): the environment, not the domain; the marked plan has 11 deciding byte(s) and the run's input is 38, and synthesis has already run again 2 times; taking the plan at N=38 rather than ending the run
+  agent edit: the agent drafts the harness from the facts and the analysis's draft, up to 8 round(s)
+  agent edit round 1: C1-C3 and the domain lock pass (0 addition(s), domain widened by 0); derivation checks C4
+  encoding round 1: 4 source(s) translated, 4 admitted
+  encoding: 2 contributing source(s) of the reported access are not in the domain (source 0 at line 1202, source 5 at line 1133): the domain holds no byte for them, so inputs that decide M through them are outside it
+  relaxation: the PoC's values DO NOT fail M natively through this harness (it returned cleanly)
+  relaxation on the agent's harness: no domain (the PoC's values do not fail M natively through this harness (it returned cleanly): the environment, not the domain)
+  native enumeration does not apply: 7 live domain byte(s), 72057594037927936 inputs, more than 65536
+  round 1: contract ADMITTED (279 paths, 4289.3s)
+  loop: V yes, 16 of 21 violating path(s) at the reported access | VAL 20 of 20 confirmed | COV complete | BRANCH claude_opus_4_6__stage4_passed 1179:no-true 1201:no-true; gemini_3_1_pro__stage4_passed 1180:no-true 1196:no-true; gpt_5_4_codex__stage4_passed 1180:no-true 1196:no-true; patched 1180:no-true 1196:no-true | exploration partial
+  PROVENANCE: agent-edited (patch-blind) (agent rounds 1, agent calls 3, cost 4.4118) label=partial
+
+contract admitted after 1 round(s)
+  bound declared by the harness: (not found)
+  domain: 279 paths, exploration PARTIAL
+  violation: 20 path(s), witness b'\xad\x00\x00\x00\xde\xa3\x00\x00\x00\x00\xc6\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'
+  bound checked on the reported input under the sanitizer: reproduces the report, and M fails on it, 0 missed, 0 spurious
+  loop: exploration partial; V, VAL and C4 hold; COV complete
+  harness kept as harness_arvo33251_agent.c, contract as contract_arvo33251_N38_sink.json
+  budget: 1 of 11 round(s), 4289.3s; agent: 3 call(s), 1977.1s, 24 in / 109667 out tokens, $4.4118
+DOMAIN_DERIVED arvo33251 N=38 (declared by contract synthesis, not given) 2026-11-29T03:26:24+00:00

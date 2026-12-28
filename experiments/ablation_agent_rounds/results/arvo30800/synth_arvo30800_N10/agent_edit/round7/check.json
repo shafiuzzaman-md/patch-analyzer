@@ -1,0 +1,112 @@
+{
+ "ok": true,
+ "additions": [],
+ "evidence": {
+  "range": [
+   {
+    "argument": 3,
+    "name": "buflen",
+    "values": [
+     "range",
+     [
+      0,
+      261
+     ]
+    ],
+    "sites": [
+     {
+      "site": "src-vul/opensc/src/libopensc/card-iasecc.c:1011",
+      "argument": "apdu.resplen",
+      "literal": null,
+      "in": null
+     }
+    ],
+    "ok": true,
+    "cited_only": [
+     "src-vul/opensc/src/libopensc/card-iasecc.c:1011"
+    ]
+   }
+  ],
+  "replay": []
+ },
+ "advice": [],
+ "constrained": {
+  "objects": [],
+  "by_kind": {},
+  "unrecorded": [],
+  "assumes": 1,
+  "domain": {
+   "bytes": 10,
+   "constrained": 0,
+   "free": 10
+  }
+ },
+ "stub_plan": {
+  "entries": {
+   "closure_sc_asn1_find_tag": {
+    "influences": "vulnerability",
+    "preserves": "summary",
+    "constraint": "definition closure.h:129-165,63-126",
+    "writes": "taglen (its out-parameter, read back by iasecc_process_fci as the length of tag/acls at lines 1089,1097,1109-1113,1122,1131)",
+    "how": "replay drop - removed from vp_rr_names so closure.h's own verbatim sc_asn1_find_tag code (closure.h:129-165, calling its own verbatim sc_asn1_read_tag at closure.h:63-126) runs on the symbolic buf/buflen",
+    "its 4 calls are on the slice (lines 1084,1092,1109,1111,1113) and its return decides whether acls is reached and where it points, so a fixed replayed pointer (right for buflen": "256 only) would misrepresent every other buflen"
+   },
+   "sc_do_log": {
+    "influences": "none",
+    "preserves": "bypass",
+    "constraint": "recorded",
+    "writes": "nothing iasecc_process_fci reads later",
+    "how": "kept replayed with its recorded (void-like) result"
+   },
+   "sc_dump_hex": {
+    "influences": "functionality",
+    "preserves": "bypass",
+    "constraint": "recorded",
+    "writes": "nothing iasecc_process_fci reads later",
+    "how": "kept replayed with its recorded pointer (vp_rr_mod remaps the PoC run's static-buffer address into the running variant)"
+   },
+   "sc_file_add_acl_entry": {
+    "influences": "none (card-iasecc.c:1136-1149 never reads this call's return, and iasecc_process_fci never reads file->acl again before returning)",
+    "preserves": "bypass",
+    "constraint": "recorded",
+    "writes": "nothing iasecc_process_fci reads later",
+    "how": "kept replayed, kept replayed with its recorded (0) return: closure.h's closure_iso_process_fci (the real stand-in it is wired to by LOG_FUNC_CALLED) always returns SC_SUCCESS and writes nothing for any buf/buflen, so the recorded constant is exactly what its own definition gives on every explored path.",
+    "vp_rr_ret gives the poc run's recorded result (sc_success": "0) for its 3 recorded calls (k=0,1,2) and the same simple default (SC_SUCCESS=0, a value sc.c:487 etc. already gives) for any later call, via an explicit default case rather than falling through to vp_rr_past's generic stub path, since an influences=none callee is bypassed with its recorded value or a simple default on every call, including calls past the 3 recorded ones (which a fixed-size recording cannot otherwise represent - CALL_PAST_RECORDING, since the symbolic/concrete checker does not abort the path the way the real crash does)",
+    "vp_rr_count raised to 20 to match. a path where its arguments differ from the recording (now possible once region 0 is widened) is left unexplored by the engine itself, not judged. vpic:1100:7:iso7816_process_fci: influences": "vulnerability (its return gates the guard at line 1101)"
+   }
+  },
+  "checked": []
+ },
+ "C3": {
+  "ok": true,
+  "failures": []
+ },
+ "C1": {
+  "ok": true,
+  "failures": [],
+  "additions": [],
+  "stub_state": {}
+ },
+ "C2": {
+  "ok": true,
+  "failures": []
+ },
+ "domain": {
+  "ok": true,
+  "failures": [],
+  "locations_draft": 1,
+  "locations_agent": 3,
+  "widened": 2,
+  "widened_at": [
+   "(0, 0)",
+   "(0, 1)"
+  ],
+  "agent_at": [
+   "('arg', 3)",
+   "(0, 0)",
+   "(0, 1)"
+  ]
+ },
+ "stub_state": {},
+ "message": ""
+}

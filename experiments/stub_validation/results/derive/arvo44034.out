@@ -1,0 +1,22 @@
+stubval_DERIVE - arvo44034 N=4 2026-12-07T00:01:15+00:00 S=$RUNS_ROOT/tmp/stubval/scratch/derive_arvo44034.1796601675
+specification run for pdfi_open_CIDFont_substitute_file (arvo44034), domain = all 4-byte inputs
+harness: harness_arvo44034_agent.c  exploration budget 300s
+
+[exploration]      2 paths, 1448679 solver queries, exploration completed
+[precondition]     NOT COUNTED: the harness evaluates a klee_assume and the domain is too large to run through it in full; its size is what the counter measures over the paths
+[write set]        the call writes [43] byte(s), read off the undo log
+[coverage]         the domain reaches 37 of the function's 159 basic blocks (23%)
+[poc]              the reported crashing input b'\x00\x00\x00\x00' (found by the search through the harness): faults under the guard page: yes; the declared bound fires on it: yes; 573 check(s) inside the function
+[reachability]     the crash is reproduced; the symbolic run violates the bound on 1 path(s)
+[sink object]      engine-owned, 4112 byte(s): a redzone of 8, 4096 byte(s) at offset 8, the input elsewhere, a redzone of 8; declared E at offset 4104
+[bounds checks]    767 access check(s) over 18 function(s): pdfi_open_CIDFont_substitute_file 573, pdfi_dict_get 52, mm_key_is 22, pdf_fontmap_lookup_cidfont 18, shim_strcpy 18, pdfi_open_resource_file 16, pdfi_name_alloc 10, pdfi_print_font_name 10, shim_strlen 8, pdfi_countdown_impl 8, pdfi_print_
+[stubs]            7 function(s) the module calls and never defines, stood in by zero-returning stubs: gp_getenv, sfseek, sftell, sfread, sfclose, outwrite, pdfi_free_object
+
+[bound validation] the harness declares a span of 4096 byte(s) for an object of 4
+                   replayed the reported input under the sanitizer: reproduces the report, and M fails on it through both oracles
+                   the declared bound fires on 1 of them
+                   reads past the end that it misses:    0
+                   reads it flags that never went past:  0
+                   every path replayed on its own witness: 1 path(s), 0 disagreeing with the symbolic run
+
+contract ADMITTED, written to contract_arvo44034_N4_sink.json  (13.9s)

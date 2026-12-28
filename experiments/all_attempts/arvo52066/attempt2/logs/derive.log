@@ -1,0 +1,39 @@
+contract synthesis: synthesising a harness for loadProjection, domain = chosen by the agent, up to 11 rounds
+proposer: carve
+
+  loop: facts from facts.py; F's call tree 11 function(s); COV asks for slice lines 1168 1175 1198 1200, claude_opus_4_6__stage4_passed 1175, gemini_3_1_pro__stage4_passed 1175 1177 1178 1203 1204 1205, gpt_5_4_codex__stage4_passed 1175, patched 1175
+  encoding round 1: 1 source(s) translated, 1 admitted
+  encoding: 1 contributing source(s) of the reported access are not in the domain (source 0 at line 1198): the domain holds no byte for them, so inputs that decide M through them are outside it
+  relaxation: the PoC's values fail M natively through this harness 
+  relaxation step 1, the PoC path alone (every location held at its PoC value): violating (1 of 1 path(s) fail M)
+  relaxation step 2, the agent's domain: 4 free location(s), 0 constraint(s): violating (1 of 4 path(s) fail M)
+  relaxation: 4 deciding byte(s) (the return of msyylex byte 0, the return of msyylex byte 1, the return of msyylex byte 2, the return of msyylex byte 3), 0 held
+  round 1: DOMAIN_WIDTH -- the domain agent's gated plan has 4 deciding byte(s), the run's input 2: synthesis runs again at N=4
+
+DOMAIN_WIDTH: the domain agent's gated plan has 4 deciding byte(s), the run's input 2: synthesis runs again at N=4
+contract synthesis: synthesising a harness for loadProjection, domain = all 4-byte inputs, up to 11 rounds
+proposer: carve
+
+  loop: facts from facts.py; F's call tree 11 function(s); COV asks for slice lines 1168 1175 1198 1200, claude_opus_4_6__stage4_passed 1175, gemini_3_1_pro__stage4_passed 1175 1177 1178 1203 1204 1205, gpt_5_4_codex__stage4_passed 1175, patched 1175
+  domain agent: the gated plan of 4 deciding byte(s) from the run at another width (the return of msyylex byte 0, the return of msyylex byte 1, the return of msyylex byte 2, the return of msyylex byte 3)
+  agent edit: the agent drafts the harness from the facts and the analysis's draft, up to 8 round(s)
+  agent edit round 1: C1-C3 and the domain lock pass (0 addition(s), domain widened by 0); derivation checks C4
+  round 1: CALL_PAST_RECORDING -- 1 of 4 path(s) called a replayed callee past its recording (msyylex x1), 1 of them violating M; summarize it or run its 
+  loop: V yes, 1 of 1 violating path(s) at the reported access | VAL 1 of 1 confirmed | COV complete | REC 1 of 4 path(s) past the recording | exploration exhaustive
+  cost: $1.52 spent on this task by every agent, of which $1.12 by this one
+  agent edit round 2: C1-C3 and the domain lock pass (0 addition(s), domain widened by 0); derivation checks C4
+  round 2: contract ADMITTED (7 paths, 680.0s)
+  loop: V yes, 4 of 4 violating path(s) at the reported access | VAL 4 of 4 confirmed | COV complete | exploration exhaustive
+  domain: not recorded, 0 location(s) free, 0 held, 2 step(s)
+  PROVENANCE: agent-edited (patch-blind) (agent rounds 2, agent calls 2, cost 3.4491) label=exhaustive
+  frontier: off, 5 path(s) of the specification run end at a call the PoC run never reached
+
+contract admitted after 2 round(s)
+  bound declared by the harness: (not found)
+  domain: 7 paths, exploration completed
+  violation: 4 path(s), witness b'\xd2\x07\x00\x00'
+  bound checked on the reported input under the sanitizer: reproduces the report, and M fails on it, 0 missed, 0 spurious
+  loop: exploration exhaustive; V, VAL and C4 hold; COV complete
+  harness kept as harness_arvo52066_agent.c, contract as contract_arvo52066_N4_sink.json
+  budget: 2 of 11 round(s), 1268.4s; agent: 2 call(s), 1220.9s, 38 in / 123653 out tokens, $3.4491
+DOMAIN_DERIVED arvo52066 N=4 (declared by contract synthesis, not given) 2026-11-29T19:22:08+00:00

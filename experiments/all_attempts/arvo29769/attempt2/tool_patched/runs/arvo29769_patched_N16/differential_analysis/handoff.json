@@ -1,0 +1,262 @@
+{
+ "verdict": {
+  "verdict": "Complete fix and functionally equivalent",
+  "completeness": "EXHAUSTIVE",
+  "reason": "",
+  "counts": {
+   "candidate_violates_bound": 0,
+   "crash_removed": 2,
+   "effects_differ": 0,
+   "unexplained_difference": 0,
+   "effects_agree": 2,
+   "patch_not_reached": 0,
+   "regression": 0,
+   "vulnerable_not_run": 0
+  },
+  "witness": "",
+  "flags": [
+   "DOMAIN_BLIND",
+   "CHANGE_PARTLY_EXERCISED"
+  ]
+ },
+ "budget": {
+  "base": 1800,
+  "escalated": null,
+  "verdict_from": 1800,
+  "base_limits": {
+   "time": 1800,
+   "memory": 8000,
+   "solver": "z3",
+   "optimize_array": "all"
+  },
+  "base_stopped_by": [],
+  "verdict_rests_on": {
+   "time": 1800,
+   "memory": 8000,
+   "solver": "z3",
+   "optimize_array": "all"
+  },
+  "sym_cap": {
+   "base": {
+    "block": 65536,
+    "target": 0
+   },
+   "escalated": null,
+   "verdict_from": {
+    "block": 65536,
+    "target": 0
+   }
+  }
+ },
+ "harness": {
+  "harness": "own",
+  "equal": false,
+  "extent": 24,
+  "shared_extent": 24,
+  "fixups": 0,
+  "extra_regions": [],
+  "inputs_from": "H's text",
+  "noise": {
+   "bytes": 289,
+   "args": [],
+   "records": 0
+  },
+  "delta": 2,
+  "replay": "own",
+  "boundary_extension": null,
+  "run_real": [
+   "fk_ntohu32"
+  ],
+  "shared_calls": {},
+  "notes": [],
+  "object_site": null,
+  "object_absent": false,
+  "why": "",
+  "product": "/opt/vp/work/work_arvo29769_patched_N16_zs/own/harness_own_product_agent.c",
+  "alone": "/opt/vp/work/work_arvo29769_patched_N16_zs/own/harness_own_alone_agent.c",
+  "delta_bytes": [
+   [
+    1,
+    17109,
+    1
+   ],
+   [
+    1,
+    52840,
+    1
+   ]
+  ],
+  "provenance": {
+   "kind": "agent-edited (saw patches)",
+   "trigger": "ENVIRONMENT_INCOMPLETE",
+   "rounds": 2,
+   "calls": 2,
+   "cost_usd": 5.2349,
+   "checks": {
+    "static": "ok",
+    "g": {
+     "C1": {
+      "ok": true,
+      "failures": [],
+      "additions": [],
+      "stub_state": {}
+     },
+     "C2": {
+      "ok": true,
+      "failures": []
+     },
+     "C3": {
+      "ok": true,
+      "failures": []
+     },
+     "domain": {
+      "ok": true,
+      "failures": [],
+      "locations_draft": 5,
+      "locations_agent": 5,
+      "widened": 0
+     },
+     "additions": []
+    },
+    "C4": "agrees",
+    "C3": "ok",
+    "DOMAIN": "ok"
+   },
+   "tool_calls": [
+    {
+     "by_kind": {
+      "build": 2,
+      "reach": 8
+     },
+     "check_harness": []
+    },
+    {
+     "by_kind": {
+      "build": 2
+     },
+     "check_harness": []
+    }
+   ],
+   "additions": [
+    {
+     "stub": "_libssh2_copy_string",
+     "assume": true,
+     "native_value": false
+    },
+    {
+     "stub": "_libssh2_get_string",
+     "assume": true,
+     "native_value": false
+    }
+   ],
+   "flags": [
+    "agent-dependent",
+    "AGENT_STUB_HAVOC"
+   ],
+   "diff": "/opt/vp/work/work_arvo29769_patched_N16_zs/own/harness_own_agent.diff",
+   "draft": "/opt/vp/work/work_arvo29769_patched_N16_zs/own/harness_own_draft.c"
+  },
+  "check": {
+   "replay": {
+    "ran": true,
+    "declared": false,
+    "faulted": false,
+    "excluded": false,
+    "why": null
+   },
+   "ppoc_reproduced": false,
+   "agrees": true
+  }
+ },
+ "recording": {
+  "unreplayed_writes": 0,
+  "callees": [],
+  "unchecked_calls": 0,
+  "rw_on_input": 0,
+  "aliases_not_kept": 0,
+  "replay": true
+ },
+ "domain": null,
+ "space": 340282366920938463463374607431768211456,
+ "region_bytes": {
+  "bytes": 1,
+  "whole": false,
+  "why": "the changed code reads nothing of the object",
+  "declared": 16,
+  "covered": true,
+  "reads_object": false
+ },
+ "change_covered": false,
+ "contract": {
+  "part": "C_vul",
+  "name": "contract_arvo29769_N16_sink.json",
+  "patch_exercised": true
+ },
+ "added_calls": {
+  "defined": [],
+  "exit": [],
+  "exit_local": [],
+  "agent_stub": [],
+  "unmodelled": []
+ },
+ "agent_stub": false,
+ "havoc": {
+  "paths": 0,
+  "keys": [
+   "fk_bn_new",
+   "fk_copy_string"
+  ],
+  "callees": [],
+  "misaligned": 0,
+  "args_differ": 0,
+  "added": [],
+  "rests_on_stubs": false,
+  "confirmed": false
+ },
+ "spec_split": {
+  "complete": true,
+  "excluded": [],
+  "violating": [
+   "(set-logic QF_AUFBV )\n(declare-fun vp_input () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_mfail () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(assert (let ( (?B1 (concat  (select  vp_input (_ bv15 32) ) (concat  (select  vp_input (_ bv14 32) ) (concat  (select  vp_input (_ bv13 32) ) (concat  (select  vp_input (_ bv12 32) ) (concat  (select  vp_input (_ bv11 32) ) (concat  (select  vp_input (_ bv10 32) ) (concat  (select  vp_input (_ bv9 32) ) (select  vp_input (_ bv8 32) ) ) ) ) ) ) ) ) ) ) (and  (and  (and  (bvule  ?B1 (_ bv24 64) ) (=  false (bvult  ?B1 (_ bv5 64) ) ) ) (=  (_ bv0 32) (concat  (select  vp_input (_ bv19 32) ) (concat  (select  vp_input (_ bv18 32) ) (concat  (select  vp_input (_ bv17 32) ) (select  vp_input (_ bv16 32) ) ) ) ) ) ) (=  (_ bv1 8) (select  vp_mfail (_ bv0 32) ) ) ) ) )\n(check-sat)\n(exit)\n",
+   "(set-logic QF_AUFBV )\n(declare-fun vp_input () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_mfail () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(assert (let ( (?B1 (concat  (select  vp_input (_ bv15 32) ) (concat  (select  vp_input (_ bv14 32) ) (concat  (select  vp_input (_ bv13 32) ) (concat  (select  vp_input (_ bv12 32) ) (concat  (select  vp_input (_ bv11 32) ) (concat  (select  vp_input (_ bv10 32) ) (concat  (select  vp_input (_ bv9 32) ) (select  vp_input (_ bv8 32) ) ) ) ) ) ) ) ) ) ) (and  (and  (and  (bvule  ?B1 (_ bv24 64) ) (=  false (bvult  ?B1 (_ bv5 64) ) ) ) (=  (_ bv2 32) (concat  (select  vp_input (_ bv19 32) ) (concat  (select  vp_input (_ bv18 32) ) (concat  (select  vp_input (_ bv17 32) ) (select  vp_input (_ bv16 32) ) ) ) ) ) ) (=  (_ bv1 8) (select  vp_mfail (_ bv0 32) ) ) ) ) )\n(check-sat)\n(exit)\n"
+  ],
+  "n_excluded": 0,
+  "n_violating": 2
+ },
+ "env_paths": [
+  "test000004",
+  "test000005"
+ ],
+ "cand_off_paths": [],
+ "capacity_aside_paths": [],
+ "paths": [
+  {
+   "ktest": "test000001",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000002",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000003",
+   "class": "crash_removed",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000006",
+   "class": "crash_removed",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  }
+ ]
+}

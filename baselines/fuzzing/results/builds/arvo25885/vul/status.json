@@ -1,0 +1,30 @@
+{
+ "task": "arvo25885",
+ "cand": "vul",
+ "rc": 0,
+ "seconds": 47,
+ "fuzzer": "fuzz_pkcs15_reader",
+ "apply": "none",
+ "compile_rc": "0",
+ "sha_before": "a2b4295812ea21c7cdc6ab656897ceaa45bf45eb60f11040d6ea8f887bca7c7f",
+ "sha_after": "a2b4295812ea21c7cdc6ab656897ceaa45bf45eb60f11040d6ea8f887bca7c7f",
+ "poc_rc": "1",
+ "engine": "hong",
+ "rebuilt": false,
+ "poc": {
+  "error": "==28656==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x602000000616 at pc 0x0000004831ad bp 0x7ffe8be04910 sp 0x7ffe8be040c8",
+  "summary": "SUMMARY: AddressSanitizer: heap-buffer-overflow /src/llvm-project/compiler-rt/lib/asan/asan_interceptors.cpp:482:5 in strncpy",
+  "top": {
+   "func": "hextoint",
+   "file": "pkcs15-itacns.c",
+   "line": 389
+  },
+  "F_depth": 0,
+  "F_in_stack": true,
+  "in_F": true,
+  "at_reported_line": true,
+  "in_reported_func": true,
+  "match": true
+ },
+ "ok": true
+}

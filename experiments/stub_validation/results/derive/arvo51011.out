@@ -1,0 +1,22 @@
+stubval_DERIVE - arvo51011 N=5 2026-12-06T23:20:11+00:00 S=$RUNS_ROOT/tmp/stubval/scratch/derive_arvo51011
+specification run for gs_type1_piece_codes (arvo51011), domain = all 5-byte inputs
+harness: harness_arvo51011_agent.c  exploration budget 300s
+
+[exploration]      14 paths, 8125526 solver queries, exploration completed
+[precondition]     all 1099511627776 5-byte inputs admitted by the harness (no assume evaluated on any of the 0 witnesses or 0 sampled inputs, so nothing is excluded)
+[write set]        the call writes [0] byte(s), read off the undo log
+[coverage]         the domain reaches 45 of the function's 127 basic blocks (35%)
+[poc]              the reported crashing input b'\xff\xff\xff\xff\xff' (found by the search through the harness): faults under the guard page: yes; the declared bound fires on it: yes; 338 check(s) inside the function
+[reachability]     the crash is reproduced; the symbolic run violates the bound on 1 path(s)
+[sink object]      engine-owned, 208 byte(s): a redzone of 8, 192 byte(s) at offset 8, the input elsewhere, a redzone of 8; declared E at offset 200
+[bounds checks]    340 access check(s) over 3 function(s): gs_type1_piece_codes 338, vpic.0 1, vpic.1 1
+[stubs]            1 function(s) the module calls and never defines, stood in by zero-returning stubs: gs_glyph_data_free
+
+[bound validation] the harness declares a span of 192 byte(s) for an object of 5
+                   replayed the reported input under the sanitizer: reproduces the report, and M fails on it through both oracles
+                   the declared bound fires on 1 of them
+                   reads past the end that it misses:    0
+                   reads it flags that never went past:  0
+                   every path replayed on its own witness: 0 path(s), 0 disagreeing with the symbolic run
+
+contract ADMITTED, written to contract_arvo51011_N5_sink.json  (89.7s)

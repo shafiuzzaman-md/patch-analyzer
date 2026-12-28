@@ -1,0 +1,87 @@
+{
+ "ok": true,
+ "additions": [],
+ "evidence": {
+  "range": [],
+  "replay": []
+ },
+ "advice": [],
+ "constrained": {
+  "objects": [],
+  "by_kind": {},
+  "unrecorded": [],
+  "assumes": 0,
+  "domain": {
+   "bytes": 4,
+   "constrained": 0,
+   "free": 4
+  }
+ },
+ "stub_plan": {
+  "entries": {
+   "free": {
+    "influences": "none",
+    "preserves": "real",
+    "constraint": "none",
+    "writes": "nothing loadProjection reads later",
+    "how": "the real libc free() (shim.h), called only on the i==1&&END path which this harness's domain never reaches (see msyylex below), freeing a block msStrdup/vp_rr_block allocated."
+   },
+   "msSetError": {
+    "influences": "none",
+    "preserves": "bypass",
+    "constraint": "none",
+    "writes": "nothing loadProjection reads later (only a global error record loadProjection never reads back)",
+    "how": "the link's automatic zero-effect stand-in for this undefined, void, module-external routine (maperror.c, outside F's call tree)."
+   },
+   "msProcessProjection": {
+    "influences": "functionality",
+    "preserves": "bypass",
+    "constraint": "none",
+    "writes": "none loadProjection reads later besides the value it returns at line 1208",
+    "how": "the link's automatic zero-effect stand-in returns 0, a member of callee_effects' static set {-1,0} for msProcessProjection",
+    "only reachable on the end branch with numargs!": "0, which this harness's domain never reaches since END can only be produced by the sole symbolic call (call #0, with i still 0 there, so numargs=0 on that path)."
+   },
+   "msStrdup": {
+    "influences": "vulnerability (line 1198: the vulnerable statement",
+    "preserves": "alloc",
+    "constraint": "recorded",
+    "writes": "p->args[i], the target object's i-th pointer slot",
+    "how": "vp_rr_ret(0)/vp_rr_block replays the PoC run's 21 recorded calls (recorded_calls) in order, each a fresh malloc'd block of the recorded size holding the recorded bytes",
+    "the vulnerable write at i": "=20 consumes replay index 20, the 21st and last recorded call, so it never runs past the recording."
+   },
+   "msyylex": {
+    "influences": "vulnerability (line 1175: switch(msyylex()) is the branch deciding whether the loop reaches the i==20 write at line 1198)",
+    "call #0: preserves": "symbolic",
+    "constraint": "none - no klee_assume is added here: msyylex has no definition in the program's tree to cite a file:line against (read_source finds none), and callee_effects' own static return set for it is explicitly marked incomplete (\"values it cannot place\"), so narrowing call #0's 32-bit return to that list would not have an admissible source citation, recorded (recorded_calls: every call after the PoC run's first returned 0x7d2=2002=MS_STRING, so the replay keeps returning that PoC value, exactly reproducing the PoC run's own token stream from the second token on)",
+    "calls #1..#20: preserves": "recorded",
+    "writes": "the return value consumed directly by switch(msyylex()), selecting EOF/END/MS_STRING-or-MS_AUTO(the overflow path)/default for call #0, and always MS_STRING for calls #1..#20 so that a call #0 of MS_STRING or MS_AUTO drives the loop through the PoC's own recorded 21 msStrdup calls to the i==20 write."
+   }
+  },
+  "checked": []
+ },
+ "C3": {
+  "ok": true,
+  "failures": []
+ },
+ "C1": {
+  "ok": true,
+  "failures": [],
+  "additions": [],
+  "stub_state": {}
+ },
+ "C2": {
+  "ok": true,
+  "failures": []
+ },
+ "domain": {
+  "ok": true,
+  "failures": [],
+  "locations_draft": 0,
+  "locations_agent": 0,
+  "widened": 0,
+  "widened_at": [],
+  "agent_at": []
+ },
+ "stub_state": {},
+ "message": ""
+}

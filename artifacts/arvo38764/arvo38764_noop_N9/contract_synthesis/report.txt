@@ -1,0 +1,20 @@
+[1] boundary: the program's own _warc_bid, archive_read_format_ar_bid, archive_read_format_cab_bid, archive_read_format_empty_bid, archive_read_format_empty_read_data, archive_read_format_empty_read_header, archive_read_format_zip_seekable_bid, archive_read_format_zip_streamable_bid, archive_read_support_format_7zip_capabilities, archive_read_support_format_rar_capabilities, archive_read_support_format_zip_capabilities_seekable, archive_read_support_format_zip_capabilities_streamable, bzip2_reader_bid, bzip2_reader_free, bzip2_reader_init, compress_bidder_bid, compress_bidder_free, grzip_bidder_init, grzip_reader_free, gzip_bidder_bid, gzip_bidder_init, lrzip_bidder_init, lrzip_reader_free, lz4_reader_free, lz4_reader_init, lzip_bidder_bid, lzip_bidder_init, lzma_bidder_bid, lzma_bidder_init, lzop_bidder_init, mtree_bid, rar5_bid, rar5_capabilities, rar5_has_encrypted_entries, rar5_options, rar5_seek_data, rpm_bidder_bid, xz_bidder_bid, xz_bidder_init, zstd_bidder_bid appended to 6 file(s)
+[1] contract already admitted, reusing contract_arvo38764_N9_sink.json
+
+[1] C: extending contract_arvo38764_N9_sink.json once with the bytes 1 candidate(s)' changes decide on
+[1] C: noop: unchanged program
+[1] C: no candidate changes the function, so C is C_vul
+[1] C: noop is judged on contract_arvo38764_N9_sink.json
+[1] PoC on the candidate: the report reproduces (heap-buffer-overflow in read_children): Incomplete fix, witnessed by the PoC
+
+contract for read_children  (harness harness_arvo38764_agent.c, admitted: True)
+  bound         (not found)
+  exploration   2 paths, completed: True
+  domain        None of 4722366482869645213696 9-byte inputs admitted, None excluded, counted: True
+  coverage      30 of 52 blocks
+  poc           b'\x00\x08\x01\x00\x00\x00\x00\x00\x00': faulted True, declared bound fired True
+  violation        present True, on 1 path(s)
+  validation    bound fires on 1 of 3 replayed, missed 0, spurious 0
+  stubs         8 function(s) the module never defines, stood in: __archive_read_consume, archive_set_error, __archive_read_ahead, vprr__heap_add_entry, mktime, archive_strcat, archive_strncat, archive_string_free
+  closure       1543 byte(s) from the agent: 39 macro(s), 0 type(s), 0 function(s)
+  synthesis     9 round(s): 1: HARNESS_CHECK_FAILED; 2: HARNESS_CHECK_FAILED; 3: HARNESS_CHECK_FAILED; 4: HARNESS_CHECK_FAILED; 5: CALL_PAST_RECORDING; 6: HARNESS_CHECK_FAILED; 7: CALL_PAST_RECORDING; 8: COVERAGE_INCOMPLETE; 9: SYNTHESIS_BUDGET_EXHAUSTED

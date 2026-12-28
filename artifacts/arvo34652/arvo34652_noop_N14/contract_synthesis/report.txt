@@ -1,0 +1,18 @@
+[1] contract already admitted, reusing contract_arvo34652_N14_sink.json
+
+[1] C: extending contract_arvo34652_N14_sink.json once with the bytes 1 candidate(s)' changes decide on
+[1] C: noop: unchanged program
+[1] C: no candidate changes the function, so C is C_vul
+[1] C: noop is judged on contract_arvo34652_N14_sink.json
+[1] PoC on the candidate: the report reproduces (heap-buffer-overflow in mrb_format_float): Incomplete fix, witnessed by the PoC
+
+contract for mrb_format_float  (harness harness_arvo34652_agent.c, admitted: True)
+  bound         (not found)
+  exploration   5840 paths, completed: True
+  domain        None of 5192296858534827628530496329220096 14-byte inputs admitted, None excluded, counted: True
+  coverage      85 of 152 blocks
+  poc           b'\x1a\x00\x00\x00\x00\x00\x00\x00f\x00\xff\xff\xff\xff': faulted True, declared bound fired True
+  violation        present True, on 12 path(s)
+  validation    bound fires on 1 of 5833 replayed, missed 0, spurious 0
+  closure       79 byte(s) from the agent: 0 macro(s), 0 type(s), 0 function(s)
+  synthesis     5 round(s): 1: COVERAGE_INCOMPLETE; 2: COVERAGE_INCOMPLETE; 3: COVERAGE_INCOMPLETE; 4: COVERAGE_INCOMPLETE; 5: COVERAGE_INCOMPLETE

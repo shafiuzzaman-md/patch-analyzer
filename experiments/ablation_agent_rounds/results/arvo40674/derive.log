@@ -1,0 +1,38 @@
+boundary: the program's own _dwarf_memcpy_swap_bytes appended
+contract synthesis: synthesising a harness for read_gs_section_group, domain = chosen by the agent, up to 11 rounds
+proposer: carve
+
+  loop: facts from facts.py; F's call tree 3 function(s); COV asks for slice lines 1697 1698 1707 1711 1712 1717 1722 1727 1728 1734 1736 1740 1741 1750 1759 1767 1779 1789 1790, claude_opus_4_6__stage4_passed 1767 1773 1774 1779, gemini_3_1_pro__stage4_passed 1767 1773 1774 1779, gpt_5_4_codex__stage4_passed 1767 1773 1774 1779, patched 1722 1727 1728 1767 1773 1774 1779
+  encoding round 1: 7 source(s) translated, 7 admitted
+  encoding: 2 contributing source(s) of the reported access are not in the domain (source 0 at line 1790, source 7 at line 1736): the domain holds no byte for them, so inputs that decide M through them are outside it
+  relaxation: the PoC's values fail M natively through this harness 
+  relaxation step 1, the PoC path alone (every location held at its PoC value): violating (1 of 1 path(s) fail M)
+  relaxation step 2, the agent's domain: 48 free location(s), 0 constraint(s): violating (16 of 46 path(s) fail M)
+  relaxation: 48 deciding byte(s) (region 1 offset 56, region 1 offset 57, region 1 offset 58, region 1 offset 59, region 1 offset 60, region 1 offset 61, region 1 offset 62, region 1 offset 63, region 1 offset 96, region 1 offset 97, region 1 offset 98, region 1 offset 99 ...), 0 held
+  round 1: DOMAIN_WIDTH -- the domain agent's gated plan has 48 deciding byte(s), the run's input 2: synthesis runs again at N=48
+
+DOMAIN_WIDTH: the domain agent's gated plan has 48 deciding byte(s), the run's input 2: synthesis runs again at N=48
+boundary: the program's own _dwarf_memcpy_swap_bytes appended
+contract synthesis: synthesising a harness for read_gs_section_group, domain = all 48-byte inputs, up to 11 rounds
+proposer: carve
+
+  loop: facts from facts.py; F's call tree 3 function(s); COV asks for slice lines 1697 1698 1707 1711 1712 1717 1722 1727 1728 1734 1736 1740 1741 1750 1759 1767 1779 1789 1790, claude_opus_4_6__stage4_passed 1767 1773 1774 1779, gemini_3_1_pro__stage4_passed 1767 1773 1774 1779, gpt_5_4_codex__stage4_passed 1767 1773 1774 1779, patched 1722 1727 1728 1767 1773 1774 1779
+  domain agent: the gated plan of 48 deciding byte(s) from the run at another width (region 1 offset 56, region 1 offset 57, region 1 offset 58, region 1 offset 59, region 1 offset 60, region 1 offset 61, region 1 offset 62, region 1 offset 63, region 1 offset 96, region 1 offset 97, region 1 offset 98, region 1 offset 99, region 1 offset 100, region 1 offset 101, region 1 offset 102, region 1 offset 103, region 0 offset 144, region 0 offset 145, region 0 offset 146, region 0 offset 147, region 0 offset 148, region 0 offset 149, region 0 offset 150, region 0 offset 151, the return of _dwarf_object_read_random byte 0, the return of _dwarf_object_read_random byte 1, the return of _dwarf_object_read_random byte 2, the return of _dwarf_object_read_random byte 3, region 0 offset 40, region 0 offset 41, region 0 offset 42, region 0 offset 43, region 0 offset 44, region 0 offset 45, region 0 offset 46, region 0 offset 47, region 1 offset 48, region 1 offset 49, region 1 offset 50, region 1 offset 51, region 1 offset 52, region 1 offset 53, region 1 offset 54, region 1 offset 55, region 0 offset 16, region 0 offset 17, region 0 offset 18, region 0 offset 19)
+  agent edit: the agent drafts the harness from the facts and the analysis's draft, up to 8 round(s)
+  round 1: HARNESS_CHECK_FAILED -- the reply holds no ```c block named /* harness.c */
+  cost: $4.50 spent on this task by every agent, of which $2.95 by this one
+  agent edit round 2: C1-C3 and the domain lock pass (0 addition(s), domain widened by 0); derivation checks C4
+  round 2: contract ADMITTED (7 paths, 149.4s)
+  loop: V yes, 1 of 1 violating path(s) at the reported access | VAL 1 of 1 confirmed | COV complete | BRANCH claude_opus_4_6__stage4_passed 1774:no-false 1779:no-false; gemini_3_1_pro__stage4_passed 1774:no-false 1779:no-false; gpt_5_4_codex__stage4_passed 1774:no-false 1779:no-false; patched 1778:no-false 1783:no-false | exploration partial
+  domain: not recorded, 0 location(s) free, 0 held, 2 step(s)
+  PROVENANCE: agent-edited (patch-blind) (agent rounds 2, agent calls 2, cost 6.1605) label=partial
+
+contract admitted after 2 round(s)
+  bound declared by the harness: (not found)
+  domain: 7 paths, exploration PARTIAL
+  violation: 1 path(s), witness b'\x0f\x00\x00\x00\x00\x00\x00\x00\x04\x00\x00\x00\x00\x00\x00\x00\x04\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\xa9\x07\x00\x00\x00\x00\x00\x00d\x00\x00\x00\x00\x00\x00\x00\x04\x00\x00\x00'
+  bound checked on the reported input under the sanitizer: reproduces the report, and M fails on it, 0 missed, 0 spurious
+  loop: exploration partial; V, VAL and C4 hold; COV complete
+  harness kept as harness_arvo40674_agent.c, contract as contract_arvo40674_N48_sink.json
+  budget: 2 of 11 round(s), 1599.2s; agent: 2 call(s), 1527.8s, 42 in / 173498 out tokens, $6.1605
+DOMAIN_DERIVED arvo40674 N=48 (declared by contract synthesis, not given) 2026-11-29T04:04:19+00:00

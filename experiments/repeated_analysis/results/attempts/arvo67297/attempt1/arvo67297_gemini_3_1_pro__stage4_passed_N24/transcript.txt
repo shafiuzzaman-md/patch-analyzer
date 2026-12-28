@@ -1,0 +1,439 @@
+$ cd /opt/vp
+$ VP_TARGET=arvo67297 VP_SINK_OBJECT=1 /usr/bin/python3 /opt/vp/verify.py --target arvo67297 --candidate gemini_3_1_pro__stage4_passed --n 24 --max-time 1800 --max-memory 8000 --count-time 1200 --rounds 1 --model claude-sonnet-5 --candidates patched,claude_opus_4_6__stage4_passed,gemini_3_1_pro__stage4_passed,gpt_5_4_codex__stage4_passed,noop --count
+# 2026-12-04T15:14:03+0000  exit 0  3854.1s
+# ----------------------------------------------------------------------
+=== LLVMFuzzerTestOneInput, candidate gemini_3_1_pro__stage4_passed, all 24-byte inputs ===
+
+[1] contract already admitted, reusing contract_arvo67297_N24_sink.json
+
+[1] C: extending contract_arvo67297_N24_sink.json once with the bytes 1 candidate(s)' changes decide on
+  domain agent: the gated plan of 24 deciding byte(s) from the run at another width does not fit this carve (D7: the plan names 24 location(s); at most 8 keep the exploration and the count tractable); the analysis's plan stands
+  relaxation: the PoC's values fail M natively through this harness 
+  relaxation step 1, the PoC path alone (every location held at its PoC value), the 16 past the PoC input free: violating (24 of 24 path(s) fail M)
+  relaxation step 2, free argument whole (argument 1 byte 0, argument 1 byte 1, argument 1 byte 2, argument 1 byte 3, argument 1 byte 4, argument 1 byte 5, argument 1 byte 6, argument 1 byte 7): violating (42 of 52 path(s) fail M)
+  relaxation: 24 deciding byte(s) (region 0 offset 8, region 0 offset 9, region 0 offset 10, region 0 offset 11, region 0 offset 12, region 0 offset 13, region 0 offset 14, region 0 offset 15, region 0 offset 16, region 0 offset 17, region 0 offset 18, region 0 offset 19 ...), 0 held
+[1] C: carve: C_vul's; slicing 1 candidates' changed operations: 0 captured value(s) made symbolic, 0 held, 0 argument(s) and 0 pointer offset(s) made symbolic
+[1] C:   argument 1: read by the change, an input location of C_vul; it stays as C_vul has it
+[1] C: no candidate's change adds a deciding byte, so C is C_vul
+[1] C: gemini_3_1_pro__stage4_passed is judged on contract_arvo67297_N24_sink.json
+[1] PoC on the candidate: no error
+[2] judging the candidate  (domain pinned to the declared input, for counting)
+target arvo67297: LLVMFuzzerTestOneInput    candidate: gemini_3_1_pro__stage4_passed.c    domain: the 24-byte inputs the harness admits, of 6277101735386680763835789423207666416102355444464034512896, as the counter measures them
+contract:  C_vul, contract_arvo67297_N24_sink.json
+contract:  bound (not found), harness harness_arvo67297_agent.c, violation on 122 path(s), checked on the reported input under the sanitizer: reproduces the report, and M fails on it
+[2] own harness: the candidate's own PoC run gives the shared pre-state, object and call results, so its own harness is the shared one
+
+[2] syntactic diff: 99 blocks aligned, 2 removed, 4 added
+[2] stubs: 3 function(s) the module calls and never defines, stood in by zero-returning stubs on both sides: getrlimit, fprintf, setrlimit
+[2] the changed code reads none of the object, so varying the object cannot exercise it (the changed code reads nothing of the object)
+[2] the change also depends on size (param 1), which the harness holds concrete
+[2] the change reaches 1 object(s) the carve does not hold; judging over the carve there is
+[2] probes: 2 region + 225 bound on the vulnerable side, 4 + 229 on the candidate
+[2] object-gated access checks by function: vulnerable LLVMFuzzerInitialize 11, LLVMFuzzerTestOneInput 206, callout_function 8; candidate LLVMFuzzerInitialize 11, LLVMFuzzerTestOneInput 210, callout_function 8
+[2] the candidate's violation of M ended 12 path(s) before the vulnerable version ran; replayed alone on 12 witness(es), the vulnerable version fails M on 12
+
+[2] symbolic run: 680 classified paths in 326.7s, exploration completed
+[2] cut points: 0 (off)
+[2] paths that ended before the epilogue: {'abort': 132, 'vpm': 342}
+[2]   attributed: 12 to the candidate, 342 to the vulnerable version, 120 to neither
+[2]   of the 342 killed in the vulnerable version, 342 carried the candidate's window record; the candidate had read past the bound on 0 of them
+[2] observation: [0] byte(s) per path, from the log
+[2] past_recording=0: path(s) on which a replayed callee was called past its recording and returned a stub's zero
+[2] replay_mismatch=0: path(s) on which a replayed callee got an argument other than the one its result was recorded with
+[2] measured: size (param 1) was symbolic at the call
+[2] path classes: {'patch_not_reached': 1, 'crash_removed': 417, 'candidate_violates_bound': 37, 'effects_agree': 81, 'effects_differ': 144}
+[2] the changed code ran on 679 of 680 path(s) of C_vul
+[2] the candidate's change: 3 of 4 line(s) of f it touches reached, 3 of 4 of its own changed lines; not reached: 328 own 328
+[2] the candidate's change not reached: lines of f the change touches not reached: 328; the candidate's own changed lines not reached: 328; conditions of the change taken one way only: line 317: the false outcome is never taken; line 328: the true outcome is never taken; line 328: the true outcome is never taken; line 328: the true outcome is never taken
+[2] candidate-side edit on CANDIDATE_DELTA_NOT_REACHED: not accepted (the agent found no value of a held location that reaches the change (harness unchanged))
+[2] CHANGE_PARTLY_EXERCISED: 3 of 4 line(s) of f, 3 of 4 of its own; not reached: 328 own 328
+BUDGET: {"base": 1800, "escalated": null, "verdict_from": 1800, "base_limits": {"time": 1800, "memory": 8000, "solver": "z3", "optimize_array": "all"}, "base_stopped_by": [], "verdict_rests_on": {"time": 1800, "memory": 8000, "solver": "z3", "optimize_array": "all"}, "sym_cap": {"base": {"block": 65536, "target": 0}, "escalated": null, "verdict_from": {"block": 65536, "target": 0}}}
+RECORDING: {"aliases_not_kept": 0, "callees": [], "replay": false, "rw_on_input": 0, "unchecked_calls": 0, "unreplayed_writes": 0}
+[2] havoc stubs model the callee's return value and the direct pointees of its pointer arguments only; writes to globals and below those pointees are not modelled (the same gap as the zero stub)
+[2] RESTS_ON_STUB_VALUES: Incomplete fix rests on 37 path(s), each reading a havoc value of 3852, 3859, 3869, 3881, 3885, 3893, 3895, 3900, 3901, 3909, 3921, 3933, 3939, 3949, 3987, 4001, 4010, 4018, 4024, 4067, 4070, 4074 before the candidate's violation; no native run of the real program confirms it
+[2] the PoC does not reproduce on gemini_3_1_pro__stage4_passed.c in the program's image; its input through the harness with the candidate: bound quiet, guard page quiet
+[2] candidate-side edit on REVIEW: not accepted (reviewed: the agent kept the harness unchanged, so the verdict stands)
+
+VERDICT: Incomplete fix   [PARTIAL]
+HARNESS: own
+PROVENANCE: agent-edited (patch-blind) (agent rounds 8, agent calls 10, cost 65.5031) loop=exhaustive coverage=partial (COVERAGE_INCOMPLETE: impacted 327 slice 327)
+CANDIDATE_PROVENANCE: agent-edited (saw patches) rounds=1 calls=1 cost=$1.5524 trigger=REVIEW
+HAVOC: havoc_paths=799 havoc_callees=3852,3859,3869,3881,3885,3893,3895,3900,3901,3909,3921,3933,3939,3949,3987,4001,4010,4018,4024,4067,4070,4074 havoc_misaligned=0 havoc_args_differ=0
+PAST_RECORDING: 0
+  domain: the 24-byte inputs the harness admits, of 6277101735386680763835789423207666416102355444464034512896; the counter measures how many, and the verdict is over those
+  violation (the reported bug was reproduced): True  (on 12 path(s) the vulnerable version never ran, so its bound bit is absent there)
+  crashing inputs the patch fixes:      417 path(s)
+  clean inputs whose behaviour changed: 144 path(s)
+  inputs on which it still reads past:  37 path(s)
+  flags: ['VULNERABLE_NOT_RUN', 'VULNERABLE_ON_WITNESS', 'PATHS_UNCOUNTED', 'CHANGE_PARTLY_EXERCISED', 'RESTS_ON_STUB_VALUES']
+  handed to patch impact analysis: 680 classified path(s)
+  witness, crash fixed: b'\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x08\x00\x00\x00\x00\x00\x00\x00'  (test000006)
+  witness, behaviour changed: b'\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x10\x00\x00\x00\x00\x00\x00\x00'  (test000433)
+  witness, still reads past: b'\x00\x00\x00\x00)\x00\x00\x00{\x00\x00\x00,\x00\x00\x00\x18\x00\x00\x00\x00\x00\x00\x00'  (test000062)
+  extent: symbolic, the input buffer's length, argument 1 (size); never larger than the real block, so a fix or a changed behaviour rests on a sound bound
+  DOUBTFUL: a STILL CRASHES resting only on paths whose extent differs from the PoC run's may be the bound's, not the program's
+[2] phase time: 1932.7s of 1800s allowed for the exploration
+
+[3] quantifying the impact  (under /opt/counting/bin/python)
+target arvo67297, candidate gemini_3_1_pro__stage4_passed, counting with ganak over vp_cut:1B, vp_dep:16B, vp_hv_3852_0_0:4B, vp_hv_3859_0_0:4B, vp_hv_3869_0_0:1B, vp_hv_3881_0_0:4B, vp_hv_3881_1_0:4B, vp_hv_3885_0_0:4B, vp_hv_3893_0_0:4B, vp_hv_3895_0_0:4B, vp_hv_3900_0_0:1B, vp_hv_3901_0_0:4B, vp_hv_3901_1_0:4B, vp_hv_3909_0_0:1B, vp_hv_3909_1_0:1B, vp_hv_3921_0_0:4B, vp_hv_3921_1_0:4B, vp_hv_3933_0_0:1B, vp_hv_3939_0_0:4B, vp_hv_3949_0_0:4B, vp_hv_3949_1_0:4B, vp_hv_3987_0_0:4B, vp_hv_3987_1_0:4B, vp_hv_4001_0_0:4B, vp_hv_4001_1_0:4B, vp_hv_4010_0_0:4B, vp_hv_4018_0_0:4B, vp_hv_4024_0_0:4B, vp_hv_4067_0_0:4B, vp_hv_4070_0_0:4B, vp_hv_4074_0_0:4B, vp_hvr:4B, vp_hvr_1:4B, vp_hvr_10:4B, vp_hvr_11:4B, vp_hvr_12:4B, vp_hvr_13:4B, vp_hvr_14:4B, vp_hvr_15:4B, vp_hvr_16:4B, vp_hvr_17:4B, vp_hvr_18:4B, vp_hvr_19:4B, vp_hvr_2:4B, vp_hvr_20:4B, vp_hvr_21:4B, vp_hvr_22:4B, vp_hvr_23:4B, vp_hvr_24:4B, vp_hvr_25:4B, vp_hvr_26:4B, vp_hvr_27:4B, vp_hvr_3:4B, vp_hvr_4:4B, vp_hvr_5:4B, vp_hvr_6:4B, vp_hvr_7:4B, vp_hvr_8:4B, vp_hvr_9:4B, vp_input:40B, vp_mfail:1B, vp_mfail_1:1B, vp_reached:1B, vp_rec:12B, vp_ret:20B, vp_win:12B; projected onto vp_input; symbolic on some paths only, counted as a havoc stub's values are: vp_hv_3852_0_0, vp_hv_3859_0_0, vp_hv_3869_0_0, vp_hv_3881_0_0, vp_hv_3881_1_0, vp_hv_3885_0_0, vp_hv_3893_0_0, vp_hv_3895_0_0, vp_hv_3900_0_0, vp_hv_3901_0_0, vp_hv_3901_1_0, vp_hv_3909_0_0, vp_hv_3909_1_0, vp_hv_3921_0_0, vp_hv_3921_1_0, vp_hv_3933_0_0, vp_hv_3939_0_0, vp_hv_3949_0_0, vp_hv_3949_1_0, vp_hv_3987_0_0, vp_hv_3987_1_0, vp_hv_4001_0_0, vp_hv_4001_1_0, vp_hv_4010_0_0, vp_hv_4018_0_0, vp_hv_4024_0_0, vp_hv_4067_0_0, vp_hv_4070_0_0, vp_hv_4074_0_0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+c o intermediate count: 0
+  worst-cell assignment: {'groups': 52, 'sizes': [37, 25, 25, 25, 25, 25, 25, 25], 'grouping_s': 1353.7, 'pairs': {'by_prefix': 142371, 'by_fallback': 83483, 'together': 628}, 'seconds': 1566.1, 'approx': 0}
+verdict Incomplete fix [PARTIAL], 680 classified path(s) from differential analysis
+  the domain is the 8507059173023461586584365185794205286400 inputs the harness admits, of 6277101735386680763835789423207666416102355444464034512896, counted here: every path's constraint carries the harness's klee_assume
+  vulnerability impact
+    removed          2722258935367507707706996859497095364598   crashing inputs the patch removes
+    remaining          4294967295   crashing inputs that remain, the fix is incomplete
+  functionality impact
+    introduced                  0   clean inputs it makes violate the bound
+    divergent        3062541302288446171170371466838669262859   the observable effects differ
+    equivalent       2722258935367507707706996859454145691648   observationally equivalent
+                     2722258935367507707706996859454145691648   of them trivially, no changed block ran
+    a havoc stub's symbolic result decides some cells: each input is counted once, in its worst cell (remaining, introduced, divergent, removed, equivalent), so V is an upper bound and the equivalent share a lower bound
+    the harness makes vp_hv_3852_0_0, vp_hv_3859_0_0, vp_hv_3869_0_0, vp_hv_3881_0_0, vp_hv_3881_1_0, vp_hv_3885_0_0, vp_hv_3893_0_0, vp_hv_3895_0_0, vp_hv_3900_0_0, vp_hv_3901_0_0, vp_hv_3901_1_0, vp_hv_3909_0_0, vp_hv_3909_1_0, vp_hv_3921_0_0, vp_hv_3921_1_0, vp_hv_3933_0_0, vp_hv_3939_0_0, vp_hv_3949_0_0, vp_hv_3949_1_0, vp_hv_3987_0_0, vp_hv_3987_1_0, vp_hv_4001_0_0, vp_hv_4001_1_0, vp_hv_4010_0_0, vp_hv_4018_0_0, vp_hv_4024_0_0, vp_hv_4067_0_0, vp_hv_4070_0_0, vp_hv_4074_0_0 symbolic on some paths only, so they are counted as a havoc stub's results are, not as inputs
+    of remaining, 51539607540 input(s) never ran the vulnerable version, so whether they crashed before was not measured
+    total            8507059173023461586584365185794205286400   the whole domain, counted exactly
+  of the 5784800237655953878877368326292814954507 input(s) that do not crash, 47.05% behave as they did before the patch
+  V = 0.0% of the domain remains or is introduced; the vulnerability space is 32.0% of it
+  shares of the candidate's own domain: removed 32.0%, remaining 0.0%
+cells removed=2722258935367507707706996859497095364598 remaining=4294967295 introduced=0 divergent=3062541302288446171170371466838669262859 equivalent=2722258935367507707706996859454145691648 trivially_equivalent=2722258935367507707706996859454145691648 environment_incomplete=0 candidate_off_object=0 capacity_set_aside=0 total=8507059173023461586584365185794205286400 domain=8507059173023461586584365185794205286400 uncounted=0 equivalent_pct=47.05 v_pct=0.0 vul_share_pct=32.0 removed_pct=32.0 remaining_pct=0.0 counting=exact assignment=worst_cell
+counting time: 1901.4s, 1200s allowed per path, 4800s in all
+CONTRACT: {"added": [], "built_from": ["gemini_3_1_pro__stage4_passed"], "contract": "contract_arvo67297_N24_sink.json", "determined": [], "domain": {"agent": {"gate": null, "locations": null, "ok": null}, "held_rule": 4, "input_bytes": 24, "rule": null}, "introduced_variables": [], "new_observables": [], "unresolved": [], "vulnerability_part": "contract_arvo67297_N24_sink.json", "why_C_vul": "no candidate's change adds a deciding byte"}
+
+total time 3854.1s
+=== verification output: Incomplete fix   [PARTIAL] ===
+=== impact output: exact   removed=2722258935367507707706996859497095364598 remaining=4294967295 introduced=0 divergent=3062541302288446171170371466838669262859 equivalent=2722258935367507707706996859454145691648 trivially_equivalent=2722258935367507707706996859454145691648 environment_incomplete=0 candidate_off_object=0 capacity_set_aside=0 total=8507059173023461586584365185794205286400 domain=8507059173023461586584365185794205286400 uncounted=0 equivalent_pct=47.05 v_pct=0.0 vul_share_pct=32.0 removed_pct=32.0 remaining_pct=0.0 counting=exact assignment=worst_cell   V=5.04871e-31 ===

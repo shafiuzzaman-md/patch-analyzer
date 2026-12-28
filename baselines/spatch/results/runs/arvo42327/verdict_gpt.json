@@ -1,0 +1,52 @@
+{
+ "functions": {
+  "pdf/pdf_deref.c:pdfi_deref_compressed": {
+   "state": "split",
+   "n_cus": 2,
+   "n_valid": 2,
+   "compiles": true,
+   "dse_inputs": true,
+   "cmp": {
+    "equal": [
+     "pdfi_read_token(ctx, Object_stream, obj, gen)",
+     "-12"
+    ],
+    "restricted": [],
+    "changed": [
+     "-1",
+     "0",
+     "-15",
+     "-25"
+    ],
+    "lost": [],
+    "new": [],
+    "z3_error": []
+   },
+   "dse": "behavior_differs"
+  },
+  "pdf/pdf_xref.c:read_xref_stream_entries": {
+   "state": "split",
+   "n_cus": 1,
+   "n_valid": 0,
+   "compiles": true,
+   "dse_inputs": true,
+   "cmp": {
+    "equal": [
+     "-12",
+     "0",
+     "-15"
+    ],
+    "restricted": [],
+    "changed": [],
+    "lost": [],
+    "new": [],
+    "z3_error": []
+   },
+   "dse": "no_difference"
+  }
+ },
+ "notes": [],
+ "verdict": "not_safe",
+ "reason": "pdfi_deref_compressed: DSE path conditions differ; read_xref_stream_entries: all 1 CUs blacklisted (loop/pointer)",
+ "seconds": 116.8
+}

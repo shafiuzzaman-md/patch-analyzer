@@ -1,0 +1,19 @@
+[1] contract already admitted, reusing contract_arvo51011_N5_sink.json
+
+[1] C: extending contract_arvo51011_N5_sink.json once with the bytes 1 candidate(s)' changes decide on
+[1] C: noop: unchanged program
+[1] C: no candidate changes the function, so C is C_vul
+[1] C: noop is judged on contract_arvo51011_N5_sink.json
+[1] PoC on the candidate: the report reproduces (stack-buffer-underflow in gs_type1_piece_codes): Incomplete fix, witnessed by the PoC
+
+contract for gs_type1_piece_codes  (harness harness_arvo51011_agent.c, admitted: True)
+  bound         (not found)
+  exploration   14 paths, completed: True
+  domain        1099511627776 of 1099511627776 5-byte inputs admitted, 0 excluded, counted: True
+  coverage      45 of 127 blocks
+  poc           b'\xff%\x00\x00\x00': faulted True, declared bound fired True
+  violation        present True, on 1 path(s)
+  validation    bound fires on 1 of 1 replayed, missed 0, spurious 0
+  stubs         1 function(s) the module never defines, stood in: gs_glyph_data_free
+  closure       1159 byte(s) from the agent: 5 macro(s), 0 type(s), 0 function(s)
+  synthesis     4 round(s): 1: COVERAGE_INCOMPLETE; 2: COVERAGE_INCOMPLETE; 3: COVERAGE_INCOMPLETE; 4: COVERAGE_INCOMPLETE

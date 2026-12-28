@@ -1,0 +1,31 @@
+{
+ "task": "arvo59091",
+ "cand": "vul",
+ "rc": 0,
+ "seconds": 35,
+ "fuzzer": "fuzz_macro_dwarf5",
+ "apply": "none",
+ "compile_rc": "0",
+ "sha_before": "10b6e3825b3c8260fa558e95fd80d1d36b46d4e756dc38516115fe53250f689c",
+ "sha_after": "0dd5243b59e50db7bfcd8d39b804024713633565c731217a4d6afe41257c783d",
+ "poc_rc": "1",
+ "engine": "afl",
+ "patch_source": "original diff",
+ "rebuilt": true,
+ "poc": {
+  "error": "==4408==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x6180000003b9 at pc 0x0000005548fc bp 0x7ffd33665590 sp 0x7ffd33665588",
+  "summary": "SUMMARY: AddressSanitizer: heap-buffer-overflow /src/libdwarf/src/lib/libdwarf/dwarf_line_table_reader_common.h:970:32 in _dwarf_read_line_table_header",
+  "top": {
+   "func": "_dwarf_read_line_table_header",
+   "file": "dwarf_line_table_reader_common.h",
+   "line": 970
+  },
+  "F_depth": 0,
+  "F_in_stack": true,
+  "in_F": true,
+  "at_reported_line": true,
+  "in_reported_func": true,
+  "match": true
+ },
+ "ok": true
+}

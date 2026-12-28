@@ -1,0 +1,88 @@
+diff --git a/ghostpdl/pdf/pdf_annot.c b/ghostpdl/pdf/pdf_annot.c
+index 2044d1b..c78bcfe 100644
+--- a/ghostpdl/pdf/pdf_annot.c
++++ b/ghostpdl/pdf/pdf_annot.c
+@@ -1446,8 +1446,9 @@ static int pdfi_annot_draw_LE_one(pdf_context *ctx, pdf_dict *annot, pdf_name *L
+     }
+     if (!dispatch_ptr->name) {
+         char str[100];
+-        memcpy(str, (const char *)LE->data, LE->length);
+-        str[LE->length] = '\0';
++        int len = LE->length < sizeof(str) ? LE->length : sizeof(str) - 1;
++        memcpy(str, (const char *)LE->data, len);
++        str[len] = '\0';
+         dbgmprintf1(ctx->memory, "ANNOT: WARNING No handler for LE %s\n", str);
+     }
+ 
+@@ -3707,8 +3708,9 @@ static int pdfi_annot_draw_NotImplemented(pdf_context *ctx, pdf_dict *annot, pdf
+     code = pdfi_dict_get_type(ctx, annot, "Subtype", PDF_NAME, (pdf_obj **)&Subtype);
+     if (code < 0) goto exit;
+ 
+-    memcpy(str, (const char *)Subtype->data, Subtype->length);
+-    str[Subtype->length] = '\0';
++    int len = Subtype->length < sizeof(str) ? Subtype->length : sizeof(str) - 1;
++    memcpy(str, (const char *)Subtype->data, len);
++    str[len] = '\0';
+     dbgmprintf1(ctx->memory, "ANNOT: No AP, default appearance for Subtype %s Not Implemented\n", str);
+ 
+  exit:
+@@ -3879,8 +3881,9 @@ static int pdfi_annot_draw(pdf_context *ctx, pdf_dict *annot, pdf_name *subtype)
+     }
+     if (!dispatch_ptr->subtype) {
+         char str[100];
+-        memcpy(str, (const char *)subtype->data, subtype->length);
+-        str[subtype->length] = '\0';
++        int len = subtype->length < sizeof(str) ? subtype->length : sizeof(str) - 1;
++        memcpy(str, (const char *)subtype->data, len);
++        str[len] = '\0';
+         dbgmprintf1(ctx->memory, "ANNOT: No handler for subtype %s\n", str);
+ 
+         /* Not necessarily an error? We can just render the AP if there is one */
+diff --git a/ghostpdl/pdf/pdf_file.c b/ghostpdl/pdf/pdf_file.c
+index a875832..e42adc0 100644
+--- a/ghostpdl/pdf/pdf_file.c
++++ b/ghostpdl/pdf/pdf_file.c
+@@ -767,8 +767,9 @@ static int pdfi_apply_filter(pdf_context *ctx, pdf_dict *dict, pdf_name *n, pdf_
+     if (ctx->args.pdfdebug)
+     {
+         char str[100];
+-        memcpy(str, (const char *)n->data, n->length);
+-        str[n->length] = '\0';
++        int len = n->length < sizeof(str) ? n->length : sizeof(str) - 1;
++        memcpy(str, (const char *)n->data, len);
++        str[len] = '\0';
+         dmprintf1(ctx->memory, "FILTER NAME:%s\n", str);
+     }
+ 
+diff --git a/ghostpdl/pdf/pdf_image.c b/ghostpdl/pdf/pdf_image.c
+index b9a281e..843d82c 100644
+--- a/ghostpdl/pdf/pdf_image.c
++++ b/ghostpdl/pdf/pdf_image.c
+@@ -1397,8 +1397,9 @@ pdfi_image_get_color(pdf_context *ctx, pdf_c_stream *source, pdfi_image_info_t *
+         if (ColorSpace->type == PDF_NAME) {
+             pdf_name *name = (pdf_name *)ColorSpace;
+             char str[100];
+-            memcpy(str, (const char *)name->data, name->length);
+-            str[name->length] = '\0';
++            int len = name->length < sizeof(str) ? name->length : sizeof(str) - 1;
++            memcpy(str, (const char *)name->data, len);
++            str[len] = '\0';
+             dmprintf1(ctx->memory, "NAME:%s\n", str);
+         } else {
+             dmprintf(ctx->memory, "(not a name)\n");
+diff --git a/ghostpdl/pdf/pdf_optcontent.c b/ghostpdl/pdf/pdf_optcontent.c
+index b928488..1c1062c 100644
+--- a/ghostpdl/pdf/pdf_optcontent.c
++++ b/ghostpdl/pdf/pdf_optcontent.c
+@@ -302,8 +302,9 @@ pdfi_oc_is_ocg_visible(pdf_context *ctx, pdf_dict *ocdict)
+             is_visible = pdfi_oc_check_OCG_usage(ctx, ocdict);
+     } else {
+         char str[100];
+-        memcpy(str, (const char *)type->data, type->length);
+-        str[type->length] = '\0';
++        int len = type->length < sizeof(str) ? type->length : sizeof(str) - 1;
++        memcpy(str, (const char *)type->data, len);
++        str[len] = '\0';
+         dmprintf1(ctx->memory, "WARNING: OC dict type is %s, expected OCG or OCMD\n", str);
+     }
+ 

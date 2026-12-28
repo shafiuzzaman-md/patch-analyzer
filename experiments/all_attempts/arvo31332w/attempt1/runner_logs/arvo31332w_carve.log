@@ -1,0 +1,35 @@
+target arvo31332w: md_is_container_mark  fault_line=5659 is_write=False sink_arg=0
+  vul.ll: 59653 bytes (compiled in patch-verifier:symbolic-tools)
+  slice: ok (column 9)
+  capture: md_is_container_mark(MD_CTX * ctx, unsigned indent, OFF beg, OFF * p_end, MD_CONTAINER * p_container)
+  capture: criteria-directed (5 follow-rule(s)); off-criteria words left as a null frontier
+  capture: the probed project builds
+  capture: the PoC reached md_is_container_mark; 1 call(s) before the fault
+  capture: run 1: 0s, 4 regions, 653 bytes
+  capture: 6 pointer word(s) name a function of the program
+  capture: recorded 1 call result(s) of 1 callee(s) after the carved entry
+
+== arvo31332w carve ==
+regions: 4, total bytes: 653
+  [0] arg ctx size=616 alloc=None own=False ptrs=1 unres=1
+  [1] arg p_end size=4 alloc=None own=False ptrs=0 unres=0
+  [2] arg p_container size=24 alloc=None own=False ptrs=0 unres=0
+  [3] target ctx size=9 alloc=9 own=True ptrs=0 unres=0
+target_region: 3  object_size(report)=9
+target region alloc_size matches report object size: True
+fault_addr: 105690555220153 in_region=None
+args:
+  0 ctx ptr {'to_region': 0, 'to_off': 0}
+  3 p_end ptr {'to_region': 1, 'to_off': 0}
+  4 p_container ptr {'to_region': 2, 'to_off': 0}
+  1 indent int {'value': 0}
+  2 beg int {'value': 0}
+  capture: carved 4 region(s) into <run root>/stage/attempt1/targets_arvo31332w/arvo31332w/carve.json (target region 3); CarveProposer builds the harness from it
+
+=== CARVE SUMMARY ===
+regions=4 total_bytes=653 target_region=3 object_size(report)=9 n_rules=5
+  [0] arg size=616 alloc=None ptrs=1 unres=1
+  [1] arg size=4 alloc=None ptrs=0 unres=0
+  [2] arg size=24 alloc=None ptrs=0 unres=0
+  [3] target size=9 alloc=9 ptrs=0 unres=0
+faulting={'fault_addr': '105690555220153', 'in_region': None, 'in_region_off': None} args=[{'index': 0, 'name': 'ctx', 'kind': 'ptr', 'to_region': 0, 'to_off': 0}, {'index': 3, 'name': 'p_end', 'kind': 'ptr', 'to_region': 1, 'to_off': 0}, {'index': 4, 'name': 'p_container', 'kind': 'ptr', 'to_region': 2, 'to_off': 0}, {'index': 1, 'name': 'indent', 'kind': 'int', 'value': 0}, {'index': 2, 'name': 'beg', 'kind': 'int', 'value': 0}]

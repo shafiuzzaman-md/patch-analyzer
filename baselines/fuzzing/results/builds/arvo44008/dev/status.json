@@ -1,0 +1,30 @@
+{
+ "task": "arvo44008",
+ "cand": "dev",
+ "rc": 0,
+ "seconds": 250,
+ "fuzzer": "pix3_fuzzer",
+ "apply": "/src/leptonica git p1",
+ "compile_rc": "0",
+ "sha_before": "faaa720c806dd633c167a8f2c5363f530157e8612e3012b1e4a8883885c01133",
+ "sha_after": "5116e22f96193c3f8104157bb968820845330ef4f63ad15725b59c33216ad8c9",
+ "poc_rc": "1",
+ "engine": "libf",
+ "rebuilt": true,
+ "poc": {
+  "error": "==38772==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7fbcd233493c at pc 0x0000005ca563 bp 0x7ffc3e48d790 sp 0x7ffc3e48d788",
+  "summary": "SUMMARY: AddressSanitizer: stack-buffer-overflow /src/leptonica/src/pix3.c:1969:24 in pixCountPixels",
+  "top": {
+   "func": "pixCountPixels",
+   "file": "pix3.c",
+   "line": 1969
+  },
+  "F_depth": null,
+  "F_in_stack": false,
+  "in_F": false,
+  "at_reported_line": false,
+  "in_reported_func": false,
+  "match": false
+ },
+ "ok": true
+}

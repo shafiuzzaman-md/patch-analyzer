@@ -1,0 +1,22 @@
+stubval_DERIVE - arvo28265 N=2 2026-12-06T23:50:43+00:00 S=$RUNS_ROOT/tmp/stubval/scratch/derive_arvo28265.1796601043
+specification run for process_chunked_data (arvo28265), domain = all 2-byte inputs
+harness: harness_arvo28265_agent.c  exploration budget 300s
+
+[exploration]      132 paths, 634737 solver queries, exploration completed
+[precondition]     all 65536 2-byte inputs admitted by the harness (every one of the 65536 inputs run through the harness)
+[write set]        the call writes [0, 4] byte(s), read off the undo log
+[coverage]         the domain reaches 13 of the function's 30 basic blocks (43%)
+[poc]              the reported crashing input b'-8' (found by the search through the harness): faults under the guard page: yes; the declared bound fires on it: yes; 135 check(s) inside the function
+[reachability]     the crash is reproduced; the symbolic run violates the bound on 5 path(s)
+[sink object]      engine-owned, 335 byte(s): a redzone of 152, 31 byte(s) at offset 152, the input elsewhere, a redzone of 152; declared E at offset 183
+[bounds checks]    841 access check(s) over 30 function(s): flb_http_client 142, process_chunked_data 135, add_host_and_content_length 76, proxy_parse 66, shim_strtol 63, flb_http_add_header 44, shim_memmove 32, shim_strncasecmp 32, shim_atoi 30, strstr 29, strcasestr 29, shim_strncmp 25, shim_memcp
+[stubs]            12 function(s) the module calls and never defines, stood in by zero-returning stubs: flb_errno_print, flb_log_print, snprintf, flb_kv_release, strndup, flb_sds_create_size, flb_sds_copy, flb_sds_printf, flb_sds_destroy, flb_kv_item_destroy, flb_kv_item_create_len, flb_worker_log_l
+
+[bound validation] the harness declares a span of 31 byte(s) for an object of 2
+                   replayed the reported input under the sanitizer: reproduces the report, and M fails on it through both oracles
+                   the declared bound fires on 1 of them
+                   reads past the end that it misses:    0
+                   reads it flags that never went past:  0
+                   every path replayed on its own witness: 130 path(s), 0 disagreeing with the symbolic run
+
+contract ADMITTED, written to contract_arvo28265_N2_sink.json  (18.9s)

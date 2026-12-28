@@ -1,0 +1,18 @@
+[1] the admitted contract is reused although the engine has changed since it was derived (VP_REUSE_ADMITTED=1; derived under 1c77b60e3adf53e8, now f1510cf5871ac268)
+[1] contract already admitted, reusing contract_arvo17069_N4_sink.json
+
+[1] C: reusing contract_arvo17069_N4_sink_impact_patched.json, built from 1 candidate(s)
+[1] C: patched is judged on contract_arvo17069_N4_sink_impact_patched.json
+[1] PoC on the candidate: no error
+
+contract for FLAC__bitreader_read_rice_signed_block  (harness harness_arvo17069_agent.c, admitted: True)
+  bound         (not found)
+  exploration   54 paths, completed: False
+  domain        None of 4294967296 4-byte inputs admitted, None excluded, counted: True
+  coverage      43 of 57 blocks
+  poc           b'\xe1\x07\x00\x00': faulted True, declared bound fired True
+  violation        present True, on 14 path(s)
+  validation    bound fires on 1 of 46 replayed, missed 0, spurious 0
+  stubs         1 function(s) the module never defines, stood in: FLAC__crc16_update_words32
+  closure       79 byte(s) from the agent: 0 macro(s), 0 type(s), 0 function(s)
+  synthesis     4 round(s): 1: POC_NOT_REPRODUCED; 2: HARNESS_CHECK_FAILED; 3: HARNESS_CHECK_FAILED; 4: ADMITTED

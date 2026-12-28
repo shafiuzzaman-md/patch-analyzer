@@ -1,0 +1,18 @@
+[1] the admitted contract is reused although the engine has changed since it was derived (VP_REUSE_ADMITTED=1; derived under fa52db77fd45dd58, now f1510cf5871ac268)
+[1] contract already admitted, reusing contract_arvo28265_N2_sink.json
+
+[1] C: reusing contract_arvo28265_N2_sink_impact_gpt_5_4_codex__other.json, built from 1 candidate(s)
+[1] C: gpt_5_4_codex__other is judged on contract_arvo28265_N2_sink.json
+[1] PoC on the candidate: no error
+
+contract for process_chunked_data  (harness harness_arvo28265_agent.c, admitted: True)
+  bound         (not found)
+  exploration   132 paths, completed: True
+  domain        65536 of 65536 2-byte inputs admitted, 0 excluded, counted: True
+  coverage      13 of 30 blocks
+  poc           b'-A': faulted True, declared bound fired True
+  violation        present True, on 5 path(s)
+  validation    bound fires on 1 of 65536 replayed, missed 0, spurious 0
+  stubs         13 function(s) the module never defines, stood in: flb_errno_print, labs, flb_log_print, snprintf, flb_kv_release, strndup, flb_sds_create_size, flb_sds_copy, flb_sds_printf, flb_sds_destroy, flb_kv_item_destroy, flb_kv_item_create_len
+  closure       2388 byte(s) from the agent: 1 macro(s), 0 type(s), 4 function(s): if, strcasestr, strstr, vp_closure_tolower
+  synthesis     9 round(s): 1: COVERAGE_INCOMPLETE; 2: COVERAGE_INCOMPLETE; 3: COVERAGE_INCOMPLETE; 4: COVERAGE_INCOMPLETE; 5: COVERAGE_INCOMPLETE; 6: COVERAGE_INCOMPLETE; 7: COVERAGE_INCOMPLETE; 8: COVERAGE_INCOMPLETE; 9: SYNTHESIS_BUDGET_EXHAUSTED

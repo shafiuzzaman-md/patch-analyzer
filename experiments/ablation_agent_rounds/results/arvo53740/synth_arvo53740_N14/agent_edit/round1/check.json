@@ -1,0 +1,477 @@
+{
+ "ok": false,
+ "additions": [],
+ "evidence": {
+  "range": [],
+  "replay": [
+   {
+    "callee": "bfd_getb16",
+    "bound": "name.name_len in [2302,2303] -- see the leaf vprr__bfd_getb16 below",
+    "ok": true,
+    "why": "cited: src-vul/binutils-gdb/bfd/pef.c:168",
+    "cites": [
+     {
+      "cite": "src-vul/binutils-gdb/bfd/pef.c:168",
+      "text": "if (name.name_len > 4096)"
+     }
+    ],
+    "leaf": true
+   }
+  ]
+ },
+ "advice": [],
+ "constrained": {
+  "objects": [],
+  "by_kind": {},
+  "unrecorded": [],
+  "assumes": 2,
+  "domain": {
+   "bytes": 14,
+   "constrained": 0,
+   "free": 14
+  }
+ },
+ "stub_plan": {
+  "entries": {
+   "bfd_alloc": {
+    "influences": "vulnerability",
+    "preserves": "real",
+    "constraint": "recorded",
+    "writes": "namebuf (the base of the reported access)",
+    "how": "replayed in the symbolic run with the PoC's own recorded return (C2)"
+   },
+   "bfd_getb16": {
+    "influences": "vulnerability",
+    "preserves": "symbolic",
+    "constraint": "source pef.c:168",
+    "bound": "name.name_len in [2302,2303] -- see the leaf vprr__bfd_getb16 below",
+    "writes": "name.name_len (local), which sizes bfd_alloc's request (pef.c:174) and bounds pef.c:179,182,183."
+   },
+   "bfd_getb32": {
+    "influences": "vulnerability, none",
+    "preserves": "symbolic, real (replayed with the PoC's own recorded value 0)",
+    "constraint": "none",
+    "writes": "off.tb_offset (local), checked only when file==NULL (pef.c:134), anchors.ctl_info (local), unchanged from the PoC run."
+   },
+   "pef_getb64": {
+    "influences": "none",
+    "preserves": "bypass (the closure's unmodified definition)",
+    "writes": "nothing F reads",
+    "how": "only fills a slot of the target-vector struct initializers bfd_pef_parse_traceback_table never touches."
+   },
+   "pef_putb": {
+    "influences": "none",
+    "preserves": "bypass (the closure's unmodified definition)",
+    "writes": "nothing F reads",
+    "how": "only fills a slot of the target-vector struct initializers bfd_pef_parse_traceback_table never touches."
+   },
+   "bfd_zalloc": {
+    "influences": "none",
+    "preserves": "bypass (the closure's unmodified simple default)",
+    "writes": "nothing F reads",
+    "how": "not in bfd_pef_parse_traceback_table's call tree (bfd_alloc, bfd_getb16, bfd_getb32, shim_memcpy, shim_memmove only)"
+   },
+   "bfd_make_section_anyway": {
+    "influences": "none",
+    "preserves": "bypass (the closure's unmodified simple default)",
+    "writes": "nothing F reads",
+    "how": "not in F's call tree"
+   },
+   "bfd_get_section_by_name": {
+    "influences": "none",
+    "preserves": "bypass (the closure's unmodified simple default)",
+    "writes": "nothing F reads",
+    "how": "not in F's call tree"
+   },
+   "bfd_seek": {
+    "influences": "none",
+    "preserves": "bypass (the closure's unmodified simple default)",
+    "writes": "nothing F reads",
+    "how": "not in F's call tree"
+   },
+   "bfd_bread": {
+    "influences": "none",
+    "preserves": "bypass (the closure's unmodified simple default)",
+    "writes": "nothing F reads",
+    "how": "not in F's call tree"
+   },
+   "bfd_h_get_32": {
+    "influences": "none",
+    "preserves": "bypass (the closure's unmodified definition, itself calling bfd_getb32)",
+    "writes": "nothing F reads",
+    "how": "not in F's call tree"
+   },
+   "_bfd_malloc_and_read": {
+    "influences": "none",
+    "preserves": "bypass (the closure's unmodified simple default)",
+    "writes": "nothing F reads",
+    "how": "not in F's call tree"
+   },
+   "bfd_get_file_size": {
+    "influences": "none",
+    "preserves": "bypass (the closure's unmodified simple default)",
+    "writes": "nothing F reads",
+    "how": "not in F's call tree"
+   },
+   "bfd_set_error": {
+    "influences": "none",
+    "preserves": "bypass (the closure's unmodified simple default)",
+    "writes": "nothing F reads",
+    "how": "not in F's call tree"
+   },
+   "bfd_set_arch_mach": {
+    "influences": "none",
+    "preserves": "bypass (the closure's unmodified simple default)",
+    "writes": "nothing F reads",
+    "how": "not in F's call tree"
+   },
+   "_bfd_no_cleanup": {
+    "influences": "none",
+    "preserves": "bypass (the closure's unmodified simple default)",
+    "writes": "nothing F reads",
+    "how": "not in F's call tree"
+   },
+   "_bfd_dummy_target": {
+    "influences": "none",
+    "preserves": "bypass (the closure's unmodified simple default)",
+    "writes": "nothing F reads",
+    "how": "not in F's call tree"
+   },
+   "_bfd_bool_bfd_false_error": {
+    "influences": "none",
+    "preserves": "bypass (the closure's unmodified simple default)",
+    "writes": "nothing F reads",
+    "how": "not in F's call tree"
+   },
+   "_bfd_bool_bfd_true": {
+    "influences": "none",
+    "preserves": "bypass (the closure's unmodified simple default)",
+    "writes": "nothing F reads",
+    "how": "not in F's call tree"
+   },
+   "fprintf": {
+    "influences": "none",
+    "preserves": "bypass (linker-stood-in zero return)",
+    "writes": "nothing",
+    "how": "guarded by `if (file != NULL)` and file (a_file) is fixed NULL (the PoC's own value), so it is never called."
+   }
+  },
+  "checked": [
+   {
+    "callee": "_bfd_bool_bfd_false_error",
+    "kind": "stub",
+    "influence": "none",
+    "evidence": [
+     "what the tool could not trace in bfd_pef_parse_traceback_table"
+    ],
+    "plan": {
+     "influences": "none",
+     "preserves": "bypass (the closure's unmodified simple default)",
+     "writes": "nothing F reads",
+     "how": "not in F's call tree"
+    },
+    "ok": true,
+    "failures": []
+   },
+   {
+    "callee": "_bfd_bool_bfd_true",
+    "kind": "stub",
+    "influence": "none",
+    "evidence": [
+     "what the tool could not trace in bfd_pef_parse_traceback_table"
+    ],
+    "plan": {
+     "influences": "none",
+     "preserves": "bypass (the closure's unmodified simple default)",
+     "writes": "nothing F reads",
+     "how": "not in F's call tree"
+    },
+    "ok": true,
+    "failures": []
+   },
+   {
+    "callee": "_bfd_dummy_target",
+    "kind": "stub",
+    "influence": "none",
+    "evidence": [
+     "what the tool could not trace in bfd_pef_parse_traceback_table"
+    ],
+    "plan": {
+     "influences": "none",
+     "preserves": "bypass (the closure's unmodified simple default)",
+     "writes": "nothing F reads",
+     "how": "not in F's call tree"
+    },
+    "ok": true,
+    "failures": []
+   },
+   {
+    "callee": "_bfd_malloc_and_read",
+    "kind": "stub",
+    "influence": "none",
+    "evidence": [
+     "what the tool could not trace in bfd_pef_parse_traceback_table"
+    ],
+    "plan": {
+     "influences": "none",
+     "preserves": "bypass (the closure's unmodified simple default)",
+     "writes": "nothing F reads",
+     "how": "not in F's call tree"
+    },
+    "ok": true,
+    "failures": []
+   },
+   {
+    "callee": "_bfd_no_cleanup",
+    "kind": "stub",
+    "influence": "none",
+    "evidence": [
+     "what the tool could not trace in bfd_pef_parse_traceback_table"
+    ],
+    "plan": {
+     "influences": "none",
+     "preserves": "bypass (the closure's unmodified simple default)",
+     "writes": "nothing F reads",
+     "how": "not in F's call tree"
+    },
+    "ok": true,
+    "failures": []
+   },
+   {
+    "callee": "bfd_alloc",
+    "kind": "alloc",
+    "ok": true
+   },
+   {
+    "callee": "bfd_bread",
+    "kind": "stub",
+    "influence": "none",
+    "evidence": [
+     "what the tool could not trace in bfd_pef_parse_traceback_table"
+    ],
+    "plan": {
+     "influences": "none",
+     "preserves": "bypass (the closure's unmodified simple default)",
+     "writes": "nothing F reads",
+     "how": "not in F's call tree"
+    },
+    "ok": true,
+    "failures": []
+   },
+   {
+    "callee": "bfd_get_file_size",
+    "kind": "stub",
+    "influence": "none",
+    "evidence": [
+     "what the tool could not trace in bfd_pef_parse_traceback_table"
+    ],
+    "plan": {
+     "influences": "none",
+     "preserves": "bypass (the closure's unmodified simple default)",
+     "writes": "nothing F reads",
+     "how": "not in F's call tree"
+    },
+    "ok": true,
+    "failures": []
+   },
+   {
+    "callee": "bfd_get_section_by_name",
+    "kind": "stub",
+    "influence": "none",
+    "evidence": [
+     "what the tool could not trace in bfd_pef_parse_traceback_table"
+    ],
+    "plan": {
+     "influences": "none",
+     "preserves": "bypass (the closure's unmodified simple default)",
+     "writes": "nothing F reads",
+     "how": "not in F's call tree"
+    },
+    "ok": true,
+    "failures": []
+   },
+   {
+    "callee": "bfd_getb16",
+    "kind": "stub",
+    "influence": "none",
+    "evidence": [
+     "what the tool could not trace in bfd_pef_parse_traceback_table"
+    ],
+    "plan": {
+     "influences": "vulnerability",
+     "preserves": "symbolic",
+     "constraint": "source pef.c:168",
+     "bound": "name.name_len in [2302,2303] -- see the leaf vprr__bfd_getb16 below",
+     "writes": "name.name_len (local), which sizes bfd_alloc's request (pef.c:174) and bounds pef.c:179,182,183."
+    },
+    "ok": true,
+    "failures": []
+   },
+   {
+    "callee": "bfd_getb32",
+    "kind": "stub",
+    "influence": "none",
+    "evidence": [
+     "what the tool could not trace in bfd_pef_parse_traceback_table"
+    ],
+    "plan": {
+     "influences": "vulnerability, none",
+     "preserves": "symbolic, real (replayed with the PoC's own recorded value 0)",
+     "constraint": "none",
+     "writes": "off.tb_offset (local), checked only when file==NULL (pef.c:134), anchors.ctl_info (local), unchanged from the PoC run."
+    },
+    "ok": true,
+    "failures": []
+   },
+   {
+    "callee": "bfd_h_get_32",
+    "kind": "stub",
+    "influence": "none",
+    "evidence": [
+     "what the tool could not trace in bfd_pef_parse_traceback_table"
+    ],
+    "plan": {
+     "influences": "none",
+     "preserves": "bypass (the closure's unmodified definition, itself calling bfd_getb32)",
+     "writes": "nothing F reads",
+     "how": "not in F's call tree"
+    },
+    "ok": true,
+    "failures": []
+   },
+   {
+    "callee": "bfd_make_section_anyway",
+    "kind": "stub",
+    "influence": "none",
+    "evidence": [
+     "what the tool could not trace in bfd_pef_parse_traceback_table"
+    ],
+    "plan": {
+     "influences": "none",
+     "preserves": "bypass (the closure's unmodified simple default)",
+     "writes": "nothing F reads",
+     "how": "not in F's call tree"
+    },
+    "ok": true,
+    "failures": []
+   },
+   {
+    "callee": "bfd_seek",
+    "kind": "stub",
+    "influence": "none",
+    "evidence": [
+     "what the tool could not trace in bfd_pef_parse_traceback_table"
+    ],
+    "plan": {
+     "influences": "none",
+     "preserves": "bypass (the closure's unmodified simple default)",
+     "writes": "nothing F reads",
+     "how": "not in F's call tree"
+    },
+    "ok": true,
+    "failures": []
+   },
+   {
+    "callee": "bfd_set_arch_mach",
+    "kind": "stub",
+    "influence": "none",
+    "evidence": [
+     "what the tool could not trace in bfd_pef_parse_traceback_table"
+    ],
+    "plan": {
+     "influences": "none",
+     "preserves": "bypass (the closure's unmodified simple default)",
+     "writes": "nothing F reads",
+     "how": "not in F's call tree"
+    },
+    "ok": true,
+    "failures": []
+   },
+   {
+    "callee": "bfd_set_error",
+    "kind": "stub",
+    "influence": "none",
+    "evidence": [
+     "what the tool could not trace in bfd_pef_parse_traceback_table"
+    ],
+    "plan": {
+     "influences": "none",
+     "preserves": "bypass (the closure's unmodified simple default)",
+     "writes": "nothing F reads",
+     "how": "not in F's call tree"
+    },
+    "ok": true,
+    "failures": []
+   },
+   {
+    "callee": "bfd_zalloc",
+    "kind": "stub",
+    "influence": "none",
+    "evidence": [
+     "what the tool could not trace in bfd_pef_parse_traceback_table"
+    ],
+    "plan": {
+     "influences": "none",
+     "preserves": "bypass (the closure's unmodified simple default)",
+     "writes": "nothing F reads",
+     "how": "not in bfd_pef_parse_traceback_table's call tree (bfd_alloc, bfd_getb16, bfd_getb32, shim_memcpy, shim_memmove only)"
+    },
+    "ok": true,
+    "failures": []
+   },
+   {
+    "callee": "pef_getb64",
+    "kind": "stub",
+    "influence": "none",
+    "evidence": [
+     "what the tool could not trace in bfd_pef_parse_traceback_table"
+    ],
+    "plan": {
+     "influences": "none",
+     "preserves": "bypass (the closure's unmodified definition)",
+     "writes": "nothing F reads",
+     "how": "only fills a slot of the target-vector struct initializers bfd_pef_parse_traceback_table never touches."
+    },
+    "ok": true,
+    "failures": []
+   },
+   {
+    "callee": "pef_putb",
+    "kind": "stub",
+    "influence": "none",
+    "evidence": [
+     "what the tool could not trace in bfd_pef_parse_traceback_table"
+    ],
+    "plan": {
+     "influences": "none",
+     "preserves": "bypass (the closure's unmodified definition)",
+     "writes": "nothing F reads",
+     "how": "only fills a slot of the target-vector struct initializers bfd_pef_parse_traceback_table never touches."
+    },
+    "ok": true,
+    "failures": []
+   }
+  ]
+ },
+ "C3": {
+  "ok": false,
+  "failures": [
+   "C3: the closure #defines bfd_pef_parse_traceback_table, which is locked"
+  ]
+ },
+ "C1": {
+  "ok": null,
+  "skipped": "static checks failed",
+  "failures": []
+ },
+ "C2": {
+  "ok": null,
+  "failures": []
+ },
+ "domain": {
+  "ok": null,
+  "failures": []
+ },
+ "summary_requests": [],
+ "message": "C3: the closure #defines bfd_pef_parse_traceback_table, which is locked"
+}

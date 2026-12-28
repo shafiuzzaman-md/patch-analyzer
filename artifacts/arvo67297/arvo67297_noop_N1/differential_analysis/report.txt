@@ -1,0 +1,45 @@
+[2] judging the candidate  (domain pinned to the declared input, for counting)
+target arvo67297: LLVMFuzzerTestOneInput    candidate: noop.c    domain: 1-byte inputs, 25 of 256 admitted by the harness (231 excluded by klee_assume)
+contract:  C_vul, contract_arvo67297_N1_sink.json
+contract:  bound (not found), harness harness_arvo67297_agent.c, violation on 1 path(s), checked on the reported input under the sanitizer: reproduces the report, and M fails on it
+[2] own harness: the shared one: the candidate's F is the program's own, so its PoC run is the vulnerable one
+
+[2] syntactic diff: 101 blocks aligned, 0 removed, 0 added
+[2] stubs: 15 function(s) the module calls and never defines, stood in by zero-returning stubs on both sides: getrlimit, fprintf, setrlimit, pcre2_compile_32, pcre2_jit_compile_32, pcre2_match_data_create_32, pcre2_match_context_create_32, pcre2_set_match_limit_32, pcre2_set_depth_limit_32, pcre2_set_callout_32, pcre2_match_32, pcre2_dfa_match_32 ...
+[2] the changed code reads none of the object, so varying the object cannot exercise it (the changed code reads nothing of the object)
+[2] the change depends on nothing beyond the declared object
+[2] probes: 0 region + 225 bound on the vulnerable side, 0 + 225 on the candidate
+[2] object-gated access checks by function: vulnerable LLVMFuzzerInitialize 11, LLVMFuzzerTestOneInput 206, callout_function 8; candidate LLVMFuzzerInitialize 11, LLVMFuzzerTestOneInput 206, callout_function 8
+[2] the candidate's violation of M ended 1 path(s) before the vulnerable version ran; replayed alone on 1 witness(es), the vulnerable version fails M on 1
+
+[2] symbolic run: 4 classified paths in 2.4s, exploration completed
+[2] cut points: 0 (off)
+[2] paths that ended before the epilogue: {'vpm': 1}
+[2]   attributed: 1 to the candidate, 0 to the vulnerable version, 0 to neither
+[2] observation: [0] byte(s) per path, from the log
+[2] past_recording=0: path(s) on which a replayed callee was called past its recording and returned a stub's zero
+[2] replay_mismatch=0: path(s) on which a replayed callee got an argument other than the one its result was recorded with
+[2] path classes: {'patch_not_reached': 3, 'candidate_violates_bound': 1}
+[2] the changed code ran on 1 of 4 path(s) of C_vul
+UNCHANGED_PROGRAM: noop.c changes no block of LLVMFuzzerTestOneInput
+BUDGET: {"base": 1800, "escalated": null, "verdict_from": 1800, "base_limits": {"time": 1800, "memory": 8000, "solver": "z3", "optimize_array": "all"}, "base_stopped_by": [], "verdict_rests_on": {"time": 1800, "memory": 8000, "solver": "z3", "optimize_array": "all"}, "sym_cap": {"base": {"block": 65536, "target": 0}, "escalated": null, "verdict_from": {"block": 65536, "target": 0}}}
+RECORDING: {"aliases_not_kept": 0, "callees": [], "replay": false, "rw_on_input": 0, "unchecked_calls": 0, "unreplayed_writes": 0}
+[2] havoc stubs model the callee's return value and the direct pointees of its pointer arguments only; writes to globals and below those pointees are not modelled (the same gap as the zero stub)
+
+VERDICT: Incomplete fix   [EXHAUSTIVE]
+HARNESS: own
+PROVENANCE: agent-edited (patch-blind) (agent rounds 7, agent calls 7, cost 10.6372) loop=exhaustive coverage=partial (COVERAGE_INCOMPLETE: slice 303 316 317 323 327)
+CANDIDATE_PROVENANCE: analysis
+HAVOC: havoc_paths=0 havoc_callees=- havoc_misaligned=0 havoc_args_differ=0
+PAST_RECORDING: 0
+  domain: 25 of 256 1-byte inputs, 231 excluded by the harness's klee_assume; the verdict is over those 25
+  violation (the reported bug was reproduced): False  (on 1 path(s) the vulnerable version never ran, so its bound bit is absent there)
+  crashing inputs the patch fixes:      0 path(s)
+  clean inputs whose behaviour changed: 0 path(s)
+  inputs on which it still reads past:  1 path(s)
+  flags: ['VULNERABLE_NOT_RUN', 'VULNERABLE_ON_WITNESS']
+  handed to patch impact analysis: 4 classified path(s)
+  witness, still reads past: b'\x08'  (test000002)
+  extent: symbolic, the input buffer's length, argument 1 (size); never larger than the real block, so a fix or a changed behaviour rests on a sound bound
+  extent: the PoC run's input is among the inputs it still reads past on, with the PoC run's own extent
+[2] phase time: 2.4s of 1800s allowed for the exploration

@@ -1,0 +1,40 @@
+{
+  "name": "cb",
+  "function": "f",
+  "ret": "int",
+  "params": [
+    [
+      "unsigned char *",
+      "a_p"
+    ],
+    [
+      "size_t",
+      "a_n"
+    ],
+    [
+      "unsigned char *",
+      "a_err"
+    ]
+  ],
+  "sink_arg": 0,
+  "dir": "cb",
+  "headers": [
+    "cb.h"
+  ],
+  "vulnerable": "vul.c",
+  "replay_call": "{ unsigned char e = 0; int r = f_vul(VPBUF, VPLEN, &e); vp_obs = ((long long)r << 8) ^ e; }",
+  "truth_call": "{ unsigned char e = 0; int r = FN(buf, n, &e); vp_obs = ((long long)r << 8) ^ e; }",
+  "harness_callbacks": [
+    "vp_cb"
+  ],
+  "expect": {
+    "patched": "PATCH_VERIFIED",
+    "cbwrite": "FIXES_BUT_CHANGES",
+    "adv_cbout": "FIXES_BUT_CHANGES",
+    "adv_cbread": "STILL_CRASHES"
+  },
+  "poc": {
+    "2": "0000",
+    "3": "000000"
+  }
+}

@@ -1,0 +1,11 @@
+--- a/opensc/src/libopensc/card-sc-hsm.c	2026-04-15 16:08:22.597944744 +0000
++++ b/opensc/src/libopensc/card-sc-hsm.c	2026-04-15 16:08:22.600472384 +0000
+@@ -875,7 +875,7 @@
+ 		}
+ 
+ 		if (buf != NULL)
+-			memcpy(p, buf+offset, to_send);
++			memcpy(p, buf + (offset - idx), to_send);
+ 		len += to_send;
+ 
+ 		sc_format_apdu(card, &apdu, SC_APDU_CASE_3, 0xD7, fid >> 8, fid & 0xFF);

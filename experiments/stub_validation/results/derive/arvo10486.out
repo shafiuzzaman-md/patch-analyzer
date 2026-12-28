@@ -1,0 +1,21 @@
+stubval_DERIVE - arvo10486 N=17 2026-12-06T22:53:27+00:00 S=$RUNS_ROOT/tmp/stubval/scratch/derive_arvo10486
+specification run for ssh_buffer_unpack_va (arvo10486), domain = all 17-byte inputs
+harness: harness_arvo10486_agent.c  exploration budget 300s
+
+[exploration]      29 paths, 415656 solver queries, exploration completed
+[precondition]     NOT COUNTED: the harness evaluates a klee_assume and the domain is too large to run through it in full; its size is what the counter measures over the paths
+[write set]        the call writes [11, 19, 25, 33] byte(s), read off the undo log
+[coverage]         the domain reaches 49 of the function's 157 basic blocks (31%)
+[poc]              the reported crashing input b'\xff\xff\xff\xff\x00!\x00\x00\x00\x00\x00\x00\x00\x01\x00\x00\x00' (found by the search through the harness): faults under the guard page: yes; the declared bound fires on it: yes; 354 check(s) inside the function
+[reachability]     the crash is reproduced; the symbolic run violates the bound on 9 path(s)
+[sink object]      engine-owned, 17 byte(s): a redzone of 8, 1 byte(s) at offset 8, the input elsewhere, a redzone of 8; declared E at offset 9
+[bounds checks]    530 access check(s) over 17 function(s): ssh_buffer_unpack_va 354, ssh_buffer_get_ssh_string 30, h_string_new 29, ssh_buffer_get_data 21, h_string_burn 16, shim_memcpy 15, ssh_buffer_validate_length 14, h_explicit_bzero 12, shim_strlen 8, h_string_data 6, ssh_buffer_get_len 5, h_n
+
+[bound validation] the harness declares a span of 1 byte(s) for an object of 17
+                   replayed the reported input under the sanitizer: reproduces the report, and M fails on it through both oracles
+                   the declared bound fires on 1 of them
+                   reads past the end that it misses:    0
+                   reads it flags that never went past:  0
+                   every path replayed on its own witness: 20 path(s), 0 disagreeing with the symbolic run
+
+contract ADMITTED, written to contract_arvo10486_N17_sink.json  (8.0s)

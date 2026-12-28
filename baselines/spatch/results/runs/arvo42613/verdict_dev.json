@@ -1,0 +1,38 @@
+{
+ "functions": {
+  "pdf/pdf_fontps.c:ps_font_def_func": {
+   "state": "split",
+   "n_cus": 22,
+   "n_valid": 21,
+   "compiles": true,
+   "dse_inputs": true,
+   "cmp": {
+    "equal": [
+     "pdfi_array_put(s->pdfi_ctx, parr3, 0, ((pdf_obj *)n))",
+     "pdfi_array_put(s->pdfi_ctx, parr2, 0, 0)",
+     "-16",
+     "-17",
+     "pdfi_object_alloc(s->pdfi_ctx, 102, 0, ((pdf_obj **)&n))",
+     "pdfi_object_alloc(s->pdfi_ctx, 105, 0, ((pdf_obj **)&n))",
+     "pdfi_array_put(s->pdfi_ctx, priv->u.t1.blenddesignmap, 0, 0)",
+     "pdfi_array_alloc(s->pdfi_ctx, &arr2->val.arr[0]->size, &parr3)",
+     "pdfi_array_alloc(s->pdfi_ctx, &arr1->val.arr[0]->size, &parr2)",
+     "0",
+     "pdf_ps_stack_pop(s, 2)"
+    ],
+    "restricted": [],
+    "changed": [
+     "pdfi_array_alloc(s->pdfi_ctx, s->cur->size, &priv->u.t1.blenddesignmap)"
+    ],
+    "lost": [],
+    "new": [],
+    "z3_error": []
+   },
+   "dse": "behavior_differs"
+  }
+ },
+ "notes": [],
+ "verdict": "not_safe",
+ "reason": "ps_font_def_func: DSE path conditions differ",
+ "seconds": 100.0
+}

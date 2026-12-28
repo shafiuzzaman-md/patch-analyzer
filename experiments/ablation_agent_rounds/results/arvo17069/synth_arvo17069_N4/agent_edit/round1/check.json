@@ -1,0 +1,76 @@
+{
+ "ok": true,
+ "additions": [],
+ "evidence": {
+  "range": [],
+  "replay": []
+ },
+ "advice": [],
+ "constrained": {
+  "objects": [],
+  "by_kind": {},
+  "unrecorded": [],
+  "assumes": 1,
+  "domain": {
+   "bytes": 4,
+   "constrained": 0,
+   "free": 4
+  }
+ },
+ "stub_plan": {
+  "entries": {
+   "FLAC__bitreader_read_raw_uint32": {
+    "influences": "vulnerability",
+    "preserves": "real",
+    "constraint": "none",
+    "writes": "br->consumed_words, br->consumed_bits (read at line 864/866/867)",
+    "how": "removed from vp_rr_names so the module's own definition (bitreader.c, same translation unit) runs over the symbolic state instead of replaying the PoC's recorded result, since that result gated line 855 on domain-controlled data."
+   },
+   "FLAC__bitreader_read_unary_unsigned": {
+    "influences": "vulnerability",
+    "preserves": "real",
+    "constraint": "none",
+    "writes": "br->consumed_words, br->consumed_bits (read at line 864/866/867)",
+    "how": "removed from vp_rr_names so the module's own definition runs over the symbolic state instead of replaying the PoC's recorded result, since that result gated line 843 on domain-controlled data."
+   },
+   "FLAC__clz2_uint32": {
+    "influences": "none beyond the inline fast path already covered",
+    "preserves": "real (the module defines it, so its own code always runs regardless of vp_rr_names",
+    "constraint": "n/a",
+    "writes": "nothing F reads later (pure function, return only)",
+    "how": "left named in vp_rr_names for documentation only, the build runs its own code on every call. KNOWN GAP (ENVIRONMENT_INCOMPLETE, not resolved this round): region 0 offset 40 (br->read_callback) is an unresolved pointer the carve left null. With FLAC__bitreader_read_unary_unsigned/read_raw_uint32 now running their own code, a path that exhausts br->words calls bitreader_read_from_client_, which calls through this null pointer before reaching line 867. Modeling that callback (e.g. installing a stub that returns false for \"no more data\") belongs in vp_harness_setup, which this draft does not show"
+   }
+  },
+  "checked": []
+ },
+ "C3": {
+  "ok": true,
+  "failures": []
+ },
+ "C1": {
+  "ok": true,
+  "failures": [],
+  "additions": [],
+  "stub_state": {}
+ },
+ "C2": {
+  "ok": true,
+  "failures": []
+ },
+ "domain": {
+  "ok": true,
+  "failures": [],
+  "locations_draft": 6,
+  "locations_agent": 4,
+  "widened": 0,
+  "widened_at": [],
+  "agent_at": [
+   "(0, 20)",
+   "(0, 21)",
+   "(0, 22)",
+   "(0, 23)"
+  ]
+ },
+ "stub_state": {},
+ "message": ""
+}

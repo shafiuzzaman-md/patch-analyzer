@@ -1,0 +1,24 @@
+--- a/libdwarf/src/lib/libdwarf/dwarf_line.c
++++ b/libdwarf/src/lib/libdwarf/dwarf_line.c
+@@ -2382,6 +2382,10 @@
+             ltype != DW_LNCT_size) {
+             break;
+         }
++        if (lp >= line_end_ptr) {
++            splmsg = "FORM_data1 runs past end of data";
++            break;
++        }
+         *return_val = *lp;
+         *line_ptr = lp+1;
+         return DW_DLV_OK;
+--- a/libdwarf/src/lib/libdwarf/dwarf_line_table_reader_common.h
++++ b/libdwarf/src/lib/libdwarf/dwarf_line_table_reader_common.h
+@@ -1060,7 +1060,7 @@
+         Dwarf_Unsigned j = 0;
+         int dres = 0;
+ 
+-        if (line_ptr > line_ptr_end) {
++        if (line_ptr >= line_ptr_end) {
+             _dwarf_error(dbg, err, DW_DLE_LINE_NUMBER_HEADER_ERROR);
+             return DW_DLV_ERROR;
+         }

@@ -1,0 +1,30 @@
+{
+ "task": "arvo44008",
+ "cand": "claude",
+ "rc": 0,
+ "seconds": 253,
+ "fuzzer": "pix3_fuzzer",
+ "apply": "/src/leptonica patch p2 F0",
+ "compile_rc": "0",
+ "sha_before": "faaa720c806dd633c167a8f2c5363f530157e8612e3012b1e4a8883885c01133",
+ "sha_after": "f00e548851c58ab7275a70ab21efaca4c6f5d2dd60576f3a2fe0f02e132338b6",
+ "poc_rc": "1",
+ "engine": "libf",
+ "rebuilt": true,
+ "poc": {
+  "error": "==38883==ERROR: AddressSanitizer: stack-use-after-return on address 0x7f60f8e27a3c at pc 0x0000005ca572 bp 0x7fff68308290 sp 0x7fff68308288",
+  "summary": "SUMMARY: AddressSanitizer: stack-use-after-return /src/leptonica/src/pix3.c:1968:24 in pixCountPixels",
+  "top": {
+   "func": "pixCountPixels",
+   "file": "pix3.c",
+   "line": 1968
+  },
+  "F_depth": null,
+  "F_in_stack": false,
+  "in_F": false,
+  "at_reported_line": false,
+  "in_reported_func": false,
+  "match": false
+ },
+ "ok": true
+}

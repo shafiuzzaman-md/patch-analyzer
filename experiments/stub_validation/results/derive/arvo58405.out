@@ -1,0 +1,21 @@
+stubval_DERIVE - arvo58405 N=1 2026-12-06T23:51:14+00:00 S=$RUNS_ROOT/tmp/stubval/scratch/derive_arvo58405.1796601074
+specification run for pdfi_read_cff_real (arvo58405), domain = all 1-byte inputs
+harness: harness_arvo58405_agent.c  exploration budget 300s
+
+[exploration]      43 paths, 5615334 solver queries, exploration completed
+[precondition]     all 256 1-byte inputs admitted by the harness (no assume evaluated on any of the 0 witnesses or 0 sampled inputs, so nothing is excluded)
+[write set]        the call writes [5, 6, 7, 67, 68, 69, 70] byte(s), read off the undo log
+[coverage]         the domain reaches 40 of the function's 40 basic blocks (100%)
+[poc]              the reported crashing input b'a' (found by the search through the harness): faults under the guard page: yes; the declared bound fires on it: yes; 74 check(s) inside the function
+[reachability]     the crash is reproduced; the symbolic run violates the bound on 18 path(s)
+[sink object]      engine-owned, 81 byte(s): a redzone of 8, 65 byte(s) at offset 8, the input elsewhere, a redzone of 8; declared E at offset 73
+[bounds checks]    89 access check(s) over 2 function(s): pdfi_read_cff_real 74, cff_atof 15
+
+[bound validation] the harness declares a span of 65 byte(s) for an object of 1
+                   replayed the reported input under the sanitizer: reproduces the report, and M fails on it through both oracles
+                   the declared bound fires on 1 of them
+                   reads past the end that it misses:    0
+                   reads it flags that never went past:  0
+                   every path replayed on its own witness: 0 path(s), 0 disagreeing with the symbolic run
+
+contract ADMITTED, written to contract_arvo58405_N1_sink.json  (12.6s)

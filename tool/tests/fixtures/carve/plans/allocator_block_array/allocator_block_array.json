@@ -1,0 +1,131 @@
+{
+  "name": "allocator_block_array",
+  "function": "pdfi_deref_compressed",
+  "ret": "int",
+  "params": [
+    [
+      "struct pdf_context_s *",
+      "a_ctx"
+    ],
+    [
+      "unsigned long",
+      "a_obj"
+    ],
+    [
+      "unsigned long",
+      "a_gen"
+    ],
+    [
+      "struct pdf_obj_s **",
+      "a_object"
+    ],
+    [
+      "const struct xref_entry_s *",
+      "a_entry"
+    ]
+  ],
+  "sink_arg": 0,
+  "dir": "allocator_block_array",
+  "headers": [
+    "shim.h"
+  ],
+  "vulnerable": "vul.c",
+  "defines": [],
+  "patch_beyond_module": [],
+  "patch_beyond_file": [],
+  "replay_call": "{ long long vp_a3[8] = {0}; long long vp_a4[8] = {0}; vp_obs = pdfi_deref_compressed_vul((struct pdf_context_s *)VPBUF, (unsigned long)VPLEN, (unsigned long)0, (struct pdf_obj_s **)vp_a3, (const struct xref_entry_s *)vp_a4); }",
+  "truth_call": "{ long long vp_a3[8] = {0}; long long vp_a4[8] = {0}; vp_obs = FN((struct pdf_context_s *)buf, (unsigned long)n, (unsigned long)0, (struct pdf_obj_s **)vp_a3, (const struct xref_entry_s *)vp_a4); }",
+  "expect": {},
+  "poc": {},
+  "runtime": "object-gated",
+  "source": "task/repo-vul.tar.gz",
+  "source_file": "src-vul/ghostpdl/pdf/pdf_deref.c",
+  "include_dirs": [
+    "src-vul/ghostpdl/pdf",
+    "src-vul/ghostpdl/base"
+  ],
+  "stub_headers": [
+    "arch.h"
+  ],
+  "stubs": [],
+  "pruned": [
+    "replace_cache_entry",
+    "is_compressed_object",
+    "pdfi_dereference",
+    "pdfi_deref_loop_detect",
+    "pdfi_resolve_indirect_array",
+    "pdfi_resolve_indirect_dict",
+    "pdfi_resolve_indirect",
+    "pdfi_resolve_indirect_loop_detect"
+  ],
+  "sink_arg_by_hand": false,
+  "project_supplied": [
+    "arch.h"
+  ],
+  "project_supplied_how": "genarch.c -> arch.h",
+  "closure": {
+    "missing": [
+      "ARCH_SIZEOF_GX_COLOR_INDEX"
+    ],
+    "kinds": {
+      "ARCH_SIZEOF_GX_COLOR_INDEX": "name"
+    },
+    "error": null,
+    "stood_in": [
+      "arch.h"
+    ]
+  },
+  "signature": {
+    "written": "int pdfi_deref_compressed(pdf_context * ctx, uint64_t obj, uint64_t gen, pdf_obj * * object, const xref_entry * entry)",
+    "canonical": true,
+    "tags": [
+      "struct pdf_context_s;",
+      "struct pdf_obj_s;",
+      "struct xref_entry_s;"
+    ],
+    "declared": "all"
+  },
+  "environment": {
+    "status": "UNKNOWN",
+    "pending": false,
+    "reason": "HAND-SET for diagnosis (b2 agent): the slice names param 4 (entry) as the index driver, but the domain rule classified the index as read from the object, so sink_is_input defaulted to true",
+    "domain": {
+      "status": "UNKNOWN",
+      "sink_is_input": false,
+      "index": "param",
+      "driven_by": [
+        {
+          "kind": "param",
+          "index": 4,
+          "name": "entry"
+        }
+      ]
+    }
+  },
+  "report": {
+    "kind": "heap-buffer-overflow",
+    "access": "READ of size 8",
+    "file": "pdf/pdf_deref.c",
+    "lines": [
+      537,
+      740
+    ],
+    "frame": [
+      0,
+      "pdfi_deref_compressed",
+      "pdf_deref.c",
+      560
+    ],
+    "object": {
+      "kind": "heap",
+      "size": 65584,
+      "name": null,
+      "line": null,
+      "frame": null,
+      "at": {
+        "bytes": 12536,
+        "side": "right"
+      }
+    }
+  }
+}

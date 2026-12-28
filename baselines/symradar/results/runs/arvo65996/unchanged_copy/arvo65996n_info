@@ -1,0 +1,23 @@
+uni-klee --libc=uclibc --posix-runtime --external-calls=all --allocate-determ --write-smt2s --write-kqueries --log-trace --max-memory=0 --max-solver-time=10s --target-function=mrb_memsearch --non-cond-patch --link-llvm-lib=/w/models.bc --allocate-determ-size=2048 --istats-write-interval=1000000s --max-time=12h --no-exit-on-error --symbolize-level=high --max-forks-per-phases=256,256,64 --start-from-snapshot --output-dir=/root/projects/CPR/patches/arvo/mruby/arvo65996n/poc-patched/high-0 --patch-id=0,1 --snapshot=/root/projects/CPR/patches/arvo/mruby/arvo65996n/poc-patched/snapshot-high/snapshot-last.json mruby_fuzzer.bc poc
+PID: 4195
+Using monotonic steady clock with 1/1000000000s resolution
+Started: 2026-12-23 04:47:07
+BEGIN searcher description
+<InterleavedSearcher> containing 2 searchers:
+RandomPathSearcher
+WeightedRandomSearcher::CoveringNew
+</InterleavedSearcher>
+END searcher description
+Finished: 2026-12-23 04:52:15
+Elapsed: 00:05:08
+KLEE: done: explored paths = 256
+KLEE: done: avg. constructs per query = 157
+KLEE: done: total queries = 994
+KLEE: done: valid queries = 322
+KLEE: done: invalid queries = 672
+KLEE: done: query cex = 994
+
+KLEE: done: total instructions = 313813
+KLEE: done: completed paths = 770
+KLEE: done: generated tests = 1507
+KLEE: done: count symbolic = 2

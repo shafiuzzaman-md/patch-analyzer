@@ -1,0 +1,13 @@
+--- a/gpac/src/media_tools/dash_client.c
++++ b/gpac/src/media_tools/dash_client.c
+@@ -10365,6 +10365,10 @@ static char *gf_dash_group_get_template(GF_DashClient *dash, GF_DASH_Group *gro
+ 		gf_dynstrcat(&solved_template, first_seg->media, NULL);
+ 		if (ext) ext[0] = '.';
+ 		len = (u32) strlen(solved_template);
++		if (!len) {
++			gf_free(solved_template);
++			return NULL;
++		}
+ 		last_num = last_non_num = 0;
+ 		for (i=len; i>0; i--) {
+ 			if (isdigit(solved_template[i-1])) {

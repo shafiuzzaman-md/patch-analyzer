@@ -1,0 +1,23 @@
+stubval_DERIVE - arvo3862 N=28 2026-12-06T22:53:24+00:00 S=$RUNS_ROOT/tmp/stubval/scratch/derive_arvo3862
+specification run for pe_parse_exports (arvo3862), domain = all 28-byte inputs
+harness: harness_arvo3862_agent.c  exploration budget 300s
+
+  native enumeration does not apply: no PoC of the domain's length (28 byte(s)) to hold the dead bytes at
+[exploration]      2842 paths, 38230113 solver queries, exploration PARTIAL  (the run hit its limit and dumped remaining states; 8003 state(s) terminated early)
+[precondition]     NOT COUNTED: the harness evaluates a klee_assume and the domain is too large to run through it in full; its size is what the counter measures over the paths
+[write set]        the call writes [0] byte(s), read off the undo log
+[coverage]         the domain reaches 24 of the function's 31 basic blocks (77%)
+[poc]              the reported crashing input b'\xd3\x07\x00\x00\x00\x00\x00\x00\x03\x03\x03\x03\x03\x03\x03\x03\x00\x00\x00\x00\x07\x00\x00\x00\xfe\x03\x00\x00' (found by the search through the harness): faults under the guard page: yes; the declared bound fires on it: yes; 114 check(s) inside the
+[reachability]     the crash is reproduced; the symbolic run violates the bound on 89 path(s)
+[sink object]      engine-owned, 2021 byte(s): a redzone of 8, 2005 byte(s) at offset 8, the input elsewhere, a redzone of 8; declared E at offset 2013
+[bounds checks]    1396 access check(s) over 5 function(s): pe__declarations 1141, pe_parse_exports 114, pe_rva_to_offset 107, shim_strcmp 20, pe_get_directory_entry 14
+[stubs]            25 function(s) the module calls and never defines, stood in by zero-returning stubs: yr_strndup, yr_calloc, yr_free, yr_object_set_integer, yr_object_create, fprintf, calculate_checksum, yr_object_function_create, rich_version, rich_version_toolid, rich_toolid, rich_toolid_version
+
+[bound validation] the harness declares a span of 2005 byte(s) for an object of 28
+                   replayed the reported input under the sanitizer: reproduces the report, and M fails on it through both oracles
+                   the declared bound fires on 1 of them
+                   reads past the end that it misses:    0
+                   reads it flags that never went past:  0
+                   every path replayed on its own witness: 2822 path(s), 0 disagreeing with the symbolic run
+
+contract ADMITTED, written to contract_arvo3862_N28_sink.json  (334.6s)

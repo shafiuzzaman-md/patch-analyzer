@@ -1,0 +1,86 @@
+{
+ "ok": true,
+ "additions": [],
+ "evidence": {
+  "range": [],
+  "replay": [
+   {
+    "callee": "pe_rva_to_offset",
+    "bound": "result -1<=result<4343",
+    "ok": true,
+    "why": "cited: src-vul/yara/libyara/modules/pe/pe_utils.c:252",
+    "cites": [
+     {
+      "cite": "src-vul/yara/libyara/modules/pe/pe_utils.c:252",
+      "text": "if (result >= pe->data_size)"
+     }
+    ],
+    "leaf": true
+   }
+  ]
+ },
+ "advice": [],
+ "constrained": {
+  "objects": [],
+  "by_kind": {},
+  "unrecorded": [],
+  "assumes": 2,
+  "domain": {
+   "bytes": 28,
+   "constrained": 0,
+   "free": 28
+  }
+ },
+ "stub_plan": {
+  "entries": {
+   "pe_rva_to_offset": {
+    "influences": "vulnerability",
+    "preserves": "summary",
+    "constraint": "source src-vul/yara/libyara/modules/pe/pe_utils.c:252,255",
+    "bound": "result -1<=result<4343",
+    "writes": "its int64_t return, which pe.c:309-312 and pe.c:331-337 use to form debug_dir_offset/ pcv_hdr_offset and the pointer dereferenced at pe.c:339",
+    "how": "round 1's real-code copy let KLEE spend its whole budget resolving struct_fits_in_pe over up to ~155 symbolic loop iterations without ever reaching pe.c:331 (630 paths, 0 violations, lines 331-359 uncovered). This round keeps pe_rva_to_offset a leaf (in vp_rr_names, as the draft already had it) but fixes vp_rr_ret's bug: previously every call past the first (k>=1) was forced to the recorded -1 (src-vul/yara/libyara/modules/pe/pe_utils.c:167-256's call at pe.c:331 reads the domain -- rva comes from debug_dir->AddressOfRawData, itself state this harness varies -- and that result decides pe.c:339's address, so a fixed replay there is refused). The replay table in vp_rr_ret keeps both recorded cases (k==0 -> 0x4f, k==1 -> the recorded -1) for documentation, but the leaf vprr__pe_rva_to_offset itself decides: for k==0 it returns the recorded 0x4f (matches the only recorded call with args, pe.c:309, ret 4f00000000000000)",
+    "for every other call it returns an input-grounded value (vp_pro_ret, from indices 18-25, so a klee witness replays concretely through this harness under asan), with klee_assume placed inside this leaf per the rule for a leaf callee's result, narrowed only by what the definition can produce: result": "=-1 (every early return in pe_utils.c:167-256) or 0<=result<4343 (pe_utils.c:252 'if (result >= pe->data_size) return -1",
+    "', with pe->data_size bounded <": "4343 by this harness's own vp_domain_rule below, and section_offset/rva/ section_rva all non-negative DWORD values so result>=0 when not -1). vp_poc sets indices 18-25 to -1 (matching recorded_calls' call 1, ret ffffffffffffffff) for completeness",
+    "the poc's own path never reaches vp_k>": "1 differently since that is exactly the recorded value."
+   }
+  },
+  "checked": []
+ },
+ "C3": {
+  "ok": true,
+  "failures": []
+ },
+ "C1": {
+  "ok": true,
+  "failures": [],
+  "additions": [],
+  "stub_state": {}
+ },
+ "C2": {
+  "ok": true,
+  "failures": []
+ },
+ "domain": {
+  "ok": true,
+  "failures": [],
+  "locations_draft": 10,
+  "locations_agent": 10,
+  "widened": 0,
+  "widened_at": [],
+  "agent_at": [
+   "(0, 8)",
+   "(0, 9)",
+   "(1, 368)",
+   "(1, 369)",
+   "(1, 370)",
+   "(1, 371)",
+   "(1, 372)",
+   "(1, 373)",
+   "(1, 374)",
+   "(1, 375)"
+  ]
+ },
+ "stub_state": {},
+ "message": ""
+}

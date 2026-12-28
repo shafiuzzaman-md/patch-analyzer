@@ -1,0 +1,24 @@
+[3] quantifying the impact  (under /opt/counting/bin/python)
+target arvo31332w, candidate claude_opus_4_6__stage4_passed, counting with ganak over vp_cut:1B, vp_dep:16B, vp_impact:4B, vp_input:25B, vp_mfail:1B, vp_reached:1B, vp_rec:12B, vp_win:12B; projected onto vp_impact, vp_input
+verdict Complete fix and functionally equivalent [EXHAUSTIVE], 10 classified path(s) from differential analysis
+  the domain is the 9444732965739290427392 inputs the harness admits, of 20282409603651670423947251286016
+  vulnerability impact
+    removed          92233720347072921600   crashing inputs the patch removes
+    remaining                   0   crashing inputs that remain, the fix is incomplete
+  functionality impact
+    introduced                  0   clean inputs it makes violate the bound
+    divergent                   0   the observable effects differ
+    equivalent       9352499245392217505792   observationally equivalent
+                     9352499245392217505792   of them trivially, no changed block ran
+    total            9444732965739290427392   the whole domain, counted exactly
+  of the 9352499245392217505792 input(s) that do not crash, 100.0% behave as they did before the patch
+  V = 0.0% of the domain remains or is introduced; the vulnerability space is 0.9765% of it
+  shares of the candidate's own domain: removed 0.9765%, remaining 0.0%
+cells removed=92233720347072921600 remaining=0 introduced=0 divergent=0 equivalent=9352499245392217505792 trivially_equivalent=9352499245392217505792 environment_incomplete=0 candidate_off_object=0 total=9444732965739290427392 domain=9444732965739290427392 uncounted=0 equivalent_pct=100.0 v_pct=0.0 vul_share_pct=0.9765 removed_pct=0.9765 remaining_pct=0.0 counting=exact
+counting time: 3.5s, 1200s allowed per path, 4800s in all
+CONTRACT: {"added": [{"bound": 1, "bound_why": "1 is the measured size of region 3 in bytes", "by": "claude_opus_4_6__stage4_passed", "captured": 1, "kind": "bounded", "off": 8, "region": 0, "rule": "candidate-read value", "width": 4}], "built_from": ["claude_opus_4_6__stage4_passed"], "contract": "contract_arvo31332w_N9_sink_impact_claude_opus_4_6__stage4_passed.json", "determined": [{"by": "claude_opus_4_6__stage4_passed", "captured": 0, "index": 2, "kind": "held", "rule": "candidate-read value", "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)", "width": 4}], "domain": {"agent": {"gate": null, "locations": null, "ok": null}, "held_rule": 4, "input_bytes": 9, "rule": null}, "introduced_variables": [{"assume": "1 is the measured size of region 3 in bytes", "by": "claude_opus_4_6__stage4_passed", "captured": 1, "name": "region 0 offset 8 (ctx)", "range": "0..1", "rule": "candidate-read value", "width": 4}], "new_observables": [], "unresolved": [], "vulnerability_part": "contract_arvo31332w_N9_sink.json"}
+
+total time 463.4s
+=== verification output: Complete fix and functionally equivalent   [EXHAUSTIVE] ===
+=== impact output: exact   removed=92233720347072921600 remaining=0 introduced=0 divergent=0 equivalent=9352499245392217505792 trivially_equivalent=9352499245392217505792 environment_incomplete=0 candidate_off_object=0 total=9444732965739290427392 domain=9444732965739290427392 uncounted=0 equivalent_pct=100.0 v_pct=0.0 vul_share_pct=0.9765 removed_pct=0.9765 remaining_pct=0.0 counting=exact   V=0 ===
+FLAG: S_VUL_INCONSISTENT arvo31332w over 4722366482869645213696 shared input(s): claude_opus_4_6__stage4_passed:46116860173536460800 gemini_3_1_pro__stage4_passed:46116860173536460800 gpt_5_4_codex__stage4_passed:46116860173536460800 noop:92233720347072921600 patched:46116860173536460800

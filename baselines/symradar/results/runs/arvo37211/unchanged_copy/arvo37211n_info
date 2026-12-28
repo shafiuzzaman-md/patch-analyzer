@@ -1,0 +1,23 @@
+uni-klee --libc=uclibc --posix-runtime --external-calls=all --allocate-determ --write-smt2s --write-kqueries --log-trace --max-memory=0 --max-solver-time=10s --target-function=exif_mnote_data_apple_identify --non-cond-patch --link-llvm-lib=/w/models.bc --allocate-determ-size=2048 --istats-write-interval=1000000s --max-time=12h --no-exit-on-error --symbolize-level=high --max-forks-per-phases=256,256,64 --start-from-snapshot --output-dir=/root/projects/CPR/patches/arvo/libexif/arvo37211n/poc-patched/high-0 --patch-id=0,1 --snapshot=/root/projects/CPR/patches/arvo/libexif/arvo37211n/poc-patched/snapshot-high/snapshot-last.json exif_loader_fuzzer.bc poc
+PID: 1149
+Using monotonic steady clock with 1/1000000000s resolution
+Started: 2026-12-23 02:44:32
+BEGIN searcher description
+<InterleavedSearcher> containing 2 searchers:
+RandomPathSearcher
+WeightedRandomSearcher::CoveringNew
+</InterleavedSearcher>
+END searcher description
+Finished: 2026-12-23 02:44:33
+Elapsed: 00:00:01
+KLEE: done: explored paths = 4
+KLEE: done: avg. constructs per query = 40
+KLEE: done: total queries = 13
+KLEE: done: valid queries = 7
+KLEE: done: invalid queries = 6
+KLEE: done: query cex = 13
+
+KLEE: done: total instructions = 595
+KLEE: done: completed paths = 14
+KLEE: done: generated tests = 22
+KLEE: done: count symbolic = 1

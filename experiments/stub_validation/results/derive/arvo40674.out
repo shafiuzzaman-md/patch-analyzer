@@ -1,0 +1,21 @@
+stubval_DERIVE - arvo40674 N=48 2026-12-06T23:15:05+00:00 S=$RUNS_ROOT/tmp/stubval/scratch/derive_arvo40674
+specification run for read_gs_section_group (arvo40674), domain = all 48-byte inputs
+harness: harness_arvo40674_agent.c  exploration budget 300s
+
+[exploration]      7 paths, 1533091 solver queries, exploration PARTIAL  (1 state(s) where the request itself fails in the real run (libFuzzer's malloc limit exits the program): not explored; allocation model: n > 1099511627776 bytes: NULL (allocator_may_return_null=1); n >= 2048 MiB: the program ex
+[precondition]     NOT COUNTED: the harness evaluates a klee_assume and the domain is too large to run through it in full; its size is what the counter measures over the paths
+[write set]        the call writes [4, 8, 16] byte(s), read off the undo log
+[coverage]         the domain reaches 30 of the function's 41 basic blocks (73%)
+[poc]              the reported crashing input b'\x0f\x00\x00\x00\x00\x00\x00\x00\x04\x00\x00\x00\x00\x00\x00\x00\x04\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\xa9\x07\x00\x00\x00\x00\x00\x00d\x00\x00\x00\x00\x00\x00\x00\x04\x00\x00\x00' (found by the search through the harness): faults under the 
+[reachability]     the crash is reproduced; the symbolic run violates the bound on 1 path(s)
+[sink object]      engine-owned, 1152 byte(s): a redzone of 256, 640 byte(s) at offset 256, the input elsewhere, a redzone of 256; declared E at offset 896
+[bounds checks]    246 access check(s) over 3 function(s): read_gs_section_group 157, _dwarf_memcpy_swap_bytes 74, shim_memcpy 15
+
+[bound validation] the harness declares a span of 640 byte(s) for an object of 48
+                   replayed the reported input under the sanitizer: reproduces the report, and M fails on it through both oracles
+                   the declared bound fires on 1 of them
+                   reads past the end that it misses:    0
+                   reads it flags that never went past:  0
+                   every path replayed on its own witness: 7 path(s), 0 disagreeing with the symbolic run
+
+contract ADMITTED, written to contract_arvo40674_N48_sink.json  (8.6s)

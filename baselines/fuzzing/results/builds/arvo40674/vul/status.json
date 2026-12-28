@@ -1,0 +1,31 @@
+{
+ "task": "arvo40674",
+ "cand": "vul",
+ "rc": 0,
+ "seconds": 42,
+ "fuzzer": "fuzz_init_path",
+ "apply": "none",
+ "compile_rc": "0",
+ "sha_before": "081a242e2111a34c212ba25199f1a807cc9fa70a3f31baccceb4d8060c1d51ea",
+ "sha_after": "081a242e2111a34c212ba25199f1a807cc9fa70a3f31baccceb4d8060c1d51ea",
+ "poc_rc": "1",
+ "engine": "afl",
+ "patch_source": "original diff",
+ "rebuilt": false,
+ "poc": {
+  "error": "==737==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x616000000380 at pc 0x00000079dacd bp 0x7ffe8ad23890 sp 0x7ffe8ad23888",
+  "summary": "SUMMARY: AddressSanitizer: heap-buffer-overflow /src/libdwarf/src/lib/libdwarf/dwarf_elf_load_headers.c:1790:26 in read_gs_section_group",
+  "top": {
+   "func": "read_gs_section_group",
+   "file": "dwarf_elf_load_headers.c",
+   "line": 1790
+  },
+  "F_depth": 0,
+  "F_in_stack": true,
+  "in_F": true,
+  "at_reported_line": true,
+  "in_reported_func": true,
+  "match": true
+ },
+ "ok": true
+}

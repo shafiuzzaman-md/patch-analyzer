@@ -1,0 +1,21 @@
+stubval_DERIVE - arvo37211m N=2 2026-12-06T23:05:15+00:00 S=$RUNS_ROOT/tmp/stubval/scratch/derive_arvo37211m
+specification run for exif_mnote_data_apple_identify (arvo37211m), domain = all 2-byte inputs
+harness: harness_arvo37211m_agent.c  exploration budget 300s
+
+[exploration]      5 paths, 9400 solver queries, exploration completed
+[precondition]     all 65536 2-byte inputs admitted by the harness (no assume evaluated on any of the 0 witnesses or 0 sampled inputs, so nothing is excluded)
+[write set]        the call writes [0] byte(s), read off the undo log
+[coverage]         the domain reaches 3 of the function's 4 basic blocks (75%)
+[poc]              the reported crashing input b'Ap' (found by the search through the harness): faults under the guard page: yes; the declared bound fires on it: yes; 7 check(s) inside the function
+[reachability]     the crash is reproduced; the symbolic run violates the bound on 1 path(s)
+[sink object]      engine-owned, 18 byte(s): a redzone of 8, the 2-byte input at offset 8, a redzone of 8; declared E at offset 10
+[bounds checks]    27 access check(s) over 2 function(s): shim_strcmp 20, exif_mnote_data_apple_identify 7
+
+[bound validation] the harness declares a span of 2 byte(s) for an object of 2
+                   replayed the reported input under the sanitizer: reproduces the report, and M fails on it through both oracles
+                   the declared bound fires on 1 of them
+                   reads past the end that it misses:    0
+                   reads it flags that never went past:  0
+                   every path replayed on its own witness: 0 path(s), 0 disagreeing with the symbolic run
+
+contract ADMITTED, written to contract_arvo37211m_N2_sink.json  (2.7s)

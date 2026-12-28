@@ -1,0 +1,12 @@
+diff --git a/subprojects/gst-plugins-base/gst/typefind/gsttypefindfunctions.c b/subprojects/gst-plugins-base/gst/typefind/gsttypefindfunctions.c
+--- a/subprojects/gst-plugins-base/gst/typefind/gsttypefindfunctions.c
++++ b/subprojects/gst-plugins-base/gst/typefind/gsttypefindfunctions.c
+@@ -570,6 +570,8 @@
+     length -= (ptr - data);
+     data = ptr;
+ 
++    if (length < 2)
++      return FALSE;
+ 
+     got_xmldec = (memcmp (data, "?>", 2) == 0);
+     if (!got_xmldec)

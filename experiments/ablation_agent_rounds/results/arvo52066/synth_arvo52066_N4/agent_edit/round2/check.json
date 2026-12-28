@@ -1,0 +1,89 @@
+{
+ "ok": true,
+ "additions": [],
+ "evidence": {
+  "range": [],
+  "replay": []
+ },
+ "advice": [],
+ "constrained": {
+  "objects": [],
+  "by_kind": {},
+  "unrecorded": [],
+  "assumes": 0,
+  "domain": {
+   "bytes": 4,
+   "constrained": 0,
+   "free": 4
+  }
+ },
+ "stub_plan": {
+  "entries": {
+   "free": {
+    "influences": "none",
+    "preserves": "real",
+    "constraint": "none",
+    "writes": "nothing loadProjection reads later",
+    "how": "the real libc free(), called only on the i==1&&END path this harness's domain never reaches on the recorded sub-path."
+   },
+   "msSetError": {
+    "influences": "none",
+    "preserves": "bypass",
+    "constraint": "none",
+    "writes": "nothing loadProjection reads later",
+    "how": "the link's automatic zero-effect stand-in for this undefined, void, module-external routine."
+   },
+   "msProcessProjection": {
+    "influences": "functionality",
+    "preserves": "bypass",
+    "constraint": "none",
+    "writes": "none loadProjection reads later besides the value it returns at line 1208",
+    "how": "the link's automatic zero-effect stand-in returns 0, a member of callee_effects' static set {-1,0}."
+   },
+   "msStrdup": {
+    "influences": "vulnerability (line 1198: the vulnerable statement",
+    "calls #0..#20: preserves": "alloc",
+    "constraint": "recorded, type",
+    "how": "vp_rr_ret(0) replays the PoC run's 21 recorded calls, each a fresh malloc'd block of the recorded size holding the recorded bytes, vp_rr_ret's fallback for c==0.",
+    "calls past #20 (reachable only if a summarized msyylex call again selects ms_string/ms_auto): preserves": "symbolic",
+    "writes": "p->args[i] with a genuinely symbolic 8-byte value (klee_make_symbolic, zero-initialized first so a native/concrete run without KLEE's engine sees a deterministic 0), never dereferenced by loadProjection on this path, instead of an invented concrete pointer"
+   },
+   "msyylex": {
+    "influences": "vulnerability (line 1175: switch(msyylex()) is the branch deciding whether the loop reaches the i==20 write at line 1198)",
+    "call #0: preserves": "symbolic",
+    "constraint": "none (the 4 input bytes range over the leaf's own int32 type, recorded (every call after the PoC run's first returned 0x7d2=2002=MS_STRING, matching the recorded_calls), definition maplexer.c:5504-6894",
+    "calls #1..#20: preserves": "recorded",
+    "calls past #20 (call summary, option (b)): vp_stub_plan: msyylex: influences": "vulnerability",
+    "preserves": "summary",
+    "writes": "the same switch-consumed return, now genuinely symbolic (klee_make_symbolic, zero-initialized first for a deterministic native fallback) and unconstrained since no specific literal from the cited lines bounds it further",
+    "how": "vp_rr_ret's fallback for c==1, replacing the stub's invented zero with a real, unconstrained value, so that path \"stands for\" the open set of inputs that keep returning a token rather than for no input."
+   }
+  },
+  "checked": []
+ },
+ "C3": {
+  "ok": true,
+  "failures": []
+ },
+ "C1": {
+  "ok": true,
+  "failures": [],
+  "additions": [],
+  "stub_state": {}
+ },
+ "C2": {
+  "ok": true,
+  "failures": []
+ },
+ "domain": {
+  "ok": true,
+  "failures": [],
+  "locations_draft": 0,
+  "locations_agent": 0,
+  "widened": 0,
+  "widened_at": [],
+  "agent_at": []
+ },
+ "stub_state": {},
+ "message": ""
+}

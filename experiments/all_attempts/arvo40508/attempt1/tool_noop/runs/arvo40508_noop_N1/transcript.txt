@@ -1,0 +1,74 @@
+$ cd /opt/vp
+$ VP_TARGET=arvo40508 VP_SINK_OBJECT=1 /usr/bin/python3 /opt/vp/verify.py --target arvo40508 --candidate noop --n 1 --max-time 1800 --max-memory 8000 --count-time 1200 --rounds 1 --model claude-sonnet-5 --candidates patched,claude_opus_4_6__stage4_passed,gemini_3_1_pro__stage4_passed,gpt_5_4_codex__stage4_passed,noop --count
+# 2026-11-29T03:57:24+0000  exit 0  28.6s
+# ----------------------------------------------------------------------
+=== check_utc, candidate noop, all 1-byte inputs ===
+
+[1] contract already admitted, reusing contract_arvo40508_N1_sink.json
+
+[1] C: extending contract_arvo40508_N1_sink.json once with the bytes 1 candidate(s)' changes decide on
+[1] C: noop: unchanged program
+[1] C: no candidate changes the function, so C is C_vul
+[1] C: noop is judged on contract_arvo40508_N1_sink.json
+[1] PoC on the candidate: the report reproduces (stack-buffer-overflow in check_utc): Incomplete fix, witnessed by the PoC
+[2] judging the candidate  (domain pinned to the declared input, for counting)
+target arvo40508: check_utc    candidate: noop.c    domain: all 1-byte inputs
+contract:  C_vul, contract_arvo40508_N1_sink.json
+contract:  bound (not found), harness harness_arvo40508_agent.c, violation on 1 path(s), checked on the reported input under the sanitizer: reproduces the report, and M fails on it
+[2] own harness: the shared one: the candidate's F is the program's own, so its PoC run is the vulnerable one
+
+[2] syntactic diff: 24 blocks aligned, 0 removed, 0 added
+[2] stubs: 19 function(s) the module calls and never defines, stood in by zero-returning stubs on both sides: strdup, set_function, snmp_get_do_debugging, debugmsgtoken, debugmsg, __isoc99_sscanf, netsnmp_ds_get_boolean, snmp_log, sprintf, netsnmp_get_mib_directory, netsnmp_ds_get_int, fopen ...
+[2] the changed code reads none of the object, so varying the object cannot exercise it (the changed code reads nothing of the object)
+[2] the change depends on nothing beyond the declared object
+[2] probes: 0 region + 4726 bound on the vulnerable side, 0 + 4726 on the candidate
+[2] object-gated access checks by function: vulnerable alloc_node 18, asprintf 11, build_translation_table 55, check_utc 33, compliance_lookup 22, copy_enums 25, copy_ranges 25, do_linkup 212, do_subtree 302, dump_module_list 22, eat_syntax 58, find_module 11, find_tree_node 41, free_enums 20, free_indexes 20, free_node 25, free_partial_tree 50, free_ranges 16, free_tree 10, free_varbinds 20, getIndexes 41, getVarbinds 33, get_tc 45, get_tc_description 10, get_tc_index 51, get_token 237, getoid 65, init_node_hash 19, init_tree_roots 115, is_labelchar 13, merge_anon_children 133, merge_parse_objectid 50, module_name 24, name_hash 17, netsnmp_getc 2, netsnmp_init_mib_internals 37, netsnmp_read_module 12, new_module 57, parse 226, parseQuoteString 40, parse_asntype 241, parse_capabilities 163, parse_compliance 124, parse_enumlist 48, parse_imports 151, parse_macro 40, parse_moduleIdentity 68, parse_notificationDefinition 43, parse_objectgroup 87, parse_objectid 127, parse_objecttype 228, parse_ranges 63, parse_trapDefinition 111, print_error 19, print_module_not_found 11, read_import_replacements 43, read_module_internal 58, read_module_replacements 19, scan_objlist 52, shim_digit 15, shim_isdigit 3, shim_isspace 4, shim_isxdigit 7, shim_memcpy 15, shim_memset 13, shim_strcat 26, shim_strcmp 20, shim_strcpy 18, shim_strlcat 50, shim_strlcpy 29, shim_strlen 8, shim_strncat 29, shim_strncmp 25, shim_strtol 63, shim_strtoul 63, shim_tolower 5, tossObjectIdentifier 21, tree_from_node 91, unlink_tbucket 28, unlink_tree 42, unload_module_by_ID 71, vp_closure_sscanf 144, which_module 17; candidate alloc_node 18, asprintf 11, build_translation_table 55, check_utc 33, compliance_lookup 22, copy_enums 25, copy_ranges 25, do_linkup 212, do_subtree 302, dump_module_list 22, eat_syntax 58, find_module 11, find_tree_node 41, free_enums 20, free_indexes 20, free_node 25, free_partial_tree 50, free_ranges 16, free_tree 10, free_varbinds 20, getIndexes 41, getVarbinds 33, get_tc 45, get_tc_description 10, get_tc_index 51, get_token 237, getoid 65, init_node_hash 19, init_tree_roots 115, is_labelchar 13, merge_anon_children 133, merge_parse_objectid 50, module_name 24, name_hash 17, netsnmp_getc 2, netsnmp_init_mib_internals 37, netsnmp_read_module 12, new_module 57, parse 226, parseQuoteString 40, parse_asntype 241, parse_capabilities 163, parse_compliance 124, parse_enumlist 48, parse_imports 151, parse_macro 40, parse_moduleIdentity 68, parse_notificationDefinition 43, parse_objectgroup 87, parse_objectid 127, parse_objecttype 228, parse_ranges 63, parse_trapDefinition 111, print_error 19, print_module_not_found 11, read_import_replacements 43, read_module_internal 58, read_module_replacements 19, scan_objlist 52, shim_digit 15, shim_isdigit 3, shim_isspace 4, shim_isxdigit 7, shim_memcpy 15, shim_memset 13, shim_strcat 26, shim_strcmp 20, shim_strcpy 18, shim_strlcat 50, shim_strlcpy 29, shim_strlen 8, shim_strncat 29, shim_strncmp 25, shim_strtol 63, shim_strtoul 63, shim_tolower 5, tossObjectIdentifier 21, tree_from_node 91, unlink_tbucket 28, unlink_tree 42, unload_module_by_ID 71, vp_closure_sscanf 144, which_module 17
+
+[2] symbolic run: 2 classified paths in 25.9s, exploration completed
+[2] cut points: 0 (off)
+[2] observation: [4] byte(s) per path, from the log
+[2] past_recording=0: path(s) on which a replayed callee was called past its recording and returned a stub's zero
+[2] replay_mismatch=0: path(s) on which a replayed callee got an argument other than the one its result was recorded with
+[2] path classes: {'candidate_violates_bound': 1, 'patch_not_reached': 1}
+[2] the changed code ran on 0 of 2 path(s) of C_vul
+UNCHANGED_PROGRAM: noop.c changes no block of check_utc
+BUDGET: {"base": 1800, "escalated": null, "verdict_from": 1800, "base_limits": {"time": 1800, "memory": 8000, "solver": "z3", "optimize_array": "all"}, "base_stopped_by": [], "verdict_rests_on": {"time": 1800, "memory": 8000, "solver": "z3", "optimize_array": "all"}, "sym_cap": {"base": {"block": 65536, "target": 0}, "escalated": null, "verdict_from": {"block": 65536, "target": 0}}}
+RECORDING: {"aliases_not_kept": 0, "callees": [], "replay": true, "rw_on_input": 0, "unchecked_calls": 0, "unreplayed_writes": 0}
+[2] havoc stubs model the callee's return value and the direct pointees of its pointer arguments only; writes to globals and below those pointees are not modelled (the same gap as the zero stub)
+
+VERDICT: Incomplete fix   [EXHAUSTIVE]
+HARNESS: own
+PROVENANCE: agent-edited (patch-blind) (agent rounds 1, agent calls 1, cost 0.6742) loop=exhaustive coverage=full
+CANDIDATE_PROVENANCE: analysis
+HAVOC: havoc_paths=0 havoc_callees=- havoc_misaligned=0 havoc_args_differ=0
+PAST_RECORDING: 0
+  violation (the reported bug was reproduced): True
+  crashing inputs the patch fixes:      0 path(s)
+  clean inputs whose behaviour changed: 0 path(s)
+  inputs on which it still reads past:  1 path(s)
+  handed to patch impact analysis: 2 classified path(s)
+  witness, still reads past: b'\x00'  (test000001)
+[2] phase time: 26.0s of 1800s allowed for the exploration
+
+[3] quantifying the impact  (under /opt/counting/bin/python)
+target arvo40508, candidate noop, counting with ganak over vp_cut:1B, vp_input:17B, vp_mfail:1B, vp_mfail_1:1B, vp_rec:12B, vp_win:12B; projected onto vp_input
+verdict Incomplete fix [EXHAUSTIVE], 2 classified path(s) from differential analysis
+  vulnerability impact
+    removed                     0   crashing inputs the patch removes
+    remaining                   1   crashing inputs that remain, the fix is incomplete
+  functionality impact
+    introduced                  0   clean inputs it makes violate the bound
+    divergent                   0   the observable effects differ
+    equivalent                255   observationally equivalent
+                              255   of them trivially, no changed block ran
+    total                     256   the whole domain, counted exactly
+  of the 255 input(s) that do not crash, 100.0% behave as they did before the patch
+  V = 0.3906% of the domain remains or is introduced; the vulnerability space is 0.3906% of it
+  shares of the candidate's own domain: removed 0.0%, remaining 0.3906%
+cells removed=0 remaining=1 introduced=0 divergent=0 equivalent=255 trivially_equivalent=255 environment_incomplete=0 candidate_off_object=0 total=256 domain=256 uncounted=0 equivalent_pct=100.0 v_pct=0.3906 vul_share_pct=0.3906 removed_pct=0.0 remaining_pct=0.3906 counting=exact
+counting time: 0.1s, 1200s allowed per path, 4800s in all
+CONTRACT: {"added": [], "built_from": ["noop"], "contract": "contract_arvo40508_N1_sink.json", "determined": [], "domain": {"agent": {"gate": null, "locations": null, "ok": null}, "held_rule": 4, "input_bytes": 1, "rule": null}, "introduced_variables": [], "new_observables": [], "status": "UNCHANGED_PROGRAM", "unresolved": [], "vulnerability_part": "contract_arvo40508_N1_sink.json", "why_C_vul": "no candidate's change adds a deciding byte"}
+
+total time 28.5s
+=== verification output: Incomplete fix   [EXHAUSTIVE] ===
+=== impact output: exact   removed=0 remaining=1 introduced=0 divergent=0 equivalent=255 trivially_equivalent=255 environment_incomplete=0 candidate_off_object=0 total=256 domain=256 uncounted=0 equivalent_pct=100.0 v_pct=0.3906 vul_share_pct=0.3906 removed_pct=0.0 remaining_pct=0.3906 counting=exact   V=0.00390625 ===

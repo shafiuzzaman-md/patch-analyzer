@@ -1,0 +1,43 @@
+boundary: the program's own itf8_decode_crc, itf8_put_blk, itf8_size, ltf8_decode_crc, ltf8_put_blk, safe_itf8_get, safe_itf8_put, safe_ltf8_get, safe_ltf8_put appended
+contract synthesis: synthesising a harness for cram_encode_aux, domain = chosen by the agent, up to 11 rounds
+proposer: carve
+
+  loop: facts from facts.py; F's call tree 20 function(s); COV asks for slice lines 2761 2762 2763 2770 2778 2779 2783 2784 2785 2786 2788 2792 2796 2804 2806 2818 2820 2831 2832 2833 2834 2840 2846 2850 2851 2852 2853 2854 2864 2865 2871 2882 2883 2894 2895 2896 2912 2918 2919 2920 2937 2943 2944 2945 2961 2967 2968 2969 2989 2990 2991 3000 3011 3012 3013 3014 3016 3018 3022 3027 3030 3031 3035 3039 3044 3046 3047 3051 3055 3060 3062 3063 3067 3071 3076 3078 3079 3083 3087 3093 3095 3096 3102 3105 3106 3107 3108 3109 3111 3114 3125 3133 3136 3143 3144 3147 3149, claude_opus_4_6__stage4_passed 3016 3102, gemini_3_1_pro__stage4_passed 3016 3102, gpt_5_4_codex__stage4_passed 2760 2761 2762 2763 2764 2768 3016 3102 3125 3128 3130 3131 3133 3134 3136 3137 3143 3144 3147 3149 3150, patched 3016 3102
+  encoding round 1: 30 source(s) translated, 29 admitted; the encoding names source 3, which the analysis did not report
+  encoding round 2: 29 source(s) translated, 29 admitted
+  encoding: 10 contributing source(s) of the reported access are not in the domain (source 0 at line 3105, source 3 at line 2792, source 24 at line 2792, source 4 at line 2792, source 5 at line 2792, source 10 at line 2792): the domain holds no byte for them, so inputs that decide M through them are outside it
+  relaxation: 18 of 66 marked location(s) dropped at the cap VP_WIDEN_MAX_BYTES=48
+  relaxation: the harness does not compile, so the concrete reproduction could not run; a tool fault, not the domain
+  relaxation: the harness does not compile, so nothing was run: a tool fault, not the domain and not the environment: the native replay stopped: killed by SIGSEGV, it read or wrote out of bounds before the harness could report, with nothing on stderr
+  domain agent round 1: region 7 offset 40, region 7 offset 42 -- the gate passes
+  agent edit: the agent drafts the harness from the facts and the analysis's draft, up to 8 round(s)
+  agent edit round 1: C1-C3 and the domain lock pass (0 addition(s), domain widened by 0); derivation checks C4
+  round 1: COVERAGE_INCOMPLETE -- not reached: lines 2804 2806 2818 2820 2831 2832 2833 2834 2840 3027 3030 3031 3044 3046 3047 3060 3062 3063 3067 3071 3
+  loop: V yes, 4 of 4 violating path(s) at the reported access | VAL 4 of 4 confirmed | COV missing gpt_5_4_codex__stage4_passed 3125 3128 3130 3131 3133 3134 3136 3137 3143 3144 3147 3149 3150; slice 2804 2806 2818 2820 2831 2832 2833 2834 2840 3027 3030 3031 3044 3046 3047 3060 3062 3063 3067 3071 3076 3078 3079 3093 3095 3096 3114 3125 3133 3136 3143 3144 3147 3149 | exploration exhaustive
+  cost: $7.26 spent on this task by every agent, of which $7.26 by this one
+  agent edit round 2: C1-C3 and the domain lock pass (0 addition(s), domain widened by 0); derivation checks C4
+  round 2: COVERAGE_INCOMPLETE -- not reached: lines 2804 2806 2818 2820 2831 2832 2833 2834 2840 3027 3030 3031 3044 3046 3047 3060 3062 3063 3067 3071 3
+  loop: V yes, 4 of 4 violating path(s) at the reported access | VAL 4 of 4 confirmed | COV missing gpt_5_4_codex__stage4_passed 3125 3128 3130 3131 3133 3134 3136 3137 3143 3144 3147 3149 3150; slice 2804 2806 2818 2820 2831 2832 2833 2834 2840 3027 3030 3031 3044 3046 3047 3060 3062 3063 3067 3071 3076 3078 3079 3093 3095 3096 3114 3125 3133 3136 3143 3144 3147 3149 | exploration exhaustive
+  cost: $13.63 spent on this task by every agent, of which $13.63 by this one
+  agent edit round 3: C1-C3 and the domain lock pass (0 addition(s), domain widened by 0); derivation checks C4
+  round 3: COVERAGE_INCOMPLETE -- not reached: lines 2804 2806 2818 2820 2831 2832 2833 2834 2840 3027 3030 3031 3044 3046 3047 3060 3062 3063 3067 3071 3
+  loop: V yes, 4 of 4 violating path(s) at the reported access | VAL 4 of 4 confirmed | COV missing gpt_5_4_codex__stage4_passed 3125 3128 3130 3131 3133 3134 3136 3137 3143 3144 3147 3149 3150; slice 2804 2806 2818 2820 2831 2832 2833 2834 2840 3027 3030 3031 3044 3046 3047 3060 3062 3063 3067 3071 3076 3078 3079 3093 3095 3096 3114 3125 3133 3136 3143 3144 3147 3149 | exploration exhaustive
+  agent edit round 4: C1-C3 and the domain lock pass (0 addition(s), domain widened by 0); derivation checks C4
+  round 4: COVERAGE_INCOMPLETE -- not reached: lines 2804 2806 2818 2820 2831 2832 2833 2834 2840 3027 3030 3031 3044 3046 3047 3060 3062 3063 3067 3071 3
+  loop: V yes, 4 of 4 violating path(s) at the reported access | VAL 4 of 4 confirmed | COV missing gpt_5_4_codex__stage4_passed 3125 3128 3130 3131 3133 3134 3136 3137 3143 3144 3147 3149 3150; slice 2804 2806 2818 2820 2831 2832 2833 2834 2840 3027 3030 3031 3044 3046 3047 3060 3062 3063 3067 3071 3076 3078 3079 3093 3095 3096 3114 3125 3133 3136 3143 3144 3147 3149 | exploration exhaustive
+
+  stopping after round 4: COVERAGE_INCOMPLETE three times with the same detail: the agent is not moving it
+  loop: the best round, 4, is admitted: V, VAL and C4 hold; V yes, 4 of 4 violating path(s) at the reported access | VAL 4 of 4 confirmed | COV missing gpt_5_4_codex__stage4_passed 3125 3128 3130 3131 3133 3134 3136 3137 3143 3144 3147 3149 3150; slice 2804 2806 2818 2820 2831 2832 2833 2834 2840 3027 3030 3031 3044 3046 3047 3060 3062 3063 3067 3071 3076 3078 3079 3093 3095 3096 3114 3125 3133 3136 3143 3144 3147 3149 | exploration exhaustive
+  domain: the agent's domain, accepted after 1 round(s), 0 location(s) free, 0 held, 0 step(s)
+  PROVENANCE: agent-edited (patch-blind) (agent rounds 4, agent calls 7, cost 27.9493) label=exhaustive
+  frontier: off, 33 path(s) of the specification run end at a call the PoC run never reached
+
+contract admitted after 4 round(s)
+  bound declared by the harness: (not found)
+  domain: 25 paths, exploration completed
+  violation: 4 path(s), witness b' B'
+  bound checked on the reported input under the sanitizer: reproduces the report, and M fails on it, 0 missed, 0 spurious
+  loop: exploration exhaustive; V, VAL and C4 hold; COV partial, not reached: slice 2804 2806 2818 2820 2831 2832 2833 2834 2840 3027 3030 3031 3044 3046 3047 3060 3062 3063 3067 3071 3076 3078 3079 3093 3095 3096 3114 3125 3133 3136 3143 3144 3147 3149; gpt_5_4_codex__stage4_passed 3125 3128 3130 3131 3133 3134 3136 3137 3143 3144 3147 3149 3150
+  harness kept as harness_arvo65383v_agent.c, contract as contract_arvo65383v_N2_sink.json
+  budget: 4 of 11 round(s), 5107.4s; agent: 7 call(s), 4430.4s, 98 in / 310781 out tokens, $27.9493
+DOMAIN_DERIVED arvo65383v N=2 (declared by contract synthesis, not given) 2026-12-04T03:41:16+00:00

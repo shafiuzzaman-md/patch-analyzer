@@ -1,0 +1,99 @@
+{
+ "ok": true,
+ "additions": [],
+ "evidence": {
+  "range": [],
+  "replay": []
+ },
+ "advice": [],
+ "constrained": {
+  "objects": [],
+  "by_kind": {},
+  "unrecorded": [],
+  "assumes": 1,
+  "domain": {
+   "bytes": 17,
+   "constrained": 0,
+   "free": 17
+  }
+ },
+ "stub_plan": {
+  "entries": {
+   "h_free": {
+    "influences": "none",
+    "preserves": "real",
+    "constraint": "none",
+    "writes": "none",
+    "how": "the harness's allocator shim (closure.h) defines h_free as the engine's own free/tracking"
+   },
+   "sc_format_path": {
+    "influences": "none",
+    "preserves": "bypass",
+    "constraint": "none",
+    "writes": "nothing sc_pkcs15emu_oberthur_add_data reads later (dinfo.path is never read before LOG_FUNC_RETURN)",
+    "how": "left as the link's zero-return stand-in."
+   },
+   "sc_asn1_decode_object_id": {
+    "influences": "none",
+    "preserves": "bypass",
+    "constraint": "none",
+    "writes": "nothing sc_pkcs15emu_oberthur_add_data reads later (dinfo.app_oid is never read before LOG_FUNC_RETURN)",
+    "how": "left as the link's zero-return stand-in."
+   },
+   "sc_pkcs15emu_add_data_object": {
+    "influences": "functionality",
+    "preserves": "bypass",
+    "constraint": "none",
+    "writes": "sc_pkcs15emu_oberthur_add_data's own return value only, past the reported access (line 978)",
+    "how": "left as the link's zero-return stand-in, so rv becomes 0 (one of its own open returns)."
+   },
+   "snprintf": {
+    "influences": "none",
+    "preserves": "real for the recorded call, bypass past it",
+    "constraint": "recorded for the first call",
+    "writes": "ch_tmp, never read by the slice or the reported access",
+    "how": "the first call replays the PoC run's recorded result"
+   }
+  },
+  "checked": []
+ },
+ "C3": {
+  "ok": true,
+  "failures": []
+ },
+ "C1": {
+  "ok": true,
+  "failures": [],
+  "additions": [],
+  "stub_state": {}
+ },
+ "C2": {
+  "ok": true,
+  "failures": []
+ },
+ "domain": {
+  "ok": true,
+  "failures": [],
+  "locations_draft": 13,
+  "locations_agent": 13,
+  "widened": 0,
+  "widened_at": [],
+  "agent_at": [
+   "(2, 0)",
+   "(2, 1)",
+   "(2, 10)",
+   "(2, 11)",
+   "(2, 12)",
+   "(2, 2)",
+   "(2, 3)",
+   "(2, 4)",
+   "(2, 5)",
+   "(2, 6)",
+   "(2, 7)",
+   "(2, 8)",
+   "(2, 9)"
+  ]
+ },
+ "stub_state": {},
+ "message": ""
+}

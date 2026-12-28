@@ -1,0 +1,38 @@
+== arvo42329 start 2026-11-28T22:14:31+00:00
+arvo42329 HEADER_MODULE arvo42329: the module is a translation unit; nothing to do 2026-11-28T22:14:32+00:00
+arvo42329 REPORT_OBJECT local: local 'str' of pdfi_annot_draw, 100 bytes, from the sanitizer's frame description 2026-11-28T22:14:32+00:00
+arvo42329 BOUNDARY {"appended": [], "missing": [], "files": ["vul.c", "claude_opus_4_6__other.c", "gemini_3_1_pro__stage4_passed.c", "gpt_5_4_codex__other.c", "noop.c", "patched.c"]} 2026-11-28T22:14:33+00:00
+PPOC arvo42329 patched ok reproduced=False crashed=False kind=None  2026-11-28T22:19:37+00:00
+PPOC arvo42329 claude_opus_4_6__other ok reproduced=False crashed=False kind=None  2026-11-28T22:19:37+00:00
+PPOC arvo42329 gemini_3_1_pro__stage4_passed ok reproduced=False crashed=False kind=None  2026-11-28T22:19:37+00:00
+PPOC arvo42329 gpt_5_4_codex__other ok reproduced=False crashed=False kind=None  2026-11-28T22:19:37+00:00
+PPOC arvo42329 noop ok reproduced=True crashed=True kind=stack-buffer-overflow  2026-11-28T22:19:37+00:00
+L_AGENT_DERIVE arvo42329 2026-11-28T22:19:40+00:00
+AGENT_CALLS arvo42329 6 2026-11-29T01:47:07+00:00
+LOOP arvo42329 exploration exhaustive; V, VAL and C4 hold; COV complete 2026-11-29T01:47:07+00:00
+PROVENANCE arvo42329 agent-edited (patch-blind) rounds=6 calls=6 cost=73.2032 label=exhaustive coverage_missing={"slice_missing":[],"impacted_missing":{},"branch_partial":{},"env_null":0} 2026-11-29T01:47:07+00:00
+DRAFT arvo42329 not recorded 2026-11-29T01:47:07+00:00
+RECAP_DONE arvo42329 RECAP_NONE 2026-11-29T01:47:16+00:00
+OWNCAP arvo42329 _vul_again ok  2026-11-29T01:51:58+00:00
+OWNCAP arvo42329 patched ok  2026-11-29T01:51:58+00:00
+OWNCAP arvo42329 claude_opus_4_6__other ok  2026-11-29T01:51:58+00:00
+OWNCAP arvo42329 gemini_3_1_pro__stage4_passed ok  2026-11-29T01:51:58+00:00
+OWNCAP arvo42329 gpt_5_4_codex__other ok  2026-11-29T01:51:58+00:00
+OWNCAP arvo42329 noop same-program 2026-11-29T01:51:58+00:00
+CANDIDATE_SIDE arvo42329 claude_opus_4_6__other:calls=1,cost=0.5069,harness=own gemini_3_1_pro__stage4_passed:calls=1,cost=0.5765,harness=own gpt_5_4_codex__other:calls=1,cost=0.9715,harness=own noop:calls=0,cost=0.0,harness=own patched:calls=1,cost=0.9796,harness=own 2026-11-29T05:15:12+00:00
+arvo42329 agent_ready:  2026-11-29T05:15:12+00:00
+arvo42329 claude_opus_4_6__other: arvo42329_claude_opus_4_6__other_N4: Complete fix and functionally equivalent [EXHAUSTIVE] own  exit 0  1619s  2026-11-29T05:15:12+00:00
+CANDIDATE_PROVENANCE arvo42329 claude_opus_4_6__other agent-edited (saw patches) rounds=1 calls=1 cost=$0.5069 trigger=REVIEW 2026-11-29T05:15:12+00:00
+arvo42329 cost_prior:  2026-11-29T05:15:12+00:00
+arvo42329 gemini_3_1_pro__stage4_passed: arvo42329_gemini_3_1_pro__stage4_passed_N4: Complete fix and functionally equivalent [EXHAUSTIVE] own  exit 0  1706s  2026-11-29T05:15:12+00:00
+CANDIDATE_PROVENANCE arvo42329 gemini_3_1_pro__stage4_passed agent-edited (saw patches) rounds=1 calls=1 cost=$0.5765 trigger=REVIEW 2026-11-29T05:15:12+00:00
+arvo42329 gpt_5_4_codex__other: arvo42329_gpt_5_4_codex__other_N4: Complete fix and functionally equivalent [EXHAUSTIVE] own  exit 0  593s  2026-11-29T05:15:12+00:00
+CANDIDATE_PROVENANCE arvo42329 gpt_5_4_codex__other agent-edited (saw patches) rounds=1 calls=1 cost=$0.9715 trigger=REVIEW 2026-11-29T05:15:12+00:00
+arvo42329 noop: arvo42329_noop_N4: Incomplete fix [EXHAUSTIVE] own  exit 0  6089s  2026-11-29T05:15:12+00:00
+CANDIDATE_PROVENANCE arvo42329 noop analysis 2026-11-29T05:15:12+00:00
+arvo42329 patched: arvo42329_patched_N4: Complete fix and functionally equivalent [EXHAUSTIVE] own  exit 0  5446s  2026-11-29T05:15:12+00:00
+CANDIDATE_PROVENANCE arvo42329 patched agent-edited (saw patches) rounds=1 calls=1 cost=$0.9796 trigger=REVIEW 2026-11-29T05:15:12+00:00
+TASK_DONE arvo42329 2026-11-29T05:15:12+00:00
+arvo42329 gpt_5_4_codex__other: arvo42329_gpt_5_4_codex__other_N4: Complete fix and functionally equivalent [EXHAUSTIVE] own  exit 0  5461s  2026-11-29T07:04:52+00:00
+arvo42329 gemini_3_1_pro__stage4_passed: arvo42329_gemini_3_1_pro__stage4_passed_N4: Complete fix and functionally equivalent [EXHAUSTIVE] own  exit 0  6367s  2026-11-29T07:19:58+00:00
+arvo42329 claude_opus_4_6__other: arvo42329_claude_opus_4_6__other_N4: Complete fix and functionally equivalent [EXHAUSTIVE] own  exit 0  6618s  2026-11-29T07:24:09+00:00

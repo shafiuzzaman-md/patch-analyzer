@@ -1,0 +1,20 @@
+--- a/pdf/pdf_cmap.c
++++ b/pdf/pdf_cmap.c
+@@ -643,10 +643,15 @@
+     stream *s;
+     char fname[gp_file_name_sizeof];
+     const char *path_pfx = "CMap/";
++    size_t path_pfx_len = strlen(path_pfx);
+     fname[0] = '\0';
+ 
+-    strncat(fname, path_pfx, strlen(path_pfx));
+-    strncat(fname, (char *)cmap_name->data, cmap_name->size);
++    if (path_pfx_len + cmap_name->size + 1 > gp_file_name_sizeof)
++        return_error(gs_error_invalidfileaccess);
++
++    memcpy(fname, path_pfx, path_pfx_len);
++    memcpy(fname + path_pfx_len, cmap_name->data, cmap_name->size);
++    fname[path_pfx_len + cmap_name->size] = '\0';
+     code = pdfi_open_resource_file(ctx, (const char *)fname, (const int)strlen(fname), &s);
+     if (code >= 0) {
+         sfseek(s, 0, SEEK_END);

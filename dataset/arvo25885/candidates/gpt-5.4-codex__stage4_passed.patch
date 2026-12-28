@@ -1,0 +1,32 @@
+--- a/opensc/src/libopensc/pkcs15-itacns.c
++++ b/opensc/src/libopensc/pkcs15-itacns.c
+@@ -377,9 +377,9 @@
+ 	char *end;
+ 	int res;
+ 
+-	if(len >= sizeof(hex))
++	if(len == 0 || len >= sizeof(hex))
+ 		return -1;
+-	strncpy(hex, src, len+1);
++	memcpy(hex, src, len);
+ 	hex[len] = '\0';
+ 	res = strtol(hex, &end, 0x10);
+ 	if(end != (char*)&hex[len])
+@@ -456,15 +456,14 @@
+ 	for(f=0; f<f_first_name+1; f++) {
+ 		int field_size;
+ 		/* Don't read beyond the allocated buffer */
+-		if(i > file_size)
++		if(i > file_size || file_size - i < 2)
+ 			return -1;
+ 
+ 		field_size = hextoint((char*) &file[i], 2);
++		i += 2;
+ 		if((field_size < 0) || (field_size+i > file_size))
+ 			return -1;
+ 
+-		i += 2;
+-
+ 		if(field_size >= (int)sizeof(fields[f].value))
+ 			return -1;
+ 

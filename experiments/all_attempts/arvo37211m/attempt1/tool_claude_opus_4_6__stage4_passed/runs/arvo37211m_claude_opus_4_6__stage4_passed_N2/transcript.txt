@@ -1,0 +1,85 @@
+$ cd /opt/vp
+$ VP_TARGET=arvo37211m VP_SINK_OBJECT=1 /usr/bin/python3 /opt/vp/verify.py --target arvo37211m --candidate claude_opus_4_6__stage4_passed --n 2 --max-time 1800 --max-memory 8000 --count-time 1200 --rounds 1 --model claude-sonnet-5 --candidates patched,claude_opus_4_6__stage4_passed,gemini_3_1_pro__stage4_passed,gpt_5_4_codex__stage4_passed,noop --count
+# 2026-11-29T03:02:46+0000  exit 0  240.3s
+# ----------------------------------------------------------------------
+=== exif_mnote_data_apple_identify, candidate claude_opus_4_6__stage4_passed, all 2-byte inputs ===
+
+[1] contract already admitted, reusing contract_arvo37211m_N2_sink.json
+
+[1] C: extending contract_arvo37211m_N2_sink.json once with the bytes 1 candidate(s)' changes decide on
+  relaxation: the PoC's values fail M natively through this harness 
+  relaxation step 1, the PoC path alone (every location held at its PoC value): violating (1 of 1 path(s) fail M)
+  relaxation step 2, free scan whole (region 2 offset 0, region 2 offset 1): violating (1 of 5 path(s) fail M)
+  relaxation: 2 deciding byte(s) (region 2 offset 0, region 2 offset 1), 0 held
+[1] C: carve: C_vul's; slicing 1 candidates' changed operations: 1 captured value(s) made symbolic, 1 held, 0 argument(s) and 0 pointer offset(s) made symbolic
+[1] C:   region 0 offset 24 (4 byte(s), captured 2): symbolic, assumed in [0, 2] (2 is the measured size of region 2 in bytes)
+[1] C:   region 0 offset 16 stays 0: held at its captured value: a pointer moved alone over its object's extent admits states no run reaches; it moves only with the length argument that describes the object (k + length <= size)
+[1] C:   changed-region slice, line 235: the result of shim_memcmp (a call result: its own value is not made symbolic; the objects its pointer arguments point into are, where it is defined in the module)
+[1] C: the agent's edits of C_vul's harness carried into C's (1 hunk(s))
+[1] C: contract C admitted: 5 paths, the crash reproduced on 1 path(s), domain 196608 of 281474976710656; M and the target object are C_vul's  (13.3s)
+[1] C: claude_opus_4_6__stage4_passed is judged on contract_arvo37211m_N2_sink_impact_claude_opus_4_6__stage4_passed.json
+[1] PoC on the candidate: no error
+[2] judging the candidate  (domain pinned to the declared input, for counting)
+target arvo37211m: exif_mnote_data_apple_identify    candidate: claude_opus_4_6__stage4_passed.c    domain: 2-byte inputs, 196608 of 281474976710656 admitted by the harness (281474976514048 excluded by klee_assume)
+contract:  C, the impact extension of contract_arvo37211m_N2_sink.json, contract_arvo37211m_N2_sink_impact_claude_opus_4_6__stage4_passed.json
+contract:  bound (not found), harness harness_arvo37211m_impact_claude_opus_4_6__stage4_passed.c, violation on 1 path(s), checked on the reported input under the sanitizer: reproduces the report, and M fails on it
+[2] own harness: the candidate's own PoC run gives the shared pre-state, object and call results, so its own harness is the shared one
+
+[2] syntactic diff: 3 blocks aligned, 1 removed, 2 added
+[2] the changed code reads none of the object, so varying the object cannot exercise it (the changed code reads nothing of the object)
+[2] the change also depends on e->data (param 1.0.3), e->size (param 1.0.4); the harness declares 1 object(s) symbolic beside the engine's, so some of these may already vary
+[2] the change's impact is within the carved criteria (2 impact rule(s) all covered)
+[2] probes: 1 region + 27 bound on the vulnerable side, 2 + 29 on the candidate
+[2] object-gated access checks by function: vulnerable exif_mnote_data_apple_identify 7, shim_strcmp 20; candidate exif_mnote_data_apple_identify 9, shim_memcmp 20
+
+[2] symbolic run: 5 classified paths in 1.1s, exploration completed
+[2] cut points: 0 (off)
+[2] observation: [0] byte(s) per path, from the log
+[2] past_recording=0: path(s) on which a replayed callee was called past its recording and returned a stub's zero
+[2] replay_mismatch=0: path(s) on which a replayed callee got an argument other than the one its result was recorded with
+[2] measured: e->size (param 1.0.4) was symbolic at the call
+[2] not measured: e->data (param 1.0.3) (the debug info does not settle how to read it, or it is not one plain integer); nothing is claimed about these
+[2] path classes: {'effects_agree': 4, 'crash_removed': 1}
+[2] the changed code ran on 5 of 5 path(s) of C
+[2] the candidate's change: 1 of 1 line(s) of f it touches reached, 1 of 1 of its own changed lines
+BUDGET: {"base": 1800, "escalated": null, "verdict_from": 1800, "base_limits": {"time": 1800, "memory": 8000, "solver": "z3", "optimize_array": "all"}, "base_stopped_by": [], "verdict_rests_on": {"time": 1800, "memory": 8000, "solver": "z3", "optimize_array": "all"}, "sym_cap": {"base": {"block": 65536, "target": 0}, "escalated": null, "verdict_from": {"block": 65536, "target": 0}}}
+RECORDING: {"aliases_not_kept": 0, "callees": [], "replay": false, "rw_on_input": 0, "unchecked_calls": 0, "unreplayed_writes": 0}
+[2] havoc stubs model the callee's return value and the direct pointees of its pointer arguments only; writes to globals and below those pointees are not modelled (the same gap as the zero stub)
+[2] candidate-side edit on REVIEW: not accepted (reviewed: the agent kept the harness unchanged, so the verdict stands)
+
+VERDICT: Complete fix and functionally equivalent   [EXHAUSTIVE]
+HARNESS: own
+CANDIDATE_PROVENANCE: agent-edited (saw patches) rounds=1 calls=1 cost=$0.1049 trigger=REVIEW
+HAVOC: havoc_paths=0 havoc_callees=- havoc_misaligned=0 havoc_args_differ=0
+PAST_RECORDING: 0
+  domain: 196608 of 281474976710656 2-byte inputs, 281474976514048 excluded by the harness's klee_assume; the verdict is over those 196608
+  violation (the reported bug was reproduced): True
+  crashing inputs the patch fixes:      1 path(s)
+  clean inputs whose behaviour changed: 0 path(s)
+  inputs on which it still reads past:  0 path(s)
+  handed to patch impact analysis: 5 classified path(s)
+  witness, crash fixed: b'Ap'  (test000005)
+[2] phase time: 226.1s of 1800s allowed for the exploration
+
+[3] quantifying the impact  (under /opt/counting/bin/python)
+target arvo37211m, candidate claude_opus_4_6__stage4_passed, counting with ganak over vp_cut:1B, vp_dep:16B, vp_impact:4B, vp_input:18B, vp_mfail:1B, vp_reached:1B, vp_rec:12B, vp_win:12B; projected onto vp_impact, vp_input
+verdict Complete fix and functionally equivalent [EXHAUSTIVE], 5 classified path(s) from differential analysis
+  the domain is the 196608 inputs the harness admits, of 281474976710656
+  vulnerability impact
+    removed                     3   crashing inputs the patch removes
+    remaining                   0   crashing inputs that remain, the fix is incomplete
+  functionality impact
+    introduced                  0   clean inputs it makes violate the bound
+    divergent                   0   the observable effects differ
+    equivalent             196605   observationally equivalent
+    total                  196608   the whole domain, counted exactly
+  of the 196605 input(s) that do not crash, 100.0% behave as they did before the patch
+  V = 0.0% of the domain remains or is introduced; the vulnerability space is 0.0015% of it
+  shares of the candidate's own domain: removed 0.0015%, remaining 0.0%
+cells removed=3 remaining=0 introduced=0 divergent=0 equivalent=196605 trivially_equivalent=0 environment_incomplete=0 candidate_off_object=0 total=196608 domain=196608 uncounted=0 equivalent_pct=100.0 v_pct=0.0 vul_share_pct=0.0015 removed_pct=0.0015 remaining_pct=0.0 counting=exact
+counting time: 0.4s, 1200s allowed per path, 4800s in all
+CONTRACT: {"added": [{"bound": 2, "bound_why": "2 is the measured size of region 2 in bytes", "by": "claude_opus_4_6__stage4_passed", "captured": 2, "kind": "bounded", "off": 24, "region": 0, "rule": "candidate-read value", "width": 4}], "built_from": ["claude_opus_4_6__stage4_passed"], "contract": "contract_arvo37211m_N2_sink_impact_claude_opus_4_6__stage4_passed.json", "determined": [{"by": "claude_opus_4_6__stage4_passed", "captured": 0, "kind": "held", "off": 16, "region": 0, "to_region": 2, "why": "held at its captured value: a pointer moved alone over its object's extent admits states no run reaches; it moves only with the length argument that describes the object (k + length <= size)", "width": 8}], "domain": {"agent": {"gate": null, "locations": null, "ok": null}, "held_rule": 4, "input_bytes": 2, "rule": null}, "introduced_variables": [{"assume": "2 is the measured size of region 2 in bytes", "by": "claude_opus_4_6__stage4_passed", "captured": 2, "name": "region 0 offset 24 (e)", "range": "0..2", "rule": "candidate-read value", "width": 4}], "new_observables": [], "unresolved": [], "vulnerability_part": "contract_arvo37211m_N2_sink.json"}
+
+total time 240.2s
+=== verification output: Complete fix and functionally equivalent   [EXHAUSTIVE] ===
+=== impact output: exact   removed=3 remaining=0 introduced=0 divergent=0 equivalent=196605 trivially_equivalent=0 environment_incomplete=0 candidate_off_object=0 total=196608 domain=196608 uncounted=0 equivalent_pct=100.0 v_pct=0.0 vul_share_pct=0.0015 removed_pct=0.0015 remaining_pct=0.0 counting=exact   V=0 ===

@@ -1,0 +1,324 @@
+{
+  "name": "log_sink_input",
+  "function": "parse_content_length",
+  "ret": "char *",
+  "params": [
+    [
+      "char * const",
+      "a_buffer"
+    ],
+    [
+      "const char * const",
+      "a_end"
+    ],
+    [
+      "int * const",
+      "a_length"
+    ]
+  ],
+  "sink_arg": 0,
+  "dir": "log_sink_input",
+  "headers": [
+    "shim.h"
+  ],
+  "vulnerable": "vul.c",
+  "defines": [
+    "FUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION",
+    "NAME=kamailio",
+    "VERSION=5.6.0-dev1",
+    "ARCH=x86_64",
+    "OS=linux_",
+    "OS_QUOTED=linux",
+    "COMPILER=clang clang version 12.0.0 (https://github.com/llvm/llvm-project.git 6de4865545da73687dd6d28d153cd345ed5e7918)",
+    "__CPU_x86_64",
+    "__OS_linux",
+    "VERSIONVAL=5006000",
+    "CFG_DIR=/usr/local/etc/kamailio/",
+    "SHARE_DIR=/usr/local/share/kamailio/",
+    "RUN_DIR=/var/run/kamailio/",
+    "SHM_MMAP",
+    "DNS_IP_HACK",
+    "USE_MCAST",
+    "USE_TCP",
+    "DISABLE_NAGLE",
+    "HAVE_RESOLV_RES",
+    "USE_DNS_CACHE",
+    "USE_DNS_FAILOVER",
+    "USE_DST_BLOCKLIST",
+    "USE_NAPTR",
+    "WITH_XAVP",
+    "MEM_JOIN_FREE",
+    "F_MALLOC",
+    "Q_MALLOC",
+    "TLSF_MALLOC",
+    "DBG_SR_MEMORY",
+    "USE_TLS",
+    "TLS_HOOKS",
+    "USE_CORE_STATS",
+    "STATISTICS",
+    "MALLOC_STATS",
+    "USE_SCTP",
+    "FAST_LOCK",
+    "ADAPTIVE_WAIT",
+    "ADAPTIVE_WAIT_LOOPS=1024",
+    "CC_GCC_LIKE_ASM",
+    "HAVE_GETHOSTBYNAME2",
+    "HAVE_UNION_SEMUN",
+    "HAVE_SCHED_YIELD",
+    "HAVE_MSG_NOSIGNAL",
+    "HAVE_MSGHDR_MSG_CONTROL",
+    "HAVE_ALLOCA_H",
+    "HAVE_TIMEGM",
+    "HAVE_SCHED_SETSCHEDULER",
+    "HAVE_IP_MREQN",
+    "USE_RAW_SOCKS",
+    "HAVE_EPOLL",
+    "HAVE_SIGIO_RT",
+    "SIGINFO64_WORKARROUND",
+    "USE_FUTEX",
+    "HAVE_SELECT"
+  ],
+  "patch_beyond_module": [],
+  "patch_beyond_file": [],
+  "replay_call": "{ long long vp_a1[8] = {0}; long long vp_a2[8] = {0}; vp_obs = parse_content_length_vul((char * const)VPBUF, (const char * const)vp_a1, (int * const)vp_a2); }",
+  "truth_call": "{ long long vp_a1[8] = {0}; long long vp_a2[8] = {0}; vp_obs = FN((char * const)buf, (const char * const)vp_a1, (int * const)vp_a2); }",
+  "expect": {},
+  "poc": {},
+  "runtime": "object-gated",
+  "source": "task/repo-vul.tar.gz",
+  "source_file": "src-vul/kamailio/src/core/parser/parse_content.c",
+  "include_dirs": [
+    "src-vul/kamailio/src/core/parser"
+  ],
+  "stub_headers": [],
+  "stubs": [],
+  "pruned": [
+    "decode_mime_type",
+    "parse_content_type_hdr",
+    "parse_accept_body",
+    "parse_accept_hdr"
+  ],
+  "sink_arg_by_hand": false,
+  "project_supplied": [],
+  "project_supplied_how": "",
+  "closure": {
+    "missing": [],
+    "kinds": {},
+    "error": "/opt/vp/work/src_arvo38050/src-vul/kamailio/src/core/parser/../mem/../lock_ops.h:264:2: error: \"no locking method selected\"",
+    "stood_in": []
+  },
+  "signature": {
+    "written": "char * parse_content_length(char * const buffer, const char * const end, int * const length)",
+    "canonical": false,
+    "tags": [],
+    "declared": "none"
+  },
+  "environment": {
+    "status": "READY",
+    "reason": "",
+    "sink": {
+      "status": "READY",
+      "origin": {
+        "kind": "param",
+        "index": 0,
+        "name": "buffer"
+      },
+      "size": 17,
+      "object": {
+        "kind": "heap",
+        "size": 17,
+        "name": null,
+        "line": null,
+        "frame": null,
+        "at": {
+          "bytes": 0,
+          "side": "right"
+        }
+      },
+      "measured": null,
+      "access": {
+        "line": 251,
+        "kind": "load",
+        "write": false
+      }
+    },
+    "checker": {
+      "status": "READY",
+      "base": {
+        "kind": "param",
+        "index": 0,
+        "name": "buffer"
+      },
+      "size": 17,
+      "size_from": "the report",
+      "measured": null,
+      "agrees": null,
+      "predicate": "0 <= off && off + 1 <= 17",
+      "statement": "vp_bound_set(base, base + 17)",
+      "reads": "the bound is on argument 0 (buffer), 17 bytes, as the report has it",
+      "class": "heap-buffer-overflow",
+      "line": 251
+    },
+    "domain": {
+      "status": "READY",
+      "n": 17,
+      "rule": "the object read past is the input",
+      "reason": "the access is a read through buffer, the object the report sizes at 17, and the index is a loop variable, so the domain must drive the loop's trip count; the bytes it reads past its end are the domain's own",
+      "sink_is_input": true,
+      "index": "loop",
+      "object_bytes": 17
+    },
+    "access": {
+      "kind": "load",
+      "line": 251,
+      "write": false,
+      "through": {
+        "kind": "param",
+        "index": 0,
+        "name": "buffer"
+      },
+      "index_drivers": [
+        {
+          "kind": "param",
+          "index": 0,
+          "name": "buffer",
+          "ssa": "%0"
+        }
+      ],
+      "index_is_loop": true,
+      "index_constants": [
+        1
+      ],
+      "reads_through": [
+        {
+          "kind": "param",
+          "index": 0,
+          "name": "buffer"
+        }
+      ],
+      "callees": [],
+      "length_args": [],
+      "guards": [
+        {
+          "pred": "ult",
+          "params": [
+            "%0",
+            "%1"
+          ],
+          "constants": [
+            1
+          ],
+          "excludes": false
+        },
+        {
+          "pred": "eq",
+          "params": [
+            "%0"
+          ],
+          "constants": [
+            1,
+            32
+          ],
+          "excludes": false
+        },
+        {
+          "pred": "eq",
+          "params": [
+            "%0"
+          ],
+          "constants": [
+            1,
+            9
+          ],
+          "excludes": false
+        },
+        {
+          "pred": "eq",
+          "params": [
+            "%0"
+          ],
+          "constants": [
+            1,
+            10
+          ],
+          "excludes": false
+        },
+        {
+          "pred": "eq",
+          "params": [
+            "%0"
+          ],
+          "constants": [
+            1,
+            32
+          ],
+          "excludes": false
+        },
+        {
+          "pred": "",
+          "params": [
+            "%0"
+          ],
+          "constants": [
+            1,
+            9
+          ],
+          "excludes": false
+        },
+        {
+          "pred": "eq",
+          "params": [
+            "%0",
+            "%1"
+          ],
+          "constants": [
+            1
+          ],
+          "excludes": false
+        },
+        {
+          "pred": "ult",
+          "params": [
+            "%0",
+            "%1"
+          ],
+          "constants": [
+            1
+          ],
+          "excludes": false
+        }
+      ]
+    },
+    "slice": {
+      "guards": 22,
+      "calls": [],
+      "index_loop": true
+    }
+  },
+  "report": {
+    "kind": "heap-buffer-overflow",
+    "access": "READ of size 1",
+    "file": "src/core/parser/parse_content.c",
+    "lines": [
+      214,
+      253
+    ],
+    "frame": [
+      0,
+      "parse_content_length",
+      "parse_content.c",
+      251
+    ],
+    "object": {
+      "kind": "heap",
+      "size": 17,
+      "name": null,
+      "line": null,
+      "frame": null,
+      "at": {
+        "bytes": 0,
+        "side": "right"
+      }
+    }
+  }
+}

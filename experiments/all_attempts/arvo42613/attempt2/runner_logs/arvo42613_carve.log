@@ -1,0 +1,43 @@
+target arvo42613: ps_font_def_func  fault_line=695 is_write=False sink_arg=2
+  vul.ll: 1082476 bytes (compiled in patch-verifier:symbolic-tools)
+  slice: ok (column 19)
+  capture: 2 rule(s) from F's callees' reads (Step 9), 4 from F's own reads on every path (Step 10)
+  capture: ps_font_def_func(gs_memory_t * mem, pdf_ps_ctx_t * s, byte * buf, byte * bufend)
+  capture: criteria-directed (12 follow-rule(s)); off-criteria words left as a null frontier
+  capture: the probe does not build with vpic:446:39, vpic:454:29, vpic:462:25 wrapped (use of undeclared identifier 'gs_alloc_bytes'; did you mean 's_alloc_state'?); recording F's other calls
+  capture: the probed project builds
+  capture: the PoC reached ps_font_def_func; 13 call(s) before the fault
+  capture: run 1: 0s, 7 regions, 130153 bytes
+  capture: 38 pointer word(s) name a function of the program
+  capture: 3 call site(s) through a function pointer, 0 call(s) recorded to 0 target(s); 3 indirect site(s) not recorded
+  capture: recorded 19 call result(s) of 12 callee(s) after the carved entry
+
+== arvo42613 carve ==
+regions: 7, total bytes: 130153
+  [0] target buf size=62960 alloc=62960 own=True ptrs=0 unres=5
+  [1] arg mem size=232 alloc=None own=False ptrs=2 unres=2
+  [2] arg s size=48 alloc=None own=False ptrs=4 unres=2
+  [3] path size=32 alloc=None own=False ptrs=1 unres=0
+  [4] target s size=17 alloc=None own=False ptrs=0 unres=0
+  [5] path s size=65584 alloc=65584 own=True ptrs=360 unres=685
+  [6] path s size=1280 alloc=None own=False ptrs=0 unres=0
+target_region: 4  object_size(report)=17
+target region alloc_size matches report object size: True
+fault_addr: 26991601 in_region=None
+args:
+  2 buf ptr {'to_region': 0, 'to_off': 840}
+  0 mem ptr {'to_region': 1, 'to_off': 0}
+  1 s ptr {'to_region': 2, 'to_off': 0}
+  3 bufend ptr {'to_region': 0, 'to_off': 62946}
+  capture: carved 7 region(s) into <run root>/stage/attempt2/targets_arvo42613/arvo42613/carve.json (target region 4); CarveProposer builds the harness from it
+
+=== CARVE SUMMARY ===
+regions=7 total_bytes=130153 target_region=4 object_size(report)=17 n_rules=12
+  [0] target size=62960 alloc=62960 ptrs=0 unres=5
+  [1] arg size=232 alloc=None ptrs=2 unres=2
+  [2] arg size=48 alloc=None ptrs=4 unres=2
+  [3] path size=32 alloc=None ptrs=1 unres=0
+  [4] target size=17 alloc=None ptrs=0 unres=0
+  [5] path size=65584 alloc=65584 ptrs=360 unres=685
+  [6] path size=1280 alloc=None ptrs=0 unres=0
+faulting={'fault_addr': '26991601', 'in_region': None, 'in_region_off': None} args=[{'index': 2, 'name': 'buf', 'kind': 'ptr', 'to_region': 0, 'to_off': 840}, {'index': 0, 'name': 'mem', 'kind': 'ptr', 'to_region': 1, 'to_off': 0}, {'index': 1, 'name': 's', 'kind': 'ptr', 'to_region': 2, 'to_off': 0}, {'index': 3, 'name': 'bufend', 'kind': 'ptr', 'to_region': 0, 'to_off': 62946}]

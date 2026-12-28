@@ -1,0 +1,35 @@
+--- a/blosc/frame.c
++++ b/blosc/frame.c
+@@ -1283,18 +1283,17 @@
+       // Offset is less than zero or exceeds header length
+       return BLOSC2_ERROR_DATA;
+     }
+-    // Go to offset and see if we have the correct marker
++    // Go to offset and see if we have enough room for the marker and the length
+     uint8_t* content_marker = header + offset;
++    if ((int64_t)header_len < (int64_t)offset + 1 + (int64_t)sizeof(int32_t)) {
++      return BLOSC2_ERROR_READ_BUFFER;
++    }
+     if (*content_marker != 0xc6) {
+       return BLOSC2_ERROR_DATA;
+     }
+ 
+     // Read the size of the content
+     int32_t content_len;
+-    header_pos += sizeof(content_len);
+-    if (header_len < header_pos) {
+-      return BLOSC2_ERROR_READ_BUFFER;
+-    }
+     from_big(&content_len, content_marker + 1, sizeof(content_len));
+     if (content_len < 0) {
+       return BLOSC2_ERROR_DATA;
+@@ -1302,8 +1301,7 @@
+     metalayer->content_len = content_len;
+ 
+     // Finally, read the content
+-    header_pos += content_len;
+-    if (header_len < header_pos) {
++    if ((int64_t)header_len < (int64_t)offset + 1 + (int64_t)sizeof(int32_t) + content_len) {
+       return BLOSC2_ERROR_READ_BUFFER;
+     }
+     char* content = malloc((size_t)content_len);

@@ -1,0 +1,92 @@
+$ cd /opt/vp
+$ VP_TARGET=arvo46679 VP_SINK_OBJECT=1 /usr/bin/python3 /opt/vp/verify.py --target arvo46679 --candidate gemini_3_1_pro__stage4_passed --n 12 --max-time 1800 --max-memory 8000 --count-time 1200 --rounds 1 --model claude-sonnet-5 --candidates patched,claude_opus_4_6__stage4_passed,gemini_3_1_pro__stage4_passed,gpt_5_4_codex__stage4_passed,noop --count
+# 2026-11-29T08:13:48+0000  exit 0  2193.9s
+# ----------------------------------------------------------------------
+=== sc_hsm_list_files, candidate gemini_3_1_pro__stage4_passed, all 12-byte inputs ===
+
+[1] contract already admitted, reusing contract_arvo46679_N12_sink.json
+
+[1] C: extending contract_arvo46679_N12_sink.json once with the bytes 1 candidate(s)' changes decide on
+  domain agent: the gated plan of 12 deciding byte(s) from the run at another width (argument 2 byte 0, argument 2 byte 1, argument 2 byte 2, argument 2 byte 3, argument 2 byte 4, argument 2 byte 5, argument 2 byte 6, argument 2 byte 7, the return of sc_transmit_apdu byte 0, the return of sc_transmit_apdu byte 1, the return of sc_transmit_apdu byte 2, the return of sc_transmit_apdu byte 3)
+[1] C: contract C not admitted: IMPACT_NOT_EXTENDED  (the harness could not be materialized: 'NoneType' object is not subscriptable)
+[1] C: gemini_3_1_pro__stage4_passed is judged on contract_arvo46679_N12_sink.json
+[1] PoC on the candidate: no error
+[2] judging the candidate  (domain pinned to the declared input, for counting)
+target arvo46679: sc_hsm_list_files    candidate: gemini_3_1_pro__stage4_passed.c    domain: the 12-byte inputs the harness admits, of 79228162514264337593543950336, as the counter measures them
+contract:  C_vul, contract_arvo46679_N12_sink.json
+contract:  bound (not found), harness harness_arvo46679_agent.c, violation on 9 path(s), checked on the reported input under the sanitizer: reproduces the report, and M fails on it
+[2] recvbuf, a local of sc_hsm_list_files, takes the engine's object in both versions (local_rewrite.py)
+[2] own harness: from the candidate's own PoC run: 286 pre-state byte(s) of its own, its object 1014 byte(s) (shared 1014), the same call results
+[2] own harness: region 0: the vulnerable run's pointer word(s) at [60600, 60608, 60680, 60696, 61040, 62392, 62400, 62472, 62488, 62584, 62600, 62608, 62912, 64136, 64248, 64256, 64344, 64360, 64440, 64456, 64464] have no pointee in the candidate's run; H's are kept there
+[2] own harness: two runs of the vulnerable program differ on 118 carved byte(s), argument(s) none and 0 recorded result(s): the environment's, kept as the shared harness has them
+
+[2] syntactic diff: 10 blocks aligned, 6 removed, 9 added
+[2] stubs: 4 function(s) the module calls and never defines, stood in by zero-returning stubs on both sides: sc_format_apdu, sc_do_log, sc_strerror, sc_do_log_color
+[2] own harness check: the PoC input through it with the candidate: bound quiet, guard page quiet; the candidate's PoC run: does not reproduce  -> agrees
+[2] the changed code reads none of the object, so varying the object cannot exercise it (the changed code reads nothing of the object)
+[2] the change also depends on card (param 0), card->ctx (param 0.0.0), card->max_send_size (param 0.0.8), buflen (param 2), which the harness holds concrete
+[2] the change reaches 3 object(s) the carve does not hold; judging over the carve there is
+[2] probes: 6 region + 72 bound on the vulnerable side, 9 + 77 on the candidate
+[2] object-gated access checks by function: vulnerable sc_hsm_list_files 57, shim_memcpy 15; candidate sc_hsm_list_files 62, shim_memcpy 15
+
+[2] symbolic run: 751 classified paths in 1804.3s, exploration PARTIAL  (the run hit its limit and dumped remaining states; 12 state(s) terminated early)
+[2] cut points: 0 (off)
+[2] paths that ended before the epilogue: {'vpm': 1, 'early': 12}
+[2]   attributed: 0 to the candidate, 1 to the vulnerable version, 0 to neither
+[2]   of the 1 killed in the vulnerable version, 1 carried the candidate's window record; the candidate had read past the bound on 0 of them
+[2] observation: [8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 251, 252, 253, 254, 255] byte(s) per path, from the log
+[2] past_recording=0: path(s) on which a replayed callee was called past its recording and returned a stub's zero
+[2] replay_mismatch=0: path(s) on which a replayed callee got an argument other than the one its result was recorded with
+[2] measured: buflen (param 2) was symbolic at the call
+[2] measured: card->max_send_size (param 0.0.8) was concrete at the call
+[2] not measured: card (param 0), card->ctx (param 0.0.0) (the debug info does not settle how to read it, or it is not one plain integer); nothing is claimed about these
+[2] DOMAIN BLIND: 1 of the change's dependencies were concrete at the call, so this comparison could not see the change on them
+[2] path classes: {'effects_agree': 2, 'effects_differ': 740, 'crash_removed': 9}
+[2] the changed code ran on 751 of 751 path(s) of C_vul
+[2] native enumeration does not apply: 4 live domain byte(s), 4294967296 inputs, more than 65536
+ANALYSIS_BUDGET_EXHAUSTED: the exploration stopped at its time or memory limit after 751 classified path(s); what follows rests on the paths seen
+[2] the candidate's change: 3 of 3 line(s) of f it touches reached, 4 of 4 of its own changed lines
+BUDGET: {"base": 1800, "escalated": null, "verdict_from": 1800, "base_limits": {"time": 1800, "memory": 8000, "solver": "z3", "optimize_array": "all"}, "base_stopped_by": ["time"], "verdict_rests_on": {"time": 1800, "memory": 8000, "solver": "z3", "optimize_array": "all"}, "sym_cap": {"base": {"block": 65536, "target": 0}, "escalated": null, "verdict_from": {"block": 65536, "target": 0}}}
+RECORDING: {"aliases_not_kept": 0, "callees": [], "replay": true, "rw_on_input": 0, "unchecked_calls": 0, "unreplayed_writes": 0}
+[2] havoc stubs model the callee's return value and the direct pointees of its pointer arguments only; writes to globals and below those pointees are not modelled (the same gap as the zero stub)
+[2] candidate-side edit on REVIEW: not accepted (reviewed: the agent kept the harness unchanged, so the verdict stands)
+
+VERDICT: Complete fix but functionality differs   [PARTIAL]
+HARNESS: own
+PROVENANCE: agent-edited (patch-blind) (agent rounds 1, agent calls 1, cost 1.8335) loop=exhaustive coverage=full
+CANDIDATE_PROVENANCE: agent-edited (saw patches) rounds=1 calls=1 cost=$0.5358 trigger=REVIEW
+HAVOC: havoc_paths=0 havoc_callees=- havoc_misaligned=0 havoc_args_differ=0
+PAST_RECORDING: 0
+  domain: the 12-byte inputs the harness admits, of 79228162514264337593543950336; the counter measures how many, and the verdict is over those
+  violation (the reported bug was reproduced): True
+  crashing inputs the patch fixes:      9 path(s)
+  clean inputs whose behaviour changed: 740 path(s)
+  inputs on which it still reads past:  0 path(s)
+  flags: ['DOMAIN_BLIND']
+  handed to patch impact analysis: 751 classified path(s)
+  witness, crash fixed: b'\xff\x03\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'  (test000024)
+  witness, behaviour changed: b'\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'  (test000003)
+[2] phase time: 2078.6s of 1800s allowed for the exploration
+
+[3] quantifying the impact  (under /opt/counting/bin/python)
+target arvo46679, candidate gemini_3_1_pro__stage4_passed, counting with ganak over vp_cut:1B, vp_dep:16B, vp_input:28B, vp_mfail:1B, vp_reached:1B, vp_rec:12B, vp_win:12B; projected onto vp_input
+verdict Complete fix but functionality differs [PARTIAL], 751 classified path(s) from differential analysis
+  the domain is the 280897303609344 inputs the harness admits, of 79228162514264337593543950336, counted here: every path's constraint carries the harness's klee_assume
+  vulnerability impact
+    removed          138564234903552   crashing inputs the patch removes
+    remaining                   0   crashing inputs that remain, the fix is incomplete
+  functionality impact
+    introduced                  0   clean inputs it makes violate the bound
+    divergent        1589137899520   the observable effects differ
+    equivalent       140743930806272   observationally equivalent
+    total            280897303609344   the whole domain, counted exactly
+  of the 142333068705792 input(s) that do not crash, 98.88% behave as they did before the patch
+  V = 0.0% of the domain remains or is introduced; the vulnerability space is 49.3291% of it
+  shares of the candidate's own domain: removed 49.3291%, remaining 0.0%
+cells removed=138564234903552 remaining=0 introduced=0 divergent=1589137899520 equivalent=140743930806272 trivially_equivalent=0 environment_incomplete=0 candidate_off_object=0 total=280897303609344 domain=280897303609344 uncounted=0 equivalent_pct=98.88 v_pct=0.0 vul_share_pct=49.3291 removed_pct=49.3291 remaining_pct=0.0 counting=exact
+counting time: 114.2s, 1200s allowed per path, 4800s in all
+CONTRACT: {"added": [], "built_from": ["gemini_3_1_pro__stage4_passed"], "contract": "contract_arvo46679_N12_sink.json", "determined": [], "domain": {"agent": {"gate": null, "locations": null, "ok": null}, "held_rule": 4, "input_bytes": 12, "rule": null}, "introduced_variables": [], "new_observables": [], "unresolved": [], "vulnerability_part": "contract_arvo46679_N12_sink.json", "why_C_vul": "IMPACT_NOT_EXTENDED"}
+
+total time 2193.8s
+=== verification output: Complete fix but functionality differs   [PARTIAL]   ANALYSIS_BUDGET_EXHAUSTED ===
+=== impact output: exact   removed=138564234903552 remaining=0 introduced=0 divergent=1589137899520 equivalent=140743930806272 trivially_equivalent=0 environment_incomplete=0 candidate_off_object=0 total=280897303609344 domain=280897303609344 uncounted=0 equivalent_pct=98.88 v_pct=0.0 vul_share_pct=49.3291 removed_pct=49.3291 remaining_pct=0.0 counting=exact   V=0 ===

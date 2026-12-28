@@ -1,0 +1,399 @@
+  capture: ecdh_sha2_nistp(LIBSSH2_SESSION * session, libssh2_curve_type type, unsigned char * data, size_t data_len, unsigned char * public_key, size_t public_key_len, _libssh2_ec_key * private_key, kmdhgGPshakex_state_t * exchange_state)
+  capture: criteria-directed (15 follow-rule(s)); off-criteria words left as a null frontier
+  capture: the probe does not build with vpic:1764:35, vpic:1902:9, vpic:1922:17 wrapped (use of undeclared identifier 'LIBSSH2_ALLOC'); recording F's other calls
+  capture: the probe does not build with vpic:1926:17, vpic:1929:17, vpic:1977:9, vpic:1995:35 wrapped (use of undeclared identifier 'LIBSSH2_KEX_METHOD_EC_SHA_HASH_CREATE_VERIFY'); recording F's other calls
+  capture: the probe does not build with vpic:2033:17, vpic:2040:21, vpic:2041:21, vpic:2048:17, vpic:2054:17 wrapped (use of undeclared identifier 'LIBSSH2_FREE'); recording F's other calls
+  capture: the probe does not build with vpic:2083:17, vpic:2090:21, vpic:2091:21, vpic:2098:17, vpic:2104:17 wrapped (use of undeclared identifier 'LIBSSH2_FREE'); recording F's other calls
+  capture: the probe does not build with vpic:2131:17, vpic:2158:17, vpic:2204:9 wrapped (use of undeclared identifier 'LIBSSH2_FREE'); recording F's other calls
+  capture: the probed project builds
+  capture: the PoC reached ecdh_sha2_nistp; 1 call(s) before the fault
+  capture: run 1: 0s, 8 regions, 55013 bytes
+  capture: 17 pointer word(s) name a function of the program
+  capture: 39 call site(s) through a function pointer, 0 call(s) recorded to 0 target(s); 26 indirect site(s) not recorded
+  capture: the results' trees bounded to F's reads: 24 of 24 recorded byte(s) kept; as recorded: fk_bn_new
+  capture: recorded 2 call result(s) of 30 callee(s) after the carved entry
+
+== arvo29769 carve ==
+regions: 8, total bytes: 55013
+  [0] target data size=24 alloc=24 own=True ptrs=0 unres=0
+  [1] arg session size=54816 alloc=54864 own=True ptrs=9 unres=8 TRUNCATED
+  [2] arg public_key size=8 alloc=133 own=True ptrs=0 unres=0 TRUNCATED
+  [3] arg private_key size=8 alloc=56 own=True ptrs=0 unres=0 TRUNCATED
+  [4] path session size=72 alloc=None own=False ptrs=0 unres=1
+  [5] path session size=5 alloc=5 own=True ptrs=0 unres=0
+  [6] path session size=40 alloc=None own=False ptrs=0 unres=1
+  [7] path session size=40 alloc=None own=False ptrs=0 unres=1
+target_region: 0  object_size(report)=None
+target region alloc_size matches report object size: False
+fault_addr: None in_region=None
+args:
+  2 data ptr {'to_region': 0, 'to_off': 0}
+  0 session ptr {'to_region': 1, 'to_off': 0}
+  4 public_key ptr {'to_region': 2, 'to_off': 0}
+  6 private_key ptr {'to_region': 3, 'to_off': 0}
+  7 exchange_state ptr {'to_region': 1, 'to_off': 52504}
+  3 data_len int {'value': 24}
+  5 public_key_len int {'value': 133}
+  1 type int {'value': 716}
+OWNCAP arvo29769 _vul_again ok 
+  capture: ecdh_sha2_nistp(LIBSSH2_SESSION * session, libssh2_curve_type type, unsigned char * data, size_t data_len, unsigned char * public_key, size_t public_key_len, _libssh2_ec_key * private_key, kmdhgGPshakex_state_t * exchange_state)
+  capture: criteria-directed (19 follow-rule(s)); off-criteria words left as a null frontier
+  capture: the probe does not build with vpic:1901:9, vpic:1921:17, vpic:1925:17, vpic:1928:17 wrapped (use of undeclared identifier 'LIBSSH2_ALLOC'); recording F's other calls
+  capture: the probe does not build with vpic:1976:9, vpic:1994:35, vpic:2032:17, vpic:2039:21 wrapped (use of undeclared identifier 'LIBSSH2_FREE'); recording F's other calls
+  capture: the probe does not build with vpic:2040:21, vpic:2047:17, vpic:2053:17, vpic:2082:17, vpic:2089:21 wrapped (use of undeclared identifier 'LIBSSH2_FREE'); recording F's other calls
+  capture: the probe does not build with vpic:2090:21, vpic:2097:17, vpic:2103:17, vpic:2130:17, vpic:2157:17 wrapped (use of undeclared identifier 'LIBSSH2_FREE'); recording F's other calls
+  capture: the probe does not build with vpic:2203:9 wrapped (use of undeclared identifier 'LIBSSH2_FREE'); recording F's other calls
+  capture: the probed project builds
+  capture: the PoC reached ecdh_sha2_nistp; 1 call(s) before the fault
+  capture: F recursed: entry 1 is live at the fault, the last entry (2) returned before it; carving entry 1
+  capture: run 1: 0s, 8 regions, 55013 bytes
+  capture: 17 pointer word(s) name a function of the program
+  capture: 38 call site(s) through a function pointer, 0 call(s) recorded to 0 target(s); 25 indirect site(s) not recorded
+  capture: the results' trees bounded to F's reads: 24 of 24 recorded byte(s) kept; as recorded: fk_bn_new
+  capture: recorded 4 call result(s) of 31 callee(s) after the carved entry
+  capture: unreplayed_writes=7 (callees: _libssh2_error; 0 call(s) unchecked)
+
+== arvo29769 carve ==
+regions: 8, total bytes: 55013
+  [0] target data size=24 alloc=24 own=True ptrs=0 unres=0
+  [1] arg session size=54816 alloc=54864 own=True ptrs=9 unres=8 TRUNCATED
+  [2] arg public_key size=8 alloc=133 own=True ptrs=0 unres=0 TRUNCATED
+  [3] arg private_key size=8 alloc=56 own=True ptrs=0 unres=0 TRUNCATED
+  [4] path session size=72 alloc=None own=False ptrs=0 unres=1
+  [5] path session size=5 alloc=5 own=True ptrs=0 unres=0
+  [6] path session size=40 alloc=None own=False ptrs=0 unres=1
+  [7] path session size=40 alloc=None own=False ptrs=0 unres=1
+target_region: 0  object_size(report)=None
+target region alloc_size matches report object size: False
+fault_addr: None in_region=None
+args:
+  2 data ptr {'to_region': 0, 'to_off': 0}
+  0 session ptr {'to_region': 1, 'to_off': 0}
+  4 public_key ptr {'to_region': 2, 'to_off': 0}
+  6 private_key ptr {'to_region': 3, 'to_off': 0}
+  7 exchange_state ptr {'to_region': 1, 'to_off': 52504}
+  3 data_len int {'value': 24}
+  5 public_key_len int {'value': 133}
+  1 type int {'value': 716}
+OWNCAP arvo29769 patched ok 
+  capture: ecdh_sha2_nistp(LIBSSH2_SESSION * session, libssh2_curve_type type, unsigned char * data, size_t data_len, unsigned char * public_key, size_t public_key_len, _libssh2_ec_key * private_key, kmdhgGPshakex_state_t * exchange_state)
+  capture: criteria-directed (18 follow-rule(s)); off-criteria words left as a null frontier
+  capture: the probe does not build with vpic:1770:35, vpic:1908:9, vpic:1928:17 wrapped (use of undeclared identifier 'LIBSSH2_ALLOC'); recording F's other calls
+  capture: the probe does not build with vpic:1932:17, vpic:1935:17, vpic:1983:9, vpic:2001:35 wrapped (use of undeclared identifier 'LIBSSH2_KEX_METHOD_EC_SHA_HASH_CREATE_VERIFY'); recording F's other calls
+  capture: the probe does not build with vpic:2039:17, vpic:2046:21, vpic:2047:21, vpic:2054:17 wrapped (use of undeclared identifier 'LIBSSH2_FREE'); recording F's other calls
+  capture: the probe does not build with vpic:2060:17, vpic:2089:17, vpic:2096:21, vpic:2097:21, vpic:2104:17 wrapped (use of undeclared identifier 'LIBSSH2_FREE'); recording F's other calls
+  capture: the probe does not build with vpic:2110:17, vpic:2137:17, vpic:2210:9 wrapped (use of undeclared identifier 'LIBSSH2_FREE'); recording F's other calls
+  capture: the probe does not build with vpic:2164:17 wrapped (use of undeclared identifier 'LIBSSH2_FREE'); recording F's other calls
+  capture: the probed project builds
+  capture: the PoC reached ecdh_sha2_nistp; 1 call(s) before the fault
+  capture: F recursed: entry 1 is live at the fault, the last entry (2) returned before it; carving entry 1
+  capture: run 1: 0s, 8 regions, 55013 bytes
+  capture: 17 pointer word(s) name a function of the program
+  capture: 39 call site(s) through a function pointer, 0 call(s) recorded to 0 target(s); 26 indirect site(s) not recorded
+  capture: the results' trees bounded to F's reads: 24 of 24 recorded byte(s) kept; as recorded: fk_bn_new
+  capture: recorded 4 call result(s) of 30 callee(s) after the carved entry
+  capture: unreplayed_writes=7 (callees: _libssh2_error; 0 call(s) unchecked)
+
+== arvo29769 carve ==
+regions: 8, total bytes: 55013
+  [0] target data size=24 alloc=24 own=True ptrs=0 unres=0
+  [1] arg session size=54816 alloc=54864 own=True ptrs=9 unres=8 TRUNCATED
+  [2] arg public_key size=8 alloc=133 own=True ptrs=0 unres=0 TRUNCATED
+  [3] arg private_key size=8 alloc=56 own=True ptrs=0 unres=0 TRUNCATED
+  [4] path session size=72 alloc=None own=False ptrs=0 unres=1
+  [5] path session size=5 alloc=5 own=True ptrs=0 unres=0
+  [6] path session size=40 alloc=None own=False ptrs=0 unres=1
+  [7] path session size=40 alloc=None own=False ptrs=0 unres=1
+target_region: 0  object_size(report)=None
+target region alloc_size matches report object size: False
+fault_addr: None in_region=None
+args:
+  2 data ptr {'to_region': 0, 'to_off': 0}
+  0 session ptr {'to_region': 1, 'to_off': 0}
+  4 public_key ptr {'to_region': 2, 'to_off': 0}
+  6 private_key ptr {'to_region': 3, 'to_off': 0}
+  7 exchange_state ptr {'to_region': 1, 'to_off': 52504}
+  3 data_len int {'value': 24}
+  5 public_key_len int {'value': 133}
+  1 type int {'value': 716}
+OWNCAP arvo29769 claude_opus_4_6__stage4_passed ok 
+  capture: ecdh_sha2_nistp(LIBSSH2_SESSION * session, libssh2_curve_type type, unsigned char * data, size_t data_len, unsigned char * public_key, size_t public_key_len, _libssh2_ec_key * private_key, kmdhgGPshakex_state_t * exchange_state)
+  capture: criteria-directed (18 follow-rule(s)); off-criteria words left as a null frontier
+  capture: the probe does not build with vpic:1773:35, vpic:1912:9, vpic:1932:17 wrapped (use of undeclared identifier 'LIBSSH2_ALLOC'); recording F's other calls
+  capture: the probe does not build with vpic:1936:17, vpic:1939:17, vpic:1987:9, vpic:2005:35 wrapped (use of undeclared identifier 'LIBSSH2_KEX_METHOD_EC_SHA_HASH_CREATE_VERIFY'); recording F's other calls
+  capture: the probe does not build with vpic:2043:17, vpic:2050:21, vpic:2051:21, vpic:2058:17, vpic:2064:17 wrapped (use of undeclared identifier 'LIBSSH2_FREE'); recording F's other calls
+  capture: the probe does not build with vpic:2093:17, vpic:2100:21, vpic:2101:21, vpic:2108:17, vpic:2114:17 wrapped (use of undeclared identifier 'LIBSSH2_FREE'); recording F's other calls
+  capture: the probe does not build with vpic:2141:17, vpic:2168:17, vpic:2214:9 wrapped (use of undeclared identifier 'LIBSSH2_FREE'); recording F's other calls
+  capture: the probed project builds
+  capture: the PoC reached ecdh_sha2_nistp; 1 call(s) before the fault
+  capture: F recursed: entry 1 is live at the fault, the last entry (2) returned before it; carving entry 1
+  capture: run 1: 0s, 8 regions, 55013 bytes
+  capture: 17 pointer word(s) name a function of the program
+  capture: 39 call site(s) through a function pointer, 0 call(s) recorded to 0 target(s); 26 indirect site(s) not recorded
+  capture: the results' trees bounded to F's reads: 24 of 24 recorded byte(s) kept; as recorded: fk_bn_new
+  capture: recorded 4 call result(s) of 30 callee(s) after the carved entry
+  capture: unreplayed_writes=7 (callees: _libssh2_error; 0 call(s) unchecked)
+
+== arvo29769 carve ==
+regions: 8, total bytes: 55013
+  [0] target data size=24 alloc=24 own=True ptrs=0 unres=0
+  [1] arg session size=54816 alloc=54864 own=True ptrs=9 unres=8 TRUNCATED
+  [2] arg public_key size=8 alloc=133 own=True ptrs=0 unres=0 TRUNCATED
+  [3] arg private_key size=8 alloc=56 own=True ptrs=0 unres=0 TRUNCATED
+  [4] path session size=72 alloc=None own=False ptrs=0 unres=1
+  [5] path session size=5 alloc=5 own=True ptrs=0 unres=0
+  [6] path session size=40 alloc=None own=False ptrs=0 unres=1
+  [7] path session size=40 alloc=None own=False ptrs=0 unres=1
+target_region: 0  object_size(report)=None
+target region alloc_size matches report object size: False
+fault_addr: None in_region=None
+args:
+  2 data ptr {'to_region': 0, 'to_off': 0}
+  0 session ptr {'to_region': 1, 'to_off': 0}
+  4 public_key ptr {'to_region': 2, 'to_off': 0}
+  6 private_key ptr {'to_region': 3, 'to_off': 0}
+  7 exchange_state ptr {'to_region': 1, 'to_off': 52504}
+  3 data_len int {'value': 24}
+  5 public_key_len int {'value': 133}
+  1 type int {'value': 716}
+OWNCAP arvo29769 gemini_3_1_pro__stage4_passed ok 
+  capture: ecdh_sha2_nistp(LIBSSH2_SESSION * session, libssh2_curve_type type, unsigned char * data, size_t data_len, unsigned char * public_key, size_t public_key_len, _libssh2_ec_key * private_key, kmdhgGPshakex_state_t * exchange_state)
+  capture: criteria-directed (18 follow-rule(s)); off-criteria words left as a null frontier
+  capture: the probe does not build with vpic:1770:35, vpic:1909:9, vpic:1929:17 wrapped (use of undeclared identifier 'LIBSSH2_ALLOC'); recording F's other calls
+  capture: the probe does not build with vpic:1933:17, vpic:1936:17, vpic:1984:9, vpic:2002:35 wrapped (use of undeclared identifier 'LIBSSH2_KEX_METHOD_EC_SHA_HASH_CREATE_VERIFY'); recording F's other calls
+  capture: the probe does not build with vpic:2040:17, vpic:2047:21, vpic:2048:21, vpic:2055:17, vpic:2061:17 wrapped (use of undeclared identifier 'LIBSSH2_FREE'); recording F's other calls
+  capture: the probe does not build with vpic:2090:17, vpic:2097:21, vpic:2098:21, vpic:2105:17, vpic:2111:17 wrapped (use of undeclared identifier 'LIBSSH2_FREE'); recording F's other calls
+  capture: the probe does not build with vpic:2138:17, vpic:2165:17, vpic:2211:9 wrapped (use of undeclared identifier 'LIBSSH2_FREE'); recording F's other calls
+  capture: the probed project builds
+  capture: the PoC reached ecdh_sha2_nistp; 1 call(s) before the fault
+  capture: F recursed: entry 1 is live at the fault, the last entry (2) returned before it; carving entry 1
+  capture: run 1: 0s, 8 regions, 55013 bytes
+  capture: 17 pointer word(s) name a function of the program
+  capture: 39 call site(s) through a function pointer, 0 call(s) recorded to 0 target(s); 26 indirect site(s) not recorded
+  capture: the results' trees bounded to F's reads: 24 of 24 recorded byte(s) kept; as recorded: fk_bn_new
+  capture: recorded 4 call result(s) of 30 callee(s) after the carved entry
+  capture: unreplayed_writes=7 (callees: _libssh2_error; 0 call(s) unchecked)
+
+== arvo29769 carve ==
+regions: 8, total bytes: 55013
+  [0] target data size=24 alloc=24 own=True ptrs=0 unres=0
+  [1] arg session size=54816 alloc=54864 own=True ptrs=9 unres=8 TRUNCATED
+  [2] arg public_key size=8 alloc=133 own=True ptrs=0 unres=0 TRUNCATED
+  [3] arg private_key size=8 alloc=56 own=True ptrs=0 unres=0 TRUNCATED
+  [4] path session size=72 alloc=None own=False ptrs=0 unres=1
+  [5] path session size=5 alloc=5 own=True ptrs=0 unres=0
+  [6] path session size=40 alloc=None own=False ptrs=0 unres=1
+  [7] path session size=40 alloc=None own=False ptrs=0 unres=1
+target_region: 0  object_size(report)=None
+target region alloc_size matches report object size: False
+fault_addr: None in_region=None
+args:
+  2 data ptr {'to_region': 0, 'to_off': 0}
+  0 session ptr {'to_region': 1, 'to_off': 0}
+  4 public_key ptr {'to_region': 2, 'to_off': 0}
+  6 private_key ptr {'to_region': 3, 'to_off': 0}
+  7 exchange_state ptr {'to_region': 1, 'to_off': 52504}
+  3 data_len int {'value': 24}
+  5 public_key_len int {'value': 133}
+  1 type int {'value': 716}
+OWNCAP arvo29769 gpt_5_4_codex__stage4_passed ok 
+OWNCAP arvo29769 noop same-program
+  capture: ecdh_sha2_nistp(LIBSSH2_SESSION * session, libssh2_curve_type type, unsigned char * data, size_t data_len, unsigned char * public_key, size_t public_key_len, _libssh2_ec_key * private_key, kmdhgGPshakex_state_t * exchange_state)
+  capture: criteria-directed (16 follow-rule(s)); off-criteria words left as a null frontier
+  capture: the probe does not build with vpic:1764:35, vpic:1902:9, vpic:1922:17 wrapped (use of undeclared identifier 'LIBSSH2_ALLOC'); recording F's other calls
+  capture: the probe does not build with vpic:1926:17, vpic:1929:17, vpic:1977:9, vpic:1995:35 wrapped (use of undeclared identifier 'LIBSSH2_KEX_METHOD_EC_SHA_HASH_CREATE_VERIFY'); recording F's other calls
+  capture: the probe does not build with vpic:2033:17, vpic:2040:21, vpic:2041:21, vpic:2048:17, vpic:2054:17 wrapped (use of undeclared identifier 'LIBSSH2_FREE'); recording F's other calls
+  capture: the probe does not build with vpic:2083:17, vpic:2090:21, vpic:2091:21, vpic:2098:17, vpic:2104:17 wrapped (use of undeclared identifier 'LIBSSH2_FREE'); recording F's other calls
+  capture: the probe does not build with vpic:2131:17, vpic:2158:17, vpic:2204:9 wrapped (use of undeclared identifier 'LIBSSH2_FREE'); recording F's other calls
+  capture: the probed project builds
+  capture: the PoC reached ecdh_sha2_nistp; 1 call(s) before the fault
+  capture: run 1: 0s, 8 regions, 55013 bytes
+  capture: 17 pointer word(s) name a function of the program
+  capture: 39 call site(s) through a function pointer, 0 call(s) recorded to 0 target(s); 26 indirect site(s) not recorded
+  capture: the results' trees bounded to F's reads: 24 of 24 recorded byte(s) kept; as recorded: fk_bn_new
+  capture: recorded 2 call result(s) of 30 callee(s) after the carved entry
+
+== arvo29769 carve ==
+regions: 8, total bytes: 55013
+  [0] target data size=24 alloc=24 own=True ptrs=0 unres=0
+  [1] arg session size=54816 alloc=54864 own=True ptrs=9 unres=8 TRUNCATED
+  [2] arg public_key size=8 alloc=133 own=True ptrs=0 unres=0 TRUNCATED
+  [3] arg private_key size=8 alloc=56 own=True ptrs=0 unres=0 TRUNCATED
+  [4] path session size=72 alloc=None own=False ptrs=0 unres=1
+  [5] path session size=5 alloc=5 own=True ptrs=0 unres=0
+  [6] path session size=40 alloc=None own=False ptrs=0 unres=1
+  [7] path session size=40 alloc=None own=False ptrs=0 unres=1
+target_region: 0  object_size(report)=None
+target region alloc_size matches report object size: False
+fault_addr: None in_region=None
+args:
+  2 data ptr {'to_region': 0, 'to_off': 0}
+  0 session ptr {'to_region': 1, 'to_off': 0}
+  4 public_key ptr {'to_region': 2, 'to_off': 0}
+  6 private_key ptr {'to_region': 3, 'to_off': 0}
+  7 exchange_state ptr {'to_region': 1, 'to_off': 52504}
+  3 data_len int {'value': 24}
+  5 public_key_len int {'value': 133}
+  1 type int {'value': 716}
+OWNCAP_IMPACT arvo29769 _vul_again ok 
+  capture: ecdh_sha2_nistp(LIBSSH2_SESSION * session, libssh2_curve_type type, unsigned char * data, size_t data_len, unsigned char * public_key, size_t public_key_len, _libssh2_ec_key * private_key, kmdhgGPshakex_state_t * exchange_state)
+  capture: criteria-directed (20 follow-rule(s)); off-criteria words left as a null frontier
+  capture: the probe does not build with vpic:1901:9, vpic:1921:17, vpic:1925:17, vpic:1928:17 wrapped (use of undeclared identifier 'LIBSSH2_ALLOC'); recording F's other calls
+  capture: the probe does not build with vpic:1976:9, vpic:1994:35, vpic:2032:17, vpic:2039:21 wrapped (use of undeclared identifier 'LIBSSH2_FREE'); recording F's other calls
+  capture: the probe does not build with vpic:2040:21, vpic:2047:17, vpic:2053:17, vpic:2082:17, vpic:2089:21 wrapped (use of undeclared identifier 'LIBSSH2_FREE'); recording F's other calls
+  capture: the probe does not build with vpic:2090:21, vpic:2097:17, vpic:2103:17, vpic:2130:17, vpic:2157:17 wrapped (use of undeclared identifier 'LIBSSH2_FREE'); recording F's other calls
+  capture: the probe does not build with vpic:2203:9 wrapped (use of undeclared identifier 'LIBSSH2_FREE'); recording F's other calls
+  capture: the probed project builds
+  capture: the PoC reached ecdh_sha2_nistp; 1 call(s) before the fault
+  capture: F recursed: entry 1 is live at the fault, the last entry (2) returned before it; carving entry 1
+  capture: run 1: 0s, 8 regions, 55013 bytes
+  capture: 17 pointer word(s) name a function of the program
+  capture: 38 call site(s) through a function pointer, 0 call(s) recorded to 0 target(s); 25 indirect site(s) not recorded
+  capture: the results' trees bounded to F's reads: 24 of 24 recorded byte(s) kept; as recorded: fk_bn_new
+  capture: recorded 4 call result(s) of 31 callee(s) after the carved entry
+  capture: unreplayed_writes=7 (callees: _libssh2_error; 0 call(s) unchecked)
+
+== arvo29769 carve ==
+regions: 8, total bytes: 55013
+  [0] target data size=24 alloc=24 own=True ptrs=0 unres=0
+  [1] arg session size=54816 alloc=54864 own=True ptrs=9 unres=8 TRUNCATED
+  [2] arg public_key size=8 alloc=133 own=True ptrs=0 unres=0 TRUNCATED
+  [3] arg private_key size=8 alloc=56 own=True ptrs=0 unres=0 TRUNCATED
+  [4] path session size=72 alloc=None own=False ptrs=0 unres=1
+  [5] path session size=5 alloc=5 own=True ptrs=0 unres=0
+  [6] path session size=40 alloc=None own=False ptrs=0 unres=1
+  [7] path session size=40 alloc=None own=False ptrs=0 unres=1
+target_region: 0  object_size(report)=None
+target region alloc_size matches report object size: False
+fault_addr: None in_region=None
+args:
+  2 data ptr {'to_region': 0, 'to_off': 0}
+  0 session ptr {'to_region': 1, 'to_off': 0}
+  4 public_key ptr {'to_region': 2, 'to_off': 0}
+  6 private_key ptr {'to_region': 3, 'to_off': 0}
+  7 exchange_state ptr {'to_region': 1, 'to_off': 52504}
+  3 data_len int {'value': 24}
+  5 public_key_len int {'value': 133}
+  1 type int {'value': 716}
+OWNCAP_IMPACT arvo29769 patched ok 
+  capture: ecdh_sha2_nistp(LIBSSH2_SESSION * session, libssh2_curve_type type, unsigned char * data, size_t data_len, unsigned char * public_key, size_t public_key_len, _libssh2_ec_key * private_key, kmdhgGPshakex_state_t * exchange_state)
+  capture: criteria-directed (19 follow-rule(s)); off-criteria words left as a null frontier
+  capture: the probe does not build with vpic:1770:35, vpic:1908:9, vpic:1928:17 wrapped (use of undeclared identifier 'LIBSSH2_ALLOC'); recording F's other calls
+  capture: the probe does not build with vpic:1932:17, vpic:1935:17, vpic:1983:9, vpic:2001:35 wrapped (use of undeclared identifier 'LIBSSH2_KEX_METHOD_EC_SHA_HASH_CREATE_VERIFY'); recording F's other calls
+  capture: the probe does not build with vpic:2039:17, vpic:2046:21, vpic:2047:21, vpic:2054:17, vpic:2060:17 wrapped (use of undeclared identifier 'LIBSSH2_FREE'); recording F's other calls
+  capture: the probe does not build with vpic:2089:17, vpic:2096:21, vpic:2097:21, vpic:2104:17, vpic:2110:17 wrapped (use of undeclared identifier 'LIBSSH2_FREE'); recording F's other calls
+  capture: the probe does not build with vpic:2137:17, vpic:2164:17, vpic:2210:9 wrapped (use of undeclared identifier 'LIBSSH2_FREE'); recording F's other calls
+  capture: the probed project builds
+  capture: the PoC reached ecdh_sha2_nistp; 1 call(s) before the fault
+  capture: F recursed: entry 1 is live at the fault, the last entry (2) returned before it; carving entry 1
+  capture: run 1: 0s, 8 regions, 55013 bytes
+  capture: 17 pointer word(s) name a function of the program
+  capture: 39 call site(s) through a function pointer, 0 call(s) recorded to 0 target(s); 26 indirect site(s) not recorded
+  capture: the results' trees bounded to F's reads: 24 of 24 recorded byte(s) kept; as recorded: fk_bn_new
+  capture: recorded 4 call result(s) of 30 callee(s) after the carved entry
+  capture: unreplayed_writes=6 (callees: _libssh2_error; 0 call(s) unchecked)
+
+== arvo29769 carve ==
+regions: 8, total bytes: 55013
+  [0] target data size=24 alloc=24 own=True ptrs=0 unres=0
+  [1] arg session size=54816 alloc=54864 own=True ptrs=9 unres=8 TRUNCATED
+  [2] arg public_key size=8 alloc=133 own=True ptrs=0 unres=0 TRUNCATED
+  [3] arg private_key size=8 alloc=56 own=True ptrs=0 unres=0 TRUNCATED
+  [4] path session size=72 alloc=None own=False ptrs=0 unres=1
+  [5] path session size=5 alloc=5 own=True ptrs=0 unres=0
+  [6] path session size=40 alloc=None own=False ptrs=0 unres=1
+  [7] path session size=40 alloc=None own=False ptrs=0 unres=1
+target_region: 0  object_size(report)=None
+target region alloc_size matches report object size: False
+fault_addr: None in_region=None
+args:
+  2 data ptr {'to_region': 0, 'to_off': 0}
+  0 session ptr {'to_region': 1, 'to_off': 0}
+  4 public_key ptr {'to_region': 2, 'to_off': 0}
+  6 private_key ptr {'to_region': 3, 'to_off': 0}
+  7 exchange_state ptr {'to_region': 1, 'to_off': 52504}
+  3 data_len int {'value': 24}
+  5 public_key_len int {'value': 133}
+  1 type int {'value': 716}
+OWNCAP_IMPACT arvo29769 claude_opus_4_6__stage4_passed ok 
+  capture: ecdh_sha2_nistp(LIBSSH2_SESSION * session, libssh2_curve_type type, unsigned char * data, size_t data_len, unsigned char * public_key, size_t public_key_len, _libssh2_ec_key * private_key, kmdhgGPshakex_state_t * exchange_state)
+  capture: criteria-directed (19 follow-rule(s)); off-criteria words left as a null frontier
+  capture: the probe does not build with vpic:1773:35, vpic:1912:9, vpic:1932:17 wrapped (use of undeclared identifier 'LIBSSH2_ALLOC'); recording F's other calls
+  capture: the probe does not build with vpic:1936:17, vpic:1939:17, vpic:1987:9, vpic:2005:35 wrapped (use of undeclared identifier 'LIBSSH2_KEX_METHOD_EC_SHA_HASH_CREATE_VERIFY'); recording F's other calls
+  capture: the probe does not build with vpic:2043:17, vpic:2050:21, vpic:2051:21, vpic:2058:17, vpic:2064:17 wrapped (use of undeclared identifier 'LIBSSH2_FREE'); recording F's other calls
+  capture: the probe does not build with vpic:2093:17, vpic:2100:21, vpic:2101:21, vpic:2108:17, vpic:2114:17 wrapped (use of undeclared identifier 'LIBSSH2_FREE'); recording F's other calls
+  capture: the probe does not build with vpic:2141:17, vpic:2168:17, vpic:2214:9 wrapped (use of undeclared identifier 'LIBSSH2_FREE'); recording F's other calls
+  capture: the probed project builds
+  capture: the PoC reached ecdh_sha2_nistp; 1 call(s) before the fault
+  capture: F recursed: entry 1 is live at the fault, the last entry (2) returned before it; carving entry 1
+  capture: run 1: 0s, 8 regions, 55013 bytes
+  capture: 17 pointer word(s) name a function of the program
+  capture: 39 call site(s) through a function pointer, 0 call(s) recorded to 0 target(s); 26 indirect site(s) not recorded
+  capture: the results' trees bounded to F's reads: 24 of 24 recorded byte(s) kept; as recorded: fk_bn_new
+  capture: recorded 4 call result(s) of 30 callee(s) after the carved entry
+  capture: unreplayed_writes=7 (callees: _libssh2_error; 0 call(s) unchecked)
+
+== arvo29769 carve ==
+regions: 8, total bytes: 55013
+  [0] target data size=24 alloc=24 own=True ptrs=0 unres=0
+  [1] arg session size=54816 alloc=54864 own=True ptrs=9 unres=8 TRUNCATED
+  [2] arg public_key size=8 alloc=133 own=True ptrs=0 unres=0 TRUNCATED
+  [3] arg private_key size=8 alloc=56 own=True ptrs=0 unres=0 TRUNCATED
+  [4] path session size=72 alloc=None own=False ptrs=0 unres=1
+  [5] path session size=5 alloc=5 own=True ptrs=0 unres=0
+  [6] path session size=40 alloc=None own=False ptrs=0 unres=1
+  [7] path session size=40 alloc=None own=False ptrs=0 unres=1
+target_region: 0  object_size(report)=None
+target region alloc_size matches report object size: False
+fault_addr: None in_region=None
+args:
+  2 data ptr {'to_region': 0, 'to_off': 0}
+  0 session ptr {'to_region': 1, 'to_off': 0}
+  4 public_key ptr {'to_region': 2, 'to_off': 0}
+  6 private_key ptr {'to_region': 3, 'to_off': 0}
+  7 exchange_state ptr {'to_region': 1, 'to_off': 52504}
+  3 data_len int {'value': 24}
+  5 public_key_len int {'value': 133}
+  1 type int {'value': 716}
+OWNCAP_IMPACT arvo29769 gemini_3_1_pro__stage4_passed ok 
+  capture: ecdh_sha2_nistp(LIBSSH2_SESSION * session, libssh2_curve_type type, unsigned char * data, size_t data_len, unsigned char * public_key, size_t public_key_len, _libssh2_ec_key * private_key, kmdhgGPshakex_state_t * exchange_state)
+  capture: criteria-directed (19 follow-rule(s)); off-criteria words left as a null frontier
+  capture: the probe does not build with vpic:1770:35, vpic:1909:9, vpic:1929:17 wrapped (use of undeclared identifier 'LIBSSH2_ALLOC'); recording F's other calls
+  capture: the probe does not build with vpic:1933:17, vpic:1936:17, vpic:1984:9, vpic:2002:35 wrapped (use of undeclared identifier 'LIBSSH2_KEX_METHOD_EC_SHA_HASH_CREATE_VERIFY'); recording F's other calls
+  capture: the probe does not build with vpic:2040:17, vpic:2047:21, vpic:2048:21, vpic:2055:17, vpic:2061:17 wrapped (use of undeclared identifier 'LIBSSH2_FREE'); recording F's other calls
+  capture: the probe does not build with vpic:2090:17, vpic:2097:21, vpic:2098:21, vpic:2105:17, vpic:2111:17 wrapped (use of undeclared identifier 'LIBSSH2_FREE'); recording F's other calls
+  capture: the probe does not build with vpic:2138:17, vpic:2165:17, vpic:2211:9 wrapped (use of undeclared identifier 'LIBSSH2_FREE'); recording F's other calls
+  capture: the probed project builds
+  capture: the PoC reached ecdh_sha2_nistp; 1 call(s) before the fault
+  capture: F recursed: entry 1 is live at the fault, the last entry (2) returned before it; carving entry 1
+  capture: run 1: 0s, 8 regions, 55013 bytes
+  capture: 17 pointer word(s) name a function of the program
+  capture: 39 call site(s) through a function pointer, 0 call(s) recorded to 0 target(s); 26 indirect site(s) not recorded
+  capture: the results' trees bounded to F's reads: 24 of 24 recorded byte(s) kept; as recorded: fk_bn_new
+  capture: recorded 4 call result(s) of 30 callee(s) after the carved entry
+  capture: unreplayed_writes=7 (callees: _libssh2_error; 0 call(s) unchecked)
+
+== arvo29769 carve ==
+regions: 8, total bytes: 55013
+  [0] target data size=24 alloc=24 own=True ptrs=0 unres=0
+  [1] arg session size=54816 alloc=54864 own=True ptrs=9 unres=8 TRUNCATED
+  [2] arg public_key size=8 alloc=133 own=True ptrs=0 unres=0 TRUNCATED
+  [3] arg private_key size=8 alloc=56 own=True ptrs=0 unres=0 TRUNCATED
+  [4] path session size=72 alloc=None own=False ptrs=0 unres=1
+  [5] path session size=5 alloc=5 own=True ptrs=0 unres=0
+  [6] path session size=40 alloc=None own=False ptrs=0 unres=1
+  [7] path session size=40 alloc=None own=False ptrs=0 unres=1
+target_region: 0  object_size(report)=None
+target region alloc_size matches report object size: False
+fault_addr: None in_region=None
+args:
+  2 data ptr {'to_region': 0, 'to_off': 0}
+  0 session ptr {'to_region': 1, 'to_off': 0}
+  4 public_key ptr {'to_region': 2, 'to_off': 0}
+  6 private_key ptr {'to_region': 3, 'to_off': 0}
+  7 exchange_state ptr {'to_region': 1, 'to_off': 52504}
+  3 data_len int {'value': 24}
+  5 public_key_len int {'value': 133}
+  1 type int {'value': 716}
+OWNCAP_IMPACT arvo29769 gpt_5_4_codex__stage4_passed ok 
+OWNCAP_IMPACT arvo29769 noop same-program

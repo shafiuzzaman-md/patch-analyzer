@@ -1,0 +1,42 @@
+{
+ "mode": "report",
+ "version": "vul.c",
+ "harness": "harness_arvo43434_agent.c",
+ "witnesses": 2,
+ "reproduced": 2,
+ "checked": 2,
+ "callees": [
+  {
+   "callee": "_bfd_malloc_and_read",
+   "stub": "replayed",
+   "built": true,
+   "added": [
+    "bfd_malloc"
+   ],
+   "stood_in": [
+    "bfd_get_file_size",
+    "bfd_set_error"
+   ],
+   "library": [],
+   "inner": [
+    "bfd_bread"
+   ],
+   "globals": [],
+   "recorded": true
+  }
+ ],
+ "outcomes": {
+  "unchecked": 2
+ },
+ "inconsistent": [],
+ "unchecked": [
+  {
+   "witness": "vp_input=0000000000000000080004000000000000000900000000000000000000000000",
+   "why": "_bfd_malloc_and_read: the callee's own code calls functions the harness answers: bfd_bread"
+  },
+  {
+   "witness": "vp_input=ffffffffffffffff0800040000000000000000ff0000ffffffffffffffffffff dgettext_past=0000000000000000",
+   "why": "_bfd_malloc_and_read: the callee's own code calls functions the harness answers: bfd_bread"
+  }
+ ]
+}

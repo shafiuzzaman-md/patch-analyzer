@@ -1,0 +1,46 @@
+contract synthesis: synthesising a harness for pdfi_deref_compressed, domain = chosen by the agent, up to 11 rounds
+proposer: carve
+
+  loop: facts from facts.py; F's call tree 13 function(s); COV asks for slice lines 541 560, claude_opus_4_6__stage4_passed 540 541 542 543 544 546 549 550 551 552 555, gemini_3_1_pro__stage4_passed 540 541 542 543 544 546 549 550 551 552 555, gpt_5_4_codex__stage4_passed 540 541 542 543 544 546 549 550 551 552 555 616, patched 540 541 542 543 544 546 549 550 551 552 555
+  agent edit: the agent drafts the harness from the facts and the analysis's draft, up to 8 round(s)
+  agent edit round 1: C1-C3 and the domain lock pass (0 addition(s), domain widened by 0); derivation checks C4
+  round 1: COVERAGE_INCOMPLETE -- not reached: lines 616
+  loop: V yes, 1 of 1 violating path(s) at the reported access | VAL 1 of 1 confirmed | COV missing gpt_5_4_codex__stage4_passed 616 | exploration exhaustive
+  cost: $2.40 spent on this task by every agent, of which $2.29 by this one
+  agent edit round 2: C1-C3 and the domain lock pass (0 addition(s), domain widened by 0); derivation checks C4
+  round 2: ENVIRONMENT_INCOMPLETE --   pdf_deref.c:699 (10 path(s), address 32, in pdfi_deref_compressed_vul): if (ctx->stack_top[-1]->type == PDF_ARRAY_MARK
+  loop: V yes, 1 of 1 violating path(s) at the reported access | VAL 1 of 1 confirmed | COV complete | ENV 20 null-pointer path(s) | exploration exhaustive
+  cost: $8.02 spent on this task by every agent, of which $7.91 by this one
+  agent edit round 3: C1-C3 and the domain lock pass (0 addition(s), domain widened by 0); derivation checks C4
+  native enumeration does not apply: vp_stub_read_token_code is symbolic beside the domain bytes
+  round 3: ENVIRONMENT_INCOMPLETE --   pdf_deref.c:699 (10 path(s), address 32, in pdfi_deref_compressed_vul): if (ctx->stack_top[-1]->type == PDF_ARRAY_MARK
+  loop: V yes, 1 of 1 violating path(s) at the reported access | VAL 1 of 1 confirmed | COV complete | ENV 2278 null-pointer path(s) | exploration partial
+  cost: $18.24 spent on this task by every agent, of which $18.13 by this one
+  agent edit round 4: HARNESS_CHECK_FAILED -- C2: the stub pdfi_read_token returns a fixed value, but its result reaches line 640: a branch; give it a symbolic return and write symbolic values into what it 
+  round 4: HARNESS_CHECK_FAILED -- C2: the stub pdfi_read_token returns a fixed value, but its result reaches line 640: a branch; give it a symbolic return
+  cost: $33.14 spent on this task by every agent, of which $33.03 by this one
+  agent edit round 5: C1-C3 and the domain lock pass (0 addition(s), domain widened by 0); derivation checks C4
+  round 5: ENVIRONMENT_INCOMPLETE --   pdf_deref.c:699 (10 path(s), address 32, in pdfi_deref_compressed_vul): if (ctx->stack_top[-1]->type == PDF_ARRAY_MARK
+  loop: V yes, 1 of 1 violating path(s) at the reported access | VAL 1 of 1 confirmed | COV complete | ENV 20 null-pointer path(s) | exploration exhaustive
+  cost: $48.85 spent on this task by every agent, of which $48.73 by this one
+  agent edit round 6: C1-C3 and the domain lock pass (0 addition(s), domain widened by 0); derivation checks C4
+  round 6: ENVIRONMENT_INCOMPLETE --   pdf_deref.c:699 (10 path(s), address 32, in pdfi_deref_compressed_vul): if (ctx->stack_top[-1]->type == PDF_ARRAY_MARK
+  loop: V yes, 1 of 1 violating path(s) at the reported access | VAL 1 of 1 confirmed | COV complete | ENV 20 null-pointer path(s) | exploration exhaustive
+  cost: $66.51 spent on this task by every agent, of which $66.39 by this one
+  agent edit round 7: C1-C3 and the domain lock pass (0 addition(s), domain widened by 0); derivation checks C4
+  round 7: ENVIRONMENT_INCOMPLETE --   pdf_deref.c:699 (10 path(s), address 32, in pdfi_deref_compressed_vul): if (ctx->stack_top[-1]->type == PDF_ARRAY_MARK
+  loop: V yes, 1 of 1 violating path(s) at the reported access | VAL 1 of 1 confirmed | COV complete | ENV 20 null-pointer path(s) | exploration exhaustive
+
+  stopping after round 7: ENVIRONMENT_INCOMPLETE three times with the same detail: the agent is not moving it
+  loop: the best round, 1, is admitted: V, VAL and C4 hold; V yes, 1 of 1 violating path(s) at the reported access | VAL 1 of 1 confirmed | COV missing gpt_5_4_codex__stage4_passed 616 | exploration exhaustive
+  PROVENANCE: agent-edited (patch-blind) (agent rounds 7, agent calls 7, cost 85.4274) label=exhaustive
+
+contract admitted after 7 round(s)
+  bound declared by the harness: (not found)
+  domain: 47 paths, exploration completed
+  violation: 1 path(s), witness b'\xfa\x02'
+  bound checked on the reported input under the sanitizer: reproduces the report, and M fails on it, 0 missed, 0 spurious
+  loop: exploration exhaustive; V, VAL and C4 hold; COV partial, not reached: gpt_5_4_codex__stage4_passed 616
+  harness kept as harness_arvo42327_agent.c, contract as contract_arvo42327_N2_sink.json
+  budget: 7 of 11 round(s), 10228.8s; agent: 7 call(s), 8165.3s, 116 in / 845754 out tokens, $85.4274
+DOMAIN_DERIVED arvo42327 N=2 (declared by contract synthesis, not given) 2026-11-29T18:22:20+00:00

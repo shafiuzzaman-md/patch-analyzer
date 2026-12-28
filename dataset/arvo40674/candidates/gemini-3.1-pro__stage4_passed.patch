@@ -1,0 +1,19 @@
+diff --git a/libdwarf/src/lib/libdwarf/dwarf_elf_load_headers.c b/libdwarf/src/lib/libdwarf/dwarf_elf_load_headers.c
+index 7b24881d..30596bbc 100644
+--- a/libdwarf/src/lib/libdwarf/dwarf_elf_load_headers.c
++++ b/libdwarf/src/lib/libdwarf/dwarf_elf_load_headers.c
+@@ -1771,12 +1771,12 @@ read_gs_section_group(
+                 return DW_DLV_ERROR;
+             }
+             grouparray[i] = gseca;
+-            if (gseca > ep->f_loc_shdr.g_count) {
++            if (gseca >= ep->f_loc_shdr.g_count) {
+                 /*  Might be confused endianness by
+                     the compiler generating the SHT_GROUP.
+                     This is pretty horrible. */
+ 
+-                if (gsecb > ep->f_loc_shdr.g_count) {
++                if (gsecb >= ep->f_loc_shdr.g_count) {
+                     *errcode = DW_DLE_ELF_SECTION_GROUP_ERROR;
+                     free(data);
+                     free(grouparray);

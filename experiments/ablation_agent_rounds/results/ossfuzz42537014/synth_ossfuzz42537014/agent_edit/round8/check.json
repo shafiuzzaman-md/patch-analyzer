@@ -1,0 +1,86 @@
+{
+ "ok": true,
+ "additions": [],
+ "evidence": {
+  "range": [],
+  "replay": []
+ },
+ "advice": [],
+ "constrained": {
+  "objects": [],
+  "by_kind": {},
+  "unrecorded": [],
+  "assumes": 0,
+  "domain": {
+   "bytes": 2,
+   "constrained": 0,
+   "free": 2
+  }
+ },
+ "stub_plan": {
+  "entries": {
+   "gf_dynstrcat": {
+    "influences": "vulnerability",
+    "preserves": "summary",
+    "constraint": "definition src-vul/gpac/src/utils/error.c:2164-2182",
+    "writes": "solved_template (out param, arg 0), for every call (not just the first): call 0 (line 10366) keeps its existing special case -- solved_template is redirected to the target object (region 1), already pre-filled with the 2 symbolic input bytes + NUL, matching the real allocation gf_dynstrcat makes for *str==NULL (content=to_append, size=strlen(to_append)+1)",
+    "every later call (k>": "1, lines 10399/10401/10403, reached only after the access at 10383 since F never checks gf_dynstrcat's return) is a genuine summary computed over the state it reads: l1=length(old *str) if non-NULL else 0, l2=length(to_append) (to_append's address is captured from the call's own argument via vp_rr_arg, read through that pointer, exactly as gf_realloc(*str,l1+l2+1)",
+    "(*str)[l1]": "0",
+    "strcat(*str,to_append) does, since sep is null on every call f makes (lsep": "0 always, confirmed by reading every call site in gf_dash_group_get_template) -- the two lengths are counted with an inline loop and the content copied with memcpy into a plain, freshly allocated buffer, tracked with vp_track so the engine's undo log can restore it across paths",
+    "only the resulting *str pointer write (into p, the out-param slot) goes through the same `a": "= 0 && vp_rr_fits(p, 0, sizeof(void *))` guard the draft already used for this call's out-param. The two new global statics this summary needs (the captured to_append pointer, and the prepared buffer handed from vp_rr_out's helper) are tracked with vp_track in vp_harness_setup, exactly like vp_rr_seq already is. return is bypassed to a fixed GF_OK (0) on every call, since gf_dash_group_get_template never reads gf_dynstrcat's return value at any of its 4 call sites (the return has no influence on control flow or data), matching every one of the PoC run's own recorded returns (00000000). The target object (region 1) is only ever touched by call 0"
+   },
+   "closure_strrchr": {
+    "influences": "none (callee_effects: influence class none",
+    "preserves": "real",
+    "constraint": "type (its own code, unchanged)",
+    "writes": "nothing gf_dash_group_get_template reads on the path to the access: ext is whatever closure_strrchr's real code finds in the real (concrete, carved) first_seg->media buffer (\".\"), and `if (ext) ext[0]=0",
+    "` / `ext[0]": "'.'` only ever touch that carved buffer, never solved_template",
+    "how": "replayed at its PoC-recorded return in the dead vp_rr_ret fallback case (never reached, since the real closure_strrchr runs)"
+   },
+   "gf_list_get": {
+    "influences": "vulnerability (gates reaching the access only",
+    "preserves": "real",
+    "constraint": "recorded",
+    "writes": "group, rep, first_seg and the fields gf_dash_group_get_template reads at lines 10302,10349,10354,10359,10360,10361 (adaptation_set, segment_template, segment_list, first_seg->media, first_seg->media_range)",
+    "how": "replayed with the PoC-captured object trees unchanged (vp_rr_b2_0/1/2 chains)"
+   }
+  },
+  "checked": [
+   {
+    "callee": "gds_prepare",
+    "kind": "alloc",
+    "ok": true
+   }
+  ]
+ },
+ "C3": {
+  "ok": true,
+  "failures": []
+ },
+ "C1": {
+  "ok": true,
+  "failures": [],
+  "additions": [],
+  "stub_state": {}
+ },
+ "C2": {
+  "ok": true,
+  "failures": []
+ },
+ "domain": {
+  "ok": true,
+  "failures": [],
+  "locations_draft": 4,
+  "locations_agent": 4,
+  "widened": 0,
+  "widened_at": [],
+  "agent_at": [
+   "('ret', 2, 0)",
+   "('ret', 2, 1)",
+   "('ret', 2, 2)",
+   "(1, 0)"
+  ]
+ },
+ "stub_state": {},
+ "message": ""
+}

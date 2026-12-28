@@ -1,0 +1,18 @@
+[1] contract already admitted, reusing contract_arvo26593_N1_sink.json
+
+[1] C: extending contract_arvo26593_N1_sink.json once with the bytes 1 candidate(s)' changes decide on
+[1] C: noop: unchanged program
+[1] C: no candidate changes the function, so C is C_vul
+[1] C: noop is judged on contract_arvo26593_N1_sink.json
+[1] PoC on the candidate: the report reproduces (heap-buffer-overflow in flb_utils_time_to_seconds): Incomplete fix, witnessed by the PoC
+
+contract for flb_utils_time_to_seconds  (harness harness_arvo26593_agent.c, admitted: True)
+  bound         (not found)
+  exploration   14 paths, completed: True
+  domain        256 of 256 1-byte inputs admitted, 0 excluded, counted: True
+  coverage      11 of 11 blocks
+  poc           b'\x00': faulted True, declared bound fired True
+  violation        present True, on 1 path(s)
+  validation    bound fires on 1 of 256 replayed, missed 0, spurious 0
+  closure       75 byte(s) from the agent: 1 macro(s), 0 type(s), 0 function(s)
+  synthesis     1 round(s): 1: ADMITTED

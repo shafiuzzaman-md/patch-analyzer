@@ -1,0 +1,55 @@
+[2] judging the candidate  (domain pinned to the declared input, for counting)
+[2] note: the specification run did not cover its own domain; this phase's own coverage is what the verdict is scoped to
+target arvo44008: pixCountArbInRect    candidate: patched.c    domain: the 20-byte inputs the harness admits, of 95780971304118053647396689196894323976171195136475136, as the counter measures them
+contract:  C, the impact extension of contract_arvo44008_N20_sink.json, contract_arvo44008_N20_sink_impact_patched.json
+contract:  bound (not found), harness harness_arvo44008_impact_patched.c, violation on 45 path(s), checked on the reported input under the sanitizer: reproduces the report, and M fails on it
+[2] own harness: from the candidate's own PoC run: 0 pre-state byte(s) of its own, its object 16384 byte(s) (shared 16384), its own call results
+
+[2] syntactic diff: 49 blocks aligned, 5 removed, 25 added
+[2] stubs: 1 function(s) the module calls and never defines, stood in by zero-returning stubs on both sides: returnErrorInt
+[2] own harness check: the PoC input through it with the candidate: bound quiet, guard page quiet; the candidate's PoC run: does not reproduce  -> agrees
+[2] the changed code reads none of the object, so varying the object cannot exercise it (the changed code reads nothing of the object)
+[2] the change also depends on val (param 2); the harness declares 2 object(s) symbolic beside the engine's, so some of these may already vary
+[2] the change reaches 2 object(s) the carve does not hold; judging over the carve there is
+[2] probes: 5 region + 158 bound on the vulnerable side, 25 + 201 on the candidate
+[2] object-gated access checks by function: vulnerable boxGetGeometry 27, pixCountArbInRect 98, pixGetColormap 3, pixGetData 3, pixGetDepth 3, pixGetDimensions 21, pixGetWpl 3; candidate boxGetGeometry 27, pixCountArbInRect 144, pixGetData 3, pixGetDepth 3, pixGetDimensions 21, pixGetWpl 3
+[2] native enumeration does not apply: vp_colormap_null is symbolic beside the domain bytes
+
+[2] symbolic run: 186 classified paths in 1814.7s, exploration PARTIAL  (the run hit its limit and dumped remaining states; 2882 state(s) terminated early)
+[2] cut points: 0 (off)
+[2] paths that ended before the epilogue: {'ptr': 2, 'early': 2882}
+[2]   attributed: 0 to the candidate, 2 to the vulnerable version, 0 to neither
+[2]   of the 2 killed in the vulnerable version, 2 carried the candidate's window record; the candidate had read past the bound on 0 of them
+[2] observation: [0, 4] byte(s) per path, from the log
+[2] past_recording=0: path(s) on which a replayed callee was called past its recording and returned a stub's zero
+[2] replay_mismatch=0: path(s) on which a replayed callee got an argument other than the one its result was recorded with
+[2] measured: val (param 2) was concrete at the call
+[2] DOMAIN BLIND: 1 of the change's dependencies were concrete at the call, so this comparison could not see the change on them
+[2] path classes: {'patch_not_reached': 2, 'effects_agree': 36, 'effects_differ': 146, 'crash_removed': 2}
+[2] the changed code ran on 184 of 186 path(s) of C
+[2] native enumeration does not apply: vp_colormap_null is symbolic beside the domain bytes
+ANALYSIS_BUDGET_EXHAUSTED: the exploration stopped at its time or memory limit after 186 classified path(s); what follows rests on the paths seen
+[2] the candidate's change: 4 of 5 line(s) of f it touches reached, 7 of 20 of its own changed lines; not reached: 3367 own 3355 own 3366 own 3367 own 3368 own 3369 own 3370 own 3371 own 3372 own 3373 own 3386 own 3390 own 3391 own 3392
+[2] the candidate's change not reached: lines of f the change touches not reached: 3367; the candidate's own changed lines not reached: 3355 3366 3367 3368 3369 3370 3371 3372 3373 3386 3390 3391 3392; conditions of the change taken one way only: line 3354: the true outcome is never taken; line 3354: the true outcome is never taken; line 3354: the true outcome is never taken; line 3354: the true outcome is never taken; line 3355: the true outcome is never taken; line 3366: the true outcome is never taken; line 3368: the true outcome is never taken; line 3370: the true outcome is never taken; line 3385: the true outcome is never taken; line 3387: the false outcome is never taken; line 3389: the true outcome is never taken
+[2] candidate-side edit on CANDIDATE_DELTA_NOT_REACHED: not accepted (no edit passed the checks in 3 round(s))
+[2] CHANGE_PARTLY_EXERCISED: 4 of 5 line(s) of f, 7 of 20 of its own; not reached: 3367 own 3355 own 3366 own 3367 own 3368 own 3369 own 3370 own 3371 own 3372 own 3373 own 3386 own 3390 own 3391 own 3392
+BUDGET: {"base": 1800, "escalated": null, "verdict_from": 1800, "base_limits": {"time": 1800, "memory": 8000, "solver": "z3", "optimize_array": "all"}, "base_stopped_by": ["time"], "verdict_rests_on": {"time": 1800, "memory": 8000, "solver": "z3", "optimize_array": "all"}, "sym_cap": {"base": {"block": 65536, "target": 0}, "escalated": null, "verdict_from": {"block": 65536, "target": 0}}}
+RECORDING: {"aliases_not_kept": 0, "callees": [], "replay": true, "rw_on_input": 0, "unchecked_calls": 0, "unreplayed_writes": 0}
+[2] havoc stubs model the callee's return value and the direct pointees of its pointer arguments only; writes to globals and below those pointees are not modelled (the same gap as the zero stub)
+[2] candidate-side edit on REVIEW: not accepted (reviewed: the agent kept the harness unchanged, so the verdict stands)
+
+VERDICT: Complete fix but functionality differs   [PARTIAL]
+HARNESS: own
+CANDIDATE_PROVENANCE: agent-edited (saw patches) rounds=1 calls=1 cost=$3.2284 trigger=REVIEW
+HAVOC: havoc_paths=0 havoc_callees=- havoc_misaligned=0 havoc_args_differ=0
+PAST_RECORDING: 0
+  domain: the 20-byte inputs the harness admits, of 95780971304118053647396689196894323976171195136475136; the counter measures how many, and the verdict is over those
+  violation (the reported bug was reproduced): True
+  crashing inputs the patch fixes:      2 path(s)
+  clean inputs whose behaviour changed: 146 path(s)
+  inputs on which it still reads past:  0 path(s)
+  flags: ['DOMAIN_BLIND', 'CHANGE_PARTLY_EXERCISED']
+  handed to patch impact analysis: 186 classified path(s)
+  witness, crash fixed: b'\x10\xc0\xfb\xdc\x00\x01\x00\x05\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'  (test000170)
+  witness, behaviour changed: b'\x00\x00\xffc\x00\x00\xff\x01\x00\x00\xff\x00\x00\x00\xff\x00\x00\x00\x00\x00'  (test000005)
+[2] phase time: 5983.3s of 1800s allowed for the exploration

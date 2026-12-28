@@ -1,0 +1,11 @@
+--- a/wireshark/epan/dissectors/packet-zbee-security.c	2026-04-15 02:18:33.815946465 +0000
++++ b/wireshark/epan/dissectors/packet-zbee-security.c	2026-04-15 02:18:33.813515326 +0000
+@@ -1250,7 +1250,7 @@
+ 
+         if ( nwk_keyring ) {
+             if ( !*nwk_keyring ||
+-                    memcmp( ((key_record_t *)((GSList *)(*nwk_keyring))->data)->key, &key,
++                    memcmp( ((key_record_t *)((GSList *)(*nwk_keyring))->data)->key, key,
+                         ZBEE_APS_CMD_KEY_LENGTH) ) {
+                 /* Store a new or different key in the key ring */
+                 key_record.frame_num = pinfo->num;

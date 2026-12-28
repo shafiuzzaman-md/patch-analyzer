@@ -1,0 +1,22 @@
+RULES_OUTSIDE_CRITERIA 2 {'patched': 1, 'claude_opus_4_6__stage4_passed': 1, 'gemini_3_1_pro__stage4_passed': 2, 'gpt_5_4_codex__stage4_passed': 2, 'noop': 0}
+  capture: read_config(const char * filename, struct config_line * line_handler, int when)
+  capture: criteria-directed (4 follow-rule(s)); off-criteria words left as a null frontier
+  capture: the probed project builds
+  capture: the PoC reached read_config; 1 call(s) before the fault
+  capture: run 1: 0s, 4 regions, 96 bytes
+  capture: 1 pointer word(s) name a function of the program
+
+== arvo64315 carve ==
+regions: 4, total bytes: 96
+  [0] target filename size=28 alloc=28 own=True ptrs=0 unres=0
+  [1] arg line_handler size=56 alloc=56 own=True ptrs=0 unres=3
+  [2] path curfilename size=8 alloc=None own=False ptrs=0 unres=0
+  [3] path linecount size=4 alloc=None own=False ptrs=0 unres=0
+target_region: 0  object_size(report)=28
+target region alloc_size matches report object size: True
+fault_addr: 139976482037488 in_region=None
+args:
+  0 filename ptr {'to_region': 0, 'to_off': 0}
+  1 line_handler ptr {'to_region': 1, 'to_off': 0}
+  2 when int {'value': 0}
+RECAP {'status': 'ok', 'carve': '<run root>/stage/attempt5/targets_arvo64315/arvo64315/impact_carve/carve.json', 'regions': 4, 'target_region': 0, 'K': 1}

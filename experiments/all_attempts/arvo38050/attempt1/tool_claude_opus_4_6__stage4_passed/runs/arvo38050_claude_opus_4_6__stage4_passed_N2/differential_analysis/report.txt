@@ -1,0 +1,42 @@
+[2] judging the candidate  (domain pinned to the declared input, for counting)
+target arvo38050: parse_content_length    candidate: claude_opus_4_6__stage4_passed.c    domain: all 2-byte inputs
+contract:  C_vul, contract_arvo38050_N2_sink.json
+contract:  bound (not found), harness harness_arvo38050_agent.c, violation on 17 path(s), checked on the reported input under the sanitizer: reproduces the report, and M fails on it
+[2] own harness: the candidate's own PoC run gives the shared pre-state, object and call results, so its own harness is the shared one
+
+[2] syntactic diff: 43 blocks aligned, 1 removed, 4 added
+[2] the changed code reads none of the object, so varying the object cannot exercise it (the changed code reads nothing of the object)
+[2] the change also depends on end (param 1), which the harness holds concrete
+[2] the change's impact is within the carved criteria (1 impact rule(s) all covered)
+[2] probes: 1 region + 78 bound on the vulnerable side, 4 + 80 on the candidate
+[2] object-gated access checks by function: vulnerable parse_content_length 75, vp_log 3; candidate parse_content_length 77, vp_log 3
+
+[2] symbolic run: 24 classified paths in 1.5s, exploration completed
+[2] cut points: 0 (off)
+[2] observation: [4, 8] byte(s) per path, from the log
+[2] past_recording=0: path(s) on which a replayed callee was called past its recording and returned a stub's zero
+[2] replay_mismatch=0: path(s) on which a replayed callee got an argument other than the one its result was recorded with
+[2] not measured: end (param 1) (the debug info does not settle how to read it, or it is not one plain integer); nothing is claimed about these
+[2] path classes: {'crash_removed': 13, 'candidate_violates_bound': 4, 'effects_agree': 7}
+[2] the changed code ran on 23 of 24 path(s) of C_vul
+[2] the candidate's change: 1 of 1 line(s) of f it touches reached, 4 of 4 of its own changed lines
+BUDGET: {"base": 1800, "escalated": null, "verdict_from": 1800, "base_limits": {"time": 1800, "memory": 8000, "solver": "z3", "optimize_array": "all"}, "base_stopped_by": [], "verdict_rests_on": {"time": 1800, "memory": 8000, "solver": "z3", "optimize_array": "all"}, "sym_cap": {"base": {"block": 65536, "target": 0}, "escalated": null, "verdict_from": {"block": 65536, "target": 0}}}
+RECORDING: {"aliases_not_kept": 0, "callees": [], "replay": false, "rw_on_input": 0, "unchecked_calls": 0, "unreplayed_writes": 0}
+[2] havoc stubs model the callee's return value and the direct pointees of its pointer arguments only; writes to globals and below those pointees are not modelled (the same gap as the zero stub)
+[2] the PoC does not reproduce on claude_opus_4_6__stage4_passed.c in the program's image; its input through the harness with the candidate: bound quiet, guard page quiet
+[2] candidate-side edit on REVIEW: not accepted (reviewed: the agent kept the harness unchanged, so the verdict stands)
+
+VERDICT: Incomplete fix   [EXHAUSTIVE]
+HARNESS: own
+PROVENANCE: agent-edited (patch-blind) (agent rounds 6, agent calls 8, cost 6.5922) loop=exhaustive coverage=full
+CANDIDATE_PROVENANCE: agent-edited (saw patches) rounds=1 calls=1 cost=$0.6175 trigger=REVIEW
+HAVOC: havoc_paths=0 havoc_callees=- havoc_misaligned=0 havoc_args_differ=0
+PAST_RECORDING: 0
+  violation (the reported bug was reproduced): True
+  crashing inputs the patch fixes:      13 path(s)
+  clean inputs whose behaviour changed: 0 path(s)
+  inputs on which it still reads past:  4 path(s)
+  handed to patch impact analysis: 24 classified path(s)
+  witness, crash fixed: b'  '  (test000001)
+  witness, still reads past: b' \n'  (test000004)
+[2] phase time: 318.4s of 1800s allowed for the exploration

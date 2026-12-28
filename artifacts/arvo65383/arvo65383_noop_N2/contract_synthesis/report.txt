@@ -1,0 +1,20 @@
+[1] boundary: the program's own itf8_decode_crc, itf8_put_blk, itf8_size, ltf8_decode_crc, ltf8_put_blk, safe_itf8_get, safe_itf8_put, safe_ltf8_get, safe_ltf8_put appended to 6 file(s)
+[1] contract already admitted, reusing contract_arvo65383v_N2_sink.json
+
+[1] C: extending contract_arvo65383v_N2_sink.json once with the bytes 1 candidate(s)' changes decide on
+[1] C: noop: unchanged program
+[1] C: no candidate changes the function, so C is C_vul
+[1] C: noop is judged on contract_arvo65383v_N2_sink.json
+[1] PoC on the candidate: the report reproduces (heap-buffer-overflow in cram_encode_aux): Incomplete fix, witnessed by the PoC
+
+contract for cram_encode_aux  (harness harness_arvo65383v_agent.c, admitted: True)
+  bound         (not found)
+  exploration   25 paths, completed: True
+  domain        65536 of 65536 2-byte inputs admitted, 0 excluded, counted: True
+  coverage      75 of 217 blocks
+  poc           b' B': faulted True, declared bound fired True
+  violation        present True, on 4 path(s)
+  validation    bound fires on 1 of 1 replayed, missed 0, spurious 0
+  stubs         15 function(s) the module never defines, stood in: sam_hrecs_find_rg, hts_log, pthread_mutex_lock, pthread_mutex_unlock, cram_new_metrics, cram_encoder_init, cram_stats_add, cram_stats_encoding, cram_new_block, string_ndup, hgetc, hread
+  closure       79 byte(s) from the agent: 0 macro(s), 0 type(s), 0 function(s)
+  synthesis     4 round(s): 1: COVERAGE_INCOMPLETE; 2: COVERAGE_INCOMPLETE; 3: COVERAGE_INCOMPLETE; 4: COVERAGE_INCOMPLETE

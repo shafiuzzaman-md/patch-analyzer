@@ -1,0 +1,43 @@
+boundary: the program's own pe_get_directory_entry, pe_rva_to_offset appended
+contract synthesis: synthesising a harness for pe_parse_exports, domain = chosen by the agent, up to 11 rounds
+proposer: carve
+
+  loop: facts from facts.py; F's call tree 3 function(s); COV asks for slice lines 961 964 967 970 972 975 977 980 982 985 986 991 993 996 1001 1019, claude_opus_4_6__stage4_passed 989 991 993 996 1001, gemini_3_1_pro__stage4_passed 980 982 985 986 989 991 993 996 1001, gpt_5_4_codex__stage4_passed 944 945 957 961 980 982 985 986 989 991 993 996 1001, patched 1001 1005 1008 1010
+  encoding round 1: 6 source(s) translated, 5 admitted; the encoding names source 5, which the analysis did not report
+  encoding round 2: 5 source(s) translated, 5 admitted
+  encoding: 3 contributing source(s) of the reported access are not in the domain (source 5 at line 1014, source 2 at line 1014, source 3 at line 1014): the domain holds no byte for them, so inputs that decide M through them are outside it
+  relaxation: the PoC's values fail M natively through this harness 
+  relaxation step 1, the PoC path alone (every location held at its PoC value): violating (1 of 1 path(s) fail M)
+  native enumeration does not apply: the module passes pointers to __assert_fail, which the gate does not see, so every one of the 28 domain bytes counts as live: 26959946667150639794667015087019630673637144422540572481103610249216 inputs
+  relaxation step 2, the agent's domain: 28 free location(s), 0 constraint(s): violating (36 of 2027 path(s) fail M)
+  native enumeration does not apply: the module passes pointers to __assert_fail, which the gate does not see, so every one of the 28 domain bytes counts as live: 26959946667150639794667015087019630673637144422540572481103610249216 inputs
+  relaxation: 28 deciding byte(s) (region 0 offset 8, region 0 offset 9, region 0 offset 10, region 0 offset 11, region 0 offset 12, region 0 offset 13, region 0 offset 14, region 0 offset 15, the return of pe_rva_to_offset byte 0, the return of pe_rva_to_offset byte 1, the return of pe_rva_to_offset byte 2, the return of pe_rva_to_offset byte 3 ...), 0 held
+  round 1: DOMAIN_WIDTH -- the domain agent's gated plan has 28 deciding byte(s), the run's input 2: synthesis runs again at N=28
+
+DOMAIN_WIDTH: the domain agent's gated plan has 28 deciding byte(s), the run's input 2: synthesis runs again at N=28
+boundary: the program's own pe_get_directory_entry, pe_rva_to_offset appended
+contract synthesis: synthesising a harness for pe_parse_exports, domain = all 28-byte inputs, up to 11 rounds
+proposer: carve
+
+  loop: facts from facts.py; F's call tree 3 function(s); COV asks for slice lines 961 964 967 970 972 975 977 980 982 985 986 991 993 996 1001 1019, claude_opus_4_6__stage4_passed 989 991 993 996 1001, gemini_3_1_pro__stage4_passed 980 982 985 986 989 991 993 996 1001, gpt_5_4_codex__stage4_passed 944 945 957 961 980 982 985 986 989 991 993 996 1001, patched 1001 1005 1008 1010
+  domain agent: the gated plan of 28 deciding byte(s) from the run at another width (region 0 offset 8, region 0 offset 9, region 0 offset 10, region 0 offset 11, region 0 offset 12, region 0 offset 13, region 0 offset 14, region 0 offset 15, the return of pe_rva_to_offset byte 0, the return of pe_rva_to_offset byte 1, the return of pe_rva_to_offset byte 2, the return of pe_rva_to_offset byte 3, the return of pe_rva_to_offset byte 4, the return of pe_rva_to_offset byte 5, the return of pe_rva_to_offset byte 6, the return of pe_rva_to_offset byte 7, region 1 offset 1016, region 1 offset 1017, region 1 offset 1018, region 1 offset 1019, region 1 offset 1004, region 1 offset 1005, region 1 offset 1006, region 1 offset 1007, region 1 offset 1020, region 1 offset 1021, region 1 offset 1022, region 1 offset 1023)
+  agent edit: the agent drafts the harness from the facts and the analysis's draft, up to 8 round(s)
+  agent edit round 1: HARNESS_CHECK_FAILED -- C1: region 1 offset 324 is 0x00 at F's entry, the carve has 0x20; C1: region 1 offset 325 is 0x00 at F's entry, the carve has 0x20; C1: region 1 offset 326 is 0
+  round 1: HARNESS_CHECK_FAILED -- C1: region 1 offset 324 is 0x00 at F's entry, the carve has 0x20; C1: region 1 offset 325 is 0x00 at F's entry, the carv
+  cost: $5.14 spent on this task by every agent, of which $2.36 by this one
+  agent edit round 2: C1-C3 and the domain lock pass (0 addition(s), domain widened by 0); derivation checks C4
+  native enumeration does not apply: the module passes pointers to __assert_fail, which the gate does not see, so every one of the 28 domain bytes counts as live: 26959946667150639794667015087019630673637144422540572481103610249216 inputs
+  round 2: contract ADMITTED (17813 paths, 3865.4s)
+  loop: V yes, 20 of 312 violating path(s) at the reported access | VAL 291 of 291 confirmed | COV complete | BRANCH claude_opus_4_6__stage4_passed 996:no-false 1006:no-true; gemini_3_1_pro__stage4_passed 985:no-false 985:no-false 996:no-true 996:no-true 1005:no-true; gpt_5_4_codex__stage4_passed 988:no-false 988:no-false 999:no-true 1007:no-true | exploration partial
+  domain: not recorded, 0 location(s) free, 0 held, 2 step(s)
+  PROVENANCE: agent-edited (patch-blind) (agent rounds 2, agent calls 2, cost 6.1864) label=partial
+
+contract admitted after 2 round(s)
+  bound declared by the harness: (not found)
+  domain: 17813 paths, exploration PARTIAL
+  violation: 291 path(s), witness b'\xd5\x07\x00\x00\x00\x00\x00\x00\xd8\x03\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x01\x00\x00\x00\x04\x00\x00'
+  bound checked on the reported input under the sanitizer: reproduces the report, and M fails on it, 0 missed, 0 spurious
+  loop: exploration partial; V, VAL and C4 hold; COV complete
+  harness kept as harness_arvo3862_agent.c, contract as contract_arvo3862_N28_sink.json
+  budget: 2 of 11 round(s), 5802.8s; agent: 2 call(s), 3392.4s, 42 in / 205325 out tokens, $6.1864
+DOMAIN_DERIVED arvo3862 N=28 (declared by contract synthesis, not given) 2026-11-29T11:20:35+00:00

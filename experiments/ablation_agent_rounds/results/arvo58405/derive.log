@@ -1,0 +1,33 @@
+contract synthesis: synthesising a harness for pdfi_read_cff_real, domain = chosen by the agent, up to 11 rounds
+proposer: carve
+
+  loop: facts from facts.py; F's call tree 2 function(s); COV asks for slice lines 691 692 703 706 709 712 713 716 724 727 730 733 734 737 744, claude_opus_4_6__stage4_passed 691 692 696, gemini_3_1_pro__stage4_passed 691 692 696, gpt_5_4_codex__stage4_passed 691 692 696 699 701 702 705 708 711 715 719 722 723 726 729 732 736 740 744 746 748, patched 691 692 696
+  encoding round 1: 0 source(s) translated, 0 admitted
+  encoding round 2: 0 source(s) translated, 0 admitted
+  relaxation: no domain (the dependency analysis of the reported access marks no contributing byte); the analysis's plan stands
+  domain agent round 1: region 0 offset 62766 -- the gate passes
+  round 1: DOMAIN_WIDTH -- the domain agent's gated plan has 1 deciding byte(s), the run's input 2: synthesis runs again at N=1
+
+DOMAIN_WIDTH: the domain agent's gated plan has 1 deciding byte(s), the run's input 2: synthesis runs again at N=1
+contract synthesis: synthesising a harness for pdfi_read_cff_real, domain = all 1-byte inputs, up to 11 rounds
+proposer: carve
+
+  loop: facts from facts.py; F's call tree 2 function(s); COV asks for slice lines 691 692 703 706 709 712 713 716 724 727 730 733 734 737 744, claude_opus_4_6__stage4_passed 691 692 696, gemini_3_1_pro__stage4_passed 691 692 696, gpt_5_4_codex__stage4_passed 691 692 696 699 701 702 705 708 711 715 719 722 723 726 729 732 736 740 744 746 748, patched 691 692 696
+  domain agent: the gated plan of 1 deciding byte(s) from the run at another width (region 0 offset 62766)
+  agent edit: the agent drafts the harness from the facts and the analysis's draft, up to 8 round(s)
+  agent edit round 1: C1-C3 and the domain lock pass (0 addition(s), domain widened by 0); derivation checks C4
+  round 1: contract ADMITTED (43 paths, 155.4s)
+  loop: V yes, 16 of 18 violating path(s) at the reported access | VAL 18 of 18 confirmed | COV complete | BRANCH gpt_5_4_codex__stage4_passed 711:no-true 718:no-true 733:no-true 745:no-true 752:no-true 759:no-true 774:no-true | exploration exhaustive
+  domain: the agent's domain, accepted after 1 round(s), 0 location(s) free, 0 held, 0 step(s)
+  PROVENANCE: agent-edited (patch-blind) (agent rounds 1, agent calls 1, cost 0.1871) label=exhaustive
+  frontier: on, the specification run has the same 43 path(s) with it and none ends at a call the PoC run never reached (cff_atof); a candidate's path that runs on to such a call ends there
+
+contract admitted after 1 round(s)
+  bound declared by the harness: (not found)
+  domain: 43 paths, exploration completed
+  violation: 18 path(s), witness b'\x13'
+  bound checked on the reported input under the sanitizer: reproduces the report, and M fails on it, 0 missed, 0 spurious
+  loop: exploration exhaustive; V, VAL and C4 hold; COV complete
+  harness kept as harness_arvo58405_agent.c, contract as contract_arvo58405_N1_sink.json
+  budget: 1 of 11 round(s), 155.4s; agent: 1 call(s), 82.6s, 4 in / 5769 out tokens, $0.1871
+DOMAIN_DERIVED arvo58405 N=1 (declared by contract synthesis, not given) 2026-11-29T06:58:17+00:00

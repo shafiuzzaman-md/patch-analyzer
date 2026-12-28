@@ -1,0 +1,37 @@
+{
+  "name": "tlv",
+  "function": "parse_tlv",
+  "ret": "int",
+  "params": [
+    [
+      "const unsigned char *",
+      "a_buf"
+    ],
+    [
+      "size_t",
+      "a_len"
+    ],
+    [
+      "int *",
+      "a_out"
+    ]
+  ],
+  "sink_arg": 0,
+  "dir": "tlv",
+  "vulnerable": "vul.c",
+  "replay_call": "{ int o = 0; int r = parse_tlv_vul(VPBUF, VPLEN, &o); vp_obs = ((long long)r << 32) ^ (unsigned)o; }",
+  "truth_call": "{ int o = 0; int r = FN(buf, n, &o); vp_obs = ((long long)r << 32) ^ (unsigned)o; }",
+  "caller": "caller.c",
+  "caller_function": "parse_record",
+  "caller_harness": "harness_caller.c",
+  "expect": {
+    "patched": "PATCH_VERIFIED",
+    "overbroad": "FIXES_BUT_CHANGES",
+    "halffix": "STILL_CRASHES",
+    "noop": "STILL_CRASHES"
+  },
+  "poc": {
+    "2": "0001",
+    "3": "000200"
+  }
+}

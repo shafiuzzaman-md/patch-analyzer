@@ -1,0 +1,21 @@
+stubval_DERIVE - arvo54811 N=4 2026-12-06T23:23:16+00:00 S=$RUNS_ROOT/tmp/stubval/scratch/derive_arvo54811
+specification run for xml_check_first_element_from_data (arvo54811), domain = all 4-byte inputs
+harness: harness_arvo54811_agent.c  exploration budget 300s
+
+[exploration]      510 paths, 649502 solver queries, exploration completed
+[precondition]     NOT COUNTED: the harness evaluates a klee_assume and the domain is too large to run through it in full; its size is what the counter measures over the paths
+[write set]        the call writes [0] byte(s), read off the undo log
+[coverage]         the domain reaches 13 of the function's 51 basic blocks (26%)
+[poc]              the reported crashing input b'\x00\x02\x00\x00' (found by the search through the harness): faults under the guard page: yes; the declared bound fires on it: yes; 135 check(s) inside the function
+[reachability]     the crash is reproduced; the symbolic run violates the bound on 1 path(s)
+[sink object]      engine-owned, 528 byte(s): a redzone of 8, 512 byte(s) at offset 8, the input elsewhere, a redzone of 8; declared E at offset 520
+[bounds checks]    218 access check(s) over 5 function(s): xml_check_first_element_from_data 135, g_strstr_len 38, shim_memcmp 20, shim_memchr 17, shim_strlen 8
+
+[bound validation] the harness declares a span of 512 byte(s) for an object of 4
+                   replayed the reported input under the sanitizer: reproduces the report, and M fails on it through both oracles
+                   the declared bound fires on 1 of them
+                   reads past the end that it misses:    0
+                   reads it flags that never went past:  0
+                   every path replayed on its own witness: 510 path(s), 0 disagreeing with the symbolic run
+
+contract ADMITTED, written to contract_arvo54811_N4_sink.json  (18.9s)

@@ -1,0 +1,39 @@
+target arvo38764: read_children  fault_line=1020 is_write=False sink_arg=0
+  vul.ll: 458024 bytes (compiled in patch-verifier:symbolic-tools)
+  slice: ok (column 11)
+  capture: 6 rule(s) from F's callees' reads (Step 9), 0 from F's own reads on every path (Step 10); callee_rules_dropped=9 (depth 9)
+  capture: read_children(struct archive_read * a, struct file_info * parent)
+  capture: criteria-directed (12 follow-rule(s)); off-criteria words left as a null frontier
+  capture: the probed project builds
+  capture: the PoC reached read_children; 1 call(s) before the fault
+  capture: run 1: 0s, 4 regions, 13368 bytes
+  capture: 127 pointer word(s) name a function of the program
+  capture: the reported object is a block F got from a callee ({'name': '__archive_read_ahead', 'seq': 0}), region 4
+  capture: the results' trees bounded to F's reads: 68580 of 68580 recorded byte(s) kept; as recorded: __archive_read_ahead, parse_file_info
+  capture: recorded 5 call result(s) of 7 callee(s) after the carved entry
+  capture: unreplayed_writes=18 (callees: heap_add_entry, parse_file_info; 0 call(s) unchecked)
+  capture: aliases_not_kept=4 (copies of one PoC-run block made for different calls: a write through one is not seen through the other)
+
+== arvo38764 carve ==
+regions: 5, total bytes: 144440
+  [0] target a size=2536 alloc=2536 own=True ptrs=3 unres=46
+  [1] arg parent size=304 alloc=304 own=True ptrs=1 unres=2
+  [2] path size=2336 alloc=2576 own=True ptrs=4 unres=0 TRUNCATED
+  [3] path a size=8192 alloc=8192 own=True ptrs=1 unres=0
+  [4] target size=131072 alloc=131072 own=True ptrs=0 unres=0
+target_region: 4  object_size(report)=131072
+target region alloc_size matches report object size: True
+fault_addr: 139766491772928 in_region=None
+args:
+  0 a ptr {'to_region': 0, 'to_off': 0}
+  1 parent ptr {'to_region': 1, 'to_off': 0}
+  capture: carved 5 region(s) into <run root>/stage/attempt4/targets_arvo38764/arvo38764/carve.json (target region 4); CarveProposer builds the harness from it
+
+=== CARVE SUMMARY ===
+regions=5 total_bytes=144440 target_region=4 object_size(report)=131072 n_rules=12
+  [0] target size=2536 alloc=2536 ptrs=3 unres=46
+  [1] arg size=304 alloc=304 ptrs=1 unres=2
+  [2] path size=2336 alloc=2576 ptrs=4 unres=0
+  [3] path size=8192 alloc=8192 ptrs=1 unres=0
+  [4] target size=131072 alloc=131072 ptrs=0 unres=0
+faulting={'fault_addr': '139766491772928', 'in_region': None, 'in_region_off': None} args=[{'index': 0, 'name': 'a', 'kind': 'ptr', 'to_region': 0, 'to_off': 0}, {'index': 1, 'name': 'parent', 'kind': 'ptr', 'to_region': 1, 'to_off': 0}]

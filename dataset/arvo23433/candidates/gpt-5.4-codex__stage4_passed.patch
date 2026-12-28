@@ -1,0 +1,42 @@
+--- a/src/ccbord.c
++++ b/src/ccbord.c
+@@ -651,7 +651,7 @@
+ pixGetCCBorders(PIX      *pixs,
+                 BOX      *box)
+ {
+-l_int32   allzero, i, x, xh, w, nh;
++l_int32   allzero, i, x, xh, xmax, w, nh;
+ l_int32   xs, ys;   /* starting hole border pixel, relative in pixs */
+ l_uint32  val;
+ BOX      *boxt, *boxe;
+@@ -726,13 +726,20 @@
+             L_WARNING("no hole pixel found!\n", procName);
+             continue;
+         }
+-        for (x = xh + boxt->x; x < w; x++) {  /* look for (fg) border pixel */
++        xmax = L_MIN(w - 1, boxt->x + boxt->w);
++        for (x = xh + boxt->x; x <= xmax; x++) {  /* look for (fg) border pixel */
+             pixGetPixel(pixs, x, ys, &val);
+             if (val == 1) {
+                 xs = x;
+                 break;
+             }
+         }
++        if (x > xmax) {
++            L_WARNING("no hole border pixel found!\n", procName);
++            boxDestroy(&boxt);
++            pixDestroy(&pixt);
++            continue;
++        }
+         boxe = boxCreate(boxt->x - 1, boxt->y - 1, boxt->w + 2, boxt->h + 2);
+ #if  DEBUG_PRINT
+         boxPrintStreamInfo(stderr, box);
+@@ -1080,6 +1087,8 @@
+         pos = (qpos + i) % 8;
+         npx = px + xpostab[pos];
+         npy = py + ypostab[pos];
++        if (npx < 0 || npx >= w || npy < 0 || npy >= h)
++            continue;
+         line = data + npy * wpl;
+         val = GET_DATA_BIT(line, npx);
+         if (val) {

@@ -1,0 +1,34 @@
+target arvo36908: read_config  fault_line=823 is_write=False sink_arg=0
+  vul.ll: 366223 bytes (compiled in patch-verifier:symbolic-tools)
+  slice: ok (column 17)
+  capture: 0 rule(s) from F's callees' reads (Step 9), 0 from F's own reads on every path (Step 10); callee_rules_dropped=3 (depth 3)
+  capture: read_config(const char * filename, struct config_line * line_handler, int when)
+  capture: criteria-directed (2 follow-rule(s)); off-criteria words left as a null frontier
+  capture: the probed project builds
+  capture: the PoC reached read_config; 1 call(s) before the fault
+  capture: run 1: 0s, 2 regions, 76 bytes
+  capture: the reported object is a block F got from a callee ({'name': 'rcfg_fgets', 'seq': 0}), region 2
+  capture: the results' trees bounded to F's reads: 29380 of 29736 recorded byte(s) kept; as recorded: rcfg_fgets, rcfg_realloc
+  capture: recorded 3 call result(s) of 27 callee(s) after the carved entry
+  capture: aliases_not_kept=2 (copies of one PoC-run block made for different calls: a write through one is not seen through the other)
+
+== arvo36908 carve ==
+regions: 3, total bytes: 332
+  [0] target filename size=28 alloc=28 own=True ptrs=0 unres=0
+  [1] arg line_handler size=48 alloc=None own=False ptrs=0 unres=0
+  [2] target size=256 alloc=256 own=True ptrs=0 unres=0
+target_region: 2  object_size(report)=256
+target region alloc_size matches report object size: True
+fault_addr: 106721347371071 in_region=None
+args:
+  0 filename ptr {'to_region': 0, 'to_off': 0}
+  1 line_handler ptr {'to_region': 1, 'to_off': 0}
+  2 when int {'value': 0}
+  capture: carved 3 region(s) into <run root>/stage/attempt2/targets_arvo36908/arvo36908/carve.json (target region 2); CarveProposer builds the harness from it
+
+=== CARVE SUMMARY ===
+regions=3 total_bytes=332 target_region=2 object_size(report)=256 n_rules=2
+  [0] target size=28 alloc=28 ptrs=0 unres=0
+  [1] arg size=48 alloc=None ptrs=0 unres=0
+  [2] target size=256 alloc=256 ptrs=0 unres=0
+faulting={'fault_addr': '106721347371071', 'in_region': None, 'in_region_off': None} args=[{'index': 0, 'name': 'filename', 'kind': 'ptr', 'to_region': 0, 'to_off': 0}, {'index': 1, 'name': 'line_handler', 'kind': 'ptr', 'to_region': 1, 'to_off': 0}, {'index': 2, 'name': 'when', 'kind': 'int', 'value': 0}]

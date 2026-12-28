@@ -1,0 +1,72 @@
+Breakpoint 1 at 0x60b472: file core/parser/parse_content.c, line 216.
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 2312218149
+INFO: Loaded 1 modules   (82565 inline 8-bit counters): 82565 [0x1352650, 0x13668d5), 
+INFO: Loaded 1 PC tables (82565 PCs): 82565 [0x10a7e58,0x11ea6a8), 
+[New Thread 0x7ffff376e640 (LWP 1332)]
+/out/fuzz_parse_msg: Running 1 inputs 1 time(s) each.
+Running: /wp/38050/w/w_300d
+ENTRY buf=300d len=2
+=================================================================
+==1329==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x603000000141 at pc 0x00000060c114 bp 0x7fffffffc430 sp 0x7fffffffc428
+READ of size 1 at 0x603000000141 thread T0
+    #0 0x60c113  (/out/fuzz_parse_msg+0x60c113)
+    #1 0x5c725a  (/out/fuzz_parse_msg+0x5c725a)
+    #2 0x5d20cb  (/out/fuzz_parse_msg+0x5d20cb)
+    #3 0x5dd42b  (/out/fuzz_parse_msg+0x5dd42b)
+    #4 0x56c0b8  (/out/fuzz_parse_msg+0x56c0b8)
+    #5 0x459023  (/out/fuzz_parse_msg+0x459023)
+    #6 0x444792  (/out/fuzz_parse_msg+0x444792)
+    #7 0x44a45e  (/out/fuzz_parse_msg+0x44a45e)
+    #8 0x473d32  (/out/fuzz_parse_msg+0x473d32)
+    #9 0x7ffff7a5fd8f  (/lib/x86_64-linux-gnu/libc.so.6+0x29d8f)
+    #10 0x7ffff7a5fe3f  (/lib/x86_64-linux-gnu/libc.so.6+0x29e3f)
+    #11 0x41fa3d  (/out/fuzz_parse_msg+0x41fa3d)
+
+0x603000000141 is located 0 bytes to the right of 17-byte region [0x603000000130,0x603000000141)
+allocated by thread T0 here:
+    #0 0x521efd  (/out/fuzz_parse_msg+0x521efd)
+    #1 0x43a0a7  (/out/fuzz_parse_msg+0x43a0a7)
+    #2 0x444792  (/out/fuzz_parse_msg+0x444792)
+    #3 0x44a45e  (/out/fuzz_parse_msg+0x44a45e)
+    #4 0x473d32  (/out/fuzz_parse_msg+0x473d32)
+    #5 0x7ffff7a5fd8f  (/lib/x86_64-linux-gnu/libc.so.6+0x29d8f)
+
+SUMMARY: AddressSanitizer: heap-buffer-overflow (/out/fuzz_parse_msg+0x60c113) 
+Shadow bytes around the buggy address:
+  0x0c067fff7fd0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x0c067fff7fe0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x0c067fff7ff0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x0c067fff8000: fa fa 00 00 00 fa fa fa 00 00 00 fa fa fa 00 00
+  0x0c067fff8010: 00 fa fa fa 00 00 00 fa fa fa 00 00 00 00 fa fa
+=>0x0c067fff8020: 00 00 01 fa fa fa 00 00[01]fa fa fa fa fa fa fa
+  0x0c067fff8030: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x0c067fff8040: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x0c067fff8050: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x0c067fff8060: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x0c067fff8070: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+  Shadow gap:              cc
+==1329==ABORTING
+[Thread 0x7ffff376e640 (LWP 1332) exited]
+[Inferior 1 (process 1329) exited with code 01]

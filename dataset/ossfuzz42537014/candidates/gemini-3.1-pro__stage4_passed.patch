@@ -1,0 +1,60 @@
+--- a/gpac/src/media_tools/dash_client.c
++++ b/gpac/src/media_tools/dash_client.c
+@@ -10353,7 +10353,8 @@
+ 	}
+ 	if (dash->is_m3u8 && rep) {
+ 		char *ext;
+-		u32 i, len, last_num, last_non_num;
++		u32 i, len;
++		s32 last_num, last_non_num;
+ 		GF_MPD_SegmentURL *first_seg = gf_list_get(rep->segment_list->segment_URLs, 0);
+ 		//GF_MPD_SegmentURL *last_seg = gf_list_last(rep->segment_list->segment_URLs);
+ 		if (!first_seg) return NULL;
+@@ -10366,18 +10367,18 @@
+ 		gf_dynstrcat(&solved_template, first_seg->media, NULL);
+ 		if (ext) ext[0] = '.';
+ 		len = (u32) strlen(solved_template);
+-		last_num = last_non_num = 0;
++		last_num = last_non_num = -1;
+ 		for (i=len; i>0; i--) {
+ 			if (isdigit(solved_template[i-1])) {
+-				if (!last_num) last_num = i-1;
++				if (last_num == -1) last_num = i-1;
+ 			} else {
+-				if (last_num) {
++				if (last_num != -1) {
+ 					last_non_num = i-1;
+ 					break;
+ 				}
+ 			}
+ 		}
+-		if (!last_non_num || (last_num>=last_non_num+1)) {
++		if (last_num != -1) {
+ 			u32 num;
+ 			char szVal[100];
+ 			solved_template[last_num+1] = 0;
+@@ -10388,13 +10389,10 @@
+ 			if (!group->hls_start_num)
+ 				group->hls_start_num = num;
+ 
+-			if (!last_non_num)
+-				solved_template[0] = 0;
+-			else
+-				solved_template[last_non_num+1] = 0;
++			solved_template[last_non_num+1] = 0;
+ 
+-			if (len < last_num - last_non_num) {
+-				u32 pad = last_num - last_non_num - len;
++			if ((s32)len < last_num - last_non_num) {
++				u32 pad = last_num - last_non_num;
+ 				snprintf(szVal, 100, "$Number%%0%dd$", pad);
+ 				gf_dynstrcat(&solved_template, szVal, NULL);
+ 			} else {
+@@ -10403,6 +10401,7 @@
+ 			gf_dynstrcat(&solved_template, first_seg->media + last_num + 1, NULL);
+ 			return solved_template;
+ 		}
++		if (solved_template) gf_free(solved_template);
+ 
+ 	}
+ 

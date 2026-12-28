@@ -1,0 +1,18 @@
+[1] contract already admitted, reusing contract_arvo65212_N23_sink.json
+
+[1] C: extending contract_arvo65212_N23_sink.json once with the bytes 1 candidate(s)' changes decide on
+[1] C: noop: unchanged program
+[1] C: no candidate changes the function, so C is C_vul
+[1] C: noop is judged on contract_arvo65212_N23_sink.json
+[1] PoC on the candidate: the report reproduces (heap-buffer-overflow in _libssh2_kex_agree_instr): Incomplete fix, witnessed by the PoC
+
+contract for _libssh2_kex_agree_instr  (harness harness_arvo65212_agent.c, admitted: True)
+  bound         (not found)
+  exploration   1070 paths, completed: True
+  domain        None of 24519928653854221733733552434404946937899825954937634816 23-byte inputs admitted, None excluded, counted: True
+  coverage      23 of 24 blocks
+  poc           b'\x1c\x00\x00\x00\x00\x00\x00\x00.\x00\x00\x00\x00\x00\x00\x00,\x00\x00\x00\x00\x00\x00': faulted True, declared bound fired True
+  violation        present True, on 29 path(s)
+  validation    bound fires on 1 of 1071 replayed, missed 0, spurious 0
+  closure       5379 byte(s) from the agent: 36 macro(s), 7 type(s), 0 function(s)
+  synthesis     2 round(s): 1: COVERAGE_INCOMPLETE; 2: ADMITTED

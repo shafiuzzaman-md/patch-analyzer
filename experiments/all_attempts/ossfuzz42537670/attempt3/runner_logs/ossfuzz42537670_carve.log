@@ -1,0 +1,47 @@
+target ossfuzz42537670: pgp_calculate_and_store_fingerprint  fault_line=2786 is_write=True sink_arg=0
+  vul.ll: 399552 bytes (compiled in patch-verifier:symbolic-tools)
+  slice: ok (column 2)
+  capture: 4 rule(s) from F's callees' reads (Step 9), 0 from F's own reads on every path (Step 10); callee_rules_dropped=5 (depth 5)
+  capture: pgp_calculate_and_store_fingerprint(sc_card_t * card, time_t ctime, sc_cardctl_openpgp_keygen_info_t * key_info)
+  capture: criteria-directed (8 follow-rule(s)); off-criteria words left as a null frontier
+  capture: the probed project builds
+  capture: the PoC reached pgp_calculate_and_store_fingerprint; 1 call(s) before the fault
+  capture: run 1: 0s, 8 regions, 6748 bytes
+  capture: 65 pointer word(s) name a function of the program
+  capture: the reported object is a block F got from a callee ({'name': 'hz_alloc', 'seq': 1}), region 8
+  capture: the results' trees bounded to F's reads: 343 of 1257 recorded byte(s) kept; as recorded: hz_alloc
+  capture: recorded 13 call result(s) of 10 callee(s) after the carved entry
+  capture: aliases_not_kept=5 (copies of one PoC-run block made for different calls: a write through one is not seen through the other)
+
+== ossfuzz42537670 carve ==
+regions: 9, total bytes: 6750
+  [0] target card size=1392 alloc=1392 own=True ptrs=1 unres=6
+  [1] arg key_info size=112 alloc=None own=False ptrs=2 unres=0
+  [2] path key_info size=128 alloc=128 own=True ptrs=0 unres=0
+  [3] path key_info size=4 alloc=4 own=True ptrs=0 unres=0
+  [4] path size=2808 alloc=2808 own=True ptrs=3 unres=1
+  [5] path card size=2176 alloc=None own=False ptrs=0 unres=0
+  [6] path card size=64 alloc=64 own=True ptrs=1 unres=2
+  [7] path card size=64 alloc=64 own=True ptrs=2 unres=3
+  [8] target size=2 alloc=2 own=True ptrs=0 unres=0
+target_region: 8  object_size(report)=2
+target region alloc_size matches report object size: True
+fault_addr: 88098369212504 in_region=None
+args:
+  0 card ptr {'to_region': 0, 'to_off': 0}
+  2 key_info ptr {'to_region': 1, 'to_off': 0}
+  1 ctime int {'value': 1796003378}
+  capture: carved 9 region(s) into <run root>/stage/attempt3/targets_ossfuzz42537670/ossfuzz42537670/carve.json (target region 8); CarveProposer builds the harness from it
+
+=== CARVE SUMMARY ===
+regions=9 total_bytes=6750 target_region=8 object_size(report)=2 n_rules=8
+  [0] target size=1392 alloc=1392 ptrs=1 unres=6
+  [1] arg size=112 alloc=None ptrs=2 unres=0
+  [2] path size=128 alloc=128 ptrs=0 unres=0
+  [3] path size=4 alloc=4 ptrs=0 unres=0
+  [4] path size=2808 alloc=2808 ptrs=3 unres=1
+  [5] path size=2176 alloc=None ptrs=0 unres=0
+  [6] path size=64 alloc=64 ptrs=1 unres=2
+  [7] path size=64 alloc=64 ptrs=2 unres=3
+  [8] target size=2 alloc=2 ptrs=0 unres=0
+faulting={'fault_addr': '88098369212504', 'in_region': None, 'in_region_off': None} args=[{'index': 0, 'name': 'card', 'kind': 'ptr', 'to_region': 0, 'to_off': 0}, {'index': 2, 'name': 'key_info', 'kind': 'ptr', 'to_region': 1, 'to_off': 0}, {'index': 1, 'name': 'ctime', 'kind': 'int', 'value': 1796003378}]

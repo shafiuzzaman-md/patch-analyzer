@@ -1,0 +1,65 @@
+{
+  "target": "log_sink_input",
+  "function": "parse_content_length",
+  "file": "/src/kamailio/src/core/parser/parse_content.c",
+  "calls_before_fault": 1,
+  "args": {
+    "buffer": {
+      "kind": "ptr",
+      "extent": 2,
+      "before": 15,
+      "measured": true,
+      "capped": false,
+      "addr": 105759274696975,
+      "bytes": "3320"
+    },
+    "end": {
+      "kind": "ptr",
+      "extent": 0,
+      "before": 17,
+      "measured": true,
+      "capped": false,
+      "addr": 105759274696977,
+      "bytes": ""
+    },
+    "length": {
+      "kind": "ptr",
+      "extent": 4,
+      "before": 0,
+      "measured": true,
+      "capped": false,
+      "addr": 140021402947616,
+      "bytes": "00000000"
+    }
+  },
+  "relations": [
+    {
+      "of": "end",
+      "to": "buffer",
+      "delta": 2,
+      "object": [
+        -15,
+        2
+      ]
+    }
+  ],
+  "signature": [
+    {
+      "type": "char * const",
+      "name": "buffer"
+    },
+    {
+      "type": "const char * const",
+      "name": "end"
+    },
+    {
+      "type": "int * const",
+      "name": "length"
+    }
+  ],
+  "crash": {
+    "kind": "heap-buffer-overflow",
+    "file": "/src/kamailio/src/core/parser/parse_content.c",
+    "line": 251
+  }
+}

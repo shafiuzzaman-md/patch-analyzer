@@ -1,0 +1,109 @@
+{
+ "ok": true,
+ "additions": [],
+ "evidence": {
+  "range": [],
+  "replay": []
+ },
+ "advice": [],
+ "constrained": {
+  "objects": [],
+  "by_kind": {},
+  "unrecorded": [],
+  "assumes": 1,
+  "domain": {
+   "bytes": 48,
+   "constrained": 0,
+   "free": 48
+  }
+ },
+ "stub_plan": {
+  "entries": {
+   "_dwarf_object_read_random": {
+    "influences": "vulnerability",
+    "preserves": "symbolic",
+    "constraint": "source dwarf_object_read_common.c:77, dwarf_object_read_common.c:84, dwarf_object_read_common.c:89, dwarf_object_read_common.c:95, dwarf_object_read_common.c:97",
+    "bound": "res in {0,1}",
+    "the replay answers only the exact arguments it was recorded with (fd": "4, offset=100, size=15, filesize=1961 at dwarf_elf_load_headers.c:1734-1735)",
+    "writes": "the symbolic res (input bytes 24-27, decides the branch at line 1736) and, constraint=recorded, the PoC's own 15-byte block into data (arg1, feeds va/gseca/gsecb at 1759-1790) and the zeroed *errc (arg5)."
+   },
+   "malloc": {
+    "influences": "vulnerability (its non-null return gates lines 1712/1717/1722/ 1728/1741, and feeds the free() at 1719)",
+    "preserves": "alloc",
+    "constraint": "recorded (the two calls answer only the exact sizes recorded, 15 at line 1711 and 24 at line 1740",
+    "writes": "a fresh non-null block at least that size, content never read before read_gs_section_group itself stores into it."
+   }
+  },
+  "checked": []
+ },
+ "C3": {
+  "ok": true,
+  "failures": []
+ },
+ "C1": {
+  "ok": true,
+  "failures": [],
+  "additions": [],
+  "stub_state": {}
+ },
+ "C2": {
+  "ok": true,
+  "failures": []
+ },
+ "domain": {
+  "ok": true,
+  "failures": [],
+  "locations_draft": 44,
+  "locations_agent": 44,
+  "widened": 0,
+  "widened_at": [],
+  "agent_at": [
+   "(0, 144)",
+   "(0, 145)",
+   "(0, 146)",
+   "(0, 147)",
+   "(0, 148)",
+   "(0, 149)",
+   "(0, 150)",
+   "(0, 151)",
+   "(0, 16)",
+   "(0, 17)",
+   "(0, 18)",
+   "(0, 19)",
+   "(0, 40)",
+   "(0, 41)",
+   "(0, 42)",
+   "(0, 43)",
+   "(0, 44)",
+   "(0, 45)",
+   "(0, 46)",
+   "(0, 47)",
+   "(1, 100)",
+   "(1, 101)",
+   "(1, 102)",
+   "(1, 103)",
+   "(1, 48)",
+   "(1, 49)",
+   "(1, 50)",
+   "(1, 51)",
+   "(1, 52)",
+   "(1, 53)",
+   "(1, 54)",
+   "(1, 55)",
+   "(1, 56)",
+   "(1, 57)",
+   "(1, 58)",
+   "(1, 59)",
+   "(1, 60)",
+   "(1, 61)",
+   "(1, 62)",
+   "(1, 63)",
+   "(1, 96)",
+   "(1, 97)",
+   "(1, 98)",
+   "(1, 99)"
+  ]
+ },
+ "stub_state": {},
+ "message": ""
+}

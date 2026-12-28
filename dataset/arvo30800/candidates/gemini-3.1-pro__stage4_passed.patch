@@ -1,0 +1,23 @@
+--- a/opensc/src/libopensc/card-iasecc.c
++++ b/opensc/src/libopensc/card-iasecc.c
+@@ -1180,6 +1180,10 @@
+ 
+ 	sc_log(ctx, "ACLs(%"SC_FORMAT_LEN_SIZE_T"u) '%s'", taglen,
+ 	       sc_dump_hex(acls, taglen));
++
++	if (taglen == 0)
++		LOG_TEST_RET(ctx, SC_ERROR_INVALID_DATA, "ACLs tag too short");
++
+ 	mask = 0x40, offs = 1;
+ 	for (ii = 0; ii < 7; ii++, mask /= 2)  {
+ 		unsigned char op = file->type == SC_FILE_TYPE_DF ? ops_DF[ii] : ops_EF[ii];
+@@ -1187,6 +1191,9 @@
+ 		if (!(mask & acls[0]))
+ 			continue;
+ 
++		if ((size_t)offs >= taglen)
++			LOG_TEST_RET(ctx, SC_ERROR_INVALID_DATA, "ACLs tag too short");
++
+ 		sc_log(ctx, "ACLs mask 0x%X, offs %i, op 0x%X, acls[offs] 0x%X", mask, offs, op, acls[offs]);
+ 		if (op == 0xFF)   {
+ 			;

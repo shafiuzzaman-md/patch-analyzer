@@ -1,0 +1,61 @@
+{
+ "ok": true,
+ "additions": [],
+ "evidence": {
+  "range": [],
+  "replay": []
+ },
+ "advice": [],
+ "constrained": {
+  "objects": [],
+  "by_kind": {},
+  "unrecorded": [],
+  "assumes": 2,
+  "domain": {
+   "bytes": 10,
+   "constrained": 0,
+   "free": 10
+  }
+ },
+ "stub_plan": {
+  "entries": {
+   "shim_memcmp": {
+    "influences": "vulnerability",
+    "preserves": "summary",
+    "constraint": "type",
+    "writes": "the int it returns, which cdp_decode compares to 0 at lines 358 and 361 (CDP/FDP multicast address match)",
+    "how": "no definition of shim_memcmp exists in the program's tree (callee_effects: defined_in=null), so its return is summarized from its type (a 32-bit int) alone: every call it makes (both the cdpaddr check at line 358 and, when reached, the fdpaddr check at line 361) returns the same symbolic value, taken verbatim from input bytes 0-3 (the domain plan's \"return of shim_memcmp\"), with no narrowing beyond the klee_assume <=1 the domain plan itself already carries (vp_domain_rule) so neither call's outcome is fixed independently of the input."
+   }
+  },
+  "checked": []
+ },
+ "C3": {
+  "ok": true,
+  "failures": []
+ },
+ "C1": {
+  "ok": true,
+  "failures": [],
+  "additions": [],
+  "stub_state": {}
+ },
+ "C2": {
+  "ok": true,
+  "failures": []
+ },
+ "domain": {
+  "ok": true,
+  "failures": [],
+  "locations_draft": 3,
+  "locations_agent": 3,
+  "widened": 0,
+  "widened_at": [],
+  "agent_at": [
+   "('arg', 2)",
+   "(0, 12)",
+   "(0, 13)"
+  ]
+ },
+ "stub_state": {},
+ "message": ""
+}

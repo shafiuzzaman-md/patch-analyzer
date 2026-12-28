@@ -1,0 +1,39 @@
+[2] judging the candidate  (domain pinned to the declared input, for counting)
+target arvo58405: pdfi_read_cff_real    candidate: claude_opus_4_6__stage4_passed.c    domain: all 1-byte inputs
+contract:  C_vul, contract_arvo58405_N1_sink.json
+contract:  bound (not found), harness harness_arvo58405_agent.c, violation on 18 path(s), checked on the reported input under the sanitizer: reproduces the report, and M fails on it
+[2] buf, a local of pdfi_read_cff_real, takes the engine's object in both versions (local_rewrite.py)
+[2] own harness: the candidate's own PoC run gives the shared pre-state, object and call results, so its own harness is the shared one
+
+[2] syntactic diff: 39 blocks aligned, 1 removed, 1 added
+[2] the changed code reads none of the object, so varying the object cannot exercise it (the changed code reads nothing of the object)
+[2] the change depends on nothing beyond the declared object
+[2] probes: 1 region + 89 bound on the vulnerable side, 1 + 89 on the candidate
+[2] object-gated access checks by function: vulnerable cff_atof 15, pdfi_read_cff_real 74; candidate cff_atof 15, pdfi_read_cff_real 74
+
+[2] symbolic run: 43 classified paths in 12.4s, exploration completed
+[2] cut points: 0 (off)
+[2] observation: [5, 6, 7, 65, 66, 68] byte(s) per path, from the log
+[2] past_recording=0: path(s) on which a replayed callee was called past its recording and returned a stub's zero
+[2] returned pointers the pairing did not cover, by their pointees: 0 the same, 35 differing, 0 NULL beside a known block, 0 into memory the run does not know
+[2] replay_mismatch=0: path(s) on which a replayed callee got an argument other than the one its result was recorded with
+[2] path classes: {'effects_agree': 8, 'crash_removed': 18, 'effects_differ': 17}
+[2] the changed code ran on 43 of 43 path(s) of C_vul
+[2] the candidate's change: 1 of 1 line(s) of f it touches reached, 1 of 1 of its own changed lines
+BUDGET: {"base": 20, "escalated": null, "verdict_from": 20, "base_limits": {"time": 20, "memory": 8000, "solver": "z3", "optimize_array": "all"}, "base_stopped_by": [], "verdict_rests_on": {"time": 20, "memory": 8000, "solver": "z3", "optimize_array": "all"}, "sym_cap": {"base": {"block": 65536, "target": 0}, "escalated": null, "verdict_from": {"block": 65536, "target": 0}}}
+RECORDING: {"aliases_not_kept": 0, "callees": [], "replay": false, "rw_on_input": 0, "unchecked_calls": 0, "unreplayed_writes": 0}
+[2] havoc stubs model the callee's return value and the direct pointees of its pointer arguments only; writes to globals and below those pointees are not modelled (the same gap as the zero stub)
+
+VERDICT: Complete fix but functionality differs   [EXHAUSTIVE]
+HARNESS: own
+PROVENANCE: agent-edited (patch-blind) (agent rounds 1, agent calls 1, cost 0.1871) loop=exhaustive coverage=full
+HAVOC: havoc_paths=0 havoc_callees=- havoc_misaligned=0 havoc_args_differ=0
+PAST_RECORDING: 0
+  violation (the reported bug was reproduced): True
+  crashing inputs the patch fixes:      18 path(s)
+  clean inputs whose behaviour changed: 17 path(s)
+  inputs on which it still reads past:  0 path(s)
+  handed to patch impact analysis: 43 classified path(s)
+  witness, crash fixed: b'\x00'  (test000008)
+  witness, behaviour changed: b'\x0c'  (test000012)
+[2] phase time: 13.4s of 20s allowed for the exploration

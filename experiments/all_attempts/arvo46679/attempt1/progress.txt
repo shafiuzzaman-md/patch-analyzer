@@ -1,0 +1,42 @@
+arvo46679 DISK_WAIT / 98% 2026-11-29T03:46:45+00:00
+== arvo46679 start 2026-11-29T05:27:31+00:00
+arvo46679 HEADER_MODULE arvo46679: the module is a translation unit; nothing to do 2026-11-29T05:27:32+00:00
+arvo46679 REPORT_OBJECT kept: the checker's base is already the local 'recvbuf' 2026-11-29T05:27:32+00:00
+arvo46679 BOUNDARY {"appended": [], "missing": [], "files": ["vul.c", "claude_opus_4_6__stage4_passed.c", "gemini_3_1_pro__stage4_passed.c", "gpt_5_4_codex__stage4_passed.c", "noop.c", "patched.c"]} 2026-11-29T05:27:32+00:00
+PPOC arvo46679 patched ok reproduced=False crashed=False kind=None  2026-11-29T05:30:48+00:00
+PPOC arvo46679 claude_opus_4_6__stage4_passed ok reproduced=False crashed=False kind=None  2026-11-29T05:30:48+00:00
+PPOC arvo46679 gemini_3_1_pro__stage4_passed ok reproduced=False crashed=False kind=None  2026-11-29T05:30:48+00:00
+PPOC arvo46679 gpt_5_4_codex__stage4_passed ok reproduced=False crashed=False kind=None  2026-11-29T05:30:48+00:00
+PPOC arvo46679 noop ok reproduced=True crashed=True kind=stack-buffer-overflow  2026-11-29T05:30:48+00:00
+L_AGENT_DERIVE arvo46679 2026-11-29T05:30:50+00:00
+AGENT_CALLS arvo46679 1 2026-11-29T06:36:05+00:00
+LOOP arvo46679 exploration exhaustive; V, VAL and C4 hold; COV complete 2026-11-29T06:36:05+00:00
+PROVENANCE arvo46679 agent-edited (patch-blind) rounds=1 calls=1 cost=1.8335 label=exhaustive coverage_missing={"slice_missing":[],"impacted_missing":{},"branch_partial":{"claude_opus_4_6__stage4_passed":[{"line":928,"true":true,"false":false}],"gpt_5_4_codex__stage4_passed":[{"line":928,"true":true,"false":false}]},"env_null":0} 2026-11-29T06:36:05+00:00
+DRAFT arvo46679 not recorded 2026-11-29T06:36:05+00:00
+RECAP_DONE arvo46679 RECAP {'status': 'ok', 'carve': '<run root>/stage/attempt1/targets_arvo46679/arvo46679/impact_carve/carve.json', 'regions': 4, ' 2026-11-29T06:36:41+00:00
+OWNCAP arvo46679 _vul_again ok  2026-11-29T06:43:10+00:00
+OWNCAP arvo46679 patched ok  2026-11-29T06:43:10+00:00
+OWNCAP arvo46679 claude_opus_4_6__stage4_passed ok  2026-11-29T06:43:10+00:00
+OWNCAP arvo46679 gemini_3_1_pro__stage4_passed ok  2026-11-29T06:43:10+00:00
+OWNCAP arvo46679 gpt_5_4_codex__stage4_passed ok  2026-11-29T06:43:10+00:00
+OWNCAP arvo46679 noop same-program 2026-11-29T06:43:10+00:00
+OWNCAP_IMPACT arvo46679 _vul_again ok  2026-11-29T06:43:10+00:00
+OWNCAP_IMPACT arvo46679 patched ok  2026-11-29T06:43:10+00:00
+OWNCAP_IMPACT arvo46679 claude_opus_4_6__stage4_passed ok  2026-11-29T06:43:10+00:00
+OWNCAP_IMPACT arvo46679 gemini_3_1_pro__stage4_passed ok  2026-11-29T06:43:10+00:00
+OWNCAP_IMPACT arvo46679 gpt_5_4_codex__stage4_passed ok  2026-11-29T06:43:10+00:00
+OWNCAP_IMPACT arvo46679 noop same-program 2026-11-29T06:43:10+00:00
+CANDIDATE_SIDE arvo46679 claude_opus_4_6__stage4_passed:calls=1,cost=0.8227,harness=own gemini_3_1_pro__stage4_passed:calls=1,cost=0.5358,harness=own gpt_5_4_codex__stage4_passed:calls=1,cost=0.5585,harness=own noop:calls=0,cost=0.0,harness=own patched:calls=2,cost=2.0197,harness=own 2026-11-29T08:25:51+00:00
+arvo46679 agent_ready:  2026-11-29T08:25:51+00:00
+arvo46679 claude_opus_4_6__stage4_passed: arvo46679_claude_opus_4_6__stage4_passed_N12: Complete fix but functionality differs [EXHAUSTIVE] own  exit 0  987s  2026-11-29T08:25:51+00:00
+CANDIDATE_PROVENANCE arvo46679 claude_opus_4_6__stage4_passed agent-edited (saw patches) rounds=1 calls=1 cost=$0.8227 trigger=REVIEW 2026-11-29T08:25:51+00:00
+arvo46679 cost_prior:  2026-11-29T08:25:51+00:00
+arvo46679 gemini_3_1_pro__stage4_passed: arvo46679_gemini_3_1_pro__stage4_passed_N12: Complete fix but functionality differs [PARTIAL] own  exit 0  2194s  2026-11-29T08:25:51+00:00
+CANDIDATE_PROVENANCE arvo46679 gemini_3_1_pro__stage4_passed agent-edited (saw patches) rounds=1 calls=1 cost=$0.5358 trigger=REVIEW 2026-11-29T08:25:51+00:00
+arvo46679 gpt_5_4_codex__stage4_passed: arvo46679_gpt_5_4_codex__stage4_passed_N12: Complete fix but functionality differs [EXHAUSTIVE] own  exit 0  1743s  2026-11-29T08:25:51+00:00
+CANDIDATE_PROVENANCE arvo46679 gpt_5_4_codex__stage4_passed agent-edited (saw patches) rounds=1 calls=1 cost=$0.5585 trigger=REVIEW 2026-11-29T08:25:51+00:00
+arvo46679 noop: arvo46679_noop_N12: Incomplete fix [PARTIAL] own  exit 0  1922s  2026-11-29T08:25:51+00:00
+CANDIDATE_PROVENANCE arvo46679 noop analysis 2026-11-29T08:25:51+00:00
+arvo46679 patched: arvo46679_patched_N12: Complete fix and functionally equivalent [PARTIAL] own  exit 0  3217s  2026-11-29T08:25:51+00:00
+CANDIDATE_PROVENANCE arvo46679 patched agent-edited (saw patches) rounds=2 calls=2 cost=$2.0197 trigger=REVIEW 2026-11-29T08:25:51+00:00
+TASK_DONE arvo46679 2026-11-29T08:25:51+00:00

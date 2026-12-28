@@ -1,0 +1,21 @@
+stubval_DERIVE - arvo25885 N=4 2026-12-06T23:01:51+00:00 S=$RUNS_ROOT/tmp/stubval/scratch/derive_arvo25885
+specification run for hextoint (arvo25885), domain = all 4-byte inputs
+harness: harness_arvo25885_agent.c  exploration budget 300s
+
+[exploration]      7 paths, 589218 solver queries, exploration completed
+[precondition]     NOT COUNTED: the harness evaluates a klee_assume and the domain is too large to run through it in full; its size is what the counter measures over the paths
+[write set]        the call writes [0] byte(s), read off the undo log
+[coverage]         the domain reaches 5 of the function's 6 basic blocks (83%)
+[poc]              the reported crashing input b'\x06\x00\x00\x00' (found by the search through the harness): faults under the guard page: yes; the declared bound fires on it: yes; 15 check(s) inside the function
+[reachability]     the crash is reproduced; the symbolic run violates the bound on 1 path(s)
+[sink object]      engine-owned, 22 byte(s): a redzone of 8, 6 byte(s) at offset 8, the input elsewhere, a redzone of 8; declared E at offset 14
+[bounds checks]    118 access check(s) over 4 function(s): shim_strtol 63, shim_strncpy 25, hextoint 15, shim_digit 15
+
+[bound validation] the harness declares a span of 6 byte(s) for an object of 4
+                   replayed the reported input under the sanitizer: reproduces the report, and M fails on it through both oracles
+                   the declared bound fires on 1 of them
+                   reads past the end that it misses:    0
+                   reads it flags that never went past:  0
+                   every path replayed on its own witness: 7 path(s), 0 disagreeing with the symbolic run
+
+contract ADMITTED, written to contract_arvo25885_N4_sink.json  (4.8s)

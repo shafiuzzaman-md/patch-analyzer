@@ -1,0 +1,49 @@
+[2] judging the candidate  (domain pinned to the declared input, for counting)
+target arvo44034: pdfi_open_CIDFont_substitute_file    candidate: gpt_5_4_codex__stage4_passed.c    domain: the 12-byte inputs the harness admits, of 79228162514264337593543950336, as the counter measures them
+contract:  C_vul, contract_arvo44034_N12_sink.json
+contract:  bound (not found), harness harness_arvo44034_agent.c, violation on 10 path(s), checked on the reported input under the sanitizer: reproduces the report, and M fails on it
+[2] own harness: the candidate's own PoC run gives the shared pre-state, object and call results, so its own harness is the shared one
+
+[2] syntactic diff: 158 blocks aligned, 1 removed, 11 added
+[2] stubs: 8 function(s) the module calls and never defines, stood in by zero-returning stubs on both sides: vprr__pdfi_dict_get, gp_getenv, sfseek, sftell, sfread, sfclose, outwrite, pdfi_free_object
+[2] the change also depends on ctx (param 0), param 0.0.10.0.35.0.1, param 0.0.10.0.36.0.0, param 0.0.10.0.36.0.1, which the harness holds concrete
+[2] the change's impact is within the carved criteria (2 impact rule(s) all covered)
+[2] probes: 1 region + 758 bound on the vulnerable side, 11 + 775 on the candidate
+[2] object-gated access checks by function: vulnerable gs_identity_transfer 3, gs_mapped_transfer 5, mm_key_is 22, pdf_fontmap_lookup_cidfont 18, pdfi_countdown_impl 8, pdfi_countup_impl 5, pdfi_dict_get 42, pdfi_name_alloc 10, pdfi_open_CIDFont_substitute_file 573, pdfi_open_resource_file 16, pdfi_print_font_name 10, pdfi_print_string 8, sfilename 9, shim_strcpy 18, shim_strlen 8, vpic.0 1, vpic.1 1, vpic.2 1; candidate gs_identity_transfer 3, gs_mapped_transfer 5, mm_key_is 22, pdf_fontmap_lookup_cidfont 18, pdfi_countdown_impl 8, pdfi_countup_impl 5, pdfi_dict_get 42, pdfi_name_alloc 10, pdfi_open_CIDFont_substitute_file 590, pdfi_open_resource_file 16, pdfi_print_font_name 10, pdfi_print_string 8, sfilename 9, shim_strcpy 18, shim_strlen 8, vpic.0 1, vpic.1 1, vpic.2 1
+
+[2] symbolic run: 286 classified paths in 1460.7s, exploration completed
+[2] cut points: 0 (off)
+[2] paths that ended before the epilogue: {'ptr': 42, 'vpm': 10}
+[2]   attributed: 0 to the candidate, 10 to the vulnerable version, 42 to neither
+[2]   of the 10 killed in the vulnerable version, 10 carried the candidate's window record; the candidate had read past the bound on 0 of them
+[2] observation: [12] byte(s) per path, from the log
+[2] past_recording=0: path(s) on which a replayed callee was called past its recording and returned a stub's zero
+[2] replay_mismatch=0: path(s) on which a replayed callee got an argument other than the one its result was recorded with
+[2] not measured: ctx (param 0), param 0.0.10.0.35.0.1, param 0.0.10.0.36.0.0, param 0.0.10.0.36.0.1 (the debug info does not settle how to read it, or it is not one plain integer); nothing is claimed about these
+[2] path classes: {'effects_agree': 276, 'crash_removed': 10}
+[2] the changed code ran on 286 of 286 path(s) of C_vul
+[2] the candidate's change: 3 of 5 line(s) of f it touches reached, 9 of 16 of its own changed lines; not reached: 227 329 own 231 own 232 own 233 own 253 own 254 own 255 own 257
+[2] the candidate's change not reached: lines of f the change touches not reached: 227 329; the candidate's own changed lines not reached: 231 232 233 253 254 255 257; conditions of the change taken one way only: line 231: the true outcome is never taken; line 253: the true outcome is never taken; line 257: the true outcome is never taken; line 257: the true outcome is never taken
+[2] candidate-side edit on CANDIDATE_DELTA_NOT_REACHED: not accepted (the agent found no value of a held location that reaches the change (harness unchanged))
+[2] CHANGE_PARTLY_EXERCISED: 3 of 5 line(s) of f, 9 of 16 of its own; not reached: 227 329 own 231 own 232 own 233 own 253 own 254 own 255 own 257
+BUDGET: {"base": 1800, "escalated": null, "verdict_from": 1800, "base_limits": {"time": 1800, "memory": 8000, "solver": "z3", "optimize_array": "all"}, "base_stopped_by": [], "verdict_rests_on": {"time": 1800, "memory": 8000, "solver": "z3", "optimize_array": "all"}, "sym_cap": {"base": {"block": 65536, "target": 0}, "escalated": null, "verdict_from": {"block": 65536, "target": 0}}}
+RECORDING: {"aliases_not_kept": 0, "callees": [], "replay": true, "rw_on_input": 0, "unchecked_calls": 0, "unreplayed_writes": 0}
+[2] havoc stubs model the callee's return value and the direct pointees of its pointer arguments only; writes to globals and below those pointees are not modelled (the same gap as the zero stub)
+[2] RESTS_ON_CITED_SOURCE: fallback at src-vul/ghostpdl/pdf/pdf_font.c:761, src-vul/ghostpdl/pdf/pdf_font.c:763
+[2] candidate-side edit on REVIEW: not accepted (reviewed: the agent kept the harness unchanged, so the verdict stands)
+
+VERDICT: Complete fix and functionally equivalent   [PARTIAL]
+HARNESS: own
+PROVENANCE: agent-edited (patch-blind) (agent rounds 8, agent calls 16, cost 178.4882) loop=exhaustive coverage=partial (COVERAGE_INCOMPLETE: impacted 241)
+CANDIDATE_PROVENANCE: agent-edited (saw patches) rounds=1 calls=1 cost=$1.0495 trigger=REVIEW
+HAVOC: havoc_paths=315 havoc_callees=3935 havoc_misaligned=0 havoc_args_differ=0
+PAST_RECORDING: 0
+  domain: the 12-byte inputs the harness admits, of 79228162514264337593543950336; the counter measures how many, and the verdict is over those
+  violation (the reported bug was reproduced): True
+  crashing inputs the patch fixes:      10 path(s)
+  clean inputs whose behaviour changed: 0 path(s)
+  inputs on which it still reads past:  0 path(s)
+  flags: ['PATHS_UNCOUNTED', 'CHANGE_PARTLY_EXERCISED', 'RESTS_ON_CITED_SOURCE']
+  handed to patch impact analysis: 286 classified path(s)
+  witness, crash fixed: b'\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'  (test000319)
+[2] phase time: 3461.3s of 1800s allowed for the exploration

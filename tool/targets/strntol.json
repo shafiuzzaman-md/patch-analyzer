@@ -1,0 +1,46 @@
+{
+  "name": "strntol",
+  "function": "git__strntol64",
+  "ret": "int",
+  "params": [
+    [
+      "int64_t *",
+      "a_result"
+    ],
+    [
+      "const char *",
+      "a_nptr"
+    ],
+    [
+      "size_t",
+      "a_len"
+    ],
+    [
+      "const char **",
+      "a_endptr"
+    ],
+    [
+      "int",
+      "a_base"
+    ]
+  ],
+  "sink_arg": 1,
+  "dir": "strntol",
+  "headers": [
+    "shim.h"
+  ],
+  "vulnerable": "vul.c",
+  "replay_call": "int64_t vpr = 0; const char *vpe = 0;\n            git__strntol64_vul(&vpr, (const char *)VPBUF, VPLEN, &vpe, 0);",
+  "truth_call": "{ int64_t r = 0; const char *e = 0;\n        int rc = FN(&r, (const char *)buf, n, &e, 0);\n        vp_obs = ((long long)rc << 48) ^ (long long)r\n                 ^ ((long long)(e ? (e - (const char *)buf) : -1) << 32); }",
+  "expect": {
+    "patched": "PATCH_VERIFIED",
+    "overbroad": "FIXES_BUT_CHANGES",
+    "halffix": "STILL_CRASHES",
+    "noop": "STILL_CRASHES"
+  },
+  "poc": {
+    "2": "092b",
+    "3": "09092b",
+    "4": "2020202d"
+  }
+}

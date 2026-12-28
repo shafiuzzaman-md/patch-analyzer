@@ -1,0 +1,26 @@
+#!/bin/bash
+# Build wrapper inside the task's OSS-Fuzz image: gllvm (gclang++) at -O0 -g; drops optimization, LTO, sanitizers and -Werror;
+# keeps the image's libc++ (pointing the LLVM 12 bundle at the image's libc++ headers and libraries); libFuzzer links get our driver.
+args=("-stdlib=libc++"); fz=0; cxxlib=1
+for a in "$@"; do
+  case "$a" in
+    -fsanitize=fuzzer-no-link|-fsanitize=*fuzzer-no-link*) ;;
+    -fsanitize=fuzzer|-fsanitize=fuzzer,*|-fsanitize=*fuzzer*) fz=1 ;;
+    -O1|-O2|-O3|-Os|-Oz|-Ofast|-flto|-flto=*|-fsanitize=*|-fsanitize-*|-Werror|-Werror=*|-gline-tables-only) ;;
+    -stdlib=libc++) cxxlib=1; args+=("$a") ;;
+    *) args+=("$a") ;;
+  esac
+done
+echo "$PWD|$*" >> /w/cc_orig.log
+[ $fz = 1 ] && args+=("/w/driver.o")
+link=1; for a in "${args[@]}"; do case "$a" in -c|-S|-E|-M|-MM) link=0 ;; esac; done
+[ $link = 1 ] && args+=("-lpthread" "-ldl" "-lm")
+if [ "${UK_CLANG_MAJOR:-12}" -ge 16 ] && [ $cxxlib = 1 ]; then
+  args+=("-nostdinc++" "-isystem" "/opt/libcxx12/include/c++/v1"); [ $link = 1 ] && args+=("-L/opt/libcxx12/lib" "-lc++abi")
+elif [ $cxxlib = 1 ] && [ "${UK_CLANG_MAJOR:-12}" -ge 13 ]; then
+  args+=("-nostdinc++" "-isystem" "/usr/local/include/c++/v1")
+  [ $link = 1 ] && args+=("-L/usr/local/lib")
+fi
+dv=""; [ "${UK_CLANG_MAJOR:-12}" -ge 8 ] && dv="-fno-discard-value-names"
+export WLLVM_BC_STORE=/bcstore LLVM_COMPILER_PATH=$UK_CLANG_DIR
+exec /opt/gllvm/gclang++ "${args[@]}" -O0 -g $dv $UK_XCFLAGS

@@ -1,0 +1,132 @@
+{
+ "ok": false,
+ "additions": [],
+ "evidence": {
+  "range": [],
+  "replay": [
+   {
+    "callee": "pdfi_gsave",
+    "bound": "r==0 (pdf_gstate.c:265), the branch taken when code>=0 (pdf_gstate.c:261)",
+    "ok": false,
+    "why": "pdf_gstate.c:261 ('if(code < 0)') does not name r",
+    "cites": [],
+    "leaf": true
+   }
+  ]
+ },
+ "advice": [],
+ "constrained": {
+  "objects": [],
+  "by_kind": {},
+  "unrecorded": [],
+  "assumes": 2,
+  "domain": {
+   "bytes": 4,
+   "constrained": 0,
+   "free": 4
+  }
+ },
+ "stub_plan": {
+  "entries": {
+   "pdfi_annot_check_type": {
+    "influences": "vulnerability",
+    "preserves": "real",
+    "constraint": "definition pdf_annot.c:3805-3823",
+    "writes": "none",
+    "how": "dropped from replay (defined in the module), so its own compiled code runs directly over the symbolic subtype->length."
+   },
+   "pdfi_annot_get_NormAP": {
+    "influences": "vulnerability",
+    "preserves": "real",
+    "constraint": "definition pdf_annot.c:1524-1595",
+    "writes": "*NormAP as its own code sets it",
+    "how": "dropped from replay (defined in the module), so its own compiled code runs directly over the symbolic subtype->length."
+   },
+   "pdfi_annot_visible": {
+    "influences": "vulnerability",
+    "preserves": "real",
+    "constraint": "definition pdf_annot.c:3771-3800",
+    "writes": "none",
+    "how": "dropped from replay (defined in the module), so its own compiled code runs directly, including its internal pdfi_name_is(subtype,\"3D\") call which goes through the pdfi_name_is summary below."
+   },
+   "pdfi_gsave": {
+    "influences": "vulnerability",
+    "preserves": "summary",
+    "constraint": "source pdf_gstate.c:261,265",
+    "bound": "r==0 (pdf_gstate.c:265), the branch taken when code>=0 (pdf_gstate.c:261)",
+    "writes": "none (int return only, gates the branch at line 3868 and is forwarded at line 3897)",
+    "how": "the leaf vprr__pdfi_gsave carries the assume: r is symbolic under KLEE, held equal to the PoC run's recorded result (0) whenever subtype->length (region 0 offset 29344) equals the PoC's own recorded length (108), and is otherwise free to explore both the code<0 and code>=0 branches of pdf_gstate.c:261."
+   },
+   "pdfi_name_is": {
+    "influences": "functionality",
+    "preserves": "summary",
+    "constraint": "source pdf_misc.c:105-112",
+    "writes": "none (bool return only, gates the branch at line 3872 that decides whether dispatch_ptr ends the loop with a NULL subtype, reaching the vulnerable memcpy)",
+    "how": "replicate pdf_misc.c:105-112 exactly: len=strlen(name_k) for the k-th annot_dispatch subtype (pdf_annot.c:3720-3750, in call order)"
+   }
+  },
+  "checked": [
+   {
+    "callee": "vp_subtype_len",
+    "kind": "stub",
+    "influence": "none",
+    "evidence": [
+     "what the tool could not trace in pdfi_annot_draw"
+    ],
+    "plan": null,
+    "ok": false,
+    "failures": [
+     "C2: the stub vp_subtype_len has no VP_STUB_PLAN entry; before writing stubs, state for each stubbed callee what its results influence (vulnerability, functionality or none) and how the stub preserves it; the callee named for a summary is pdfi_gsave, its entry `VP_STUB_PLAN: pdfi_gsave: influences=vulnerability; preserves=summary; constraint=definition pdf_gstate.c:255-267` (CALL SUMMARY)"
+    ]
+   },
+   {
+    "callee": "vprr__pdfi_gsave",
+    "kind": "stub",
+    "influence": "none",
+    "evidence": [
+     "what the tool could not trace in pdfi_annot_draw"
+    ],
+    "plan": {
+     "influences": "vulnerability",
+     "preserves": "summary",
+     "constraint": "source pdf_gstate.c:261,265",
+     "bound": "r==0 (pdf_gstate.c:265), the branch taken when code>=0 (pdf_gstate.c:261)",
+     "writes": "none (int return only, gates the branch at line 3868 and is forwarded at line 3897)",
+     "how": "the leaf vprr__pdfi_gsave carries the assume: r is symbolic under KLEE, held equal to the PoC run's recorded result (0) whenever subtype->length (region 0 offset 29344) equals the PoC's own recorded length (108), and is otherwise free to explore both the code<0 and code>=0 branches of pdf_gstate.c:261."
+    },
+    "ok": true,
+    "failures": []
+   }
+  ]
+ },
+ "C3": {
+  "ok": true,
+  "failures": []
+ },
+ "C1": {
+  "ok": null,
+  "skipped": "static checks failed",
+  "failures": []
+ },
+ "C2": {
+  "ok": false,
+  "failures": [
+   "C2: the stub vp_subtype_len has no VP_STUB_PLAN entry; before writing stubs, state for each stubbed callee what its results influence (vulnerability, functionality or none) and how the stub preserves it; the callee named for a summary is pdfi_gsave, its entry `VP_STUB_PLAN: pdfi_gsave: influences=vulnerability; preserves=summary; constraint=definition pdf_gstate.c:255-267` (CALL SUMMARY)"
+  ]
+ },
+ "domain": {
+  "ok": false,
+  "failures": [
+   "DOMAIN: klee_assume with no evidence from the vulnerable version (klee_assume(vp_subtype_len() != 108 || r == 0)); a constraint is admitted only in one of the checked forms: inside the stub that produces the value, with its VP_STUB_PLAN entry constraint=<definition|recorded|observed|source> stating the values; a VP_RANGE_PLAN over one of F's parameters citing every caller; after a violation away from the reported access, a VP_RANGE_PLAN bound on an input location, <field> (input bytes K-L): assume=<expression over vp_in>; source=<file:line>, ..., with klee_assume(<the same expression>); a relation between two input locations, <fieldA>, <fieldB> (input bytes K-L, P-Q): assume=<expression over those bytes>; source=<file:line>, ..., each field named on a cited line, or between two of F's parameters, <nameA>, <nameB> (arguments I, J): assume=<expression over vp_aI, vp_aJ>; source=<file:line>, ...; a replayed result's bound citing the callee's code; or, for a callee whose result is a leaf, an assume over that result inside its leaf vprr__<callee> with the leaf's VP_STUB_PLAN entry <callee>: constraint=source <file:line>, ...; bound=<name> <relation>, each cited line naming <name> (an assume over vp_in bytes elsewhere, as in vp_rr_ret, is not one of these). Each is checked against the vulnerable program; the patches may suggest a constraint, never justify one",
+   "DOMAIN: the leaf pdfi_gsave bounds r==0 (pdf_gstate.c:265), the branch taken when code>=0 (pdf_gstate.c:261), but its citation does not hold (pdf_gstate.c:261 ('if(code < 0)') does not name r)"
+  ]
+ },
+ "summary_requests": [
+  {
+   "callee": "pdfi_gsave",
+   "entry": "pdfi_gsave: influences=vulnerability; preserves=summary; constraint=definition pdf_gstate.c:255-267",
+   "text": "CALL SUMMARY (pdfi_gsave): pdfi_annot_draw's call to pdfi_gsave is replayed at its recorded result, but that result decides line 3868: a branch that decides reaching the vulnerable statement, and the call reads the domain (its argument 0 points into region 0, which holds input bytes). A recorded value there stands for every input, so summarize pdfi_gsave for this vulnerability instead of replaying it.\n  its definition, src-vul/ghostpdl/pdf/pdf_gstate.c:255-267:\n    int pdfi_gsave(pdf_context *ctx)\n    {\n        int code;\n    \n        code = gs_gsave(ctx->pgs);\n    \n        if(code < 0)\n            return code;\n        else {\n            pdfi_countup_current_font(ctx);\n            return 0;\n        }\n    }\n  the PoC run's recorded call(s):\n    call 0 at line 3867: args {0=5808050010630000}, returned 00000000\n  answer one of:\n   (a) its own code: the program's definition of pdfi_gsave, copied unchanged into closure.h, runs over the symbolic input (run_callee runs it for you first); or\n   (b) a summary stub: define pdfi_gsave with the entry `VP_STUB_PLAN: pdfi_gsave: influences=vulnerability; preserves=summary; constraint=definition pdf_gstate.c:255-267`. Its return is symbolic over its type (klee_make_symbolic), narrowed only by klee_assume lines whose identifiers and literals the cited lines give; what it writes through a pointer argument comes from what the definition writes there (a copy from a pointer argument the definition copies from is allowed); on the PoC run's recorded arguments it gives the recorded result. Either leave pdfi_gsave out of vp_rr_names, or make its replay case return the summary's value, which the PoC run's check compares with the recording."
+  }
+ ],
+ "message": "DOMAIN: klee_assume with no evidence from the vulnerable version (klee_assume(vp_subtype_len() != 108 || r == 0)); a constraint is admitted only in one of the checked forms: inside the stub that produces the value, with its VP_STUB_PLAN entry constraint=<definition|recorded|observed|source> stating the values; a VP_RANGE_PLAN over one of F's parameters citing every caller; after a violation away from the reported access, a VP_RANGE_PLAN bound on an input location, <field> (input bytes K-L): assume=<expression over vp_in>; source=<file:line>, ..., with klee_assume(<the same expression>); a relation between two input locations, <fieldA>, <fieldB> (input bytes K-L, P-Q): assume=<expression over those bytes>; source=<file:line>, ..., each field named on a cited line, or between two of F's parameters, <nameA>, <nameB> (arguments I, J): assume=<expression over vp_aI, vp_aJ>; source=<file:line>, ...; a replayed result's bound citing the callee's code; or, for a callee whose result is a leaf, an assume over that result inside its leaf vprr__<callee> with the leaf's VP_STUB_PLAN entry <callee>: constraint=source <file:line>, ...; bound=<name> <relation>, each cited line naming <name> (an assume over vp_in bytes elsewhere, as in vp_rr_ret, is not one of these). Each is checked against the vulnerable program; the patches may suggest a constraint, never justify one; DOMAIN: the leaf pdfi_gsave bounds r==0 (pdf_gstate.c:265), the branch taken when code>=0 (pdf_gstate.c:261), but its citation does not hold (pdf_gstate.c:261 ('if(code < 0)') does not name r); C2: the stub vp_subtype_len has no VP_STUB_PLAN entry; before writing stubs, state for each stubbed callee what its results influence (vulnerability, functionality or none) and how the stub preserves it; the callee named for a summary is pdfi_gsave, its entry `VP_STUB_PLAN: pdfi_gsave: influences=vulnerability; preserves=summary; constraint=definition pdf_gstate.c:255-267` (CALL SUMMARY)"
+}

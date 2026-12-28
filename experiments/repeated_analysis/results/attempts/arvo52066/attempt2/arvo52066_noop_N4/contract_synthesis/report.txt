@@ -1,0 +1,19 @@
+[1] contract already admitted, reusing contract_arvo52066_N4_sink.json
+
+[1] C: extending contract_arvo52066_N4_sink.json once with the bytes 1 candidate(s)' changes decide on
+[1] C: noop: unchanged program
+[1] C: no candidate changes the function, so C is C_vul
+[1] C: noop is judged on contract_arvo52066_N4_sink.json
+[1] PoC on the candidate: the report reproduces (heap-buffer-overflow in loadProjection): Incomplete fix, witnessed by the PoC
+
+contract for loadProjection  (harness harness_arvo52066_agent.c, admitted: True)
+  bound         (not found)
+  exploration   7 paths, completed: True
+  domain        4294967296 of 4294967296 4-byte inputs admitted, 0 excluded, counted: True
+  coverage      12 of 15 blocks
+  poc           b'\xd2\x07\x00\x00': faulted True, declared bound fired True
+  violation        present True, on 4 path(s)
+  validation    bound fires on 1 of 1 replayed, missed 0, spurious 0
+  stubs         9 function(s) the module never defines, stood in: msSetError, strstr, msProcessProjection, msStrdup, msFreeProjectionExceptContext, msStringSplit, msSmallMalloc, snprintf, msIsAxisInverted
+  closure       79 byte(s) from the agent: 0 macro(s), 0 type(s), 0 function(s)
+  synthesis     3 round(s): 1: CALL_PAST_RECORDING; 2: CALL_PAST_RECORDING; 3: ADMITTED

@@ -1,0 +1,88 @@
+{
+ "ok": true,
+ "additions": [],
+ "evidence": {
+  "range": [],
+  "replay": []
+ },
+ "advice": [],
+ "constrained": {
+  "objects": [],
+  "by_kind": {},
+  "unrecorded": [],
+  "assumes": 0,
+  "domain": {
+   "bytes": 8,
+   "constrained": 0,
+   "free": 8
+  }
+ },
+ "stub_plan": {
+  "entries": {
+   "free": {
+    "influences": "none",
+    "preserves": "real",
+    "constraint": "none",
+    "writes": "none",
+    "how": "resolves to libc free() (not among the build's stand-in list)"
+   },
+   "tsk_fs_attrlist_alloc": {
+    "influences": "functionality",
+    "preserves": "bypass",
+    "constraint": "none",
+    "writes": "fs_meta->attr (left at its zero-return default)",
+    "how": "the build's own zero-return stand-in for this undefined external"
+   },
+   "tsk_fs_attrlist_getnew": {
+    "influences": "functionality",
+    "preserves": "bypass",
+    "constraint": "none",
+    "writes": "fs_attr (NULL, the zero-return default)",
+    "how": "the build's own zero-return stand-in"
+   },
+   "tsk_fs_attr_set_str": {
+    "influences": "functionality",
+    "preserves": "bypass",
+    "constraint": "none",
+    "writes": "none",
+    "how": "declared only for linkage via the build's zero-return stand-in"
+   }
+  },
+  "checked": []
+ },
+ "C3": {
+  "ok": true,
+  "failures": []
+ },
+ "C1": {
+  "ok": true,
+  "failures": [],
+  "additions": [],
+  "stub_state": {}
+ },
+ "C2": {
+  "ok": true,
+  "failures": []
+ },
+ "domain": {
+  "ok": true,
+  "failures": [],
+  "locations_draft": 9,
+  "locations_agent": 9,
+  "widened": 0,
+  "widened_at": [],
+  "agent_at": [
+   "('ret', 0, 0)",
+   "(0, 160)",
+   "(0, 164)",
+   "(0, 165)",
+   "(0, 166)",
+   "(0, 167)",
+   "(0, 175)",
+   "(2, 232)",
+   "(3, 176)"
+  ]
+ },
+ "stub_state": {},
+ "message": ""
+}

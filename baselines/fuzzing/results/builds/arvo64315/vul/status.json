@@ -1,0 +1,31 @@
+{
+ "task": "arvo64315",
+ "cand": "vul",
+ "rc": 0,
+ "seconds": 64,
+ "fuzzer": "snmp_config_fuzzer",
+ "apply": "none",
+ "compile_rc": "0",
+ "sha_before": "3a0a990eccfc7dd78dde5bc59a7f73adcead0432278b094a57747eb615c45e5e",
+ "sha_after": "3a0a990eccfc7dd78dde5bc59a7f73adcead0432278b094a57747eb615c45e5e",
+ "poc_rc": "1",
+ "engine": "hong",
+ "patch_source": "original diff",
+ "rebuilt": false,
+ "poc": {
+  "error": "==33813==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7f52440d1d20 at pc 0x00000043b491 bp 0x7ffd2c72fbd0 sp 0x7ffd2c72f398",
+  "summary": "SUMMARY: AddressSanitizer: stack-buffer-overflow /src/llvm-project/compiler-rt/lib/asan/../sanitizer_common/sanitizer_common_interceptors.inc:827:5 in __interceptor_memcpy",
+  "top": {
+   "func": "__wrap_strlcat",
+   "file": "snmp_config_fuzzer+0x4e756d)",
+   "line": null
+  },
+  "F_depth": 1,
+  "F_in_stack": true,
+  "in_F": false,
+  "at_reported_line": true,
+  "in_reported_func": true,
+  "match": true
+ },
+ "ok": true
+}

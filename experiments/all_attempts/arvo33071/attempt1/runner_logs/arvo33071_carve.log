@@ -1,0 +1,32 @@
+target arvo33071: get_vlmeta_from_trailer  fault_line=1366 is_write=False sink_arg=2
+  vul.ll: 96721 bytes (compiled in patch-verifier:symbolic-tools)
+  slice: ok (column 5)
+  capture: get_vlmeta_from_trailer(blosc2_frame_s * frame, blosc2_schunk * schunk, uint8_t * trailer, int32_t trailer_len)
+  capture: criteria-directed (4 follow-rule(s)); off-criteria words left as a null frontier
+  capture: the probed project builds
+  capture: the PoC reached get_vlmeta_from_trailer; 1 call(s) before the fault
+  capture: run 1: 0s, 3 regions, 626 bytes
+  capture: the results' trees bounded to F's reads: 103 of 103 recorded byte(s) kept; as recorded: calloc, h_malloc_exact
+  capture: recorded 7 call result(s) of 4 callee(s) after the carved entry
+
+== arvo33071 carve ==
+regions: 3, total bytes: 626
+  [0] target trailer size=202 alloc=202 own=True ptrs=0 unres=0
+  [1] arg frame size=56 alloc=56 own=True ptrs=1 unres=0
+  [2] arg schunk size=368 alloc=368 own=True ptrs=1 unres=3
+target_region: 0  object_size(report)=202
+target region alloc_size matches report object size: True
+fault_addr: 106721347371594 in_region=None
+args:
+  2 trailer ptr {'to_region': 0, 'to_off': 103}
+  0 frame ptr {'to_region': 1, 'to_off': 0}
+  1 schunk ptr {'to_region': 2, 'to_off': 0}
+  3 trailer_len int {'value': 99}
+  capture: carved 3 region(s) into <run root>/stage/attempt1/targets_arvo33071/arvo33071/carve.json (target region 0); CarveProposer builds the harness from it
+
+=== CARVE SUMMARY ===
+regions=3 total_bytes=626 target_region=0 object_size(report)=202 n_rules=4
+  [0] target size=202 alloc=202 ptrs=0 unres=0
+  [1] arg size=56 alloc=56 ptrs=1 unres=0
+  [2] arg size=368 alloc=368 ptrs=1 unres=3
+faulting={'fault_addr': '106721347371594', 'in_region': None, 'in_region_off': None} args=[{'index': 2, 'name': 'trailer', 'kind': 'ptr', 'to_region': 0, 'to_off': 103}, {'index': 0, 'name': 'frame', 'kind': 'ptr', 'to_region': 1, 'to_off': 0}, {'index': 1, 'name': 'schunk', 'kind': 'ptr', 'to_region': 2, 'to_off': 0}, {'index': 3, 'name': 'trailer_len', 'kind': 'int', 'value': 99}]

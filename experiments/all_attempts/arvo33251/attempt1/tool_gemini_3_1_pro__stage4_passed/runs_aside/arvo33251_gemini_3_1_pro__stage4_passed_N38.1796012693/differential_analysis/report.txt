@@ -1,0 +1,60 @@
+[2] judging the candidate  (domain pinned to the declared input, for counting)
+[2] note: the specification run did not cover its own domain; this phase's own coverage is what the verdict is scoped to
+target arvo33251: get_meta_from_header    candidate: gemini_3_1_pro__stage4_passed.c    domain: the 38-byte inputs the harness admits, of 32592575621351777380295131014550050576823494298654980010178247189670100796213387298934358016, as the counter measures them
+contract:  C_vul, contract_arvo33251_N38_sink.json
+contract:  bound (not found), harness harness_arvo33251_agent.c, violation on 20 path(s), checked on the reported input under the sanitizer: reproduces the report, and M fails on it
+[2] own harness: the candidate's own PoC run gives the shared pre-state, object and call results, so its own harness is the shared one
+
+[2] syntactic diff: 36 blocks aligned, 4 removed, 4 added
+[2] stubs: 2 function(s) the module calls and never defines, stood in by zero-returning stubs on both sides: getenv, fprintf
+[2] the changed code reads none of the object, so varying the object cannot exercise it (the changed code reads nothing of the object)
+[2] the change also depends on header_len (param 3), which the harness holds concrete
+[2] the change reaches 1 object(s) the carve does not hold; judging over the carve there is
+[2] probes: 4 region + 239 bound on the vulnerable side, 4 + 235 on the candidate
+[2] object-gated access checks by function: vulnerable endian_handler 83, get_meta_from_header 135, is_little_endian 6, shim_memcpy 15; candidate endian_handler 83, get_meta_from_header 131, is_little_endian 6, shim_memcpy 15
+
+[2] symbolic run: 7 classified paths in 1862.8s, exploration PARTIAL  (the engine did not stop at its time limit and was killed; the engine exited with status -9, so it did not finish on its own terms; allocation model: n > 1099511627776 bytes: NULL (allocator_may_return_null=1); n >= 2048 MiB: the program exits (libFuzzer malloc limit, unexplored); otherwise success, backed by 65536 bytes [ASAN_OPTIONS given, libFuzzer flags])
+[2] cut points: 0 (off)
+[2] observation: [0, 2, 10] byte(s) per path, from the log
+[2] past_recording=0: path(s) on which a replayed callee was called past its recording and returned a stub's zero
+[2] replay_mismatch=0: path(s) on which a replayed callee got an argument other than the one its result was recorded with
+[2] measured: header_len (param 3) was symbolic at the call
+[2] path classes: {'patch_not_reached': 7}
+[2] the changed code ran on 0 of 7 path(s) of C_vul
+PATCH_NOT_EXERCISED: no path of contract_arvo33251_N38_sink.json ran a changed block of gemini_3_1_pro__stage4_passed.c
+[2] the exploration stopped short; the contract's violating input through the harness with the candidate: bound quiet
+[2] native enumeration does not apply: 7 live domain byte(s), 72057594037927936 inputs, more than 65536
+ANALYSIS_BUDGET_EXHAUSTED: the exploration stopped at its time or memory limit after 7 classified path(s); what follows rests on the paths seen
+[2] the candidate's change: 0 of 7 line(s) of f it touches reached, 1 of 3 of its own changed lines; not reached: 1179 1180 1186 1187 1188 1197 1198 own 1181 own 1196
+[2] the candidate's change not reached: lines of f the change touches not reached: 1179 1180 1186 1187 1188 1197 1198; the candidate's own changed lines not reached: 1181 1196; conditions of the change taken one way only: line 1180: the true outcome is never taken; line 1196: the true outcome is never taken
+[2] candidate-side edit on CANDIDATE_DELTA_NOT_REACHED: not accepted (no edit passed the checks in 3 round(s))
+[2] CHANGE_PARTLY_EXERCISED: 0 of 7 line(s) of f, 1 of 3 of its own; not reached: 1179 1180 1186 1187 1188 1197 1198 own 1181 own 1196
+
+[2] ESCALATION: the exploration stopped by time/solver at 1800s with EXPLORATION_PARTIAL; the same run again at 3600s, 16000 MB, solver stp (the first run kept in kleeout_1800s)
+
+
+[2] symbolic run: 7 classified paths in 7393.8s, exploration PARTIAL  (the engine did not stop at its time limit and was killed; the engine exited with status -9, so it did not finish on its own terms; allocation model: n > 1099511627776 bytes: NULL (allocator_may_return_null=1); n >= 2048 MiB: the program exits (libFuzzer malloc limit, unexplored); otherwise success, backed by 65536 bytes [ASAN_OPTIONS given, libFuzzer flags])
+[2] cut points: 0 (off)
+ANALYSIS_BUDGET_EXHAUSTED: the exploration stopped at its time or memory limit after 7 classified path(s); what follows rests on the paths seen
+[2] observation: [0, 2, 10] byte(s) per path, from the log
+[2] past_recording=0: path(s) on which a replayed callee was called past its recording and returned a stub's zero
+[2] replay_mismatch=0: path(s) on which a replayed callee got an argument other than the one its result was recorded with
+[2] measured: header_len (param 3) was symbolic at the call
+[2] path classes: {'patch_not_reached': 7}
+[2] the changed code ran on 0 of 7 path(s) of C_vul
+PATCH_NOT_EXERCISED: no path of contract_arvo33251_N38_sink.json ran a changed block of gemini_3_1_pro__stage4_passed.c
+[2] the exploration stopped short; the contract's violating input through the harness with the candidate: bound quiet
+BUDGET: {"base": 1800, "escalated": 3600, "verdict_from": 3600, "base_limits": {"time": 1800, "memory": 8000, "solver": "z3", "optimize_array": "all"}, "base_stopped_by": ["time", "solver"], "verdict_rests_on": {"time": 3600, "memory": 16000, "solver": "z3", "optimize_array": "all", "solver_note": "STP asked for, not available: Not compiled with STP support; ERROR: Failed to create core solver"}, "base_outcome": "EXPLORATION_PARTIAL", "sym_cap": {"base": {"block": 65536, "target": 0}, "escalated": null, "verdict_from": {"block": 65536, "target": 0}}, "escalated_limits": {"time": 3600, "memory": 16000, "solver": "z3", "optimize_array": "all", "solver_note": "STP asked for, not available: Not compiled with STP support; ERROR: Failed to create core solver"}, "escalated_stopped_by": ["time", "solver"], "escalated_stopped_at_limit": true}
+RECORDING: {"aliases_not_kept": 0, "callees": [], "replay": true, "rw_on_input": 0, "unchecked_calls": 0, "unreplayed_writes": 0}
+[2] havoc stubs model the callee's return value and the direct pointees of its pointer arguments only; writes to globals and below those pointees are not modelled (the same gap as the zero stub)
+
+NO VERDICT: EXPLORATION_PARTIAL   [PARTIAL]
+HARNESS: own
+PROVENANCE: agent-edited (patch-blind) (agent rounds 1, agent calls 3, cost 4.4118) loop=partial coverage=full partly exercised (BRANCH_OUTCOME_NOT_REACHED: 1180:no-true 1196:no-true)
+CANDIDATE_PROVENANCE: analysis rounds=3 calls=3 cost=$6.0914 trigger=CANDIDATE_DELTA_NOT_REACHED
+HAVOC: havoc_paths=0 havoc_callees=- havoc_misaligned=0 havoc_args_differ=0
+PAST_RECORDING: 0
+  no path where the vulnerable version read past the declared bound and a changed block ran was reached before the exploration stopped
+  The exploration did not finish, so how much of the domain it covered is not known. This does not refuse a contract on its own: what a contract rests on is the reported crash reproducing under a guard page and the declared bound agreeing with the hardware, which are facts about the program rather than about how far a run of the engine got. How much was covered is recorded and every later claim is scoped to it. Narrowing the declared input would make this go away and is almost always the wrong move: what comes later needs a domain wide enough to exercise the code that changed.
+  goes to: no further, since it is a fact about the candidate or the engine
+  the agent may see this: True

@@ -1,0 +1,15 @@
+--- a/fluent-bit/src/flb_strptime.c
++++ b/fluent-bit/src/flb_strptime.c
+@@ -437,9 +437,10 @@
+ 		case 'G':	/* The year corresponding to the ISO week
+ 				 * number with century.
+ 				 */
+-			do
++			if (!isdigit(*bp))
++				return (NULL);
++			while (isdigit(*bp))
+ 				bp++;
+-			while (isdigit(*bp));
+ 			continue;
+ 
+ 		case 'V':	/* The ISO 8601:1988 week number as decimal */

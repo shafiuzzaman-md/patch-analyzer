@@ -1,0 +1,22 @@
+stubval_DERIVE - arvo53740 N=14 2026-12-07T00:01:29+00:00 S=$RUNS_ROOT/tmp/stubval/scratch/derive_arvo53740.1796601689
+specification run for bfd_pef_parse_traceback_table (arvo53740), domain = all 14-byte inputs
+harness: harness_arvo53740_agent.c  exploration budget 300s
+
+[exploration]      7 paths, 8520750 solver queries, exploration PARTIAL  (run.stats reports 1 state(s) under TerminationUserError)
+[precondition]     NOT COUNTED: the harness evaluates a klee_assume and the domain is too large to run through it in full; its size is what the counter measures over the paths
+[write set]        the call writes [48, 52, 56, 255] byte(s), read off the undo log
+[coverage]         the domain reaches 39 of the function's 58 basic blocks (67%)
+[poc]              the reported crashing input b'\xff\x08\x00\x00\x00\x00\xf8\x7f\x00\x00\x00\x00\x00\x00' (found by the search through the harness): faults under the guard page: yes; the declared bound fires on it: yes; 148 check(s) inside the function
+[reachability]     the crash is reproduced; the symbolic run violates the bound on 1 path(s)
+[sink object]      engine-owned, 2336 byte(s): a redzone of 8, 2320 byte(s) at offset 8, the input elsewhere, a redzone of 8; declared E at offset 2328
+[bounds checks]    677 access check(s) over 35 function(s): bfd_pef_parse_traceback_table 148, bfd_pef_scan 54, bfd_pef_xlib_read_header 47, bfd_pef_parse_loader_header 46, bfd_pef_scan_section 46, bfd_pef_scan_start_address 45, bfd_pef_make_bfd_section 39, shim_memmove 32, bfd_pef_read_header 29, b
+[stubs]            2 function(s) the module calls and never defines, stood in by zero-returning stubs: fprintf, vprr__bfd_alloc
+
+[bound validation] the harness declares a span of 2320 byte(s) for an object of 14
+                   replayed the reported input under the sanitizer: reproduces the report, and M fails on it through both oracles
+                   the declared bound fires on 1 of them
+                   reads past the end that it misses:    0
+                   reads it flags that never went past:  0
+                   every path replayed on its own witness: 7 path(s), 0 disagreeing with the symbolic run
+
+contract ADMITTED, written to contract_arvo53740_N14_sink.json  (148.1s)

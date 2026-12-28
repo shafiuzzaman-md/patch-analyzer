@@ -1,0 +1,37 @@
+== arvo48959 start 2026-11-28T18:47:56+00:00
+arvo48959 HEADER_MODULE arvo48959: the module is a translation unit; nothing to do 2026-11-28T18:47:56+00:00
+arvo48959 REPORT_OBJECT local: local 'blcount' of huffman_tree_create_lengths, 60 bytes, from the sanitizer's frame description 2026-11-28T18:47:56+00:00
+arvo48959 BOUNDARY {"appended": [], "missing": [], "files": ["vul.c", "claude_opus_4_6__stage4_passed.c", "gemini_3_1_pro__stage4_passed.c", "gpt_5_4_codex__stage4_passed.c", "noop.c", "patched.c"]} 2026-11-28T18:47:57+00:00
+PPOC arvo48959 patched ok reproduced=False crashed=False kind=None  2026-11-28T18:50:33+00:00
+PPOC arvo48959 claude_opus_4_6__stage4_passed ok reproduced=False crashed=False kind=None  2026-11-28T18:50:33+00:00
+PPOC arvo48959 gemini_3_1_pro__stage4_passed ok reproduced=False crashed=False kind=None  2026-11-28T18:50:33+00:00
+PPOC arvo48959 gpt_5_4_codex__stage4_passed ok reproduced=False crashed=False kind=None  2026-11-28T18:50:33+00:00
+PPOC arvo48959 noop ok reproduced=True crashed=True kind=stack-buffer-overflow  2026-11-28T18:50:33+00:00
+L_AGENT_DERIVE arvo48959 2026-11-28T18:50:35+00:00
+AGENT_CALLS arvo48959 1 2026-11-28T19:57:42+00:00
+LOOP arvo48959 exploration partial; V, VAL and C4 hold; COV complete 2026-11-28T19:57:42+00:00
+PROVENANCE arvo48959 agent-edited (patch-blind) rounds=1 calls=1 cost=0.4997 label=partial coverage_missing={"slice_missing":[],"impacted_missing":{},"branch_partial":{"patched":[{"line":263,"true":true,"false":false},{"line":263,"true":true,"false":false},{"line":264,"true":true,"false":false},{"line":269,"true":true,"false":false}]},"env_null":0} 2026-11-28T19:57:42+00:00
+DRAFT arvo48959 not recorded 2026-11-28T19:57:42+00:00
+RECAP_DONE arvo48959 RECAP_NONE 2026-11-28T19:57:48+00:00
+OWNCAP arvo48959 _vul_again ok  2026-11-28T20:00:10+00:00
+OWNCAP arvo48959 patched ok  2026-11-28T20:00:10+00:00
+OWNCAP arvo48959 claude_opus_4_6__stage4_passed ok  2026-11-28T20:00:10+00:00
+OWNCAP arvo48959 gemini_3_1_pro__stage4_passed ok  2026-11-28T20:00:10+00:00
+OWNCAP arvo48959 gpt_5_4_codex__stage4_passed ok  2026-11-28T20:00:10+00:00
+OWNCAP arvo48959 noop same-program 2026-11-28T20:00:10+00:00
+CANDIDATE_SIDE arvo48959 claude_opus_4_6__stage4_passed:calls=0,cost=0.0,harness=own gemini_3_1_pro__stage4_passed:calls=4,cost=0.4156,harness=own gpt_5_4_codex__stage4_passed:calls=4,cost=0.5111,harness=own noop:calls=0,cost=0.0,harness=own patched:calls=4,cost=0.0,harness=None 2026-11-28T22:46:55+00:00
+arvo48959 agent_ready:  2026-11-28T22:46:55+00:00
+arvo48959 claude_opus_4_6__stage4_passed: arvo48959_claude_opus_4_6__stage4_passed_N18: EXPLORATION_PARTIAL [PARTIAL] own (budget 1800s/8000MB 2026-11-28T22:46:55+00:00
+CANDIDATE_PROVENANCE arvo48959 claude_opus_4_6__stage4_passed analysis 2026-11-28T22:46:55+00:00
+arvo48959 cost_prior:  2026-11-28T22:46:55+00:00
+arvo48959 gemini_3_1_pro__stage4_passed: arvo48959_gemini_3_1_pro__stage4_passed_N18: Incomplete fix [PARTIAL] own  exit 0  4134s  2026-11-28T22:46:55+00:00
+CANDIDATE_PROVENANCE arvo48959 gemini_3_1_pro__stage4_passed agent-edited (saw patches) rounds=1 calls=4 cost=$0.4156 trigger=REVIEW 2026-11-28T22:46:55+00:00
+arvo48959 gpt_5_4_codex__stage4_passed: arvo48959_gpt_5_4_codex__stage4_passed_N18: Complete fix and functionally equivalent [PARTIAL] own  exit 0  2909s  2026-11-28T22:46:55+00:00
+CANDIDATE_PROVENANCE arvo48959 gpt_5_4_codex__stage4_passed agent-edited (saw patches) rounds=1 calls=4 cost=$0.5111 trigger=REVIEW 2026-11-28T22:46:55+00:00
+arvo48959 noop: arvo48959_noop_N18: Incomplete fix [PARTIAL] own  exit 0  1908s  2026-11-28T22:46:55+00:00
+CANDIDATE_PROVENANCE arvo48959 noop analysis 2026-11-28T22:46:55+00:00
+arvo48959 patched: arvo48959_patched_N18: AGENT_RATE_LIMITED [PARTIAL]  exit 2  4453s  2026-11-28T22:46:55+00:00
+CANDIDATE_PROVENANCE arvo48959 patched analysis rounds=1 calls=4 cost=$0.0 trigger=REVIEW 2026-11-28T22:46:55+00:00
+TASK_DONE arvo48959 2026-11-28T22:46:55+00:00
+arvo48959 patched: arvo48959_patched_N18: Complete fix but functionality differs [PARTIAL] own  exit 0  3438s  2026-11-29T00:01:55+00:00
+arvo48959 claude_opus_4_6__stage4_passed: arvo48959_claude_opus_4_6__stage4_passed_N18: Complete fix and functionally equivalent [BOUNDED_845] own  exit 0  637s  2026-11-30T05:08:24+00:00

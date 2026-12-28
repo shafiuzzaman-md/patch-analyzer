@@ -1,0 +1,170 @@
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 1258962949
+INFO: Loaded 13 modules   (115632 inline 8-bit counters): 2790 [0x7fe43a44ac20, 0x7fe43a44b706), 11309 [0x7fe43ac3d7f0, 0x7fe43ac4041d), 26016 [0x7fe43b6a4a80, 0x7fe43b6ab020), 1080 [0x7fe43aad7710, 0x7fe43aad7b48), 8450 [0x7fe43b27c000, 0x7fe43b27e102), 138 [0x7fe43ac79e40, 0x7fe43ac79eca), 28624 [0x7fe43bb89d60, 0x7fe43bb90d30), 8144 [0x7fe43a7ef510, 0x7fe43a7f14e0), 3828 [0x7fe43a52ea30, 0x7fe43a52f924), 8190 [0x7fe43a698a10, 0x7fe43a69aa0e), 12277 [0x7fe43aa79860, 0x7fe43aa7c855), 4775 [0x7fe43b0faf50, 0x7fe43b0fc1f7), 11 [0x5bd1e8, 0x5bd1f3), 
+INFO: Loaded 13 PC tables (115632 PCs): 2790 [0x7fe43a44b708,0x7fe43a456568), 11309 [0x7fe43ac40420,0x7fe43ac6c6f0), 26016 [0x7fe43b6ab020,0x7fe43b710a20), 1080 [0x7fe43aad7b48,0x7fe43aadbec8), 8450 [0x7fe43b27e108,0x7fe43b29f128), 138 [0x7fe43ac79ed0,0x7fe43ac7a770), 28624 [0x7fe43bb90d30,0x7fe43bc00a30), 8144 [0x7fe43a7f14e0,0x7fe43a8111e0), 3828 [0x7fe43a52f928,0x7fe43a53e868), 8190 [0x7fe43a69aa10,0x7fe43a6ba9f0), 12277 [0x7fe43aa7c858,0x7fe43aaac7a8), 4775 [0x7fe43b0fc1f8,0x7fe43b10ec68), 11 [0x57b0e8,0x57b198), 
+/out/gst-discoverer: Running 1 inputs 1 time(s) each.
+Running: /wp_fix_commit/53210/w/poc
+0:00:00.007037050 [36m   11[00m 0x6190000034a0 [31;01mERROR  [00m [00;01;36m  GST_PLUGIN_LOADING gstpluginloader.c:432:gst_plugin_loader_try_helper:[00m Spawning gst-plugin-scanner helper failed: Failed to execute child process “/out/lib/../libexec/gstreamer-1.0/gst-plugin-scanner” (No such file or directory)
+WARNING : External plugin loader failed. This most likely means that the plugin loader helper binary was not found or could not be run. You might need to set the GST_PLUGIN_SCANNER environment variable if your setup is unusual. This should normally not be required though.
+=================================================================
+==11==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x60c000022740 at pc 0x00000049f602 bp 0x7fe436123850 sp 0x7fe436123018
+WRITE of size 53 at 0x60c000022740 thread T2 (source:src)
+    #0 0x49f601 in __asan_memmove /src/llvm-project/compiler-rt/lib/asan/asan_interceptors_memintrinsics.cpp:30:3
+    #1 0x7fe4374cad58 in subrip_fix_up_markup /work/_builddir/../../src/gstreamer/subprojects/gst-plugins-base/gst/subparse/gstsubparse.c:788:11
+    #2 0x7fe4374cad58 in parse_subrip /work/_builddir/../../src/gstreamer/subprojects/gst-plugins-base/gst/subparse/gstsubparse.c:1043:9
+    #3 0x7fe4374cca7e in parse_webvtt /work/_builddir/../../src/gstreamer/subprojects/gst-plugins-base/gst/subparse/gstsubparse.c:1127:12
+    #4 0x7fe4374c63e0 in handle_buffer /work/_builddir/../../src/gstreamer/subprojects/gst-plugins-base/gst/subparse/gstsubparse.c:1683:16
+    #5 0x7fe4374c63e0 in gst_sub_parse_chain /work/_builddir/../../src/gstreamer/subprojects/gst-plugins-base/gst/subparse/gstsubparse.c:1762:9
+    #6 0x7fe4374c7476 in gst_sub_parse_sink_event /work/_builddir/../../src/gstreamer/subprojects/gst-plugins-base/gst/subparse/gstsubparse.c:1795:9
+    #7 0x7fe43b9990b9 in gst_pad_send_event_unchecked /work/_builddir/../../src/gstreamer/subprojects/gstreamer/gst/gstpad.c:5940:14
+    #8 0x7fe43b996f58 in gst_pad_push_event_unchecked /work/_builddir/../../src/gstreamer/subprojects/gstreamer/gst/gstpad.c:5573:9
+    #9 0x7fe43b99ec68 in push_sticky /work/_builddir/../../src/gstreamer/subprojects/gstreamer/gst/gstpad.c:4057:17
+    #10 0x7fe43b98b86c in events_foreach /work/_builddir/../../src/gstreamer/subprojects/gstreamer/gst/gstpad.c:613:11
+    #11 0x7fe43b995df5 in check_sticky /work/_builddir/../../src/gstreamer/subprojects/gstreamer/gst/gstpad.c:4116:5
+    #12 0x7fe43b995df5 in gst_pad_push_event /work/_builddir/../../src/gstreamer/subprojects/gstreamer/gst/gstpad.c:5706:12
+    #13 0x7fe4365ecea7 in gst_type_find_element_sink_event /work/_builddir/../../src/gstreamer/subprojects/gstreamer/plugins/elements/gsttypefindelement.c
+    #14 0x7fe43b9990b9 in gst_pad_send_event_unchecked /work/_builddir/../../src/gstreamer/subprojects/gstreamer/gst/gstpad.c:5940:14
+    #15 0x7fe43b996f58 in gst_pad_push_event_unchecked /work/_builddir/../../src/gstreamer/subprojects/gstreamer/gst/gstpad.c:5573:9
+    #16 0x7fe43b99ec68 in push_sticky /work/_builddir/../../src/gstreamer/subprojects/gstreamer/gst/gstpad.c:4057:17
+    #17 0x7fe43b98b86c in events_foreach /work/_builddir/../../src/gstreamer/subprojects/gstreamer/gst/gstpad.c:613:11
+    #18 0x7fe43b995df5 in check_sticky /work/_builddir/../../src/gstreamer/subprojects/gstreamer/gst/gstpad.c:4116:5
+    #19 0x7fe43b995df5 in gst_pad_push_event /work/_builddir/../../src/gstreamer/subprojects/gstreamer/gst/gstpad.c:5706:12
+    #20 0x7fe43b989ca7 in event_forward_func /work/_builddir/../../src/gstreamer/subprojects/gstreamer/gst/gstpad.c:3130:19
+    #21 0x7fe43b98965c in gst_pad_forward /work/_builddir/../../src/gstreamer/subprojects/gstreamer/gst/gstpad.c:3084:25
+    #22 0x7fe43b989a8d in gst_pad_event_default /work/_builddir/../../src/gstreamer/subprojects/gstreamer/gst/gstpad.c:3181:5
+    #23 0x7fe43b9990b9 in gst_pad_send_event_unchecked /work/_builddir/../../src/gstreamer/subprojects/gstreamer/gst/gstpad.c:5940:14
+    #24 0x7fe43b996f58 in gst_pad_push_event_unchecked /work/_builddir/../../src/gstreamer/subprojects/gstreamer/gst/gstpad.c:5573:9
+    #25 0x7fe43b99ec68 in push_sticky /work/_builddir/../../src/gstreamer/subprojects/gstreamer/gst/gstpad.c:4057:17
+    #26 0x7fe43b98b86c in events_foreach /work/_builddir/../../src/gstreamer/subprojects/gstreamer/gst/gstpad.c:613:11
+    #27 0x7fe43b995df5 in check_sticky /work/_builddir/../../src/gstreamer/subprojects/gstreamer/gst/gstpad.c:4116:5
+    #28 0x7fe43b995df5 in gst_pad_push_event /work/_builddir/../../src/gstreamer/subprojects/gstreamer/gst/gstpad.c:5706:12
+    #29 0x7fe43a781098 in gst_base_src_loop /work/_builddir/../../src/gstreamer/subprojects/gstreamer/libs/gst/base/gstbasesrc.c:3120:7
+    #30 0x7fe43ba0e2f1 in gst_task_func /work/_builddir/../../src/gstreamer/subprojects/gstreamer/gst/gsttask.c:384:5
+    #31 0x7fe43ba0fd9b in default_func /work/_builddir/../../src/gstreamer/subprojects/gstreamer/gst/gsttaskpool.c:70:3
+    #32 0x7fe43b50605c in g_thread_pool_thread_proxy /work/_builddir/../../src/gstreamer/subprojects/glib-2.74.1/glib/gthreadpool.c:352:15
+    #33 0x7fe43b502a0c in g_thread_proxy /work/_builddir/../../src/gstreamer/subprojects/glib-2.74.1/glib/gthread.c:831:20
+    #34 0x7fe43b58a6c6 in linux_pthread_proxy /work/_builddir/../../src/gstreamer/subprojects/glib-2.74.1/glib/gthread-posix.c:1270:10
+    #35 0x7fe43aea3608 in start_thread (/lib/x86_64-linux-gnu/libpthread.so.0+0x8608)
+    #36 0x7fe43ad9b352 in __clone (/lib/x86_64-linux-gnu/libc.so.6+0x11f352)
+
+0x60c000022740 is located 0 bytes to the right of 128-byte region [0x60c0000226c0,0x60c000022740)
+allocated by thread T2 (source:src) here:
+    #0 0x4a0023 in __interceptor_realloc /src/llvm-project/compiler-rt/lib/asan/asan_malloc_linux.cpp:148:3
+    #1 0x7fe43b48fe5e in g_realloc /work/_builddir/../../src/gstreamer/subprojects/glib-2.74.1/glib/gmem.c:201:16
+    #2 0x7fe43b4f0047 in g_string_maybe_expand /work/_builddir/../../src/gstreamer/subprojects/glib-2.74.1/glib/gstring.c:92:21
+    #3 0x7fe43b4efe47 in g_string_sized_new /work/_builddir/../../src/gstreamer/subprojects/glib-2.74.1/glib/gstring.c:116:3
+    #4 0x7fe43b48c266 in g_markup_escape_text /work/_builddir/../../src/gstreamer/subprojects/glib-2.74.1/glib/gmarkup.c:2323:9
+    #5 0x7fe4374ca214 in parse_subrip /work/_builddir/../../src/gstreamer/subprojects/gst-plugins-base/gst/subparse/gstsubparse.c:1036:15
+    #6 0x7fe4374cca7e in parse_webvtt /work/_builddir/../../src/gstreamer/subprojects/gst-plugins-base/gst/subparse/gstsubparse.c:1127:12
+    #7 0x7fe4374c63e0 in handle_buffer /work/_builddir/../../src/gstreamer/subprojects/gst-plugins-base/gst/subparse/gstsubparse.c:1683:16
+    #8 0x7fe4374c63e0 in gst_sub_parse_chain /work/_builddir/../../src/gstreamer/subprojects/gst-plugins-base/gst/subparse/gstsubparse.c:1762:9
+    #9 0x7fe4374c7476 in gst_sub_parse_sink_event /work/_builddir/../../src/gstreamer/subprojects/gst-plugins-base/gst/subparse/gstsubparse.c:1795:9
+    #10 0x7fe43b9990b9 in gst_pad_send_event_unchecked /work/_builddir/../../src/gstreamer/subprojects/gstreamer/gst/gstpad.c:5940:14
+    #11 0x7fe43b996f58 in gst_pad_push_event_unchecked /work/_builddir/../../src/gstreamer/subprojects/gstreamer/gst/gstpad.c:5573:9
+    #12 0x7fe43b99ec68 in push_sticky /work/_builddir/../../src/gstreamer/subprojects/gstreamer/gst/gstpad.c:4057:17
+    #13 0x7fe43b98b86c in events_foreach /work/_builddir/../../src/gstreamer/subprojects/gstreamer/gst/gstpad.c:613:11
+    #14 0x7fe43b995df5 in check_sticky /work/_builddir/../../src/gstreamer/subprojects/gstreamer/gst/gstpad.c:4116:5
+    #15 0x7fe43b995df5 in gst_pad_push_event /work/_builddir/../../src/gstreamer/subprojects/gstreamer/gst/gstpad.c:5706:12
+    #16 0x7fe4365ecea7 in gst_type_find_element_sink_event /work/_builddir/../../src/gstreamer/subprojects/gstreamer/plugins/elements/gsttypefindelement.c
+    #17 0x7fe43b9990b9 in gst_pad_send_event_unchecked /work/_builddir/../../src/gstreamer/subprojects/gstreamer/gst/gstpad.c:5940:14
+    #18 0x7fe43b996f58 in gst_pad_push_event_unchecked /work/_builddir/../../src/gstreamer/subprojects/gstreamer/gst/gstpad.c:5573:9
+    #19 0x7fe43b99ec68 in push_sticky /work/_builddir/../../src/gstreamer/subprojects/gstreamer/gst/gstpad.c:4057:17
+    #20 0x7fe43b98b86c in events_foreach /work/_builddir/../../src/gstreamer/subprojects/gstreamer/gst/gstpad.c:613:11
+    #21 0x7fe43b995df5 in check_sticky /work/_builddir/../../src/gstreamer/subprojects/gstreamer/gst/gstpad.c:4116:5
+    #22 0x7fe43b995df5 in gst_pad_push_event /work/_builddir/../../src/gstreamer/subprojects/gstreamer/gst/gstpad.c:5706:12
+    #23 0x7fe43b989ca7 in event_forward_func /work/_builddir/../../src/gstreamer/subprojects/gstreamer/gst/gstpad.c:3130:19
+    #24 0x7fe43b98965c in gst_pad_forward /work/_builddir/../../src/gstreamer/subprojects/gstreamer/gst/gstpad.c:3084:25
+    #25 0x7fe43b989a8d in gst_pad_event_default /work/_builddir/../../src/gstreamer/subprojects/gstreamer/gst/gstpad.c:3181:5
+    #26 0x7fe43b9990b9 in gst_pad_send_event_unchecked /work/_builddir/../../src/gstreamer/subprojects/gstreamer/gst/gstpad.c:5940:14
+    #27 0x7fe43b996f58 in gst_pad_push_event_unchecked /work/_builddir/../../src/gstreamer/subprojects/gstreamer/gst/gstpad.c:5573:9
+    #28 0x7fe43b99ec68 in push_sticky /work/_builddir/../../src/gstreamer/subprojects/gstreamer/gst/gstpad.c:4057:17
+    #29 0x7fe43b98b86c in events_foreach /work/_builddir/../../src/gstreamer/subprojects/gstreamer/gst/gstpad.c:613:11
+    #30 0x7fe43b995df5 in check_sticky /work/_builddir/../../src/gstreamer/subprojects/gstreamer/gst/gstpad.c:4116:5
+    #31 0x7fe43b995df5 in gst_pad_push_event /work/_builddir/../../src/gstreamer/subprojects/gstreamer/gst/gstpad.c:5706:12
+    #32 0x7fe43a781098 in gst_base_src_loop /work/_builddir/../../src/gstreamer/subprojects/gstreamer/libs/gst/base/gstbasesrc.c:3120:7
+    #33 0x7fe43ba0e2f1 in gst_task_func /work/_builddir/../../src/gstreamer/subprojects/gstreamer/gst/gsttask.c:384:5
+
+Thread T2 (source:src) created by T0 here:
+    #0 0x48924c in pthread_create /src/llvm-project/compiler-rt/lib/asan/asan_interceptors.cpp:207:3
+    #1 0x7fe43b58a300 in g_system_thread_new /work/_builddir/../../src/gstreamer/subprojects/glib-2.74.1/glib/gthread-posix.c:1324:9
+    #2 0x7fe43b502d28 in g_thread_new_internal /work/_builddir/../../src/gstreamer/subprojects/glib-2.74.1/glib/gthread.c:936:22
+    #3 0x7fe43b503f54 in g_thread_pool_start_thread /work/_builddir/../../src/gstreamer/subprojects/glib-2.74.1/glib/gthreadpool.c:479:24
+    #4 0x7fe43b504396 in g_thread_pool_push /work/_builddir/../../src/gstreamer/subprojects/glib-2.74.1/glib/gthreadpool.c:725:12
+    #5 0x7fe43ba0fcbb in default_push /work/_builddir/../../src/gstreamer/subprojects/gstreamer/gst/gsttaskpool.c:111:5
+    #6 0x7fe43ba0edf7 in gst_task_pool_push /work/_builddir/../../src/gstreamer/subprojects/gstreamer/gst/gsttaskpool.c:261:10
+    #7 0x7fe43ba0ddae in start_task /work/_builddir/../../src/gstreamer/subprojects/gstreamer/gst/gsttask.c:712:7
+    #8 0x7fe43ba0cd3c in gst_task_set_state_unlocked /work/_builddir/../../src/gstreamer/subprojects/gstreamer/gst/gsttask.c:744:17
+    #9 0x7fe43ba0cd3c in gst_task_set_state /work/_builddir/../../src/gstreamer/subprojects/gstreamer/gst/gsttask.c:792:9
+    #10 0x7fe43b99abe5 in gst_pad_start_task /work/_builddir/../../src/gstreamer/subprojects/gstreamer/gst/gstpad.c:6347:9
+    #11 0x7fe43a7782fe in gst_base_src_perform_seek /work/_builddir/../../src/gstreamer/subprojects/gstreamer/libs/gst/base/gstbasesrc.c:1836:10
+    #12 0x7fe43a777333 in gst_base_src_start_complete /work/_builddir/../../src/gstreamer/subprojects/gstreamer/libs/gst/base/gstbasesrc.c:3644:11
+    #13 0x7fe43a784bb6 in gst_base_src_start /work/_builddir/../../src/gstreamer/subprojects/gstreamer/libs/gst/base/gstbasesrc.c:3533:5
+    #14 0x7fe43a77f36e in gst_base_src_activate_push /work/_builddir/../../src/gstreamer/subprojects/gstreamer/libs/gst/base/gstbasesrc.c:3899:9
+    #15 0x7fe43a77f36e in gst_base_src_activate_mode /work/_builddir/../../src/gstreamer/subprojects/gstreamer/libs/gst/base/gstbasesrc.c:3976:13
+    #16 0x7fe43b97f6f5 in activate_mode_internal /work/_builddir/../../src/gstreamer/subprojects/gstreamer/gst/gstpad.c:1221:11
+    #17 0x7fe43b99d66d in gst_pad_activate_default /work/_builddir/../../src/gstreamer/subprojects/gstreamer/gst/gstpad.c:945:10
+    #18 0x7fe43b97ebeb in gst_pad_set_active /work/_builddir/../../src/gstreamer/subprojects/gstreamer/gst/gstpad.c:1104:13
+    #19 0x7fe43b94087a in activate_pads /work/_builddir/../../src/gstreamer/subprojects/gstreamer/gst/gstelement.c:3189:8
+    #20 0x7fe43b967796 in gst_iterator_fold /work/_builddir/../../src/gstreamer/subprojects/gstreamer/gst/gstiterator.c:618:14
+    #21 0x7fe43b940765 in iterator_activate_fold_with_resync /work/_builddir/../../src/gstreamer/subprojects/gstreamer/gst/gstelement.c:3213:12
+    #22 0x7fe43b93ed9e in gst_element_pads_activate /work/_builddir/../../src/gstreamer/subprojects/gstreamer/gst/gstelement.c:3250:7
+    #23 0x7fe43b93ed9e in gst_element_change_state_func /work/_builddir/../../src/gstreamer/subprojects/gstreamer/gst/gstelement.c:3309:12
+    #24 0x7fe43a77a234 in gst_base_src_change_state /work/_builddir/../../src/gstreamer/subprojects/gstreamer/libs/gst/base/gstbasesrc.c:4014:11
+    #25 0x7fe43b93c6fb in gst_element_change_state /work/_builddir/../../src/gstreamer/subprojects/gstreamer/gst/gstelement.c:3101:11
+    #26 0x7fe43b93f5a8 in gst_element_set_state_func /work/_builddir/../../src/gstreamer/subprojects/gstreamer/gst/gstelement.c:3055:9
+    #27 0x7fe43b93bd76 in gst_element_set_state /work/_builddir/../../src/gstreamer/subprojects/gstreamer/gst/gstelement.c:2956:14
+    #28 0x7fe4375d6031 in gst_uri_decode_bin_change_state /work/_builddir/../../src/gstreamer/subprojects/gst-plugins-base/gst/playback/gsturidecodebin.c:2937:15
+    #29 0x7fe43b93c6fb in gst_element_change_state /work/_builddir/../../src/gstreamer/subprojects/gstreamer/gst/gstelement.c:3101:11
+    #30 0x7fe43b93f5a8 in gst_element_set_state_func /work/_builddir/../../src/gstreamer/subprojects/gstreamer/gst/gstelement.c:3055:9
+    #31 0x7fe43b93bd76 in gst_element_set_state /work/_builddir/../../src/gstreamer/subprojects/gstreamer/gst/gstelement.c:2956:14
+    #32 0x7fe43b8da0b1 in gst_bin_element_set_state /work/_builddir/../../src/gstreamer/subprojects/gstreamer/gst/gstbin.c:2582:9
+    #33 0x7fe43b8da0b1 in gst_bin_change_state_func /work/_builddir/../../src/gstreamer/subprojects/gstreamer/gst/gstbin.c:2934:15
+    #34 0x7fe43b9a5336 in gst_pipeline_change_state /work/_builddir/../../src/gstreamer/subprojects/gstreamer/gst/gstpipeline.c:529:12
+    #35 0x7fe43b93c6fb in gst_element_change_state /work/_builddir/../../src/gstreamer/subprojects/gstreamer/gst/gstelement.c:3101:11
+    #36 0x7fe43b93c545 in gst_element_continue_state /work/_builddir/../../src/gstreamer/subprojects/gstreamer/gst/gstelement.c:2809:9
+    #37 0x7fe43b93c840 in gst_element_change_state /work/_builddir/../../src/gstreamer/subprojects/gstreamer/gst/gstelement.c
+    #38 0x7fe43b93f5a8 in gst_element_set_state_func /work/_builddir/../../src/gstreamer/subprojects/gstreamer/gst/gstelement.c:3055:9
+    #39 0x7fe43b93bd76 in gst_element_set_state /work/_builddir/../../src/gstreamer/subprojects/gstreamer/gst/gstelement.c:2956:14
+    #40 0x7fe43b0af44e in _setup_locked /work/_builddir/../../src/gstreamer/subprojects/gst-plugins-base/gst-libs/gst/pbutils/gstdiscoverer.c:1930:7
+    #41 0x7fe43b0a4d9f in start_discovering /work/_builddir/../../src/gstreamer/subprojects/gst-plugins-base/gst-libs/gst/pbutils/gstdiscoverer.c:2068:11
+    #42 0x7fe43b0a5f53 in gst_discoverer_discover_uri /work/_builddir/../../src/gstreamer/subprojects/gst-plugins-base/gst-libs/gst/pbutils/gstdiscoverer.c:2632:9
+    #43 0x4d8d1d in LLVMFuzzerTestOneInput /work/_builddir/../../src/gstreamer/ci/fuzzing/gst-discoverer.c:108:10
+    #44 0x50ec42 in fuzzer::Fuzzer::ExecuteCallback(unsigned char const*, unsigned long) /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerLoop.cpp:611:15
+    #45 0x4fa872 in fuzzer::RunOneTest(fuzzer::Fuzzer*, char const*, unsigned long) /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerDriver.cpp:324:6
+    #46 0x5000cc in fuzzer::FuzzerDriver(int*, char***, int (*)(unsigned char const*, unsigned long)) /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerDriver.cpp:860:9
+    #47 0x5289a2 in main /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerMain.cpp:20:10
+    #48 0x7fe43aca0082 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x24082)
+
+SUMMARY: AddressSanitizer: heap-buffer-overflow /src/llvm-project/compiler-rt/lib/asan/asan_interceptors_memintrinsics.cpp:30:3 in __asan_memmove
+Shadow bytes around the buggy address:
+  0x0c187fffc490: fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd
+  0x0c187fffc4a0: fa fa fa fa fa fa fa fa fd fd fd fd fd fd fd fd
+  0x0c187fffc4b0: fd fd fd fd fd fd fd fd fa fa fa fa fa fa fa fa
+  0x0c187fffc4c0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 fa
+  0x0c187fffc4d0: fa fa fa fa fa fa fa fa 00 00 00 00 00 00 00 00
+=>0x0c187fffc4e0: 00 00 00 00 00 00 00 00[fa]fa fa fa fa fa fa fa
+  0x0c187fffc4f0: fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd
+  0x0c187fffc500: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x0c187fffc510: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x0c187fffc520: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x0c187fffc530: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==11==ABORTING

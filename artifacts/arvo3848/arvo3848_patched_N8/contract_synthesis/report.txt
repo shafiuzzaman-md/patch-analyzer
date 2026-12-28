@@ -1,0 +1,21 @@
+[1] contract already admitted, reusing contract_arvo3848_N8_sink.json
+
+[1] C: extending contract_arvo3848_N8_sink.json once with the bytes 1 candidate(s)' changes decide on
+  domain agent: the gated plan of 8 deciding byte(s) from the run at another width (region 1 offset 8, region 1 offset 9, region 1 offset 10, region 1 offset 11, region 1 offset 12, region 1 offset 13, region 1 offset 14, region 1 offset 15)
+[1] C: carve: C_vul's; slicing 1 candidates' changed operations: 0 captured value(s) made symbolic, 1 held, 0 argument(s) and 0 pointer offset(s) made symbolic
+[1] C:   argument 0 stays 0: held at its captured value: a pointer moved alone over its object's extent admits states no run reaches; it moves only with the length argument that describes the object (k + length <= size)
+[1] C: no candidate's change adds a deciding byte, so C is C_vul
+[1] C: patched is judged on contract_arvo3848_N8_sink.json
+[1] PoC on the candidate: no error
+
+contract for wide_string_fits_in_pe  (harness harness_arvo3848_agent.c, admitted: True)
+  bound         (not found)
+  exploration   140 paths, completed: False
+  domain        None of 18446744073709551616 8-byte inputs admitted, None excluded, counted: True
+  coverage      7 of 8 blocks
+  poc           b'\xa2\x07\x00\x00\x00\x00\x00\x00': faulted True, declared bound fired True
+  violation        present True, on 20 path(s)
+  validation    bound fires on 1 of 141 replayed, missed 0, spurious 0
+  stubs         21 function(s) the module never defines, stood in: yr_object_create, fprintf, calculate_checksum, yr_object_function_create, rich_version, rich_version_toolid, rich_toolid, rich_toolid_version, section_index_name, section_index_addr, exports, exports_ordinal
+  closure       933 byte(s) from the agent: 2 macro(s), 0 type(s), 0 function(s)
+  synthesis     2 round(s): 1: DOMAIN_ALL_CRASHING; 2: ADMITTED

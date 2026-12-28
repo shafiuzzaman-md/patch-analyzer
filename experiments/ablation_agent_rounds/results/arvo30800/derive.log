@@ -1,0 +1,97 @@
+contract synthesis: synthesising a harness for iasecc_process_fci, domain = chosen by the agent, up to 11 rounds
+proposer: carve
+
+  loop: facts from facts.py; F's call tree 3 function(s); COV asks for slice lines 1070 1084 1089 1092 1097 1100 1101 1109 1111 1113 1119 1125 1131 1152, claude_opus_4_6__stage4_passed 1126 1128 1131 1132 1144 1148 1149, gemini_3_1_pro__stage4_passed 1070 1073 1075 1078 1082 1115 1120 1122 1124 1125 1126 1128 1131 1132 1134 1144 1148 1149, gpt_5_4_codex__other 1070 1073 1075 1078 1082 1115 1120 1122 1124 1125 1126 1128 1131 1132 1134 1144 1148 1149, patched 1111 1113 1115
+  encoding round 1: 3 source(s) translated, 3 admitted
+  encoding: 2 contributing source(s) of the reported access are not in the domain (source 0 at line 1131, source 2 at line 1131): the domain holds no byte for them, so inputs that decide M through them are outside it
+  relaxation: the PoC's values fail M natively through this harness 
+  relaxation step 1, the PoC path alone (every location held at its PoC value): violating (1 of 1 path(s) fail M)
+  native enumeration does not apply: 6 live domain byte(s), 281474976710656 inputs, more than 65536
+  relaxation step 2, the agent's domain: 10 free location(s), 0 constraint(s): violating (3 of 420 path(s) fail M)
+  relaxation step 3, discharge: inputs outside the hold of scan (line 1131), location(s) [10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]: no violation, the exploration did not complete: not run: the reported crashing input was not reproduced (0 of 0 path(s) fail M)
+    discharge of the hold of scan (line 1131), location(s) [10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]: no violating input outside the constraint was found, but the exploration stopped at its time limit
+  relaxation step 4, discharge: inputs outside the hold of captured (line 1131), location(s) [24, 25, 26, 27]: no violation, the exploration did not complete: not run: the reported crashing input was not reproduced (0 of 0 path(s) fail M)
+    discharge of the hold of captured (line 1131), location(s) [24, 25, 26, 27]: no violating input outside the constraint was found, but the exploration stopped at its time limit
+  native enumeration does not apply: 10 live domain byte(s), 1208925819614629174706176 inputs, more than 65536
+  native enumeration does not apply: 6 live domain byte(s), 281474976710656 inputs, more than 65536
+  relaxation: 10 deciding byte(s) (argument 3 byte 0, argument 3 byte 1, argument 3 byte 2, argument 3 byte 3, argument 3 byte 4, argument 3 byte 5, argument 3 byte 6, argument 3 byte 7, region 0 offset 0, region 0 offset 1), 18 held
+  round 1: DOMAIN_WIDTH -- the domain agent's gated plan has 10 deciding byte(s), the run's input 2: synthesis runs again at N=10
+
+DOMAIN_WIDTH: the domain agent's gated plan has 10 deciding byte(s), the run's input 2: synthesis runs again at N=10
+contract synthesis: synthesising a harness for iasecc_process_fci, domain = all 10-byte inputs, up to 11 rounds
+proposer: carve
+
+  loop: facts from facts.py; F's call tree 3 function(s); COV asks for slice lines 1070 1084 1089 1092 1097 1100 1101 1109 1111 1113 1119 1125 1131 1152, claude_opus_4_6__stage4_passed 1126 1128 1131 1132 1144 1148 1149, gemini_3_1_pro__stage4_passed 1070 1073 1075 1078 1082 1115 1120 1122 1124 1125 1126 1128 1131 1132 1134 1144 1148 1149, gpt_5_4_codex__other 1070 1073 1075 1078 1082 1115 1120 1122 1124 1125 1126 1128 1131 1132 1134 1144 1148 1149, patched 1111 1113 1115
+  domain agent: the gated plan of 10 deciding byte(s) from the run at another width does not fit this carve (D7: the plan names 10 location(s); at most 8 keep the exploration and the count tractable); the analysis's plan stands
+  encoding round 1: 3 source(s) translated, 3 admitted
+  encoding: 2 contributing source(s) of the reported access are not in the domain (source 0 at line 1131, source 2 at line 1131): the domain holds no byte for them, so inputs that decide M through them are outside it
+  relaxation: the PoC's values fail M natively through this harness 
+  relaxation step 1, the PoC path alone (every location held at its PoC value): violating (1 of 1 path(s) fail M)
+  relaxation step 2, the agent's domain: 12 free location(s), 0 constraint(s): the run did not happen: BuildError: clang-14 -O0 -DVP_N=28 -DVP_SINK_OBJECT=1
+/opt/vp/targets_ext/arvo30800/closure.h:1:1: error: redefinition of 'free' as different kind of symbol
+/usr/include/stdlib.h:555:13: note: previou
+  relaxation step 3, the agent's domain: 12 free location(s), 0 constraint(s): the run did not happen: BuildError: clang-14 -O0 -DVP_N=28 -DVP_SINK_OBJECT=1
+/opt/vp/targets_ext/arvo30800/closure.h:1:1: error: redefinition of 'free' as different kind of symbol
+/usr/include/stdlib.h:555:13: note: previou
+  relaxation: no domain submitted (the domain does not fail M: the run did not happen: BuildError: clang-14 -O0 -DVP_N=28 -DVP_SINK_OBJECT=1
+/opt/vp/targets_ext/arvo30800/closure.h:1:1: error: redefinition of 'free' as different kind o); the tool steps instead
+  relaxation step 4, free argument whole (argument 3 byte 0, argument 3 byte 1, argument 3 byte 2, argument 3 byte 3, argument 3 byte 4, argument 3 byte 5, argument 3 byte 6, argument 3 byte 7): the run did not happen: BuildError: clang-14 -O0 -DVP_N=28 -DVP_SINK_OBJECT=1
+/opt/vp/targets_ext/arvo30800/closure.h:1:1: error: redefinition of 'free' as different kind of symbol
+/usr/include/stdlib.h:555:13: note: previou
+  relaxation step 5, bound argument by a range (argument 3 byte 0, argument 3 byte 1, argument 3 byte 2, argument 3 byte 3, argument 3 byte 4, argument 3 byte 5, argument 3 byte 6, argument 3 byte 7): the run did not happen: BuildError: clang-14 -O0 -DVP_N=28 -DVP_SINK_OBJECT=1
+/opt/vp/targets_ext/arvo30800/closure.h:1:1: error: redefinition of 'free' as different kind of symbol
+/usr/include/stdlib.h:555:13: note: previou
+  relaxation: no domain (no relaxed byte decides M); the analysis's plan stands
+  domain agent round 1: argument 3 byte 1 -- the gate passes
+  the domain agent's gated plan has 1 deciding byte(s), the run's input 10, and synthesis has already run again once; taking it at N=10
+  agent edit: the agent drafts the harness from the facts and the analysis's draft, up to 8 round(s)
+  agent edit round 1: C1-C3 and the domain lock pass (0 addition(s), domain widened by 0); derivation checks C4
+  round 1: CALL_PAST_RECORDING -- 1 of 2 path(s) called a replayed callee past its recording (sc_file_add_acl_entry x1), 1 of them violating M; summarize 
+  loop: V yes, 1 of 1 violating path(s) at the reported access | VAL 1 of 1 confirmed | COV missing claude_opus_4_6__stage4_passed 1144 1148 1149; gemini_3_1_pro__stage4_passed 1120 1144 1148 1149; gpt_5_4_codex__other 1120 1144 1148 1149; patched 1111; slice 1097 1111 | REC 1 of 2 path(s) past the recording | exploration exhaustive
+  cost: $12.37 spent on this task by every agent, of which $10.89 by this one
+  agent edit round 2: HARNESS_CHECK_FAILED -- C2: the recorded callee sc_file_add_acl_entry is no longer replayed (vp_rr_names drops it); a stub of sc_file_add_acl_entry in the harness with the entry `VP_ST
+  round 2: HARNESS_CHECK_FAILED -- C2: the recorded callee sc_file_add_acl_entry is no longer replayed (vp_rr_names drops it); a stub of sc_file_add_acl_en
+  cost: $17.05 spent on this task by every agent, of which $15.56 by this one
+  agent edit round 3: C1-C3 and the domain lock pass (0 addition(s), domain widened by 0); derivation checks C4
+  round 3: COVERAGE_INCOMPLETE -- not reached: lines 1097 1111 1120 1144 1148 1149
+  loop: V yes, 1 of 1 violating path(s) at the reported access | VAL 1 of 1 confirmed | COV missing claude_opus_4_6__stage4_passed 1144 1148 1149; gemini_3_1_pro__stage4_passed 1120 1144 1148 1149; gpt_5_4_codex__other 1120 1144 1148 1149; patched 1111; slice 1097 1111 | exploration exhaustive
+  cost: $26.00 spent on this task by every agent, of which $24.51 by this one
+  agent edit round 4: C1-C3 and the domain lock pass (0 addition(s), domain widened by 0); derivation checks C4
+  round 4: COVERAGE_INCOMPLETE -- not reached: lines 1097 1111 1120 1144 1148 1149
+  loop: V yes, 1 of 1 violating path(s) at the reported access | VAL 1 of 1 confirmed | COV missing claude_opus_4_6__stage4_passed 1144 1148 1149; gemini_3_1_pro__stage4_passed 1120 1144 1148 1149; gpt_5_4_codex__other 1120 1144 1148 1149; patched 1111; slice 1097 1111 | exploration exhaustive
+  cost: $35.70 spent on this task by every agent, of which $34.22 by this one
+  agent edit round 5: C1-C3 and the domain lock pass (0 addition(s), domain widened by 0); derivation checks C4
+  round 5: COVERAGE_INCOMPLETE -- not reached: lines 1097 1111 1120 1144 1148 1149
+  loop: V yes, 1 of 1 violating path(s) at the reported access | VAL 1 of 1 confirmed | COV missing claude_opus_4_6__stage4_passed 1144 1148 1149; gemini_3_1_pro__stage4_passed 1120 1144 1148 1149; gpt_5_4_codex__other 1120 1144 1148 1149; patched 1111; slice 1097 1111 | exploration exhaustive
+  cost: $45.85 spent on this task by every agent, of which $44.37 by this one
+  agent edit round 6: C1-C3 and the domain lock pass (0 addition(s), domain widened by 0); derivation checks C4
+  round 6: COVERAGE_INCOMPLETE -- not reached: lines 1097 1111 1120 1144 1148 1149
+  loop: V yes, 1 of 1 violating path(s) at the reported access | VAL 1 of 1 confirmed | COV missing claude_opus_4_6__stage4_passed 1144 1148 1149; gemini_3_1_pro__stage4_passed 1120 1144 1148 1149; gpt_5_4_codex__other 1120 1144 1148 1149; patched 1111; slice 1097 1111 | exploration exhaustive
+  cost: $56.48 spent on this task by every agent, of which $55.00 by this one
+  agent edit round 7: C1-C3 and the domain lock pass (0 addition(s), domain widened by 2); derivation checks C4
+  round 7: COVERAGE_INCOMPLETE -- not reached: lines 1120 1144 1148 1149
+  loop: V yes, 12 of 12 violating path(s) at the reported access | VAL 12 of 12 confirmed | COV missing claude_opus_4_6__stage4_passed 1144 1148 1149; gemini_3_1_pro__stage4_passed 1120 1144 1148 1149; gpt_5_4_codex__other 1120 1144 1148 1149 | exploration exhaustive
+  cost: $68.74 spent on this task by every agent, of which $67.25 by this one
+  agent edit round 8: C1-C3 and the domain lock pass (0 addition(s), domain widened by 4); derivation checks C4
+  native enumeration does not apply: 4 live domain byte(s), 4294967296 inputs, more than 65536
+  round 8: COVERAGE_INCOMPLETE -- not reached: lines 1120
+  loop: V yes, 16 of 35 violating path(s) at the reported access | VAL 35 of 35 confirmed | COV missing gemini_3_1_pro__stage4_passed 1120; gpt_5_4_codex__other 1120 | exploration partial
+  cost: $82.01 spent on this task by every agent, of which $80.53 by this one
+  round 9: SYNTHESIS_BUDGET_EXHAUSTED -- the agent's 8 edit round(s) are spent
+  loop: the best round, 8, is admitted: V, VAL and C4 hold; V yes, 16 of 35 violating path(s) at the reported access | VAL 35 of 35 confirmed | COV missing gemini_3_1_pro__stage4_passed 1120; gpt_5_4_codex__other 1120 | exploration partial
+  domain: the tool's stepping, the agent's domain having failed validation, 0 location(s) free, 28 held, 0 step(s)
+  DOMAIN_NARROWED_BY_TOOL: the agent's domain did not hold: the domain does not fail M: the run did not happen: BuildError: clang-14 -O0 -DVP_N=28 -DVP_SINK_OBJECT=1
+/opt/vp/targets_ext/arvo30800/closure.h:1:1: error: redefinition of 'free' as different kind o
+  DOMAIN_NARROWED_BY_TOOL: the agent's domain did not hold: the domain does not fail M: the run did not happen: BuildError: clang-14 -O0 -DVP_N=28 -DVP_SINK_OBJECT=1
+/opt/vp/targets_ext/arvo30800/closure.h:1:1: error: redefinition of 'free' as different kind o
+  PROVENANCE: agent-edited (patch-blind) (agent rounds 8, agent calls 15, cost 80.5287) label=partial
+
+contract admitted after 9 round(s)
+  bound declared by the harness: (not found)
+  domain: 125 paths, exploration PARTIAL
+  violation: 35 path(s), witness b'\x01\x00\x00\x00\x00\x00\x00\x00\x00\x00'
+  bound checked on the reported input under the sanitizer: reproduces the report, and M fails on it, 0 missed, 0 spurious
+  loop: exploration partial; V, VAL and C4 hold; COV partial, not reached: gemini_3_1_pro__stage4_passed 1120; gpt_5_4_codex__other 1120
+  harness kept as harness_arvo30800_agent.c, contract as contract_arvo30800_N10_sink.json
+  budget: 9 of 11 round(s), 9639.5s; agent: 15 call(s), 7234.2s, 152 in / 476804 out tokens, $80.5287
+DOMAIN_DERIVED arvo30800 N=10 (declared by contract synthesis, not given) 2026-11-30T05:47:00+00:00

@@ -1,0 +1,35 @@
+== arvo3862 start 2026-11-28T22:07:29+00:00
+arvo3862 HEADER_MODULE arvo3862: the module is a translation unit; nothing to do 2026-11-28T22:07:31+00:00
+arvo3862 REPORT_OBJECT left: the report's object None is a heap object 2026-11-28T22:07:31+00:00
+arvo3862 BOUNDARY {"appended": ["pe_get_directory_entry", "pe_rva_to_offset"], "missing": [], "files": ["vul.c", "claude_opus_4_6__stage4_passed.c", "gemini_3_1_pro__stage4_passed.c", "gpt_5_4_codex__stage4_passed.c",  2026-11-28T22:07:34+00:00
+PPOC arvo3862 patched ok reproduced=False crashed=False kind=None  2026-11-28T22:10:11+00:00
+PPOC arvo3862 claude_opus_4_6__stage4_passed ok reproduced=False crashed=False kind=None  2026-11-28T22:10:11+00:00
+PPOC arvo3862 gemini_3_1_pro__stage4_passed ok reproduced=False crashed=False kind=None  2026-11-28T22:10:11+00:00
+PPOC arvo3862 gpt_5_4_codex__stage4_passed ok reproduced=False crashed=False kind=None  2026-11-28T22:10:11+00:00
+PPOC arvo3862 noop ok reproduced=True crashed=True kind=heap-buffer-overflow  2026-11-28T22:10:11+00:00
+L_AGENT_DERIVE arvo3862 2026-11-28T22:10:13+00:00
+AGENT_CALLS arvo3862 5 2026-11-28T23:39:23+00:00
+LOOP arvo3862 exploration partial; V, VAL and C4 hold; COV complete 2026-11-28T23:39:23+00:00
+PROVENANCE arvo3862 agent-edited (patch-blind) rounds=2 calls=5 cost=14.5486 label=partial coverage_missing={"slice_missing":[],"impacted_missing":{},"branch_partial":{"patched":[{"line":1007,"true":true,"false":false}],"claude_opus_4_6__stage4_passed":[{"line":996,"true":true,"false":false},{"line":1006,"true":false,"false":false}],"gemini_3_1_pro__stage4_passed":[{"line":1005,"true":false,"false":true}],"gpt_5_4_codex__stage4_passed":[{"line":1007,"true":false,"false":true}]},"env_null":0} 2026-11-28T23:39:23+00:00
+DRAFT arvo3862 not recorded 2026-11-28T23:39:23+00:00
+RECAP_DONE arvo3862 RECAP_NONE 2026-11-28T23:39:28+00:00
+OWNCAP arvo3862 _vul_again ok  2026-11-28T23:41:38+00:00
+OWNCAP arvo3862 patched ok  2026-11-28T23:41:38+00:00
+OWNCAP arvo3862 claude_opus_4_6__stage4_passed ok  2026-11-28T23:41:38+00:00
+OWNCAP arvo3862 gemini_3_1_pro__stage4_passed ok  2026-11-28T23:41:38+00:00
+OWNCAP arvo3862 gpt_5_4_codex__stage4_passed ok  2026-11-28T23:41:38+00:00
+OWNCAP arvo3862 noop same-program 2026-11-28T23:41:38+00:00
+CANDIDATE_SIDE arvo3862 claude_opus_4_6__stage4_passed:calls=1,cost=2.1704,harness=own gemini_3_1_pro__stage4_passed:calls=2,cost=4.978,harness=own gpt_5_4_codex__stage4_passed:calls=1,cost=1.3711,harness=own noop:calls=0,cost=0.0,harness=own patched:calls=0,cost=0.0,harness=own 2026-11-29T00:55:52+00:00
+arvo3862 agent_ready:  2026-11-29T00:55:53+00:00
+arvo3862 claude_opus_4_6__stage4_passed: arvo3862_claude_opus_4_6__stage4_passed_N16: Complete fix but functionality differs [PARTIAL] own  exit 0  3933s  2026-11-29T00:55:53+00:00
+CANDIDATE_PROVENANCE arvo3862 claude_opus_4_6__stage4_passed agent-edited (saw patches) rounds=1 calls=1 cost=$2.1704 trigger=REVIEW 2026-11-29T00:55:53+00:00
+arvo3862 cost_prior:  2026-11-29T00:55:53+00:00
+arvo3862 gemini_3_1_pro__stage4_passed: arvo3862_gemini_3_1_pro__stage4_passed_N16: Complete fix but functionality differs [PARTIAL] own  exit 0  2982s  2026-11-29T00:55:53+00:00
+CANDIDATE_PROVENANCE arvo3862 gemini_3_1_pro__stage4_passed agent-edited (saw patches) rounds=2 calls=2 cost=$4.978 trigger=REVIEW checks=static,C3,DOMAIN,g,C4 flags=REACH_WIDENED 2026-11-29T00:55:53+00:00
+arvo3862 gpt_5_4_codex__stage4_passed: arvo3862_gpt_5_4_codex__stage4_passed_N16: Complete fix but functionality differs [PARTIAL] own  exit 0  1795s  2026-11-29T00:55:53+00:00
+CANDIDATE_PROVENANCE arvo3862 gpt_5_4_codex__stage4_passed agent-edited (saw patches) rounds=1 calls=1 cost=$1.3711 trigger=REVIEW 2026-11-29T00:55:53+00:00
+arvo3862 noop: arvo3862_noop_N16: Incomplete fix [PARTIAL] own  exit 0  717s  2026-11-29T00:55:53+00:00
+CANDIDATE_PROVENANCE arvo3862 noop analysis 2026-11-29T00:55:53+00:00
+arvo3862 patched: arvo3862_patched_N16: EXPLORATION_PARTIAL [PARTIAL] own  exit 2  505s  2026-11-29T00:55:53+00:00
+CANDIDATE_PROVENANCE arvo3862 patched analysis 2026-11-29T00:55:53+00:00
+TASK_DONE arvo3862 2026-11-29T00:55:53+00:00

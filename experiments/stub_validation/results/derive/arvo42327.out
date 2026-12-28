@@ -1,0 +1,22 @@
+stubval_DERIVE - arvo42327 N=2 2026-12-06T23:15:08+00:00 S=$RUNS_ROOT/tmp/stubval/scratch/derive_arvo42327
+specification run for pdfi_deref_compressed (arvo42327), domain = all 2-byte inputs
+harness: harness_arvo42327_agent.c  exploration budget 300s
+
+[exploration]      47 paths, 1586938 solver queries, exploration completed
+[precondition]     all 65536 2-byte inputs admitted by the harness (no assume evaluated on any of the 0 witnesses or 0 sampled inputs, so nothing is excluded)
+[write set]        the call writes [0, 52] byte(s), read off the undo log
+[coverage]         the domain reaches 15 of the function's 91 basic blocks (16%)
+[poc]              the reported crashing input b'aa' (found by the search through the harness): faults under the guard page: yes; the declared bound fires on it: yes; 272 check(s) inside the function
+[reachability]     the crash is reproduced; the symbolic run violates the bound on 1 path(s)
+[sink object]      engine-owned, 1856 byte(s): a redzone of 8, 1840 byte(s) at offset 8, the input elsewhere, a redzone of 8; declared E at offset 1848
+[bounds checks]    901 access check(s) over 13 function(s): pdfi_deref_compressed 272, pdfi_read_stream_object 214, pdfi_read_bare_object 125, pdfi_add_to_cache 95, pdfi_read_object 82, pdfi_promote_cache_entry 38, pdfi_set_error 20, shim_memcmp 20, shim_memset 13, pdfi_countdown_impl 8, pdfi_countu
+[stubs]            22 function(s) the module calls and never defines, stood in by zero-returning stubs: pdfi_read_token, pdfi_unread_tell, pdfi_clearstack, pdfi_pop, pdfi_seek, pdfi_verbose_error, stell, pdfi_obj_dict_to_stream, pdfi_push, pdfi_dict_get_int, gs_sprintf, pdfi_log_info ...
+
+[bound validation] the harness declares a span of 1840 byte(s) for an object of 2
+                   replayed the reported input under the sanitizer: reproduces the report, and M fails on it through both oracles
+                   the declared bound fires on 1 of them
+                   reads past the end that it misses:    0
+                   reads it flags that never went past:  0
+                   every path replayed on its own witness: 0 path(s), 0 disagreeing with the symbolic run
+
+contract ADMITTED, written to contract_arvo42327_N2_sink.json  (16.4s)

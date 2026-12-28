@@ -1,0 +1,27 @@
+[1] contract already admitted, reusing contract_arvo53740_N12_sink.json
+
+[1] C: extending contract_arvo53740_N12_sink.json once with the bytes 1 candidate(s)' changes decide on
+  domain agent: the gated plan of 12 deciding byte(s) from the run at another width (the return of bfd_getb32 byte 0, the return of bfd_getb32 byte 1, the return of bfd_getb32 byte 2, the return of bfd_getb32 byte 3, argument 3 byte 0, argument 3 byte 1, argument 3 byte 2, argument 3 byte 3, argument 3 byte 4, argument 3 byte 5, argument 3 byte 6, argument 3 byte 7)
+[1] C: carve: C_vul's; slicing 1 candidates' changed operations: 0 captured value(s) made symbolic, 1 held, 0 argument(s) and 0 pointer offset(s) made symbolic
+[1] C:   argument 3: read by the change, an input location of C_vul; it stays as C_vul has it
+[1] C:   argument 4 stays 24024: held at its PoC value: bfd_getb32 is replayed at a recorded result that decides the vulnerability and reads it (its argument 0 is computed from bfd_pef_parse_traceback_table's argument 4), and that result answers the call with the PoC value only (C2)
+[1] C:   changed-region slice, line 183: the result of bfd_getb16 (a call result: its own value is not made symbolic; the objects its pointer arguments point into are, where it is defined in the module)
+[1] C:   changed-region slice, line 183: the result of bfd_getb32 (a call result: its own value is not made symbolic; the objects its pointer arguments point into are, where it is defined in the module)
+[1] C:   argument: argument 4 kept at its captured value 24024
+[1] C:   changed-region slice, line 183: the result of bfd_alloc (a call result: its own value is not made symbolic; the objects its pointer arguments point into are, where it is defined in the module)
+[1] C:   changed-region slice, line 182: unresolved: %_ is neither a parameter nor a load (call i8* @bfd_alloc(%_* noundef %_, i64 n)
+[1] C: no candidate's change adds a deciding byte, so C is C_vul
+[1] C: claude_opus_4_6__stage4_passed is judged on contract_arvo53740_N12_sink.json
+[1] PoC on the candidate: no error
+
+contract for bfd_pef_parse_traceback_table  (harness harness_arvo53740_agent.c, admitted: True)
+  bound         (not found)
+  exploration   7 paths, completed: True
+  domain        None of 79228162514264337593543950336 12-byte inputs admitted, None excluded, counted: True
+  coverage      39 of 58 blocks
+  poc           b'\xe3.\x00\x00\x00\xb8\x00\x00\x00\x00\x00\x00': faulted True, declared bound fired True
+  violation        present True, on 1 path(s)
+  validation    bound fires on 1 of 8 replayed, missed 0, spurious 0
+  stubs         2 function(s) the module never defines, stood in: fprintf, vprr__bfd_alloc
+  closure       9263 byte(s) from the agent: 53 macro(s), 22 type(s), 19 function(s): _bfd_bool_bfd_false_error, _bfd_bool_bfd_true, _bfd_dummy_target, _bfd_malloc_and_read, _bfd_no_cleanup, bfd_alloc, bfd_bread, bfd_get_file_size
+  synthesis     1 round(s): 1: ADMITTED

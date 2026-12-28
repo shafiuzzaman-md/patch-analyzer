@@ -1,0 +1,111 @@
+{
+ "ok": true,
+ "additions": [],
+ "evidence": {
+  "range": [
+   {
+    "argument": 3,
+    "name": "a_flags",
+    "values": [
+     "set",
+     [
+      0,
+      1,
+      4,
+      8,
+      36,
+      40
+     ]
+    ],
+    "sites": [],
+    "ok": true,
+    "cited_only": []
+   }
+  ],
+  "replay": []
+ },
+ "advice": [],
+ "constrained": {
+  "objects": [],
+  "by_kind": {},
+  "unrecorded": [],
+  "assumes": 3,
+  "domain": {
+   "bytes": 16,
+   "constrained": 0,
+   "free": 16
+  }
+ },
+ "stub_plan": {
+  "entries": {
+   "idn2_lookup_u8": {
+    "influences": "vulnerability",
+    "preserves": "symbolic",
+    "constraint": "type",
+    "writes": "output_u8 (fixed, the PoC's recorded 66-byte buffer via vp_rr_out) and its own return rc (symbolic, driven directly by input bytes 0-3, the domain's leaf plan, overriding the recorded 0)",
+    "how": "redirected to vprr__idn2_lookup_u8 (never the real name)"
+   },
+   "malloc": {
+    "influences": "vulnerability",
+    "preserves": "alloc",
+    "constraint": "recorded",
+    "writes": "input_u32 (non-null, 56-byte block matching the PoC's recorded allocation)",
+    "how": "replayed via vp_rr_ret/vp_rr_block, so the null checks at 596/604/614 and the size argument to u32_cpy at 599 see the same non-null object the PoC run did."
+   },
+   "u32_cpy": {
+    "influences": "none",
+    "preserves": "bypass",
+    "constraint": "recorded",
+    "writes": "input_u32 contents, never read again (freed at line 603 right after)",
+    "how": "replayed via vp_rr_ret returning the PoC's recorded pointer."
+   },
+   "u32_to_u8": {
+    "influences": "vulnerability",
+    "preserves": "alloc",
+    "constraint": "recorded",
+    "writes": "input_u8 (non-null, 38-byte block) and *lengthp (recorded 38)",
+    "how": "replayed via vp_rr_ret/vp_rr_block/vp_rr_out, so the null check at 604 and the arguments to idn2_lookup_u8 (611) and free (612) see the PoC's recorded non-null object."
+   },
+   "free": {
+    "influences": "none",
+    "preserves": "bypass",
+    "constraint": "recorded",
+    "writes": "none (void, no caller reads anything back)",
+    "how": "replayed via vp_rr_ret, a no-op matching the PoC run. VP_RANGE_PLAN"
+   },
+   "a_flags": {
+    "values": "{0,1,4,8,36,40}",
+    "callers": "src-vul/libidn2/fuzz/libidn2_to_ascii_8z_fuzzer.c:73 (flags[it], drawn from the static array defined at src-vul/libidn2/fuzz/libidn2_to_ascii_8z_fuzzer.c:34-41: 0, IDN2_NFC_INPUT=1, IDN2_TRANSITIONAL=4, IDN2_NONTRANSITIONAL=8, IDN2_TRANSITIONAL|IDN2_USE_STD3_ASCII_RULES=36, IDN2_NONTRANSITIONAL|IDN2_USE_STD3_ASCII_RULES=40). a_inlen (argument 1): bounded by vp_pair_bound(vp_a0, vp_a1) in the locked vp_harness_call, not restated here."
+   }
+  },
+  "checked": []
+ },
+ "C3": {
+  "ok": true,
+  "failures": []
+ },
+ "C1": {
+  "ok": true,
+  "failures": [],
+  "additions": [],
+  "stub_state": {}
+ },
+ "C2": {
+  "ok": true,
+  "failures": []
+ },
+ "domain": {
+  "ok": true,
+  "failures": [],
+  "locations_draft": 2,
+  "locations_agent": 2,
+  "widened": 0,
+  "widened_at": [],
+  "agent_at": [
+   "('arg', 1)",
+   "('arg', 3)"
+  ]
+ },
+ "stub_state": {},
+ "message": ""
+}

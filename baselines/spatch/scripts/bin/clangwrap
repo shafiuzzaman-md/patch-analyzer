@@ -1,0 +1,25 @@
+#!/bin/bash
+# Installed in the task container over /usr/local/bin/clang and clang++ (@ME@ and @REAL@ filled in at install).
+# With SPATCH_LOG set, logs each C/C++ compile command as "cd <cwd> && cc|g++ ..." for SPatch's makelog.
+me=@ME@
+real=@REAL@
+if [ -n "$SPATCH_LOG" ]; then
+  has_c=0; src=""
+  for a in "$@"; do case "$a" in -c) has_c=1;; *.c|*.cc|*.cpp) src="$a";; esac; done
+  if [ $has_c = 1 ] && [ -n "$src" ]; then
+    tool=cc; [ "$me" = "clang++" ] && tool=g++
+    line="cd $(printf %q "$PWD") && $tool"
+    skip=0
+    for a in "$@"; do
+      if [ $skip = 1 ]; then line+=" /tmp/spatch_obj.o"; skip=0; continue; fi
+      case "$a" in
+        -o) line+=" -o"; skip=1;;
+        "$src") line+=" $(realpath -m "$src")";;
+        *) line+=" $(printf %q "$a")";;
+      esac
+    done
+    # one locked write per line: parallel make otherwise interleaves long (>4 KiB) lines
+    { flock 9; printf '%s\n' "$line" >&9; } 9>>"$SPATCH_LOG"
+  fi
+fi
+exec -a /usr/local/bin/$me "$real" "$@"

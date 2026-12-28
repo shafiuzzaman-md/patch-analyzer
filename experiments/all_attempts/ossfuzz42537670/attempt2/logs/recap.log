@@ -1,0 +1,27 @@
+RULES_OUTSIDE_CRITERIA 1 {'patched': 2, 'claude_opus_4_6__stage4_passed': 2, 'gemini_3_1_pro__stage4_passed': 2, 'gpt_5_4_codex__stage4_passed': 4, 'noop': 0}
+  capture: pgp_calculate_and_store_fingerprint(sc_card_t * card, time_t ctime, sc_cardctl_openpgp_keygen_info_t * key_info)
+  capture: criteria-directed (9 follow-rule(s)); off-criteria words left as a null frontier
+  capture: the probed project builds
+  capture: the PoC reached pgp_calculate_and_store_fingerprint; 1 call(s) before the fault
+  capture: run 1: 0s, 9 regions, 7404 bytes
+  capture: 66 pointer word(s) name a function of the program
+
+== ossfuzz42537670 carve ==
+regions: 9, total bytes: 7404
+  [0] target card size=1392 alloc=1392 own=True ptrs=2 unres=5
+  [1] arg key_info size=112 alloc=None own=False ptrs=2 unres=0
+  [2] path key_info size=128 alloc=128 own=True ptrs=0 unres=0
+  [3] path key_info size=4 alloc=4 own=True ptrs=0 unres=0
+  [4] path size=656 alloc=656 own=True ptrs=0 unres=42
+  [5] path size=2808 alloc=2808 own=True ptrs=3 unres=1
+  [6] path card size=2176 alloc=None own=False ptrs=0 unres=0
+  [7] path card size=64 alloc=64 own=True ptrs=1 unres=2
+  [8] path card size=64 alloc=64 own=True ptrs=2 unres=3
+target_region: 0  object_size(report)=1392
+target region alloc_size matches report object size: True
+fault_addr: 88098369212504 in_region=None
+args:
+  0 card ptr {'to_region': 0, 'to_off': 0}
+  2 key_info ptr {'to_region': 1, 'to_off': 0}
+  1 ctime int {'value': 1795997004}
+RECAP {'status': 'ok', 'carve': '<run root>/stage/attempt2/targets_ossfuzz42537670/ossfuzz42537670/impact_carve/carve.json', 'regions': 9, 'target_region': 0, 'K': 1}

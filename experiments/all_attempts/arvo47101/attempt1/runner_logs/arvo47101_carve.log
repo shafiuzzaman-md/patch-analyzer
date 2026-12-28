@@ -1,0 +1,36 @@
+target arvo47101: assign_file_to_slot  fault_line=690 is_write=True sink_arg=1
+  vul.ll: 22722 bytes (compiled in patch-verifier:symbolic-tools)
+  slice: ok (column 7)
+  capture: 0 rule(s) from F's callees' reads (Step 9), 1 from F's own reads on every path (Step 10)
+  capture: assign_file_to_slot(unsigned long i, const char * file, unsigned int dir)
+  capture: file-scope globals on F's text: files, files_allocated, files_in_use
+  capture: criteria-directed (4 follow-rule(s)); off-criteria words left as a null frontier
+  capture: the probed project builds
+  capture: the PoC reached assign_file_to_slot; 1 call(s) before the fault
+  capture: run 1: 2s, 3 regions, 4076 bytes
+  capture: the reported object is a block F got from a callee ({'name': 'hz_xrealloc', 'seq': 0}), region 3
+  capture: the results' trees bounded to F's reads: 800 of 800 recorded byte(s) kept; as recorded: hz_xrealloc
+  capture: recorded 1 call result(s) of 3 callee(s) after the carved entry
+
+== arvo47101 carve ==
+regions: 4, total bytes: 4876
+  [0] target file size=4064 alloc=4064 own=True ptrs=11 unres=6
+  [1] target files size=8 alloc=None own=False ptrs=0 unres=0
+  [2] path files_allocated size=4 alloc=None own=False ptrs=0 unres=0
+  [3] target size=800 alloc=800 own=True ptrs=0 unres=0
+target_region: 3  object_size(report)=800
+target region alloc_size matches report object size: True
+fault_addr: 107202383710112 in_region=None
+args:
+  1 file ptr {'to_region': 0, 'to_off': 400}
+  0 i int {'value': 4294967289}
+  2 dir int {'value': 0}
+  capture: carved 4 region(s) into <run root>/stage/attempt1/targets_arvo47101/arvo47101/carve.json (target region 3); CarveProposer builds the harness from it
+
+=== CARVE SUMMARY ===
+regions=4 total_bytes=4876 target_region=3 object_size(report)=800 n_rules=4
+  [0] target size=4064 alloc=4064 ptrs=11 unres=6
+  [1] target size=8 alloc=None ptrs=0 unres=0
+  [2] path size=4 alloc=None ptrs=0 unres=0
+  [3] target size=800 alloc=800 ptrs=0 unres=0
+faulting={'fault_addr': '107202383710112', 'in_region': None, 'in_region_off': None} args=[{'index': 1, 'name': 'file', 'kind': 'ptr', 'to_region': 0, 'to_off': 400}, {'index': 0, 'name': 'i', 'kind': 'int', 'value': 4294967289}, {'index': 2, 'name': 'dir', 'kind': 'int', 'value': 0}]

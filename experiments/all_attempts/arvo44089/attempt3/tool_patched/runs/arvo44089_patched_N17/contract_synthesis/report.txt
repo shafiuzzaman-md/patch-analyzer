@@ -1,0 +1,37 @@
+[1] contract already admitted, reusing contract_arvo44089v_N17_sink.json
+
+[1] C: extending contract_arvo44089v_N17_sink.json once with the bytes 1 candidate(s)' changes decide on
+  domain agent: the gated plan of 17 deciding byte(s) from the run at another width does not fit this carve (D7: the plan names 17 location(s); at most 8 keep the exploration and the count tractable); the analysis's plan stands
+  relaxation: the PoC's values fail M natively through this harness 
+  relaxation step 1, the PoC path alone (every location held at its PoC value): violating (1 of 1 path(s) fail M)
+  relaxation step 2, free scan whole (region 3 offset 4, region 3 offset 5, region 3 offset 6, region 3 offset 7, region 3 offset 8, region 3 offset 9, region 3 offset 10, region 3 offset 11, region 3 offset 12, region 3 offset 13, region 3 offset 14, region 3 offset 15, region 3 offset 16, region 3 offset 17, region 3 offset 18, region 3 offset 19): violating (2 of 3 path(s) fail M)
+  relaxation step 3, free captured whole (region 2 offset 0, region 2 offset 1, region 2 offset 2, region 2 offset 3): violating (3 of 6 path(s) fail M)
+  relaxation step 4, free scan whole (region 3 offset 20, region 3 offset 21, region 3 offset 22, region 3 offset 23): violating (7 of 10 path(s) fail M)
+  relaxation step 5, free scan whole (region 3 offset 0, region 3 offset 1, region 3 offset 2, region 3 offset 3): violating (7 of 11 path(s) fail M)
+  relaxation step 6, free scan whole (region 0 offset 0): violating (8 of 17 path(s) fail M)
+  relaxation: 29 deciding byte(s) (region 3 offset 4, region 3 offset 5, region 3 offset 6, region 3 offset 7, region 3 offset 8, region 3 offset 9, region 3 offset 10, region 3 offset 11, region 3 offset 12, region 3 offset 13, region 3 offset 14, region 3 offset 15 ...), 0 held
+  the gated plan has 29 deciding byte(s) and this contract's width is fixed at 17; the analysis's plan stands
+[1] C: carve: C_vul's; slicing 1 candidates' changed operations: 0 captured value(s) made symbolic, 3 held, 0 argument(s) and 0 pointer offset(s) made symbolic
+[1] C:   argument 0 stays 0: held at its captured value: a pointer moved alone over its object's extent admits states no run reaches; it moves only with the length argument that describes the object (k + length <= size); the changed-region slice reached it for line 448, so the change depends on it and this hold is an assumption of the functionality contract
+[1] C:   region 2 offset 0 stays 0: held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)
+[1] C:   region 3 offset 4 stays 0: held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)
+[1] C:   unresolved: %_ is reached through a dynamic index (%_)
+[1] C:   changed-region slice, line 449: the result of shim_isdigit (a call result: its own value is not made symbolic; the objects its pointer arguments point into are, where it is defined in the module)
+[1] C:   changed-region slice, line 449: the result of shim_strncmp (a call result: its own value is not made symbolic; the objects its pointer arguments point into are, where it is defined in the module)
+[1] C:   changed-region slice, line 462: the result of atof (a call result: its own value is not made symbolic; the objects its pointer arguments point into are, where it is defined in the module)
+[1] C:   changed-region slice, line 456: unresolved: %_ is neither a parameter nor a load (alloca i8*, align 8)
+[1] C: no candidate's change adds a deciding byte, so C is C_vul
+[1] C: patched is judged on contract_arvo44089v_N17_sink.json
+[1] PoC on the candidate: no error
+
+contract for parse_primitive  (harness harness_arvo44089v_agent.c, admitted: True)
+  bound         (not found)
+  exploration   9 paths, completed: True
+  domain        None of 87112285931760246646623899502532662132736 17-byte inputs admitted, None excluded, counted: True
+  coverage      22 of 40 blocks
+  poc           b'\x00\x00\x00\x00\x01\x00\x00\x003\x00\x00\x00\x00\x00\x00\x00\x00': faulted True, declared bound fired True
+  violation        present True, on 2 path(s)
+  validation    bound fires on 1 of 10 replayed, missed 0, spurious 0
+  stubs         1 function(s) the module never defines, stood in: atof
+  closure       552 byte(s) from the agent: 0 macro(s), 1 type(s), 5 function(s): plist_new_bool, plist_new_node, plist_new_plist_data, plist_new_real, plist_new_uint
+  synthesis     9 round(s): 1: COVERAGE_INCOMPLETE; 2: COVERAGE_INCOMPLETE; 3: COVERAGE_INCOMPLETE; 4: COVERAGE_INCOMPLETE; 5: COVERAGE_INCOMPLETE; 6: COVERAGE_INCOMPLETE; 7: COVERAGE_INCOMPLETE; 8: COVERAGE_INCOMPLETE; 9: SYNTHESIS_BUDGET_EXHAUSTED

@@ -1,0 +1,123 @@
+{
+ "functions": {
+  "pdf/pdf_annot.c:pdfi_annot_draw": {
+   "state": "no_change_units"
+  },
+  "pdf/pdf_annot.c:pdfi_annot_draw_LE_one": {
+   "state": "no_change_units"
+  },
+  "pdf/pdf_annot.c:pdfi_annot_draw_NotImplemented": {
+   "state": "split",
+   "n_cus": 1,
+   "n_valid": 1,
+   "compiles": true,
+   "dse_inputs": true,
+   "cmp": {
+    "equal": [
+     "pdfi_dict_get_type(ctx, annot, \"Subtype\", 47, ((pdf_obj **)&Subtype))"
+    ],
+    "restricted": [],
+    "changed": [],
+    "lost": [],
+    "new": [],
+    "z3_error": []
+   },
+   "dse": "no_difference"
+  },
+  "pdf/pdf_file.c:pdfi_apply_filter": {
+   "state": "split",
+   "n_cus": 1,
+   "n_valid": 1,
+   "compiles": true,
+   "dse_inputs": true,
+   "cmp": {
+    "equal": [
+     "-18",
+     "0",
+     "pdfi_dict_get_int_def(ctx, d, \"Columns\", &Columns, 1)",
+     "pdfi_dict_get_int_def(ctx, d, \"Colors\", &Colors, 1)",
+     "-15",
+     "-25",
+     "pdfi_filter_open(2048, &s_filter_read_procs, ((const stream_template *)&s_LZWD_template), ((const stream_state *)&lzs), ctx->memory->non_gc_memory, new_stream)",
+     "pdfi_filter_open(2048, &s_filter_read_procs, ((const stream_template *)&s_A85D_template), ((const stream_state *)&ss), ctx->memory->non_gc_memory, new_stream)",
+     "pdfi_filter_open(2048, &s_filter_read_procs, tmplate, 0, ctx->memory->non_gc_memory, new_stream)",
+     "file_open_stream(0, 0, \"r\", (S64 # s_zlibD_template->min_out_size) + (I # 1), &s, 0, 0, mem)",
+     "(*templat->init)(sst)",
+     "file_open_stream(0, 0, \"r\", 2048, &s, 0, 0, mem)",
+     "pdfi_dict_get_int(ctx, decode, \"ColorTransform\", &i)",
+     "pdfi_filter_open((S64 # s_zlibD_template->min_out_size) + (I # 1), &s_filter_read_procs, ((const stream_template *)&s_PDiffD_template), ((const stream_state *)&ppds), ctx->memory->non_gc_memory, new_stream)",
+     "pdfi_dict_knownget_number(ctx, stream_dict, \"Height\", &Height)",
+     "gs_jpeg_create_decompress(&dcts)",
+     "pdfi_filter_open((S64 # s_zlibD_template->min_out_size) + (I # 1), &s_filter_read_procs, ((const stream_template *)&s_PNGPD_template), ((const stream_state *)&pps), ctx->memory->non_gc_memory, new_stream)",
+     "pdfi_filter_open(2048, &s_filter_read_procs, ((const stream_template *)&s_zlibD_template), ((const stream_state *)&zls), ctx->memory->non_gc_memory, new_stream)",
+     "pdfi_dict_get_int_def(ctx, d, \"BitsPerComponent\", &BPC, 8)",
+     "pdfi_filter_open(s_jpxd_template->min_out_size, &s_filter_read_procs, ((const stream_template *)&s_jpxd_template), ((const stream_state *)&state), ctx->memory->non_gc_memory, new_stream)",
+     "pdfi_dict_get_int_def(ctx, d, \"Predictor\", &Predictor, 1)",
+     "pdfi_CCITTFax_filter(ctx, decode, source, new_stream)",
+     "pdfi_array_get(ctx, ((pdf_array *)csobj), 0, ((pdf_obj **)&csname))",
+     "-21",
+     "pdfi_filter_open(s_DCTD_template->min_out_size, &s_filter_read_procs, ((const stream_template *)&jddp->templat), ((const stream_state *)&dcts), ctx->memory->non_gc_memory, new_stream)",
+     "pdfi_dict_get_int(ctx, d, \"EarlyChange\", &i)"
+    ],
+    "restricted": [],
+    "changed": [],
+    "lost": [],
+    "new": [],
+    "z3_error": []
+   },
+   "dse": "no_difference"
+  },
+  "pdf/pdf_image.c:pdfi_image_get_color": {
+   "state": "split",
+   "n_cus": 1,
+   "n_valid": 1,
+   "compiles": true,
+   "dse_inputs": true,
+   "cmp": {
+    "equal": [
+     "pdfi_array_alloc(ctx, 2, ((pdf_array **)ColorSpace))",
+     "0",
+     "pdfi_array_alloc(ctx, 3, &WhitePoint)",
+     "pdfi_name_alloc(ctx, ((byte *)backup_color_name), strlen(backup_color_name), &ColorSpace)",
+     "pdfi_dict_put_obj(ctx, 0, 0, ((pdf_obj *)WhitePoint))",
+     "pdfi_array_put(ctx, WhitePoint, 0, ((pdf_obj *)num))",
+     "pdfi_name_alloc(ctx, ((byte *)\"DeviceRGB\"), strlen(\"DeviceRGB\"), &ColorSpace)",
+     "pdfi_name_alloc(ctx, ((byte *)color_str), strlen(color_str), &ColorSpace)",
+     "pdfi_object_alloc(ctx, 102, 0, ((pdf_obj **)&num))",
+     "pdfi_array_put(ctx, ((pdf_array *)ColorSpace), 0, 0)",
+     "pdfi_create_colorspace(ctx, 0, image_info->stream_dict, image_info->page_dict, pcs, image_info->inline_image)",
+     "pdfi_array_put(ctx, ((pdf_array *)ColorSpace), 1, 0)"
+    ],
+    "restricted": [],
+    "changed": [],
+    "lost": [],
+    "new": [],
+    "z3_error": []
+   },
+   "dse": "no_difference"
+  },
+  "pdf/pdf_optcontent.c:pdfi_oc_is_ocg_visible": {
+   "state": "split",
+   "n_cus": 1,
+   "n_valid": 1,
+   "compiles": true,
+   "dse_inputs": true,
+   "cmp": {
+    "equal": [
+     "0",
+     "1"
+    ],
+    "restricted": [],
+    "changed": [],
+    "lost": [],
+    "new": [],
+    "z3_error": []
+   },
+   "dse": "no_difference"
+  }
+ },
+ "notes": [],
+ "verdict": "safe",
+ "reason": "all 4 CUs safe; skipped by SPatch (no edit action in extracted function): pdfi_annot_draw, pdfi_annot_draw_LE_one",
+ "seconds": 248.9
+}

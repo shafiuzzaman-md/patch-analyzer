@@ -1,0 +1,30 @@
+--- a/libplist/src/jplist.c
++++ b/libplist/src/jplist.c
+@@ -490,7 +490,14 @@
+         if (endp >= str_end) {
+             /* integer */
+             val = plist_new_uint((uint64_t)intpart);
+-        } else if ((*endp == '.' && endp+1 < str_end && isdigit(*(endp+1))) || ((*endp == 'e' || *endp == 'E') && endp < str_end && (isdigit(*(endp+1)) || ((*(endp+1) == '-') && endp+1 < str_end && isdigit(*(endp+2)))))) {
++        } else {
++            int is_fraction = (*endp == '.' && endp + 1 < str_end && isdigit((unsigned char)*(endp + 1)));
++            int is_exponent = 0;
++            if ((*endp == 'e' || *endp == 'E') && endp + 1 < str_end) {
++                is_exponent = isdigit((unsigned char)*(endp + 1))
++                    || (*(endp + 1) == '-' && endp + 2 < str_end && isdigit((unsigned char)*(endp + 2)));
++            }
++            if (is_fraction || is_exponent) {
+                 /* floating point */
+                 double dval = (double)intpart;
+                 char* fendp = endp;
+@@ -530,8 +537,9 @@
+                         val = plist_new_real(dval);
+                     }
+                 }
+-        } else {
+-            PLIST_JSON_ERR("%s: invalid character at offset %d when parsing numerical value\n", __func__, (int)(endp - js));
++            } else {
++                PLIST_JSON_ERR("%s: invalid character at offset %d when parsing numerical value\n", __func__, (int)(endp - js));
++            }
+         }
+     } else {
+         PLIST_JSON_ERR("%s: invalid primitive value '%.*s' encountered\n", __func__, (int)str_len, str_val);

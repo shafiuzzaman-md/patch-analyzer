@@ -1,0 +1,15 @@
+--- a/ghostpdl/pdf/pdf_annot.c
++++ b/ghostpdl/pdf/pdf_annot.c
+@@ -3878,8 +3878,10 @@ static int pdfi_annot_draw(pdf_context *ctx, pdf_dict *annot, pdf_obj *NormAP)
+     }
+     if (!dispatch_ptr->subtype) {
+         char str[100];
+-        memcpy(str, (const char *)subtype->data, subtype->length);
+-        str[subtype->length] = '\0';
++        int len = subtype->length < sizeof(str) - 1 ? subtype->length : sizeof(str) - 1;
++
++        memcpy(str, (const char *)subtype->data, len);
++        str[len] = '\0';
+         dbgmprintf1(ctx->memory, "ANNOT: No handler for subtype %s\n", str);
+
+         /* Not necessarily an error? We can just render the AP if there is one */

@@ -1,0 +1,24 @@
+contract synthesis: synthesising a harness for idn2_to_ascii_4i, domain = chosen by the agent, up to 11 rounds
+proposer: carve
+
+  loop: facts from facts.py; F's call tree 7 function(s); COV asks for slice lines 588 595 596 602 604 611 614 620 621, claude_opus_4_6__stage4_passed 611 612 614, gemini_3_1_pro__stage4_passed 620, gpt_5_4_codex__stage4_passed 611 612 614, patched 588 611 612 614
+  encoding round 1: 3 source(s) translated, 3 admitted
+  encoding: 2 contributing source(s) of the reported access are not in the domain (source 2 at line 614, source 4 at line 614): the domain holds no byte for them, so inputs that decide M through them are outside it
+  relaxation: the PoC's values fail M natively through this harness 
+  relaxation step 1, the PoC path alone (every location held at its PoC value): violating (1 of 1 path(s) fail M)
+  relaxation step 2, the agent's domain: 16 free location(s), 0 constraint(s): violating (6 of 12 path(s) fail M)
+  relaxation: 16 deciding byte(s) (the return of idn2_lookup_u8 byte 0, the return of idn2_lookup_u8 byte 1, the return of idn2_lookup_u8 byte 2, the return of idn2_lookup_u8 byte 3, argument 3 byte 0, argument 3 byte 1, argument 3 byte 2, argument 3 byte 3, argument 1 byte 0, argument 1 byte 1, argument 1 byte 2, argument 1 byte 3 ...), 0 held
+  round 1: DOMAIN_WIDTH -- the domain agent's gated plan has 16 deciding byte(s), the run's input 2: synthesis runs again at N=16
+
+DOMAIN_WIDTH: the domain agent's gated plan has 16 deciding byte(s), the run's input 2: synthesis runs again at N=16
+contract synthesis: synthesising a harness for idn2_to_ascii_4i, domain = all 16-byte inputs, up to 11 rounds
+proposer: carve
+
+  loop: facts from facts.py; F's call tree 7 function(s); COV asks for slice lines 588 595 596 602 604 611 614 620 621, claude_opus_4_6__stage4_passed 611 612 614, gemini_3_1_pro__stage4_passed 620, gpt_5_4_codex__stage4_passed 611 612 614, patched 588 611 612 614
+  domain agent: the gated plan of 16 deciding byte(s) from the run at another width (the return of idn2_lookup_u8 byte 0, the return of idn2_lookup_u8 byte 1, the return of idn2_lookup_u8 byte 2, the return of idn2_lookup_u8 byte 3, argument 3 byte 0, argument 3 byte 1, argument 3 byte 2, argument 3 byte 3, argument 1 byte 0, argument 1 byte 1, argument 1 byte 2, argument 1 byte 3, argument 1 byte 4, argument 1 byte 5, argument 1 byte 6, argument 1 byte 7)
+  agent edit: the agent drafts the harness from the facts and the analysis's draft, up to 8 round(s)
+  round 1: the agent gave no reply: [agent rate limited] You've hit your weekly limit · resets 4am (UTC)
+
+
+AGENT_RATE_LIMITED: You've hit your weekly limit · resets 4am (UTC)
+DOMAIN_DERIVED arvo12420 N=16 (declared by contract synthesis, not given) 2026-11-28T21:13:21+00:00

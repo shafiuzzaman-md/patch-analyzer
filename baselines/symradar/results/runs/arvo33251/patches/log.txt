@@ -1,0 +1,31 @@
+task=arvo33251 script=sr_split part=joint image=n132/arvo:33251-vul clang=12 fuzzer=decompress_frame_fuzzer F=get_meta_from_header file=/src/c-blosc2/blosc/frame.c wd=/src/c-blosc2 labels=dev claude gemini gpt replay_flags=[--allocate-determ-size=2048 --istats-write-interval=1000000s --uncovered-update-interval=1000000s] run_flags=[--allocate-determ-size=2048 --istats-write-interval=1000000s] disk_cap_gb=30 start=2026-12-23T20:07:00Z
+clangdir=/usr/local/bin
+preload= fill=
+cleaned=1
+build_rc=0 build_s=3
+B_BUILT
+{"status": "ok", "ids": {"1": "dev", "2": "claude", "3": "gpt"}, "n": 3, "void": false, "nargs": 4, "report": [{"label": "dev", "status": "eligible", "how": "git -p1", "line": 1098}, {"label": "claude", "status": "eligible", "how": "git -p1", "line": 1098}, {"label": "gemini", "status": "N_APPLY_p2+N_APPLY_PLACE"}, {"label": "gpt", "status": "eligible", "how": "git -p1", "line": 1098}]}
+{"status": "ok", "ids": {"1": "dev", "2": "claude", "3": "gpt"}, "n": 3, "void": false, "nargs": 4, "report": [{"label": "dev", "status": "eligible", "how": "git -p1", "line": 1098}, {"label": "claude", "status": "eligible", "how": "git -p1", "line": 1098}, {"label": "gemini", "status": "N_APPLY_p2+N_APPLY_PLACE"}, {"label": "gpt", "status": "eligible", "how": "git -p1", "line": 1098}]}
+build_rc=0 build_s=3
+B_BUILT
+x86_stripped=33
+x86_left=0 defs=1633 target_defs=1 copies=4
+cxx_mangled=0
+B_OK
+== joint
+rc_filter=0 filter_s=23 disk_gb=1 trace_emptied=0
+[meta-data] [state 1] [crashId 0] [patchId 0] [stateType 2] [isCrash true] [actuallyCrashed true] [use true] [exitLoc /root/projects/uni-klee/thirdparty/klee-uclibc/libc/string/memcpy.c:29:11:9249] [exit ptr.err] 
+[meta-data] [state 3] [crashId 0] [patchId 0] [stateType 3] [isCrash false] [actuallyCrashed true] [use true] [exitLoc /root/projects/uni-klee/thirdparty/klee-uclibc/libc/string/memcpy.c:29:11:9249] [exit ptr.err] 
+[meta-data] [state 2] [crashId 0] [patchId 1] [stateType 3] [isCrash false] [actuallyCrashed false] [use true] [exitLoc /root/projects/uni-klee/thirdparty/klee-uclibc/libc/stdlib/_atexit.c:336:2:9215] [exit exit] 
+[meta-data] [state 4] [crashId 0] [patchId 2] [stateType 3] [isCrash false] [actuallyCrashed false] [use true] [exitLoc /root/projects/uni-klee/thirdparty/klee-uclibc/libc/stdlib/_atexit.c:336:2:9215] [exit exit] 
+[meta-data] [state 5] [crashId 0] [patchId 3] [stateType 3] [isCrash false] [actuallyCrashed false] [use true] [exitLoc /root/projects/uni-klee/thirdparty/klee-uclibc/libc/stdlib/_atexit.c:336:2:9215] [exit exit] 
+rc_snapshot=0 snapshot_s=22 disk_gb=1 trace_emptied=0
+snapshot_ok
+rc_run=0 run_s=473 disk_gb=1 trace_emptied=0
+[meta-data] [default] [correct 1] [all-patches 3] [sym-input 3911] [is-correct False] [patches []]
+[meta-data] [remove-crash] [correct 1] [all-patches 3] [sym-input 3336] [is-correct False] [patches []]
+[meta-data] [strict] [correct 1] [all-patches 3] [sym-input 3911] [is-correct False] [patches []]
+[meta-data] [strict-remove-crash] [correct 1] [all-patches 3] [sym-input 3336] [is-correct False] [patches []]
+KLEE: done: explored paths = 4499
+KLEE: done: completed paths = 4975
+stage=DONE end=2026-12-23T20:15:46Z

@@ -1,0 +1,19 @@
+[1] contract already admitted, reusing contract_ossfuzz42537014_N2_sink.json
+
+[1] C: extending contract_ossfuzz42537014_N2_sink.json once with the bytes 1 candidate(s)' changes decide on
+[1] C: noop: unchanged program
+[1] C: no candidate changes the function, so C is C_vul
+[1] C: noop is judged on contract_ossfuzz42537014_N2_sink.json
+[1] PoC on the candidate: the report reproduces (heap-buffer-overflow in gf_dash_group_get_template): Incomplete fix, witnessed by the PoC
+
+contract for gf_dash_group_get_template  (harness harness_ossfuzz42537014_agent.c, admitted: True)
+  bound         (not found)
+  exploration   31 paths, completed: True
+  domain        65536 of 65536 2-byte inputs admitted, 0 excluded, counted: True
+  coverage      48 of 124 blocks
+  poc           b'\x00\x00': faulted True, declared bound fired True
+  violation        present True, on 1 path(s)
+  validation    bound fires on 1 of 1 replayed, missed 0, spurious 0
+  stubs         9 function(s) the module never defines, stood in: gf_log_tool_level_on, gf_log_lt, gf_net_get_utc, gf_log, gf_error_to_string, gf_strdup, gf_list_get, gf_mpd_resolve_url, gf_dynstrcat
+  closure       2706 byte(s) from the agent: 22 macro(s), 0 type(s), 4 function(s): closure_snprintf1, closure_strrchr, if, while
+  synthesis     9 round(s): 1: POC_OUTSIDE_DOMAIN; 2: CALL_PAST_RECORDING; 3: COVERAGE_INCOMPLETE; 4: COVERAGE_INCOMPLETE; 5: COVERAGE_INCOMPLETE; 6: COVERAGE_INCOMPLETE; 7: COVERAGE_INCOMPLETE; 8: COVERAGE_INCOMPLETE; 9: SYNTHESIS_BUDGET_EXHAUSTED

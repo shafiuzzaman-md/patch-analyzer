@@ -1,0 +1,42 @@
+--- a/libplist/src/jplist.c
++++ b/libplist/src/jplist.c
+@@ -442,17 +442,27 @@
+         data->type = PLIST_NULL;
+         val = plist_new_node(data);
+     } else if (str_val[0] == '-' || isdigit(str_val[0])) {
+-        char* endp = NULL;
+-        long long intpart = strtol(str_val, &endp, 10);
++        char str_buf[64];
++        char *str_copy = str_buf;
++        if (str_len >= sizeof(str_buf)) {
++            str_copy = malloc(str_len + 1);
++            if (!str_copy) return NULL;
++        }
++        memcpy(str_copy, str_val, str_len);
++        str_copy[str_len] = '\0';
++
++        char* endp_copy = NULL;
++        long long intpart = strtol(str_copy, &endp_copy, 10);
++        char* endp = (char*)str_val + (endp_copy - str_copy);
+         if (endp >= str_end) {
+             /* integer */
+             val = plist_new_uint((uint64_t)intpart);
+         } else if (*endp == '.' && endp+1 < str_end && isdigit(*(endp+1))) {
+             /* float */
+             char* fendp = endp+1;
+-            while (isdigit(*fendp) && fendp < str_end) fendp++;
++            while (fendp < str_end && isdigit(*fendp)) fendp++;
+             if ((fendp > endp+1 && fendp >= str_end) || (fendp+2 < str_end && (*fendp == 'e' || *fendp == 'E') && (*(fendp+1) == '+' || *(fendp+1) == '-') && isdigit(*(fendp+2)))) {
+-                double dval = atof(str_val);
++                double dval = atof(str_copy);
+                 val = plist_new_real(dval);
+             } else {
+                 PLIST_JSON_ERR("%s: invalid character at offset %d when parsing floating point value\n", __func__, (int)(fendp - js));
+@@ -460,6 +470,7 @@
+         } else {
+             PLIST_JSON_ERR("%s: invalid character at offset %d when parsing numerical value\n", __func__, (int)(endp - js));
+         }
++        if (str_copy != str_buf) free(str_copy);
+     } else {
+         PLIST_JSON_ERR("%s: invalid primitive value '%.*s' encountered\n", __func__, (int)str_len, str_val);
+     }

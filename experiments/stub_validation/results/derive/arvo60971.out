@@ -1,0 +1,22 @@
+stubval_DERIVE - arvo60971 N=20 2026-12-07T00:02:11+00:00 S=$RUNS_ROOT/tmp/stubval/scratch/derive_arvo60971.1796601731
+specification run for test_verify (arvo60971), domain = all 20-byte inputs
+harness: harness_arvo60971_agent.c  exploration budget 300s
+
+[exploration]      12 paths, 1229295 solver queries, exploration completed
+[precondition]     NOT COUNTED: the harness evaluates a klee_assume and the domain is too large to run through it in full; its size is what the counter measures over the paths
+[write set]        the call writes [0, 80] byte(s), read off the undo log
+[coverage]         the domain reaches 20 of the function's 37 basic blocks (54%)
+[poc]              the reported crashing input b'\x90\x08\x00\x00\x00\x00\x00\x00\x00\x08\x08\x08\x08\x08\x08\x08\x08\x08\x08\x08' (found by the search through the harness): faults under the guard page: yes; the declared bound fires on it: yes; 89 check(s) inside the function
+[reachability]     the crash is reproduced; the symbolic run violates the bound on 1 path(s)
+[sink object]      engine-owned, 2284 byte(s): a redzone of 8, 2268 byte(s) at offset 8, the input elsewhere, a redzone of 8; declared E at offset 2276
+[bounds checks]    610 access check(s) over 36 function(s): fuzz_card_connect 126, test_verify 89, get_buffer 43, fuzz_find_object 42, extract_word 37, cl_C_FindObjectsInit 30, fuzz_pkcs11_initialize 22, cl_C_FindObjects 22, set_mechanism 20, cl_feed 19, cl_get_word 17, shim_memchr 17, shim_memcpy 1
+[stubs]            11 function(s) the module calls and never defines, stood in by zero-returning stubs: list_clear, list_size, list_get_at, _sc_delete_reader, sc_ctx_get_reader, sc_connect_card, init_slot_info, sc_pkcs15_get_application_by_type, sc_match_atr_block, sc_get_conf_block, sc_pkcs11_card_
+
+[bound validation] the harness declares a span of 2268 byte(s) for an object of 20
+                   replayed the reported input under the sanitizer: reproduces the report, and M fails on it through both oracles
+                   the declared bound fires on 1 of them
+                   reads past the end that it misses:    0
+                   reads it flags that never went past:  0
+                   every path replayed on its own witness: 11 path(s), 0 disagreeing with the symbolic run
+
+contract ADMITTED, written to contract_arvo60971_N20_sink.json  (14.3s)

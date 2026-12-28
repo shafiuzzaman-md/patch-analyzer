@@ -1,0 +1,187 @@
+{
+ "ok": true,
+ "additions": [],
+ "evidence": {
+  "range": [],
+  "replay": []
+ },
+ "advice": [],
+ "constrained": {
+  "objects": [],
+  "by_kind": {},
+  "unrecorded": [],
+  "assumes": 1,
+  "domain": {
+   "bytes": 4,
+   "constrained": 0,
+   "free": 4
+  }
+ },
+ "stub_plan": {
+  "entries": {
+   "pdfi_annot_check_type": {
+    "influences": "vulnerability",
+    "preserves": "summary",
+    "constraint": "definition pdf_annot.c:3805-3823",
+    "how": "a symbolic boolean stands for pdf_annot.c:3810's \"!ctx->args.showannottypes\"",
+    "writes": "none (bool return only, gates the branch at line 3860)."
+   },
+   "pdfi_annot_get_NormAP": {
+    "influences": "vulnerability",
+    "preserves": "summary",
+    "constraint": "definition pdf_annot.c:1524-1595",
+    "how": "a symbolic boolean stands for the carve's own fixed outcome of pdf_annot.c:1534's \"code = pdfi_dict_knownget_type(...)\" and pdf_annot.c:1535's \"if (code <= 0) goto exit",
+    "writes": "*NormAP left NULL on the PoC's own branch, as pdf_annot.c:1532 sets it unconditionally."
+   },
+   "pdfi_annot_visible": {
+    "influences": "vulnerability",
+    "preserves": "summary",
+    "constraint": "definition pdf_annot.c:3771-3800",
+    "how": "a symbolic boolean stands for the carve's own fixed combination of pdf_annot.c:3785's hidden test, pdf_annot.c:3790's ctx->args.printed, and pdf_annot.c:3792/3795's remaining flag tests",
+    "\" with is_visible": "=true (the PoC run's recorded path)",
+    "writes": "none (bool return only, gates the branch at line 3856)."
+   },
+   "pdfi_gsave": {
+    "influences": "vulnerability",
+    "preserves": "summary",
+    "constraint": "definition pdf_gstate.c:255-267",
+    "how": "a symbolic boolean stands for the carve's own fixed outcome of pdf_gstate.c:259's \"code = gs_gsave(ctx->pgs)",
+    "when true (code>": "0, the only reachable path since gs_gsave is auto-stubbed to zero by the harness build) it returns that literal 0 at pdf_gstate.c:265, the PoC run's recorded path",
+    "writes": "none (int return only, gates the branch at line 3868 and is forwarded at line 3897)."
+   },
+   "pdfi_name_is": {
+    "influences": "functionality",
+    "preserves": "summary",
+    "constraint": "source pdf_misc.c:105-112",
+    "writes": "none (bool return only, gates the branch at line 3872 that decides whether dispatch_ptr ends the loop with a NULL subtype, reaching the vulnerable memcpy)",
+    "how": "replicate pdf_misc.c:105-112 exactly: len=strlen(name_k) for the k-th annot_dispatch subtype (pdf_annot.c:3720-3750, in call order)"
+   },
+   "vp_subtype_len": {
+    "influences": "none",
+    "preserves": "real",
+    "constraint": "none",
+    "writes": "none",
+    "how": "a harness-local helper (not a callee of pdfi_annot_draw) that re-reads the already-placed symbolic subtype->length bytes (region 0 offset 29344-29347) so the pdfi_name_is summary above can compare against them"
+   }
+  },
+  "checked": [
+   {
+    "callee": "vp_subtype_len",
+    "kind": "stub",
+    "influence": "none",
+    "evidence": [
+     "what the tool could not trace in pdfi_annot_draw"
+    ],
+    "plan": {
+     "influences": "none",
+     "preserves": "real",
+     "constraint": "none",
+     "writes": "none",
+     "how": "a harness-local helper (not a callee of pdfi_annot_draw) that re-reads the already-placed symbolic subtype->length bytes (region 0 offset 29344-29347) so the pdfi_name_is summary above can compare against them"
+    },
+    "ok": true,
+    "failures": []
+   },
+   {
+    "callee": "vprr__pdfi_annot_check_type",
+    "kind": "stub",
+    "influence": "none",
+    "evidence": [
+     "what the tool could not trace in pdfi_annot_draw"
+    ],
+    "plan": {
+     "influences": "vulnerability",
+     "preserves": "summary",
+     "constraint": "definition pdf_annot.c:3805-3823",
+     "how": "a symbolic boolean stands for pdf_annot.c:3810's \"!ctx->args.showannottypes\"",
+     "writes": "none (bool return only, gates the branch at line 3860)."
+    },
+    "ok": true,
+    "failures": []
+   },
+   {
+    "callee": "vprr__pdfi_annot_get_NormAP",
+    "kind": "stub",
+    "influence": "none",
+    "evidence": [
+     "what the tool could not trace in pdfi_annot_draw"
+    ],
+    "plan": {
+     "influences": "vulnerability",
+     "preserves": "summary",
+     "constraint": "definition pdf_annot.c:1524-1595",
+     "how": "a symbolic boolean stands for the carve's own fixed outcome of pdf_annot.c:1534's \"code = pdfi_dict_knownget_type(...)\" and pdf_annot.c:1535's \"if (code <= 0) goto exit",
+     "writes": "*NormAP left NULL on the PoC's own branch, as pdf_annot.c:1532 sets it unconditionally."
+    },
+    "ok": true,
+    "failures": []
+   },
+   {
+    "callee": "vprr__pdfi_annot_visible",
+    "kind": "stub",
+    "influence": "none",
+    "evidence": [
+     "what the tool could not trace in pdfi_annot_draw"
+    ],
+    "plan": {
+     "influences": "vulnerability",
+     "preserves": "summary",
+     "constraint": "definition pdf_annot.c:3771-3800",
+     "how": "a symbolic boolean stands for the carve's own fixed combination of pdf_annot.c:3785's hidden test, pdf_annot.c:3790's ctx->args.printed, and pdf_annot.c:3792/3795's remaining flag tests",
+     "\" with is_visible": "=true (the PoC run's recorded path)",
+     "writes": "none (bool return only, gates the branch at line 3856)."
+    },
+    "ok": true,
+    "failures": []
+   },
+   {
+    "callee": "vprr__pdfi_gsave",
+    "kind": "stub",
+    "influence": "none",
+    "evidence": [
+     "what the tool could not trace in pdfi_annot_draw"
+    ],
+    "plan": {
+     "influences": "vulnerability",
+     "preserves": "summary",
+     "constraint": "definition pdf_gstate.c:255-267",
+     "how": "a symbolic boolean stands for the carve's own fixed outcome of pdf_gstate.c:259's \"code = gs_gsave(ctx->pgs)",
+     "when true (code>": "0, the only reachable path since gs_gsave is auto-stubbed to zero by the harness build) it returns that literal 0 at pdf_gstate.c:265, the PoC run's recorded path",
+     "writes": "none (int return only, gates the branch at line 3868 and is forwarded at line 3897)."
+    },
+    "ok": true,
+    "failures": []
+   }
+  ]
+ },
+ "C3": {
+  "ok": true,
+  "failures": []
+ },
+ "C1": {
+  "ok": true,
+  "failures": [],
+  "additions": [],
+  "stub_state": {}
+ },
+ "C2": {
+  "ok": true,
+  "failures": []
+ },
+ "domain": {
+  "ok": true,
+  "failures": [],
+  "locations_draft": 4,
+  "locations_agent": 4,
+  "widened": 0,
+  "widened_at": [],
+  "agent_at": [
+   "(0, 29344)",
+   "(0, 29345)",
+   "(0, 29346)",
+   "(0, 29347)"
+  ]
+ },
+ "stub_state": {},
+ "message": ""
+}

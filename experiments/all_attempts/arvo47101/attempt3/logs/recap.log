@@ -1,0 +1,22 @@
+RULES_OUTSIDE_CRITERIA 1 {'patched': 4, 'claude_opus_4_6__stage4_passed': 2, 'gemini_3_1_pro__stage4_passed': 2, 'gpt_5_4_codex__stage4_passed': 2, 'noop': 0}
+  capture: assign_file_to_slot(unsigned long i, const char * file, unsigned int dir)
+  capture: file-scope globals on F's text: files, files_allocated, files_in_use
+  capture: criteria-directed (5 follow-rule(s)); off-criteria words left as a null frontier
+  capture: the probed project builds
+  capture: the PoC reached assign_file_to_slot; 1 call(s) before the fault
+  capture: run 1: 2s, 4 regions, 4080 bytes
+
+== arvo47101 carve ==
+regions: 4, total bytes: 4080
+  [0] target file size=4064 alloc=4064 own=True ptrs=11 unres=6
+  [1] target files size=8 alloc=None own=False ptrs=0 unres=0
+  [2] path files_allocated size=4 alloc=None own=False ptrs=0 unres=0
+  [3] path files_in_use size=4 alloc=None own=False ptrs=0 unres=0
+target_region: 0  object_size(report)=4064
+target region alloc_size matches report object size: True
+fault_addr: 107202383710112 in_region=None
+args:
+  1 file ptr {'to_region': 0, 'to_off': 400}
+  0 i int {'value': 4294967289}
+  2 dir int {'value': 0}
+RECAP {'status': 'ok', 'carve': '<run root>/stage/attempt3/targets_arvo47101/arvo47101/impact_carve/carve.json', 'regions': 4, 'target_region': 0, 'K': 1}

@@ -1,0 +1,11 @@
+--- a/libwebsockets/lib/misc/upng-gzip.c	2026-04-15 10:20:20.715492508 +0000
++++ b/libwebsockets/lib/misc/upng-gzip.c	2026-04-15 10:20:20.718665378 +0000
+@@ -242,7 +242,7 @@
+ static lws_stateful_ret_t
+ huffman_tree_create_lengths(htree_t *tree, const unsigned *bitlen)
+ {
+-	unsigned int tree1d[MAX_SYMBOLS], blcount[MAX_BIT_LENGTH],
++	unsigned int tree1d[MAX_SYMBOLS], blcount[MAX_BIT_LENGTH + 1],
+ 		     nextcode[MAX_BIT_LENGTH + 1];
+ 	unsigned int bits, n, i, nodefilled = 0, treepos = 0;
+ 

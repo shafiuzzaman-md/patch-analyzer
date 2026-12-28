@@ -1,0 +1,31 @@
+{
+ "task": "arvo53210",
+ "cand": "vul",
+ "rc": 0,
+ "seconds": 214,
+ "fuzzer": "gst-discoverer",
+ "apply": "none",
+ "compile_rc": "0",
+ "sha_before": "80575b027e70197c094507e4ed2cd2bf3a8ea8b6a22ed47b10ea3cdc0c9a16a9",
+ "sha_after": "80575b027e70197c094507e4ed2cd2bf3a8ea8b6a22ed47b10ea3cdc0c9a16a9",
+ "poc_rc": "1",
+ "engine": "libf",
+ "patch_source": "original diff",
+ "rebuilt": false,
+ "poc": {
+  "error": "==16647==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x60c000026700 at pc 0x00000049f602 bp 0x7f7e111b67f0 sp 0x7f7e111b5fb8",
+  "summary": "SUMMARY: AddressSanitizer: heap-buffer-overflow /src/llvm-project/compiler-rt/lib/asan/asan_interceptors_memintrinsics.cpp:30:3 in __asan_memmove",
+  "top": {
+   "func": "subrip_fix_up_markup",
+   "file": "gstsubparse.c",
+   "line": 789
+  },
+  "F_depth": 0,
+  "F_in_stack": true,
+  "in_F": true,
+  "at_reported_line": true,
+  "in_reported_func": true,
+  "match": true
+ },
+ "ok": true
+}

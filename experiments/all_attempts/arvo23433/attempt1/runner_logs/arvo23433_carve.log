@@ -1,0 +1,39 @@
+target arvo23433: findNextBorderPixel  fault_line=1092 is_write=False sink_arg=2
+  vul.ll: 87846 bytes (compiled in patch-verifier:symbolic-tools)
+  slice: ok (column 15)
+  capture: findNextBorderPixel(l_int32 w, l_int32 h, l_uint32 * data, l_int32 wpl, l_int32 px, l_int32 py, l_int32 * pqpos, l_int32 * pnpx, l_int32 * pnpy)
+  capture: file-scope globals on F's text: qpostab, xpostab, ypostab
+  capture: criteria-directed (5 follow-rule(s)); off-criteria words left as a null frontier
+  capture: the probed project builds
+  capture: the PoC reached findNextBorderPixel; 2578 call(s) before the fault
+  capture: run 1: 0s, 4 regions, 300 bytes
+  capture: recorded 0 call result(s) of 0 callee(s) after the carved entry
+
+== arvo23433 carve ==
+regions: 4, total bytes: 300
+  [0] target data size=288 alloc=288 own=True ptrs=0 unres=0
+  [1] arg pqpos size=4 alloc=None own=False ptrs=0 unres=0
+  [2] arg pnpx size=4 alloc=None own=False ptrs=0 unres=0
+  [3] arg pnpy size=4 alloc=None own=False ptrs=0 unres=0
+target_region: 0  object_size(report)=288
+target region alloc_size matches report object size: True
+fault_addr: 106790066848548 in_region=None
+args:
+  2 data ptr {'to_region': 0, 'to_off': 0}
+  6 pqpos ptr {'to_region': 1, 'to_off': 0}
+  7 pnpx ptr {'to_region': 2, 'to_off': 0}
+  8 pnpy ptr {'to_region': 3, 'to_off': 0}
+  0 w int {'value': 572}
+  1 h int {'value': 4}
+  3 wpl int {'value': 18}
+  4 px int {'value': 543}
+  5 py int {'value': 3}
+  capture: carved 4 region(s) into <run root>/stage/attempt1/targets_arvo23433/arvo23433/carve.json (target region 0); CarveProposer builds the harness from it
+
+=== CARVE SUMMARY ===
+regions=4 total_bytes=300 target_region=0 object_size(report)=288 n_rules=5
+  [0] target size=288 alloc=288 ptrs=0 unres=0
+  [1] arg size=4 alloc=None ptrs=0 unres=0
+  [2] arg size=4 alloc=None ptrs=0 unres=0
+  [3] arg size=4 alloc=None ptrs=0 unres=0
+faulting={'fault_addr': '106790066848548', 'in_region': None, 'in_region_off': None} args=[{'index': 2, 'name': 'data', 'kind': 'ptr', 'to_region': 0, 'to_off': 0}, {'index': 6, 'name': 'pqpos', 'kind': 'ptr', 'to_region': 1, 'to_off': 0}, {'index': 7, 'name': 'pnpx', 'kind': 'ptr', 'to_region': 2, 'to_off': 0}, {'index': 8, 'name': 'pnpy', 'kind': 'ptr', 'to_region': 3, 'to_off': 0}, {'index': 0, 'name': 'w', 'kind': 'int', 'value': 572}, {'index': 1, 'name': 'h', 'kind': 'int', 'value': 4}, {'index': 3, 'name': 'wpl', 'kind': 'int', 'value': 18}, {'index': 4, 'name': 'px', 'kind': 'int', 'value': 543}, {'index': 5, 'name': 'py', 'kind': 'int', 'value': 3}]

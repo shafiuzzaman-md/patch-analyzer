@@ -1,0 +1,97 @@
+{
+ "ok": true,
+ "additions": [],
+ "evidence": {
+  "range": [
+   {
+    "argument": 1,
+    "name": "a_dst_size",
+    "values": [
+     "any",
+     null
+    ],
+    "sites": [
+     {
+      "cite": "src-vul/binutils-gdb/bfd/vms-alpha.c:7924",
+      "text": "dst_size = bfd_getl32 (eihs.dstsize);"
+     },
+     {
+      "cite": "src-vul/binutils-gdb/bfd/vms-alpha.c:8101",
+      "text": "evax_bfd_print_dst (abfd, dst_size, file);"
+     }
+    ],
+    "ok": true,
+    "cited_only": [
+     "src-vul/binutils-gdb/bfd/vms-alpha.c:7924",
+     "src-vul/binutils-gdb/bfd/vms-alpha.c:8101"
+    ]
+   }
+  ],
+  "replay": []
+ },
+ "advice": [],
+ "constrained": {
+  "objects": [],
+  "by_kind": {},
+  "unrecorded": [],
+  "assumes": 0,
+  "domain": {
+   "bytes": 16,
+   "constrained": 0,
+   "free": 16
+  }
+ },
+ "stub_plan": {
+  "entries": {
+   "_bfd_malloc_and_read": {
+    "influences": "vulnerability",
+    "preserves": "bypass",
+    "constraint": "recorded",
+    "writes": "the recorded 5-byte target object evax_bfd_print_dst reads at buf[5] and buf+6",
+    "how": "keep the PoC's own recorded pointer and argument bookkeeping (vp_rr_arg) unchanged"
+   },
+   "bfd_bread": {
+    "influences": "vulnerability",
+    "preserves": "summary",
+    "constraint": "definition bfdio.c:249-252",
+    "writes": "nothing evax_bfd_print_dst reads",
+    "how": "the carve leaves abfd->iovec (struct bfd offset 24, bfd-in2.h:6507, matching carve.json's frontier entry r0+24) an unresolved pointer, so it is 0 throughout this harness's region 0"
+   },
+   "dgettext": {
+    "influences": "none",
+    "preserves": "summary",
+    "constraint": "type",
+    "writes": "nothing evax_bfd_print_dst reads",
+    "how": "dgettext has no definition in the program's tree"
+   }
+  },
+  "checked": []
+ },
+ "C3": {
+  "ok": true,
+  "failures": []
+ },
+ "C1": {
+  "ok": true,
+  "failures": [],
+  "additions": [],
+  "stub_state": {}
+ },
+ "C2": {
+  "ok": true,
+  "failures": []
+ },
+ "domain": {
+  "ok": true,
+  "failures": [],
+  "locations_draft": 1,
+  "locations_agent": 1,
+  "widened": 0,
+  "widened_at": [],
+  "agent_at": [
+   "('arg', 1)"
+  ]
+ },
+ "stub_state": {},
+ "message": ""
+}

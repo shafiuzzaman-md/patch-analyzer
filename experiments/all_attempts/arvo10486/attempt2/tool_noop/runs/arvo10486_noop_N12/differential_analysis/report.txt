@@ -1,0 +1,44 @@
+[2] judging the candidate  (domain pinned to the declared input, for counting)
+[2] note: the specification run did not cover its own domain; this phase's own coverage is what the verdict is scoped to
+target arvo10486: ssh_buffer_unpack_va    candidate: noop.c    domain: the 12-byte inputs the harness admits, of 79228162514264337593543950336, as the counter measures them
+contract:  C_vul, contract_arvo10486_N12_sink.json
+contract:  bound (not found), harness harness_arvo10486_agent.c, violation on 6 path(s), checked on the reported input under the sanitizer: reproduces the report, and M fails on it
+[2] own harness: the shared one: the candidate's F is the program's own, so its PoC run is the vulnerable one
+
+[2] syntactic diff: 157 blocks aligned, 0 removed, 0 added
+[2] stubs: 1 function(s) the module calls and never defines, stood in by zero-returning stubs on both sides: _ssh_log
+[2] the change depends on nothing beyond the declared object
+[2] probes: 0 region + 530 bound on the vulnerable side, 0 + 530 on the candidate
+[2] object-gated access checks by function: vulnerable h_explicit_bzero 12, h_ntohl 5, h_ntohs 3, h_string_burn 16, h_string_data 6, h_string_new 29, shim_memcpy 15, shim_strlen 8, ssh_buffer_get_data 21, ssh_buffer_get_len 5, ssh_buffer_get_ssh_string 30, ssh_buffer_get_u32 4, ssh_buffer_get_u64 4, ssh_buffer_get_u8 4, ssh_buffer_unpack_va 354, ssh_buffer_validate_length 14; candidate h_explicit_bzero 12, h_ntohl 5, h_ntohs 3, h_string_burn 16, h_string_data 6, h_string_new 29, shim_memcpy 15, shim_strlen 8, ssh_buffer_get_data 21, ssh_buffer_get_len 5, ssh_buffer_get_ssh_string 30, ssh_buffer_get_u32 4, ssh_buffer_get_u64 4, ssh_buffer_get_u8 4, ssh_buffer_unpack_va 354, ssh_buffer_validate_length 14
+[2] the candidate's violation of M ended 6 path(s) before the vulnerable version ran; replayed alone on 6 witness(es), the vulnerable version fails M on 6
+
+[2] symbolic run: 10 classified paths in 4.1s, exploration PARTIAL  (the harness stopped the run: invalid klee_assume call (provably false) at harness_arvo10486_agent.c:331 in vp_harness_setup; run.stats reports 1 state(s) under TerminationUserError)
+[2] cut points: 0 (off)
+[2] paths that ended before the epilogue: {'user': 1, 'ptr': 6}
+[2]   attributed: 6 to the candidate, 0 to the vulnerable version, 1 to neither
+[2] observation: [4, 21] byte(s) per path, from the log
+[2] past_recording=0: path(s) on which a replayed callee was called past its recording and returned a stub's zero
+[2] replay_mismatch=0: path(s) on which a replayed callee got an argument other than the one its result was recorded with
+[2] path classes: {'patch_not_reached': 4, 'candidate_violates_bound': 6}
+[2] the changed code ran on 6 of 10 path(s) of C_vul
+UNCHANGED_PROGRAM: noop.c changes no block of ssh_buffer_unpack_va
+BUDGET: {"base": 1800, "escalated": null, "verdict_from": 1800, "base_limits": {"time": 1800, "memory": 8000, "solver": "z3", "optimize_array": "all"}, "base_stopped_by": [], "verdict_rests_on": {"time": 1800, "memory": 8000, "solver": "z3", "optimize_array": "all"}, "sym_cap": {"base": {"block": 65536, "target": 0}, "escalated": null, "verdict_from": {"block": 65536, "target": 0}}}
+RECORDING: {"aliases_not_kept": 0, "callees": [], "replay": true, "rw_on_input": 0, "unchecked_calls": 0, "unreplayed_writes": 0}
+[2] havoc stubs model the callee's return value and the direct pointees of its pointer arguments only; writes to globals and below those pointees are not modelled (the same gap as the zero stub)
+[2] RESTS_ON_CITED_SOURCE: argc at src-vul/libssh/src/buffer.c:1329
+
+VERDICT: Incomplete fix   [PARTIAL]
+HARNESS: own
+PROVENANCE: agent-edited (patch-blind) (agent rounds 4, agent calls 4, cost 22.6373) loop=partial coverage=partial (COVERAGE_INCOMPLETE: slice 1123 1125 1129 1131 1135 1137 1155 1161 1183 1189 1195 1228)
+CANDIDATE_PROVENANCE: analysis
+HAVOC: havoc_paths=0 havoc_callees=- havoc_misaligned=0 havoc_args_differ=0
+PAST_RECORDING: 0
+  domain: the 12-byte inputs the harness admits, of 79228162514264337593543950336; the counter measures how many, and the verdict is over those
+  violation (the reported bug was reproduced): False  (on 6 path(s) the vulnerable version never ran, so its bound bit is absent there)
+  crashing inputs the patch fixes:      0 path(s)
+  clean inputs whose behaviour changed: 0 path(s)
+  inputs on which it still reads past:  6 path(s)
+  flags: ['VULNERABLE_NOT_RUN', 'VULNERABLE_ON_WITNESS', 'PATHS_UNCOUNTED', 'RESTS_ON_CITED_SOURCE']
+  handed to patch impact analysis: 10 classified path(s)
+  witness, still reads past: b'\x02\x00\x00\x00$\x00\x00\x00\x00\x00\x00\x00'  (test000003)
+[2] phase time: 4.1s of 1800s allowed for the exploration

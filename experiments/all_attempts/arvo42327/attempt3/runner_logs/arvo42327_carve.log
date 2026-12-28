@@ -1,0 +1,32 @@
+target arvo42327: pdfi_deref_compressed  fault_line=560 is_write=False sink_arg=0
+  vul.ll: 782630 bytes (compiled in patch-verifier:symbolic-tools)
+  slice: ok (column 27)
+  capture: 0 rule(s) from F's callees' reads (Step 9), 6 from F's own reads on every path (Step 10)
+  capture: pdfi_deref_compressed(pdf_context * ctx, uint64_t obj, uint64_t gen, pdf_obj * * object, const xref_entry * entry)
+  capture: criteria-directed (11 follow-rule(s)); off-criteria words left as a null frontier
+  capture: the probed project builds
+  capture: the PoC reached pdfi_deref_compressed; 3 call(s) before the fault
+  capture: run 1: 0s, 2 regions, 65592 bytes
+  capture: 143 pointer word(s) name a function of the program
+  capture: recorded 0 call result(s) of 19 callee(s) after the carved entry
+
+== arvo42327 carve ==
+regions: 2, total bytes: 65592
+  [0] target ctx size=65584 alloc=65584 own=True ptrs=538 unres=340
+  [1] arg object size=8 alloc=None own=False ptrs=0 unres=0
+target_region: 0  object_size(report)=65584
+target region alloc_size matches report object size: True
+fault_addr: 108920371034408 in_region=None
+args:
+  0 ctx ptr {'to_region': 0, 'to_off': 88}
+  3 object ptr {'to_region': 1, 'to_off': 0}
+  4 entry ptr {'to_region': 0, 'to_off': 48608}
+  1 obj int {'value': 25}
+  2 gen int {'value': 0}
+  capture: carved 2 region(s) into <run root>/stage/attempt3/targets_arvo42327/arvo42327/carve.json (target region 0); CarveProposer builds the harness from it
+
+=== CARVE SUMMARY ===
+regions=2 total_bytes=65592 target_region=0 object_size(report)=65584 n_rules=11
+  [0] target size=65584 alloc=65584 ptrs=538 unres=340
+  [1] arg size=8 alloc=None ptrs=0 unres=0
+faulting={'fault_addr': '108920371034408', 'in_region': None, 'in_region_off': None} args=[{'index': 0, 'name': 'ctx', 'kind': 'ptr', 'to_region': 0, 'to_off': 88}, {'index': 3, 'name': 'object', 'kind': 'ptr', 'to_region': 1, 'to_off': 0}, {'index': 4, 'name': 'entry', 'kind': 'ptr', 'to_region': 0, 'to_off': 48608}, {'index': 1, 'name': 'obj', 'kind': 'int', 'value': 25}, {'index': 2, 'name': 'gen', 'kind': 'int', 'value': 0}]

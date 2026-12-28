@@ -1,0 +1,2669 @@
+{
+  "function": "pdfi_deref_compressed",
+  "specification": {
+    "stand_ins_on_slice": [],
+    "status": "READY",
+    "function": "pdfi_deref_compressed",
+    "bound": {
+      "object": {
+        "kind": "field",
+        "of": {
+          "kind": "param",
+          "index": 0,
+          "name": "ctx"
+        }
+      },
+      "size": 1840,
+      "predicate": "0 <= off && off + 8 <= 65584",
+      "reads": "the bound is on a field of ctx, 65584 bytes, as the report has it",
+      "size_reported": 65584
+    },
+    "access": {
+      "class": "heap-buffer-overflow",
+      "line": 560
+    },
+    "domain": {
+      "input_bytes": null,
+      "rule": null,
+      "reason": "the index is read through entry, memory apart from the 65584-byte object, and the slice does not say how many of its bytes the crash needs"
+    }
+  },
+  "bound_expression": "(not found)",
+  "harness": {
+    "name": "harness_arvo42327_agent.c",
+    "digest": "defcf47aa711ee76"
+  },
+  "leaves": null,
+  "sources": {
+    "shim.h": "f069ca8d4c03dc6d",
+    "closure.h": "5724b2c69180cd68",
+    "vul.c": "5a3116aced588d39"
+  },
+  "tool": {
+    "fingerprint": "f1510cf5871ac268"
+  },
+  "knobs": {
+    "VP_RZ": 8
+  },
+  "spec": {
+    "name": "arvo42327.json",
+    "digest": "f87a247f969bed8c"
+  },
+  "domain": {
+    "input_bytes": 2,
+    "paths": 52,
+    "exploration_completed": true,
+    "queries": 1623108,
+    "reasons": [],
+    "space": 65536,
+    "inputs": 65536,
+    "excluded": 0,
+    "excluded_listed": 0,
+    "excluded_file": "",
+    "assumes": false,
+    "counted": true,
+    "admission": "no assume evaluated on any of the 0 witnesses or 0 sampled inputs, so nothing is excluded",
+    "exclusion_reasons": [],
+    "flags": [],
+    "by": "enumeration",
+    "dynamic": false,
+    "excluded_paths": 0,
+    "pinned": null,
+    "not_called": 0
+  },
+  "observation": {
+    "bytes": [
+      0,
+      52
+    ],
+    "source": "undo log write set"
+  },
+  "coverage": {
+    "blocks": 91,
+    "reached": 18,
+    "fraction": 0.198
+  },
+  "poc": {
+    "bytes": [
+      250,
+      2
+    ],
+    "in_domain": true,
+    "faulted": true,
+    "declared": true,
+    "checks_in_function": 272,
+    "excluded_by_assume": false,
+    "excluded_unvalued": false,
+    "at_obj": true,
+    "fault_line": 560,
+    "first_off": 30512,
+    "reproduced": true
+  },
+  "violation": {
+    "present": true,
+    "paths": 1,
+    "witness": [
+      250,
+      2
+    ],
+    "raw_paths": 1
+  },
+  "bound_validation": {
+    "checked": true,
+    "by": "sanitizer",
+    "sanitizer": {
+      "checked": true,
+      "reproduced": true,
+      "assertion_failed": true,
+      "want": {
+        "kind": "heap-buffer-overflow",
+        "function": "pdfi_deref_compressed",
+        "file": "pdf_deref.c",
+        "line": 560
+      },
+      "got": {
+        "kind": "heap-buffer-overflow",
+        "function": "pdfi_deref_compressed",
+        "file": "pdf_deref.c",
+        "line": 560
+      },
+      "exit": 1,
+      "report": "=================================================================\n==3142==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x61c0000077b8 at pc 0x0000004e79b2 bp 0x7ffebf192ed0 sp 0x7ffebf192ec8\nREAD of size 8 at 0x61c0000077b8 thread T0\n    #0 0x4e79b1 in pdfi_deref_compressed_vul /opt/vp/src-vul/ghostpdl/pdf/pdf_deref.c:560:27\n    #1 0x543544 in pdfi_deref_compressed /opt/vp/work/synth_arvo42327/round2/asan/replay.c:132:175\n    #2 0x534dd2 in vp_harness_call /opt/vp/work/synth_arvo42327/agent/harness_agent.c:778:28\n    #3 0x545ec8 in vp_run /opt/vp/work/synth_arvo42327/round2/asan/replay.c:481:9\n    #4 0x54461f in main /opt/vp/work/synth_arvo42327/round2/asan/replay.c:525:5\n    #5 0x7f59be28ad8f  (/lib/x86_64-linux-gnu/libc.so.6+0x29d8f) (BuildId: 6a6cb5a80fd5e5bb5bf3aeaa111add98e88843a5)\n    #6 0x7f59be28ae3f in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x29e3f) (BuildId: 6a6cb5a80fd5e5bb5bf3aeaa111add98e88843a5)\n    #7 0x41c324 in _start (/opt/vp/work/synth_arvo42327/round2/asan/replay+0x41c324) (BuildId: da54bb1c1e08261a7ff20b72e6b26d156e155f7f)\n\nAddress 0x61c0000077b8 is a wild pointer inside of access range of size 0x000000000008.\nSUMMARY: AddressSanitizer: heap-buffer-overflow /opt/vp/src-vul/ghostpdl/pdf/pdf_deref.c:560:27 in pdfi_deref_compressed_vul\nShadow bytes around the buggy address:\n  0x0c387fff8ea0: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa\n  0x0c387fff8eb0: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa\n  0x0c387fff8ec0: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa\n  0x0c387fff8ed0: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa\n  0x0c387fff8ee0: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa\n=>0x0c387fff8ef0: fa fa fa fa fa fa fa[fa]fa fa fa fa fa fa fa fa\n  0x0c387fff8f00: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa\n  0x0c387fff8f10: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa\n  0x0c387fff8f20: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa\n  0x0c387fff8f30: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa\n  0x0c387fff8f40: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa\nShadow byte legend (one shadow byte represents 8 application bytes):\n  Addressable:           00\n  Partially addressable: 01 02 03 04 05 06 07 \n  Heap left redzone:       fa\n  Freed heap region:       fd\n  Stack left redzone:      f1\n  Stack mid redzone:       f2\n  Stack right redzone:     f3\n  Stack after return:      f5\n  Stack use after scope:   f8\n  Global redzone:          f9\n  Global init order:       f6\n  Poisoned by user:        f7\n  Container overflow:      fc\n  Array cookie:            ac\n  Intra object redzone:    bb\n  ASan internal:           fe\n  Left alloca redzone:     ca\n  Right alloca redzone:    cb\n==3142==ABORTING\n",
+      "line_matches": true,
+      "wild": false
+    },
+    "scope": "the reported input under the sanitizer: reproduces the report, and M fails on it",
+    "replayed": 1,
+    "full": false,
+    "fires_on": 1,
+    "missed": 0,
+    "spurious": 0,
+    "first_missed": [],
+    "first_spurious": [],
+    "per_path_mismatch": 0,
+    "witness_replayed": 0,
+    "assumes": false,
+    "declared_span": 1840,
+    "object_bytes": 2
+  },
+  "harness_unsound": false,
+  "harness_unsound_why": {},
+  "admitted": true,
+  "object_extent": {
+    "object_size": 1840,
+    "object_size_reported": 65584,
+    "off": 47608,
+    "block_region": 2,
+    "pointer": "ctx->xref_table->xref",
+    "size_expr": "gs_object_size(ctx->memory, ctx->xref_table->xref)",
+    "evidence": "src-vul/ghostpdl/base/gsmchunk.c:911"
+  },
+  "sink_object": {
+    "enabled": true,
+    "rz": 8,
+    "input_bytes": 2,
+    "input_layout": "OWN",
+    "input_layout_why": "declared VP_INPUT_OWN",
+    "allocation_bytes": 1856,
+    "base_off": 8,
+    "E_off": 1848,
+    "E_is_object_end": true,
+    "decl_err": 0,
+    "decl_reason": "",
+    "other_symbolic": 0,
+    "declared": {
+      "bytes": 0,
+      "objects": 0
+    }
+  },
+  "checks_by_fn": {
+    "pdfi_read_bare_object": 125,
+    "pdfi_count_stack": 4,
+    "pdfi_read_stream_object": 214,
+    "pdfi_set_error": 20,
+    "pdfi_deref_compressed": 272,
+    "pdfi_read_object": 82,
+    "pdfi_countup_impl": 5,
+    "pdfi_add_to_cache": 95,
+    "pdfi_promote_cache_entry": 38,
+    "pdfi_countdown_impl": 8,
+    "pdfi_count_total_stack": 5,
+    "shim_memset": 13,
+    "shim_memcmp": 20
+  },
+  "escapes_v": [],
+  "stubs": [
+    "pdfi_read_token",
+    "pdfi_unread_tell",
+    "pdfi_clearstack",
+    "pdfi_pop",
+    "pdfi_seek",
+    "pdfi_verbose_error",
+    "stell",
+    "pdfi_obj_dict_to_stream",
+    "pdfi_push",
+    "pdfi_dict_get_int",
+    "gs_sprintf",
+    "pdfi_log_info",
+    "pdfi_read_bytes",
+    "pdfi_free_object",
+    "errprintf",
+    "pdfi_dict_from_obj",
+    "pdfi_dict_get_type",
+    "pdfi_stream_offset",
+    "pdfi_apply_SubFileDecode_filter",
+    "pdfi_filter",
+    "pdfi_close_file"
+  ],
+  "callbacks": {},
+  "harness_checks_by_fn": {
+    "pdfi_name_is": 3,
+    "vp_harness_setup": 1935,
+    "vp_harness_call": 5
+  },
+  "refusal": null,
+  "spec_split": {
+    "complete": true,
+    "excluded": [],
+    "violating": [
+      "(set-logic QF_AUFBV )\n(declare-fun vp_input () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(assert (let ( (?B1 (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (select  vp_input (_ bv9 32) ) (select  vp_input (_ bv8 32) ) ) ) ) ) ) ) ) ) ) (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (=  false (=  (_ bv0 64) ?B1 ) ) (=  false (=  (_ bv1 64) ?B1 ) ) ) (=  false (=  (_ bv2 64) ?B1 ) ) ) (=  false (=  (_ bv3 64) ?B1 ) ) ) (=  false (=  (_ bv4 64) ?B1 ) ) ) (=  false (=  (_ bv5 64) ?B1 ) ) ) (=  false (=  (_ bv6 64) ?B1 ) ) ) (=  false (=  (_ bv7 64) ?B1 ) ) ) (=  false (=  (_ bv8 64) ?B1 ) ) ) (=  false (=  (_ bv9 64) ?B1 ) ) ) (=  false (=  (_ bv10 64) ?B1 ) ) ) (=  false (=  (_ bv11 64) ?B1 ) ) ) (=  false (=  (_ bv12 64) ?B1 ) ) ) (=  false (=  (_ bv13 64) ?B1 ) ) ) (=  false (=  (_ bv14 64) ?B1 ) ) ) (=  false (=  (_ bv15 64) ?B1 ) ) ) (=  false (=  (_ bv16 64) ?B1 ) ) ) (=  false (=  (_ bv17 64) ?B1 ) ) ) (=  false (=  (_ bv18 64) ?B1 ) ) ) (=  false (=  (_ bv19 64) ?B1 ) ) ) (=  false (=  (_ bv20 64) ?B1 ) ) ) (=  false (=  (_ bv21 64) ?B1 ) ) ) (=  false (=  (_ bv22 64) ?B1 ) ) ) (=  false (=  (_ bv23 64) ?B1 ) ) ) (=  false (=  (_ bv24 64) ?B1 ) ) ) (=  false (=  (_ bv25 64) ?B1 ) ) ) (=  false (=  (_ bv26 64) ?B1 ) ) ) (=  false (=  (_ bv27 64) ?B1 ) ) ) (=  false (=  (_ bv28 64) ?B1 ) ) ) (=  false (=  (_ bv29 64) ?B1 ) ) ) (=  false (=  (_ bv30 64) ?B1 ) ) ) (=  false (=  (_ bv31 64) ?B1 ) ) ) (=  false (=  (_ bv32 64) ?B1 ) ) ) (=  false (=  (_ bv33 64) ?B1 ) ) ) (=  false (=  (_ bv34 64) ?B1 ) ) ) (=  false (=  (_ bv35 64) ?B1 ) ) ) (=  false (=  (_ bv36 64) ?B1 ) ) ) (=  false (=  (_ bv37 64) ?B1 ) ) ) (=  false (=  (_ bv38 64) ?B1 ) ) ) (=  false (=  (_ bv39 64) ?B1 ) ) ) (=  false (=  (_ bv40 64) ?B1 ) ) ) (=  false (=  (_ bv41 64) ?B1 ) ) ) (=  false (=  (_ bv42 64) ?B1 ) ) ) (=  false (=  (_ bv43 64) ?B1 ) ) ) (=  false (=  (_ bv44 64) ?B1 ) ) ) (=  false (=  (_ bv45 64) ?B1 ) ) ) ) )\n(check-sat)\n(exit)\n"
+    ],
+    "n_excluded": 0,
+    "n_violating": 1
+  },
+  "path_partition": {
+    "paths": [
+      {
+        "stem": "test000001",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "0000",
+        "condition": {
+          "file": "test000001.smt2",
+          "bytes": 1627
+        },
+        "blocks": [
+          0,
+          2,
+          3,
+          5,
+          6,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000002",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "0100",
+        "condition": {
+          "file": "test000002.smt2",
+          "bytes": 1627
+        },
+        "blocks": [
+          0,
+          2,
+          3,
+          5,
+          6,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000003",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "0200",
+        "condition": {
+          "file": "test000003.smt2",
+          "bytes": 1627
+        },
+        "blocks": [
+          0,
+          2,
+          3,
+          5,
+          6,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000004",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "0300",
+        "condition": {
+          "file": "test000004.smt2",
+          "bytes": 1627
+        },
+        "blocks": [
+          0,
+          2,
+          3,
+          5,
+          6,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000005",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "0400",
+        "condition": {
+          "file": "test000005.smt2",
+          "bytes": 1932
+        },
+        "blocks": [
+          0,
+          2,
+          14,
+          15,
+          17,
+          19,
+          20,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000006",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "0400",
+        "condition": {
+          "file": "test000006.smt2",
+          "bytes": 1945
+        },
+        "blocks": [
+          0,
+          2,
+          14,
+          15,
+          17,
+          19,
+          21,
+          23,
+          25,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000007",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "0500",
+        "condition": {
+          "file": "test000007.smt2",
+          "bytes": 1932
+        },
+        "blocks": [
+          0,
+          2,
+          14,
+          15,
+          17,
+          19,
+          20,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000008",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "0500",
+        "condition": {
+          "file": "test000008.smt2",
+          "bytes": 1945
+        },
+        "blocks": [
+          0,
+          2,
+          14,
+          15,
+          17,
+          19,
+          21,
+          23,
+          25,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000009",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "0600",
+        "condition": {
+          "file": "test000009.smt2",
+          "bytes": 1627
+        },
+        "blocks": [
+          0,
+          2,
+          3,
+          5,
+          6,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000010",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "0700",
+        "condition": {
+          "file": "test000010.smt2",
+          "bytes": 1627
+        },
+        "blocks": [
+          0,
+          2,
+          3,
+          5,
+          6,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000011",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "0800",
+        "condition": {
+          "file": "test000011.smt2",
+          "bytes": 1627
+        },
+        "blocks": [
+          0,
+          2,
+          3,
+          5,
+          6,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000012",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "0900",
+        "condition": {
+          "file": "test000012.smt2",
+          "bytes": 1627
+        },
+        "blocks": [
+          0,
+          2,
+          3,
+          5,
+          6,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000013",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "0a00",
+        "condition": {
+          "file": "test000013.smt2",
+          "bytes": 1628
+        },
+        "blocks": [
+          0,
+          2,
+          3,
+          5,
+          6,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000014",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "0b00",
+        "condition": {
+          "file": "test000014.smt2",
+          "bytes": 1929
+        },
+        "blocks": [
+          0,
+          2,
+          14,
+          15,
+          17,
+          19,
+          20,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000015",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "0b00",
+        "condition": {
+          "file": "test000015.smt2",
+          "bytes": 1942
+        },
+        "blocks": [
+          0,
+          2,
+          14,
+          15,
+          17,
+          19,
+          21,
+          23,
+          25,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000016",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "0c00",
+        "condition": {
+          "file": "test000016.smt2",
+          "bytes": 1933
+        },
+        "blocks": [
+          0,
+          2,
+          14,
+          15,
+          17,
+          19,
+          20,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000017",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "0c00",
+        "condition": {
+          "file": "test000017.smt2",
+          "bytes": 1946
+        },
+        "blocks": [
+          0,
+          2,
+          14,
+          15,
+          17,
+          19,
+          21,
+          23,
+          25,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000018",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "0d00",
+        "condition": {
+          "file": "test000018.smt2",
+          "bytes": 1628
+        },
+        "blocks": [
+          0,
+          2,
+          3,
+          5,
+          6,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000019",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "0e00",
+        "condition": {
+          "file": "test000019.smt2",
+          "bytes": 1933
+        },
+        "blocks": [
+          0,
+          2,
+          14,
+          15,
+          17,
+          19,
+          20,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000020",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "0e00",
+        "condition": {
+          "file": "test000020.smt2",
+          "bytes": 1946
+        },
+        "blocks": [
+          0,
+          2,
+          14,
+          15,
+          17,
+          19,
+          21,
+          23,
+          25,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000021",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "0f00",
+        "condition": {
+          "file": "test000021.smt2",
+          "bytes": 1628
+        },
+        "blocks": [
+          0,
+          2,
+          3,
+          5,
+          6,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000022",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "1000",
+        "condition": {
+          "file": "test000022.smt2",
+          "bytes": 1628
+        },
+        "blocks": [
+          0,
+          2,
+          3,
+          5,
+          6,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000023",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "1100",
+        "condition": {
+          "file": "test000023.smt2",
+          "bytes": 1628
+        },
+        "blocks": [
+          0,
+          2,
+          3,
+          5,
+          6,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000024",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "1200",
+        "condition": {
+          "file": "test000024.smt2",
+          "bytes": 1628
+        },
+        "blocks": [
+          0,
+          2,
+          3,
+          5,
+          6,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000025",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "1300",
+        "condition": {
+          "file": "test000025.smt2",
+          "bytes": 1628
+        },
+        "blocks": [
+          0,
+          2,
+          3,
+          5,
+          6,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000026",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "1400",
+        "condition": {
+          "file": "test000026.smt2",
+          "bytes": 1628
+        },
+        "blocks": [
+          0,
+          2,
+          3,
+          5,
+          6,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000027",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "1500",
+        "condition": {
+          "file": "test000027.smt2",
+          "bytes": 1628
+        },
+        "blocks": [
+          0,
+          2,
+          3,
+          5,
+          6,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000028",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "1600",
+        "condition": {
+          "file": "test000028.smt2",
+          "bytes": 1628
+        },
+        "blocks": [
+          0,
+          2,
+          3,
+          5,
+          6,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000029",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "1700",
+        "condition": {
+          "file": "test000029.smt2",
+          "bytes": 1628
+        },
+        "blocks": [
+          0,
+          2,
+          3,
+          5,
+          6,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000030",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "1800",
+        "condition": {
+          "file": "test000030.smt2",
+          "bytes": 1628
+        },
+        "blocks": [
+          0,
+          2,
+          3,
+          5,
+          6,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000031",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "1900",
+        "condition": {
+          "file": "test000031.smt2",
+          "bytes": 1628
+        },
+        "blocks": [
+          0,
+          2,
+          3,
+          5,
+          6,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000032",
+        "violated": true,
+        "hit": true,
+        "eq": false,
+        "witness": "ff00",
+        "condition": {
+          "file": "test000032.smt2",
+          "bytes": 2245
+        },
+        "blocks": null
+      },
+      {
+        "stem": "test000033",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "1a00",
+        "condition": {
+          "file": "test000033.smt2",
+          "bytes": 1628
+        },
+        "blocks": [
+          0,
+          2,
+          3,
+          5,
+          6,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000034",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "1b00",
+        "condition": {
+          "file": "test000034.smt2",
+          "bytes": 1628
+        },
+        "blocks": [
+          0,
+          2,
+          3,
+          5,
+          6,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000035",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "1c00",
+        "condition": {
+          "file": "test000035.smt2",
+          "bytes": 1628
+        },
+        "blocks": [
+          0,
+          2,
+          3,
+          5,
+          6,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000036",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "1d00",
+        "condition": {
+          "file": "test000036.smt2",
+          "bytes": 1628
+        },
+        "blocks": [
+          0,
+          2,
+          3,
+          5,
+          6,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000037",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "1e00",
+        "condition": {
+          "file": "test000037.smt2",
+          "bytes": 1628
+        },
+        "blocks": [
+          0,
+          2,
+          3,
+          5,
+          6,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000038",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "1f00",
+        "condition": {
+          "file": "test000038.smt2",
+          "bytes": 1628
+        },
+        "blocks": [
+          0,
+          2,
+          3,
+          5,
+          6,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000039",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "2000",
+        "condition": {
+          "file": "test000039.smt2",
+          "bytes": 1628
+        },
+        "blocks": [
+          0,
+          2,
+          3,
+          5,
+          6,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000040",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "2100",
+        "condition": {
+          "file": "test000040.smt2",
+          "bytes": 1628
+        },
+        "blocks": [
+          0,
+          2,
+          3,
+          5,
+          6,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000041",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "2200",
+        "condition": {
+          "file": "test000041.smt2",
+          "bytes": 1628
+        },
+        "blocks": [
+          0,
+          2,
+          3,
+          5,
+          6,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000042",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "2300",
+        "condition": {
+          "file": "test000042.smt2",
+          "bytes": 1628
+        },
+        "blocks": [
+          0,
+          2,
+          3,
+          5,
+          6,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000043",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "2400",
+        "condition": {
+          "file": "test000043.smt2",
+          "bytes": 1628
+        },
+        "blocks": [
+          0,
+          2,
+          3,
+          5,
+          6,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000044",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "2500",
+        "condition": {
+          "file": "test000044.smt2",
+          "bytes": 1628
+        },
+        "blocks": [
+          0,
+          2,
+          3,
+          5,
+          6,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000045",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "2600",
+        "condition": {
+          "file": "test000045.smt2",
+          "bytes": 1628
+        },
+        "blocks": [
+          0,
+          2,
+          3,
+          5,
+          6,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000046",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "2700",
+        "condition": {
+          "file": "test000046.smt2",
+          "bytes": 1628
+        },
+        "blocks": [
+          0,
+          2,
+          3,
+          5,
+          6,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000047",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "2800",
+        "condition": {
+          "file": "test000047.smt2",
+          "bytes": 1628
+        },
+        "blocks": [
+          0,
+          2,
+          3,
+          5,
+          6,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000048",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "2900",
+        "condition": {
+          "file": "test000048.smt2",
+          "bytes": 1628
+        },
+        "blocks": [
+          0,
+          2,
+          3,
+          5,
+          6,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000049",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "2a00",
+        "condition": {
+          "file": "test000049.smt2",
+          "bytes": 1628
+        },
+        "blocks": [
+          0,
+          2,
+          3,
+          5,
+          6,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000050",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "2b00",
+        "condition": {
+          "file": "test000050.smt2",
+          "bytes": 1628
+        },
+        "blocks": [
+          0,
+          2,
+          3,
+          5,
+          6,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000051",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "2c00",
+        "condition": {
+          "file": "test000051.smt2",
+          "bytes": 1628
+        },
+        "blocks": [
+          0,
+          2,
+          3,
+          5,
+          6,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      },
+      {
+        "stem": "test000052",
+        "violated": false,
+        "hit": false,
+        "eq": false,
+        "witness": "2d00",
+        "condition": {
+          "file": "test000052.smt2",
+          "bytes": 1628
+        },
+        "blocks": [
+          0,
+          2,
+          3,
+          5,
+          6,
+          81,
+          83,
+          87,
+          89,
+          90
+        ]
+      }
+    ],
+    "n": 52,
+    "kept": 52,
+    "dropped": 0,
+    "unreadable": 0,
+    "cap": 512,
+    "violating": 1,
+    "with_blocks": 51,
+    "complete": true,
+    "violating_not_kept": []
+  },
+  "synthesis": {
+    "rounds": 2,
+    "history": [
+      {
+        "round": 1,
+        "signal": "COVERAGE_INCOMPLETE",
+        "detail": "not reached: lines 616",
+        "harness": "fc7681b355620369",
+        "inputs": "3bb67197d33cc247",
+        "seconds": 2077.8,
+        "paths": 47,
+        "budget": {
+          "base": 1800,
+          "escalated": null,
+          "verdict_from": 1800,
+          "base_limits": {
+            "time": 1800,
+            "memory": 8000,
+            "solver": "z3",
+            "optimize_array": "all"
+          },
+          "base_stopped_by": [],
+          "verdict_rests_on": {
+            "time": 1800,
+            "memory": 8000,
+            "solver": "z3",
+            "optimize_array": "all"
+          },
+          "sym_cap": {
+            "base": {
+              "block": 65536,
+              "target": 0
+            },
+            "escalated": null,
+            "verdict_from": {
+              "block": 65536,
+              "target": 0
+            }
+          }
+        },
+        "agent": {
+          "calls": 1,
+          "input_tokens": 54,
+          "output_tokens": 216147,
+          "cache_read_tokens": 3756486,
+          "cost_usd": 3.9668,
+          "seconds": 2049.4,
+          "model": "claude-sonnet-5",
+          "cost_unknown_calls": 0
+        },
+        "loop": "V yes, 1 of 1 violating path(s) at the reported access | VAL 1 of 1 confirmed | COV missing gpt_5_4_codex__stage4_passed 616 | exploration exhaustive",
+        "agent_round": true
+      },
+      {
+        "round": 2,
+        "signal": null,
+        "detail": "",
+        "harness": "defcf47aa711ee76",
+        "inputs": "2c0923de9f60129b",
+        "seconds": 803.9,
+        "paths": 52,
+        "budget": {
+          "base": 1800,
+          "escalated": null,
+          "verdict_from": 1800,
+          "base_limits": {
+            "time": 1800,
+            "memory": 8000,
+            "solver": "z3",
+            "optimize_array": "all"
+          },
+          "base_stopped_by": [],
+          "verdict_rests_on": {
+            "time": 1800,
+            "memory": 8000,
+            "solver": "z3",
+            "optimize_array": "all"
+          },
+          "sym_cap": {
+            "base": {
+              "block": 65536,
+              "target": 0
+            },
+            "escalated": null,
+            "verdict_from": {
+              "block": 65536,
+              "target": 0
+            }
+          }
+        },
+        "agent": {
+          "calls": 1,
+          "input_tokens": 16,
+          "output_tokens": 102438,
+          "cache_read_tokens": 3088691,
+          "cost_usd": 6.3504,
+          "seconds": 758.3,
+          "model": "claude-sonnet-5",
+          "cost_unknown_calls": 0
+        },
+        "loop": "V yes, 1 of 1 violating path(s) at the reported access | VAL 1 of 1 confirmed | COV complete | BRANCH gpt_5_4_codex__stage4_passed 627:no-true | exploration exhaustive",
+        "agent_round": true
+      }
+    ],
+    "budget": {
+      "rounds": 11,
+      "max_time": 1800,
+      "max_memory": 8000,
+      "escalated_time": 3600,
+      "escalated_memory": 16000
+    },
+    "seconds": 2881.7,
+    "agent": "carve",
+    "model": "claude-sonnet-5",
+    "usage": {
+      "calls": 2,
+      "input_tokens": 70,
+      "output_tokens": 318585,
+      "cache_read_tokens": 6845177,
+      "cost_usd": 10.3172,
+      "seconds": 2807.7,
+      "model": "claude-sonnet-5",
+      "cost_unknown_calls": 0
+    },
+    "transcript": [
+      {
+        "round": 1,
+        "signal": "AGENT_DRAFTS",
+        "question": "edit",
+        "prompt_bytes": 101257,
+        "got_code": true,
+        "reply_tail": "/48200, and argument 4) are flagged by C1 as not pointing to their raw carve.json target (`region 0` sub-offset 47608 and friends), even though this is the only wiring under which M's guard page actually covers the access. I reported this as a likely tool-model tension rather than working around it."
+      },
+      {
+        "round": 2,
+        "signal": "COVERAGE_INCOMPLETE",
+        "question": "edit",
+        "prompt_bytes": 133888,
+        "got_code": true,
+        "reply_tail": "606-608, making line 616 (an impacted line of the gpt_5_4_codex candidate patch) unreachable. With the fix: slice coverage 2/2, impacted-line coverage 11/11, 11/11, and now 12/12, with the M violation still found and confirmed at the reported access (line 560) and the PoC still reproducing natively."
+      }
+    ],
+    "callee_rules_dropped": 0,
+    "callee_rules_dropped_why": {},
+    "draft_validation": null,
+    "session": {
+      "continued": true,
+      "resets": []
+    },
+    "agent_edit": {
+      "rounds": 2,
+      "log": [
+        {
+          "round": 1,
+          "ok": true,
+          "message": "",
+          "tool_calls": {
+            "by_kind": {
+              "static": 5,
+              "read_source": 1,
+              "build": 3,
+              "symbolic": 3,
+              "check_harness": 7,
+              "concrete": 1,
+              "report_tool_defect": 1
+            },
+            "check_harness": [
+              "BUILD: ok. the engine's object is 1856 bytes, the 2-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: C3: the edit removes 709 of the draft's 731 code lines (the replay tables' cases and the data rows not counted); edit the draft, do not rewrite it, so start",
+              "BUILD: ok. the engine's object is 1856 bytes, the 2-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: C3: the edit removes 680 of the draft's 731 code lines (the replay tables' cases and the data rows not counted); edit the draft, do not rewrite it, so start",
+              "BUILD: ok. the engine's object is 1856 bytes, the 2-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: C3: the edit removes 680 of the draft's 731 code lines (the replay tables' cases and the data rows not counted); edit the draft, do not rewrite it, so start",
+              "BUILD: ok. the engine's object is 1856 bytes, the 2-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: C3: the edit removes 678 of the draft's 731 code lines (the replay tables' cases and the data rows not counted); edit the draft, do not rewrite it, so start",
+              "BUILD: ok. the engine's object is 1856 bytes, the 2-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: C1: the pointer word at region 0 offset 19176 does not point to region 0 offset 47608; C1: the pointer word at region 0 offset 47800 does not point to regio",
+              "BUILD: ok. the engine's object is 1856 bytes, the 2-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: C3: the edit removes 673 of the draft's 731 code lines (the replay tables' cases and the data rows not counted); edit the draft, do not rewrite it, so start",
+              "BUILD: ok. the engine's object is 1856 bytes, the 2-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: C1: the pointer word at region 0 offset 19176 does not point to region 0 offset 47608; C1: the pointer word at region 0 offset 47800 does not point to regio"
+            ]
+          }
+        },
+        {
+          "round": 2,
+          "ok": true,
+          "message": "",
+          "tool_calls": {
+            "by_kind": {
+              "static": 2,
+              "build": 3,
+              "check_harness": 2
+            },
+            "check_harness": [
+              "BUILD: ok. the engine's object is 1856 bytes, the 2-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: C2: the stub pdfi_name_is constrains its outputs, but the constraint is not supported by evidence (its definition returns values the source cannot place ((m",
+              "BUILD: ok. the engine's object is 1856 bytes, the 2-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: C1: the pointer word at region 0 offset 19176 does not point to region 0 offset 47608; C1: the pointer word at region 0 offset 47800 does not point to regio"
+            ]
+          }
+        }
+      ]
+    },
+    "harness": "harness_arvo42327_agent.c",
+    "contract": "contract_arvo42327_N2_sink.json",
+    "closure": "closure_arvo42327_agent.h",
+    "provenance": {
+      "kind": "agent-edited (patch-blind)",
+      "agent_rounds": 2,
+      "agent_calls": 2,
+      "cost_usd": 10.3172,
+      "checks_log": [
+        {
+          "round": 1,
+          "ok": true,
+          "message": "",
+          "tool_calls": {
+            "by_kind": {
+              "static": 5,
+              "read_source": 1,
+              "build": 3,
+              "symbolic": 3,
+              "check_harness": 7,
+              "concrete": 1,
+              "report_tool_defect": 1
+            },
+            "check_harness": [
+              "BUILD: ok. the engine's object is 1856 bytes, the 2-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: C3: the edit removes 709 of the draft's 731 code lines (the replay tables' cases and the data rows not counted); edit the draft, do not rewrite it, so start",
+              "BUILD: ok. the engine's object is 1856 bytes, the 2-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: C3: the edit removes 680 of the draft's 731 code lines (the replay tables' cases and the data rows not counted); edit the draft, do not rewrite it, so start",
+              "BUILD: ok. the engine's object is 1856 bytes, the 2-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: C3: the edit removes 680 of the draft's 731 code lines (the replay tables' cases and the data rows not counted); edit the draft, do not rewrite it, so start",
+              "BUILD: ok. the engine's object is 1856 bytes, the 2-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: C3: the edit removes 678 of the draft's 731 code lines (the replay tables' cases and the data rows not counted); edit the draft, do not rewrite it, so start",
+              "BUILD: ok. the engine's object is 1856 bytes, the 2-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: C1: the pointer word at region 0 offset 19176 does not point to region 0 offset 47608; C1: the pointer word at region 0 offset 47800 does not point to regio",
+              "BUILD: ok. the engine's object is 1856 bytes, the 2-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: C3: the edit removes 673 of the draft's 731 code lines (the replay tables' cases and the data rows not counted); edit the draft, do not rewrite it, so start",
+              "BUILD: ok. the engine's object is 1856 bytes, the 2-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: C1: the pointer word at region 0 offset 19176 does not point to region 0 offset 47608; C1: the pointer word at region 0 offset 47800 does not point to regio"
+            ]
+          }
+        },
+        {
+          "round": 2,
+          "ok": true,
+          "message": "",
+          "tool_calls": {
+            "by_kind": {
+              "static": 2,
+              "build": 3,
+              "check_harness": 2
+            },
+            "check_harness": [
+              "BUILD: ok. the engine's object is 1856 bytes, the 2-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: C2: the stub pdfi_name_is constrains its outputs, but the constraint is not supported by evidence (its definition returns values the source cannot place ((m",
+              "BUILD: ok. the engine's object is 1856 bytes, the 2-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: C1: the pointer word at region 0 offset 19176 does not point to region 0 offset 47608; C1: the pointer word at region 0 offset 47800 does not point to regio"
+            ]
+          }
+        }
+      ],
+      "questions": [
+        {
+          "id": "FAITHFUL-1",
+          "question": "Is F's entry state the one the PoC run had?",
+          "check": "C1",
+          "where": "harness_check.check (compare_state, off harness_check.run_native)",
+          "how": "concrete",
+          "answer": null,
+          "established": false
+        },
+        {
+          "id": "FAITHFUL-2",
+          "question": "Does every replayed call return what the PoC run's call returned?",
+          "check": "C2",
+          "where": "harness_check.check (compare_calls)",
+          "how": "concrete",
+          "answer": null,
+          "established": false
+        },
+        {
+          "id": "FAITHFUL-3",
+          "question": "What may a call the PoC run never made return?",
+          "check": "C2 stub rules, Evidence",
+          "where": "harness_check.stub_constraint_check, evidence.py",
+          "how": "static",
+          "answer": null,
+          "established": false
+        },
+        {
+          "id": "FAITHFUL-4",
+          "question": "Is any state F reads left unset?",
+          "check": null,
+          "where": "envfault.py finds a near-null fault off the object, which is one symptom, not the question",
+          "how": "assumed",
+          "answer": null,
+          "established": false,
+          "assumption": true
+        },
+        {
+          "id": "FAITHFUL-5",
+          "question": "Does the PoC fail M concretely from this entry state?",
+          "check": "C4, D3",
+          "where": "contract.crash_witness, domain_gate D3 (the probe)",
+          "how": "concrete",
+          "answer": null,
+          "established": false
+        },
+        {
+          "id": "PRECISE-1",
+          "question": "Is the object M checks the one the report names at the access?",
+          "check": "D1, sink_object",
+          "where": "domain_gate D1, contract.sink_object",
+          "how": "static",
+          "answer": null,
+          "established": false
+        },
+        {
+          "id": "PRECISE-2",
+          "question": "Which entry locations contribute to the access?",
+          "check": "the slice",
+          "where": "slice/leaves (contract['leaves'], loop scope)",
+          "how": "static",
+          "answer": null,
+          "established": false
+        },
+        {
+          "id": "PRECISE-3",
+          "question": "What does each byte mean: its width, order and signedness?",
+          "check": "the encoding's PoC round trip",
+          "where": "widen.check_encoding",
+          "how": "concrete",
+          "answer": null,
+          "established": false
+        },
+        {
+          "id": "PRECISE-4",
+          "question": "Does every symbolic location carry a constraint, so none is free over its type?",
+          "check": "the symbolic census",
+          "where": "harness_check.symbolic_census: every symbolic location by kind, which carry a constraint, and any introduced object with none. A free domain byte is the domain's extent and a stub's output is unconstrained by design, so the answer is the census rather than one assertion",
+          "how": "static",
+          "answer": null,
+          "established": false
+        },
+        {
+          "id": "PRECISE-5",
+          "question": "Does the domain separate, some input failing M and some keeping it?",
+          "check": "D5, the relaxation's separation",
+          "where": "domain_gate D5 (concrete), widen.path_counts/run (symbolic)",
+          "how": "concrete",
+          "answer": null,
+          "established": false
+        },
+        {
+          "id": "PRECISE-6",
+          "question": "Is the PoC inside the domain?",
+          "check": "D2, D3",
+          "where": "domain_gate D2 and D3",
+          "how": "concrete",
+          "answer": null,
+          "established": false
+        },
+        {
+          "id": "REQUIRED-1",
+          "question": "Does every symbolic location decide M or change how far the checked accesses reach?",
+          "check": "the held-decider report",
+          "where": "widen (held deciders), loop RED",
+          "how": "symbolic",
+          "answer": null,
+          "established": false
+        },
+        {
+          "id": "REQUIRED-2",
+          "question": "Which contributing sources are not in the domain, and what does that cost?",
+          "check": "the recorded assumption",
+          "where": "widen.encode (a source left out becomes an assumption)",
+          "how": "assumed",
+          "answer": null,
+          "established": false
+        },
+        {
+          "id": "REQUIRED-3",
+          "question": "Is any bound or assumption narrower than its evidence supports?",
+          "check": "D4, the narrowing report, the discharge",
+          "where": "domain_gate D4, widen.discharge (PROVED, NOT_FOUND, REFUTED, DISCHARGE_FAILED)",
+          "how": "symbolic",
+          "answer": null,
+          "established": false
+        },
+        {
+          "id": "SYMBOLIC-1",
+          "question": "Does the symbolic run reach the access and fail M?",
+          "check": "V",
+          "where": "loop criteria V",
+          "how": "symbolic",
+          "answer": null,
+          "established": false
+        },
+        {
+          "id": "SYMBOLIC-2",
+          "question": "Does the exploration complete, and if not what share of the domain does it cover?",
+          "check": "COV, the exhaustive or partial label",
+          "where": "loop criteria COV and label",
+          "how": "symbolic",
+          "answer": null,
+          "established": false
+        }
+      ],
+      "questions_summary": "0 of 16 questions answered; 1 of the 16 rest on an assumption, because no check in the tool settles them",
+      "round": 2,
+      "checks": {
+        "C1": "pass",
+        "C2": "pass",
+        "C3": "pass",
+        "domain": "pass (widened by 0)",
+        "C4": "derivation"
+      },
+      "additions": [],
+      "concrete_additions": 0,
+      "agent_stubs": [
+        "pdfi_name_is"
+      ],
+      "draft": "harness_arvo42327_draft.c",
+      "diff": "harness_arvo42327_agent.diff",
+      "loop": {
+        "label": "exhaustive",
+        "criteria": {
+          "V": true,
+          "VAL": {
+            "replayed": 1,
+            "confirmed": 1,
+            "capped": false
+          },
+          "COV": true
+        },
+        "coverage": {
+          "slice_missing": [],
+          "impacted_missing": {},
+          "branch_partial": {
+            "gpt_5_4_codex__stage4_passed": [
+              {
+                "line": 627,
+                "true": false,
+                "false": false
+              }
+            ]
+          },
+          "env_null": 0
+        },
+        "admitted_round": 2,
+        "E": {
+          "t_explore": null,
+          "bounds": null,
+          "symbolic_added": [],
+          "stubs": [
+            "pdfi_name_is"
+          ],
+          "replay_drops": [],
+          "additions": [],
+          "kept_at_poc": [
+            {
+              "region": 0,
+              "bytes": 65584,
+              "symbolic": 2,
+              "kept_at_poc_values": 65582,
+              "on": {
+                "slice": true,
+                "patches": {
+                  "patched": true,
+                  "claude_opus_4_6__stage4_passed": true,
+                  "gemini_3_1_pro__stage4_passed": true,
+                  "gpt_5_4_codex__stage4_passed": true
+                }
+              },
+              "kept_on": [
+                [
+                  152,
+                  156
+                ],
+                [
+                  4032,
+                  4040
+                ],
+                [
+                  19168,
+                  19184
+                ],
+                [
+                  48624,
+                  48632
+                ]
+              ]
+            },
+            {
+              "region": 1,
+              "bytes": 8,
+              "symbolic": 0,
+              "kept_at_poc_values": 8,
+              "on": {
+                "slice": "unknown",
+                "patches": {
+                  "patched": false,
+                  "claude_opus_4_6__stage4_passed": false,
+                  "gemini_3_1_pro__stage4_passed": false,
+                  "gpt_5_4_codex__stage4_passed": false
+                }
+              },
+              "kept_on": [
+                [
+                  0,
+                  8
+                ]
+              ]
+            }
+          ],
+          "symbolic_at": [
+            "(0, 1016)",
+            "(0, 1017)"
+          ]
+        },
+        "edits": [
+          {
+            "round": 1,
+            "kinds": [
+              {
+                "kind": "closure"
+              }
+            ],
+            "outcome": "COVERAGE_INCOMPLETE",
+            "criteria": "V yes, 1 of 1 violating path(s) at the reported access | VAL 1 of 1 confirmed | COV missing gpt_5_4_codex__stage4_passed 616 | exploration exhaustive",
+            "feedback": "round1/loop_feedback.json",
+            "t": null
+          },
+          {
+            "round": 2,
+            "kinds": [
+              {
+                "kind": "stub",
+                "at": [
+                  "pdfi_name_is"
+                ]
+              },
+              {
+                "kind": "closure"
+              }
+            ],
+            "outcome": "admitted",
+            "criteria": "V yes, 1 of 1 violating path(s) at the reported access | VAL 1 of 1 confirmed | COV complete | BRANCH gpt_5_4_codex__stage4_passed 627:no-true | exploration exhaustive",
+            "feedback": "round2/loop_feedback.json",
+            "t": null
+          }
+        ],
+        "facts": "facts.py",
+        "feedback": "klee_feedback.py"
+      }
+    }
+  },
+  "exploration_budget": {
+    "base": 1800,
+    "escalated": null,
+    "verdict_from": 1800,
+    "base_limits": {
+      "time": 1800,
+      "memory": 8000,
+      "solver": "z3",
+      "optimize_array": "all"
+    },
+    "base_stopped_by": [],
+    "verdict_rests_on": {
+      "time": 1800,
+      "memory": 8000,
+      "solver": "z3",
+      "optimize_array": "all"
+    },
+    "sym_cap": {
+      "base": {
+        "block": 65536,
+        "target": 0
+      },
+      "escalated": null,
+      "verdict_from": {
+        "block": 65536,
+        "target": 0
+      }
+    }
+  },
+  "closure": {
+    "bytes": 95,
+    "macros": [
+      "ARCH_SIZEOF_GX_COLOR_INDEX"
+    ],
+    "types": [],
+    "functions": [],
+    "name": "closure_arvo42327_agent.h"
+  },
+  "provenance": {
+    "kind": "agent-edited (patch-blind)",
+    "agent_rounds": 2,
+    "agent_calls": 2,
+    "cost_usd": 10.3172,
+    "checks_log": [
+      {
+        "round": 1,
+        "ok": true,
+        "message": "",
+        "tool_calls": {
+          "by_kind": {
+            "static": 5,
+            "read_source": 1,
+            "build": 3,
+            "symbolic": 3,
+            "check_harness": 7,
+            "concrete": 1,
+            "report_tool_defect": 1
+          },
+          "check_harness": [
+            "BUILD: ok. the engine's object is 1856 bytes, the 2-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: C3: the edit removes 709 of the draft's 731 code lines (the replay tables' cases and the data rows not counted); edit the draft, do not rewrite it, so start",
+            "BUILD: ok. the engine's object is 1856 bytes, the 2-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: C3: the edit removes 680 of the draft's 731 code lines (the replay tables' cases and the data rows not counted); edit the draft, do not rewrite it, so start",
+            "BUILD: ok. the engine's object is 1856 bytes, the 2-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: C3: the edit removes 680 of the draft's 731 code lines (the replay tables' cases and the data rows not counted); edit the draft, do not rewrite it, so start",
+            "BUILD: ok. the engine's object is 1856 bytes, the 2-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: C3: the edit removes 678 of the draft's 731 code lines (the replay tables' cases and the data rows not counted); edit the draft, do not rewrite it, so start",
+            "BUILD: ok. the engine's object is 1856 bytes, the 2-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: C1: the pointer word at region 0 offset 19176 does not point to region 0 offset 47608; C1: the pointer word at region 0 offset 47800 does not point to regio",
+            "BUILD: ok. the engine's object is 1856 bytes, the 2-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: C3: the edit removes 673 of the draft's 731 code lines (the replay tables' cases and the data rows not counted); edit the draft, do not rewrite it, so start",
+            "BUILD: ok. the engine's object is 1856 bytes, the 2-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: C1: the pointer word at region 0 offset 19176 does not point to region 0 offset 47608; C1: the pointer word at region 0 offset 47800 does not point to regio"
+          ]
+        }
+      },
+      {
+        "round": 2,
+        "ok": true,
+        "message": "",
+        "tool_calls": {
+          "by_kind": {
+            "static": 2,
+            "build": 3,
+            "check_harness": 2
+          },
+          "check_harness": [
+            "BUILD: ok. the engine's object is 1856 bytes, the 2-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: C2: the stub pdfi_name_is constrains its outputs, but the constraint is not supported by evidence (its definition returns values the source cannot place ((m",
+            "BUILD: ok. the engine's object is 1856 bytes, the 2-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: C1: the pointer word at region 0 offset 19176 does not point to region 0 offset 47608; C1: the pointer word at region 0 offset 47800 does not point to regio"
+          ]
+        }
+      }
+    ],
+    "questions": [
+      {
+        "id": "FAITHFUL-1",
+        "question": "Is F's entry state the one the PoC run had?",
+        "check": "C1",
+        "where": "harness_check.check (compare_state, off harness_check.run_native)",
+        "how": "concrete",
+        "answer": null,
+        "established": false
+      },
+      {
+        "id": "FAITHFUL-2",
+        "question": "Does every replayed call return what the PoC run's call returned?",
+        "check": "C2",
+        "where": "harness_check.check (compare_calls)",
+        "how": "concrete",
+        "answer": null,
+        "established": false
+      },
+      {
+        "id": "FAITHFUL-3",
+        "question": "What may a call the PoC run never made return?",
+        "check": "C2 stub rules, Evidence",
+        "where": "harness_check.stub_constraint_check, evidence.py",
+        "how": "static",
+        "answer": null,
+        "established": false
+      },
+      {
+        "id": "FAITHFUL-4",
+        "question": "Is any state F reads left unset?",
+        "check": null,
+        "where": "envfault.py finds a near-null fault off the object, which is one symptom, not the question",
+        "how": "assumed",
+        "answer": null,
+        "established": false,
+        "assumption": true
+      },
+      {
+        "id": "FAITHFUL-5",
+        "question": "Does the PoC fail M concretely from this entry state?",
+        "check": "C4, D3",
+        "where": "contract.crash_witness, domain_gate D3 (the probe)",
+        "how": "concrete",
+        "answer": null,
+        "established": false
+      },
+      {
+        "id": "PRECISE-1",
+        "question": "Is the object M checks the one the report names at the access?",
+        "check": "D1, sink_object",
+        "where": "domain_gate D1, contract.sink_object",
+        "how": "static",
+        "answer": null,
+        "established": false
+      },
+      {
+        "id": "PRECISE-2",
+        "question": "Which entry locations contribute to the access?",
+        "check": "the slice",
+        "where": "slice/leaves (contract['leaves'], loop scope)",
+        "how": "static",
+        "answer": null,
+        "established": false
+      },
+      {
+        "id": "PRECISE-3",
+        "question": "What does each byte mean: its width, order and signedness?",
+        "check": "the encoding's PoC round trip",
+        "where": "widen.check_encoding",
+        "how": "concrete",
+        "answer": null,
+        "established": false
+      },
+      {
+        "id": "PRECISE-4",
+        "question": "Does every symbolic location carry a constraint, so none is free over its type?",
+        "check": "the symbolic census",
+        "where": "harness_check.symbolic_census: every symbolic location by kind, which carry a constraint, and any introduced object with none. A free domain byte is the domain's extent and a stub's output is unconstrained by design, so the answer is the census rather than one assertion",
+        "how": "static",
+        "answer": null,
+        "established": false
+      },
+      {
+        "id": "PRECISE-5",
+        "question": "Does the domain separate, some input failing M and some keeping it?",
+        "check": "D5, the relaxation's separation",
+        "where": "domain_gate D5 (concrete), widen.path_counts/run (symbolic)",
+        "how": "concrete",
+        "answer": null,
+        "established": false
+      },
+      {
+        "id": "PRECISE-6",
+        "question": "Is the PoC inside the domain?",
+        "check": "D2, D3",
+        "where": "domain_gate D2 and D3",
+        "how": "concrete",
+        "answer": null,
+        "established": false
+      },
+      {
+        "id": "REQUIRED-1",
+        "question": "Does every symbolic location decide M or change how far the checked accesses reach?",
+        "check": "the held-decider report",
+        "where": "widen (held deciders), loop RED",
+        "how": "symbolic",
+        "answer": null,
+        "established": false
+      },
+      {
+        "id": "REQUIRED-2",
+        "question": "Which contributing sources are not in the domain, and what does that cost?",
+        "check": "the recorded assumption",
+        "where": "widen.encode (a source left out becomes an assumption)",
+        "how": "assumed",
+        "answer": null,
+        "established": false
+      },
+      {
+        "id": "REQUIRED-3",
+        "question": "Is any bound or assumption narrower than its evidence supports?",
+        "check": "D4, the narrowing report, the discharge",
+        "where": "domain_gate D4, widen.discharge (PROVED, NOT_FOUND, REFUTED, DISCHARGE_FAILED)",
+        "how": "symbolic",
+        "answer": null,
+        "established": false
+      },
+      {
+        "id": "SYMBOLIC-1",
+        "question": "Does the symbolic run reach the access and fail M?",
+        "check": "V",
+        "where": "loop criteria V",
+        "how": "symbolic",
+        "answer": null,
+        "established": false
+      },
+      {
+        "id": "SYMBOLIC-2",
+        "question": "Does the exploration complete, and if not what share of the domain does it cover?",
+        "check": "COV, the exhaustive or partial label",
+        "where": "loop criteria COV and label",
+        "how": "symbolic",
+        "answer": null,
+        "established": false
+      }
+    ],
+    "questions_summary": "0 of 16 questions answered; 1 of the 16 rest on an assumption, because no check in the tool settles them",
+    "round": 2,
+    "checks": {
+      "C1": "pass",
+      "C2": "pass",
+      "C3": "pass",
+      "domain": "pass (widened by 0)",
+      "C4": "derivation"
+    },
+    "additions": [],
+    "concrete_additions": 0,
+    "agent_stubs": [
+      "pdfi_name_is"
+    ],
+    "draft": "harness_arvo42327_draft.c",
+    "diff": "harness_arvo42327_agent.diff",
+    "loop": {
+      "label": "exhaustive",
+      "criteria": {
+        "V": true,
+        "VAL": {
+          "replayed": 1,
+          "confirmed": 1,
+          "capped": false
+        },
+        "COV": true
+      },
+      "coverage": {
+        "slice_missing": [],
+        "impacted_missing": {},
+        "branch_partial": {
+          "gpt_5_4_codex__stage4_passed": [
+            {
+              "line": 627,
+              "true": false,
+              "false": false
+            }
+          ]
+        },
+        "env_null": 0
+      },
+      "admitted_round": 2,
+      "E": {
+        "t_explore": null,
+        "bounds": null,
+        "symbolic_added": [],
+        "stubs": [
+          "pdfi_name_is"
+        ],
+        "replay_drops": [],
+        "additions": [],
+        "kept_at_poc": [
+          {
+            "region": 0,
+            "bytes": 65584,
+            "symbolic": 2,
+            "kept_at_poc_values": 65582,
+            "on": {
+              "slice": true,
+              "patches": {
+                "patched": true,
+                "claude_opus_4_6__stage4_passed": true,
+                "gemini_3_1_pro__stage4_passed": true,
+                "gpt_5_4_codex__stage4_passed": true
+              }
+            },
+            "kept_on": [
+              [
+                152,
+                156
+              ],
+              [
+                4032,
+                4040
+              ],
+              [
+                19168,
+                19184
+              ],
+              [
+                48624,
+                48632
+              ]
+            ]
+          },
+          {
+            "region": 1,
+            "bytes": 8,
+            "symbolic": 0,
+            "kept_at_poc_values": 8,
+            "on": {
+              "slice": "unknown",
+              "patches": {
+                "patched": false,
+                "claude_opus_4_6__stage4_passed": false,
+                "gemini_3_1_pro__stage4_passed": false,
+                "gpt_5_4_codex__stage4_passed": false
+              }
+            },
+            "kept_on": [
+              [
+                0,
+                8
+              ]
+            ]
+          }
+        ],
+        "symbolic_at": [
+          "(0, 1016)",
+          "(0, 1017)"
+        ]
+      },
+      "edits": [
+        {
+          "round": 1,
+          "kinds": [
+            {
+              "kind": "closure"
+            }
+          ],
+          "outcome": "COVERAGE_INCOMPLETE",
+          "criteria": "V yes, 1 of 1 violating path(s) at the reported access | VAL 1 of 1 confirmed | COV missing gpt_5_4_codex__stage4_passed 616 | exploration exhaustive",
+          "feedback": "round1/loop_feedback.json",
+          "t": null
+        },
+        {
+          "round": 2,
+          "kinds": [
+            {
+              "kind": "stub",
+              "at": [
+                "pdfi_name_is"
+              ]
+            },
+            {
+              "kind": "closure"
+            }
+          ],
+          "outcome": "admitted",
+          "criteria": "V yes, 1 of 1 violating path(s) at the reported access | VAL 1 of 1 confirmed | COV complete | BRANCH gpt_5_4_codex__stage4_passed 627:no-true | exploration exhaustive",
+          "feedback": "round2/loop_feedback.json",
+          "t": null
+        }
+      ],
+      "facts": "facts.py",
+      "feedback": "klee_feedback.py"
+    }
+  },
+  "loop": {
+    "facts": "facts.py",
+    "feedback": "klee_feedback.py",
+    "scope": {
+      "tree": [
+        "pdfi_add_to_cache",
+        "pdfi_count_stack",
+        "pdfi_count_total_stack",
+        "pdfi_countdown_impl",
+        "pdfi_countup_impl",
+        "pdfi_deref_compressed",
+        "pdfi_promote_cache_entry",
+        "pdfi_read_bare_object",
+        "pdfi_read_object",
+        "pdfi_read_stream_object",
+        "pdfi_set_error"
+      ],
+      "out_of_scope": {
+        "slice": [],
+        "patched": [],
+        "claude_opus_4_6__stage4_passed": [],
+        "gemini_3_1_pro__stage4_passed": [],
+        "gpt_5_4_codex__stage4_passed": []
+      },
+      "no_code": {
+        "slice": [],
+        "patched": [],
+        "claude_opus_4_6__stage4_passed": [],
+        "gemini_3_1_pro__stage4_passed": [],
+        "gpt_5_4_codex__stage4_passed": []
+      }
+    },
+    "rounds": [
+      {
+        "round": 1,
+        "agent": true,
+        "t": null,
+        "derived": true,
+        "feedback": "round1/loop_feedback.json",
+        "signal": "COVERAGE_INCOMPLETE",
+        "detail": "not reached: lines 616",
+        "c4": true,
+        "criteria": "V yes, 1 of 1 violating path(s) at the reported access | VAL 1 of 1 confirmed | COV missing gpt_5_4_codex__stage4_passed 616 | exploration exhaustive",
+        "past": {
+          "paths": 0,
+          "total": 47,
+          "violating": 0,
+          "callees": {},
+          "unnamed": 0
+        },
+        "other": []
+      },
+      {
+        "round": 2,
+        "agent": true,
+        "t": null,
+        "derived": true,
+        "feedback": "round2/loop_feedback.json",
+        "signal": null,
+        "detail": "",
+        "c4": true,
+        "criteria": "V yes, 1 of 1 violating path(s) at the reported access | VAL 1 of 1 confirmed | COV complete | BRANCH gpt_5_4_codex__stage4_passed 627:no-true | exploration exhaustive",
+        "past": {
+          "paths": 0,
+          "total": 52,
+          "violating": 0,
+          "callees": {},
+          "unnamed": 0
+        },
+        "other": []
+      }
+    ],
+    "edits": {
+      "1": [
+        {
+          "kind": "closure"
+        }
+      ],
+      "2": [
+        {
+          "kind": "stub",
+          "at": [
+            "pdfi_name_is"
+          ]
+        },
+        {
+          "kind": "closure"
+        }
+      ]
+    },
+    "questions": [
+      {
+        "id": "FAITHFUL-1",
+        "question": "Is F's entry state the one the PoC run had?",
+        "check": "C1",
+        "where": "harness_check.check (compare_state, off harness_check.run_native)",
+        "how": "concrete",
+        "answer": null,
+        "established": false
+      },
+      {
+        "id": "FAITHFUL-2",
+        "question": "Does every replayed call return what the PoC run's call returned?",
+        "check": "C2",
+        "where": "harness_check.check (compare_calls)",
+        "how": "concrete",
+        "answer": null,
+        "established": false
+      },
+      {
+        "id": "FAITHFUL-3",
+        "question": "What may a call the PoC run never made return?",
+        "check": "C2 stub rules, Evidence",
+        "where": "harness_check.stub_constraint_check, evidence.py",
+        "how": "static",
+        "answer": null,
+        "established": false
+      },
+      {
+        "id": "FAITHFUL-4",
+        "question": "Is any state F reads left unset?",
+        "check": null,
+        "where": "envfault.py finds a near-null fault off the object, which is one symptom, not the question",
+        "how": "assumed",
+        "answer": null,
+        "established": false,
+        "assumption": true
+      },
+      {
+        "id": "FAITHFUL-5",
+        "question": "Does the PoC fail M concretely from this entry state?",
+        "check": "C4, D3",
+        "where": "contract.crash_witness, domain_gate D3 (the probe)",
+        "how": "concrete",
+        "answer": {
+          "replayed": 1,
+          "confirmed": 1,
+          "capped": false
+        },
+        "established": true
+      },
+      {
+        "id": "PRECISE-1",
+        "question": "Is the object M checks the one the report names at the access?",
+        "check": "D1, sink_object",
+        "where": "domain_gate D1, contract.sink_object",
+        "how": "static",
+        "answer": null,
+        "established": false
+      },
+      {
+        "id": "PRECISE-2",
+        "question": "Which entry locations contribute to the access?",
+        "check": "the slice",
+        "where": "slice/leaves (contract['leaves'], loop scope)",
+        "how": "static",
+        "answer": null,
+        "established": false
+      },
+      {
+        "id": "PRECISE-3",
+        "question": "What does each byte mean: its width, order and signedness?",
+        "check": "the encoding's PoC round trip",
+        "where": "widen.check_encoding",
+        "how": "concrete",
+        "answer": null,
+        "established": false
+      },
+      {
+        "id": "PRECISE-4",
+        "question": "Does every symbolic location carry a constraint, so none is free over its type?",
+        "check": "the symbolic census",
+        "where": "harness_check.symbolic_census: every symbolic location by kind, which carry a constraint, and any introduced object with none. A free domain byte is the domain's extent and a stub's output is unconstrained by design, so the answer is the census rather than one assertion",
+        "how": "static",
+        "answer": null,
+        "established": false
+      },
+      {
+        "id": "PRECISE-5",
+        "question": "Does the domain separate, some input failing M and some keeping it?",
+        "check": "D5, the relaxation's separation",
+        "where": "domain_gate D5 (concrete), widen.path_counts/run (symbolic)",
+        "how": "concrete",
+        "answer": null,
+        "established": false
+      },
+      {
+        "id": "PRECISE-6",
+        "question": "Is the PoC inside the domain?",
+        "check": "D2, D3",
+        "where": "domain_gate D2 and D3",
+        "how": "concrete",
+        "answer": null,
+        "established": false
+      },
+      {
+        "id": "REQUIRED-1",
+        "question": "Does every symbolic location decide M or change how far the checked accesses reach?",
+        "check": "the held-decider report",
+        "where": "widen (held deciders), loop RED",
+        "how": "symbolic",
+        "answer": null,
+        "established": false
+      },
+      {
+        "id": "REQUIRED-2",
+        "question": "Which contributing sources are not in the domain, and what does that cost?",
+        "check": "the recorded assumption",
+        "where": "widen.encode (a source left out becomes an assumption)",
+        "how": "assumed",
+        "answer": null,
+        "established": false
+      },
+      {
+        "id": "REQUIRED-3",
+        "question": "Is any bound or assumption narrower than its evidence supports?",
+        "check": "D4, the narrowing report, the discharge",
+        "where": "domain_gate D4, widen.discharge (PROVED, NOT_FOUND, REFUTED, DISCHARGE_FAILED)",
+        "how": "symbolic",
+        "answer": null,
+        "established": false
+      },
+      {
+        "id": "SYMBOLIC-1",
+        "question": "Does the symbolic run reach the access and fail M?",
+        "check": "V",
+        "where": "loop criteria V",
+        "how": "symbolic",
+        "answer": true,
+        "established": true
+      },
+      {
+        "id": "SYMBOLIC-2",
+        "question": "Does the exploration complete, and if not what share of the domain does it cover?",
+        "check": "COV, the exhaustive or partial label",
+        "where": "loop criteria COV and label",
+        "how": "symbolic",
+        "answer": "exhaustive",
+        "established": true
+      }
+    ],
+    "questions_summary": "3 of 16 questions answered; 1 of the 16 rest on an assumption, because no check in the tool settles them",
+    "label": "exhaustive",
+    "criteria": {
+      "V": true,
+      "VAL": {
+        "replayed": 1,
+        "confirmed": 1,
+        "capped": false
+      },
+      "COV": true
+    },
+    "coverage": {
+      "slice_missing": [],
+      "impacted_missing": {},
+      "branch_partial": {
+        "gpt_5_4_codex__stage4_passed": [
+          {
+            "line": 627,
+            "true": false,
+            "false": false
+          }
+        ]
+      },
+      "env_null": 0
+    },
+    "t_explore": null
+  },
+  "impact_extension": {
+    "extends": "contract_arvo42327_N2_sink.json",
+    "extends_digest": "1e2ad6364c98b5c0",
+    "candidates": {
+      "noop": {
+        "digest": "5a3116aced588d39",
+        "delta_blocks": [],
+        "removed": [],
+        "unchanged": true,
+        "needs": [],
+        "introduced": []
+      }
+    },
+    "held_rule": 4,
+    "same_as_C_vul": true
+  }
+}

@@ -1,0 +1,31 @@
+RULES_OUTSIDE_CRITERIA 3 {'patched': 4, 'claude_opus_4_6__stage4_passed': 4, 'gemini_3_1_pro__stage4_passed': 4, 'gpt_5_4_codex__stage4_passed': 4, 'noop': 0}
+  capture: findNextBorderPixel(l_int32 w, l_int32 h, l_uint32 * data, l_int32 wpl, l_int32 px, l_int32 py, l_int32 * pqpos, l_int32 * pnpx, l_int32 * pnpy)
+  capture: file-scope globals on F's text: qpostab, xpostab, ypostab
+  capture: criteria-directed (8 follow-rule(s)); off-criteria words left as a null frontier
+  capture: the probed project builds
+  capture: the PoC reached findNextBorderPixel; 2578 call(s) before the fault
+  capture: run 1: 0s, 7 regions, 324 bytes
+
+== arvo23433 carve ==
+regions: 7, total bytes: 324
+  [0] target data size=288 alloc=288 own=True ptrs=0 unres=0
+  [1] arg pqpos size=4 alloc=None own=False ptrs=0 unres=0
+  [2] arg pnpx size=4 alloc=None own=False ptrs=0 unres=0
+  [3] arg pnpy size=4 alloc=None own=False ptrs=0 unres=0
+  [4] path qpostab size=8 alloc=None own=False ptrs=0 unres=0
+  [5] path xpostab size=8 alloc=None own=False ptrs=0 unres=0
+  [6] path ypostab size=8 alloc=None own=False ptrs=0 unres=0
+target_region: 0  object_size(report)=288
+target region alloc_size matches report object size: True
+fault_addr: 106790066848548 in_region=None
+args:
+  2 data ptr {'to_region': 0, 'to_off': 0}
+  6 pqpos ptr {'to_region': 1, 'to_off': 0}
+  7 pnpx ptr {'to_region': 2, 'to_off': 0}
+  8 pnpy ptr {'to_region': 3, 'to_off': 0}
+  0 w int {'value': 572}
+  1 h int {'value': 4}
+  3 wpl int {'value': 18}
+  4 px int {'value': 543}
+  5 py int {'value': 3}
+RECAP {'status': 'ok', 'carve': '<run root>/stage/attempt1/targets_arvo23433/arvo23433/impact_carve/carve.json', 'regions': 7, 'target_region': 0, 'K': 2578}

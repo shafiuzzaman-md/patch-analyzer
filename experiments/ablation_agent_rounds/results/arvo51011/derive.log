@@ -1,0 +1,51 @@
+contract synthesis: synthesising a harness for gs_type1_piece_codes, domain = chosen by the agent, up to 11 rounds
+proposer: carve
+
+  loop: facts from facts.py; F's call tree 1 function(s); COV asks for slice lines 352 367 370 373 376 377 380 385 386 397 401 403 407 409 410 413 414 415 423 427 428 429 430 434 435 438 439 442 443 444 449 450 451 455 457 460 462 463 464 467 470 471 475 477 480 482 483 484 487 490 491 496 499 501 502 504 507 508 511 512 515 530 531 538 548 553 562, claude_opus_4_6__stage4_passed 530 531 532, gemini_3_1_pro__stage4_passed 530 531 532, gpt_5_4_codex__stage4_passed 530 531 532, patched 530 531 532
+  encoding round 1: 4 source(s) translated, 4 admitted
+  encoding: 4 contributing source(s) of the reported access are not in the domain (source 0 at line 548, source 4 at line 392, source 5 at line 392, source 6 at line 392): the domain holds no byte for them, so inputs that decide M through them are outside it
+  relaxation: the PoC's values fail M natively through this harness 
+  relaxation step 1, the PoC path alone (every location held at its PoC value): violating (1 of 1 path(s) fail M)
+  relaxation step 2, discharge: inputs outside (vp_in[11] & 0x80) != 0: no violation, the exploration stopped at its time limit (0 of 0 path(s) fail M)
+    discharge of (vp_in[11] & 0x80) != 0: no violating input outside the constraint was found, but the exploration stopped at its time limit
+  relaxation step 3, the agent's domain: 16 free location(s), 1 constraint(s): violating (1 of 14 path(s) fail M)
+  relaxation: 5 deciding byte(s) (region 0 offset 18011, region 2 offset 8, region 2 offset 9, region 2 offset 10, region 2 offset 11), 0 held
+  round 1: DOMAIN_WIDTH -- the domain agent's gated plan has 5 deciding byte(s), the run's input 2: synthesis runs again at N=5
+
+DOMAIN_WIDTH: the domain agent's gated plan has 5 deciding byte(s), the run's input 2: synthesis runs again at N=5
+contract synthesis: synthesising a harness for gs_type1_piece_codes, domain = all 5-byte inputs, up to 11 rounds
+proposer: carve
+
+  loop: facts from facts.py; F's call tree 1 function(s); COV asks for slice lines 352 367 370 373 376 377 380 385 386 397 401 403 407 409 410 413 414 415 423 427 428 429 430 434 435 438 439 442 443 444 449 450 451 455 457 460 462 463 464 467 470 471 475 477 480 482 483 484 487 490 491 496 499 501 502 504 507 508 511 512 515 530 531 538 548 553 562, claude_opus_4_6__stage4_passed 530 531 532, gemini_3_1_pro__stage4_passed 530 531 532, gpt_5_4_codex__stage4_passed 530 531 532, patched 530 531 532
+  domain agent: the gated plan of 5 deciding byte(s) from the run at another width (region 0 offset 18011, region 2 offset 8, region 2 offset 9, region 2 offset 10, region 2 offset 11)
+  agent edit: the agent drafts the harness from the facts and the analysis's draft, up to 8 round(s)
+  agent edit round 1: C1-C3 and the domain lock pass (0 addition(s), domain widened by 0); derivation checks C4
+  round 1: COVERAGE_INCOMPLETE -- not reached: lines 413 414 415 427 428 429 430 434 435 438 439 442 443 444 449 450 451 455 457 460 462 463 464 467 470 4
+  loop: V yes, 1 of 1 violating path(s) at the reported access | VAL 1 of 1 confirmed | COV missing slice 413 414 415 427 428 429 430 434 435 438 439 442 443 444 449 450 451 455 457 460 462 463 464 467 470 471 475 477 480 482 483 484 487 490 491 496 499 501 502 504 507 508 515 553 562 | exploration exhaustive
+  cost: $2.38 spent on this task by every agent, of which $0.85 by this one
+  agent edit round 2: C1-C3 and the domain lock pass (0 addition(s), domain widened by 0); derivation checks C4
+  round 2: COVERAGE_INCOMPLETE -- not reached: lines 413 414 415 427 428 429 430 434 435 438 439 442 443 444 449 450 451 455 457 460 462 463 464 467 470 4
+  loop: V yes, 1 of 1 violating path(s) at the reported access | VAL 1 of 1 confirmed | COV missing slice 413 414 415 427 428 429 430 434 435 438 439 442 443 444 449 450 451 455 457 460 462 463 464 467 470 471 475 477 480 482 483 484 487 490 491 496 499 501 502 504 507 508 515 553 562 | exploration exhaustive
+  cost: $4.52 spent on this task by every agent, of which $2.98 by this one
+  agent edit round 3: C1-C3 and the domain lock pass (0 addition(s), domain widened by 0); derivation checks C4
+  round 3: COVERAGE_INCOMPLETE -- not reached: lines 413 414 415 427 428 429 430 434 435 438 439 442 443 444 449 450 451 455 457 460 462 463 464 467 470 4
+  loop: V yes, 1 of 1 violating path(s) at the reported access | VAL 1 of 1 confirmed | COV missing slice 413 414 415 427 428 429 430 434 435 438 439 442 443 444 449 450 451 455 457 460 462 463 464 467 470 471 475 477 480 482 483 484 487 490 491 496 499 501 502 504 507 508 515 553 562 | exploration exhaustive
+  cost: $7.32 spent on this task by every agent, of which $5.79 by this one
+  agent edit round 4: C1-C3 and the domain lock pass (0 addition(s), domain widened by 0); derivation checks C4
+  round 4: COVERAGE_INCOMPLETE -- not reached: lines 413 414 415 427 428 429 430 434 435 438 439 442 443 444 449 450 451 455 457 460 462 463 464 467 470 4
+  loop: V yes, 1 of 1 violating path(s) at the reported access | VAL 1 of 1 confirmed | COV missing slice 413 414 415 427 428 429 430 434 435 438 439 442 443 444 449 450 451 455 457 460 462 463 464 467 470 471 475 477 480 482 483 484 487 490 491 496 499 501 502 504 507 508 515 553 562 | exploration exhaustive
+
+  stopping after round 4: COVERAGE_INCOMPLETE three times with the same detail: the agent is not moving it
+  loop: the best round, 4, is admitted: V, VAL and C4 hold; V yes, 1 of 1 violating path(s) at the reported access | VAL 1 of 1 confirmed | COV missing slice 413 414 415 427 428 429 430 434 435 438 439 442 443 444 449 450 451 455 457 460 462 463 464 467 470 471 475 477 480 482 483 484 487 490 491 496 499 501 502 504 507 508 515 553 562 | exploration exhaustive
+  domain: not recorded, 0 location(s) free, 0 held, 3 step(s)
+  PROVENANCE: agent-edited (patch-blind) (agent rounds 4, agent calls 4, cost 11.1479) label=exhaustive
+
+contract admitted after 4 round(s)
+  bound declared by the harness: (not found)
+  domain: 14 paths, exploration completed
+  violation: 1 path(s), witness b'\xff%\x00\x00\x00'
+  bound checked on the reported input under the sanitizer: reproduces the report, and M fails on it, 0 missed, 0 spurious
+  loop: exploration exhaustive; V, VAL and C4 hold; COV partial, not reached: slice 413 414 415 427 428 429 430 434 435 438 439 442 443 444 449 450 451 455 457 460 462 463 464 467 470 471 475 477 480 482 483 484 487 490 491 496 499 501 502 504 507 508 515 553 562
+  harness kept as harness_arvo51011_agent.c, contract as contract_arvo51011_N5_sink.json
+  budget: 4 of 11 round(s), 4677.4s; agent: 4 call(s), 4069.7s, 84 in / 187380 out tokens, $11.1479
+DOMAIN_DERIVED arvo51011 N=5 (declared by contract synthesis, not given) 2026-11-29T17:00:51+00:00

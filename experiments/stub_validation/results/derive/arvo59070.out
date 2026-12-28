@@ -1,0 +1,22 @@
+stubval_DERIVE - arvo59070 N=24 2026-12-06T23:25:18+00:00 S=$RUNS_ROOT/tmp/stubval/scratch/derive_arvo59070
+specification run for Classifier_read (arvo59070), domain = all 24-byte inputs
+harness: harness_arvo59070_agent.c  exploration budget 300s
+
+[exploration]      130 paths, 2904453 solver queries, exploration completed
+[precondition]     all 6277101735386680763835789423207666416102355444464034512896 24-byte inputs admitted by the harness (no assume evaluated on any of the 0 witnesses or 0 sampled inputs, so nothing is excluded)
+[write set]        the call writes [0, 14, 40] byte(s), read off the undo log
+[coverage]         the domain reaches 19 of the function's 25 basic blocks (76%)
+[poc]              the reported crashing input b'aaaaaaaaaaaaaaaaaaaaaaaa' (found by the search through the harness): faults under the guard page: yes; the declared bound fires on it: yes; 90 check(s) inside the function
+[reachability]     the crash is reproduced; the symbolic run violates the bound on 2 path(s)
+[sink object]      engine-owned, 145 byte(s): a redzone of 8, 129 byte(s) at offset 8, the input elsewhere, a redzone of 8; declared E at offset 137
+[bounds checks]    118 access check(s) over 3 function(s): Classifier_read 90, shim_memcpy 15, shim_memset 13
+[stubs]            1 function(s) the module calls and never defines, stood in by zero-returning stubs: internal_exr_alloc
+
+[bound validation] the harness declares a span of 129 byte(s) for an object of 24
+                   replayed the reported input under the sanitizer: reproduces the report, and M fails on it through both oracles
+                   the declared bound fires on 1 of them
+                   reads past the end that it misses:    0
+                   reads it flags that never went past:  0
+                   every path replayed on its own witness: 0 path(s), 0 disagreeing with the symbolic run
+
+contract ADMITTED, written to contract_arvo59070_N24_sink.json  (10.2s)

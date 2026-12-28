@@ -1,0 +1,111 @@
+{
+ "p": {
+  "mode": "report",
+  "version": "noop.c",
+  "harness": "harness_arvo44034_agent.c",
+  "witnesses": 1,
+  "reproduced": 1,
+  "checked": 1,
+  "callees": [
+   {
+    "callee": "pdf_fontmap_lookup_cidfont",
+    "stub": "closure",
+    "built": true,
+    "added": [
+     "pdf_fontmap_lookup_cidfont"
+    ],
+    "stood_in": [
+     "pdf_make_fontmap",
+     "pdfi_array_get",
+     "pdfi_dict_get_by_key",
+     "pdfi_fmap_file_exists",
+     "pdfi_free_object",
+     "pdfi_string_cmp"
+    ],
+    "library": [],
+    "inner": [],
+    "globals": [
+     "hc_have_csi",
+     "hc_have_regord",
+     "hp_csi",
+     "hp_ord",
+     "hp_reg"
+    ],
+    "recorded": true
+   },
+   {
+    "callee": "pdfi_dict_get",
+    "stub": "closure",
+    "built": true,
+    "added": [
+     "pdfi_dict_get"
+    ],
+    "stood_in": [
+     "pdfi_deref_loop_detect",
+     "pdfi_free_object",
+     "pdfi_name_is"
+    ],
+    "library": [],
+    "inner": [],
+    "globals": [],
+    "recorded": true
+   },
+   {
+    "callee": "pdfi_name_alloc",
+    "stub": "closure",
+    "built": true,
+    "added": [
+     "pdfi_name_alloc"
+    ],
+    "stood_in": [
+     "pdfi_object_alloc"
+    ],
+    "library": [],
+    "inner": [],
+    "globals": [],
+    "recorded": true
+   },
+   {
+    "callee": "pdfi_open_resource_file",
+    "stub": "closure",
+    "built": true,
+    "added": [
+     "pdfi_open_resource_file"
+    ],
+    "stood_in": [
+     "gp_file_name_combine",
+     "gp_file_name_is_absolute",
+     "gs_parse_file_name",
+     "sfopen"
+    ],
+    "library": [],
+    "inner": [],
+    "globals": [],
+    "recorded": true
+   },
+   {
+    "callee": "sfilename",
+    "stub": "closure",
+    "built": true,
+    "added": [
+     "sfilename"
+    ],
+    "stood_in": [],
+    "library": [],
+    "inner": [],
+    "globals": [],
+    "recorded": true
+   }
+  ],
+  "outcomes": {
+   "unchecked": 1
+  },
+  "inconsistent": [],
+  "unchecked": [
+   {
+    "witness": "vp_input=0000000000000000000000000000000000000000 vp_unsound_addr=10c0943196140000 vp_unsound_size=08000000",
+    "why": "pdfi_dict_get: the run with the callee's own code faults outside the target object"
+   }
+  ]
+ }
+}

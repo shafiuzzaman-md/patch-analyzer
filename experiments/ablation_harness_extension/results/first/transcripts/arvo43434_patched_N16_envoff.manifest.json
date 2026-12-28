@@ -1,0 +1,3536 @@
+{
+ "target": "arvo43434",
+ "candidate": "patched",
+ "N": 16,
+ "when": "2026-12-01T00:31:24+0000",
+ "vulnerability": {
+  "project": "binutils-gdb",
+  "source_file": "src-vul/binutils-gdb/bfd/vms-alpha.c",
+  "function": "evax_bfd_print_dst",
+  "kind": "heap-buffer-overflow",
+  "access": "READ of size 1",
+  "reported_at": 7260,
+  "object": "heap",
+  "object_bytes": 5,
+  "domain_derived": false,
+  "domain_rule": ""
+ },
+ "harness": "harness_arvo43434_agent.c",
+ "synthesis": {
+  "rounds": 2,
+  "history": [
+   {
+    "round": 1,
+    "signal": "CALL_PAST_RECORDING",
+    "detail": "2 of 7 path(s) called a replayed callee past its recording (bfd_bread x2, dgettext x2), 2 of them violating M; summarize it or run its own code, as the CALL SUMMARY block asks",
+    "harness": "2dcb90b4f662a2d3",
+    "inputs": "b9524688345f836e",
+    "seconds": 3520.4,
+    "paths": 5,
+    "budget": {
+     "base": 1800,
+     "escalated": null,
+     "verdict_from": 1800,
+     "base_limits": {
+      "time": 1800,
+      "memory": 8000,
+      "solver": "z3",
+      "optimize_array": "all"
+     },
+     "base_stopped_by": [],
+     "verdict_rests_on": {
+      "time": 1800,
+      "memory": 8000,
+      "solver": "z3",
+      "optimize_array": "all"
+     },
+     "sym_cap": {
+      "base": {
+       "block": 65536,
+       "target": 0
+      },
+      "escalated": null,
+      "verdict_from": {
+       "block": 65536,
+       "target": 0
+      }
+     }
+    },
+    "agent": {
+     "calls": 3,
+     "input_tokens": 78,
+     "output_tokens": 197354,
+     "cache_read_tokens": 5638242,
+     "cost_usd": 5.7398,
+     "seconds": 3141.6,
+     "model": "claude-sonnet-5",
+     "cost_unknown_calls": 0
+    },
+    "loop": "V yes, 2 of 2 violating path(s) at the reported access | VAL 2 of 2 confirmed | COV complete | REC 2 of 7 path(s) past the recording | exploration exhaustive",
+    "agent_round": true
+   },
+   {
+    "round": 2,
+    "signal": null,
+    "detail": "",
+    "harness": "7356a84217624398",
+    "inputs": "fcaee85620c37fb9",
+    "seconds": 1332.5,
+    "paths": 5,
+    "budget": {
+     "base": 1800,
+     "escalated": null,
+     "verdict_from": 1800,
+     "base_limits": {
+      "time": 1800,
+      "memory": 8000,
+      "solver": "z3",
+      "optimize_array": "all"
+     },
+     "base_stopped_by": [],
+     "verdict_rests_on": {
+      "time": 1800,
+      "memory": 8000,
+      "solver": "z3",
+      "optimize_array": "all"
+     },
+     "sym_cap": {
+      "base": {
+       "block": 65536,
+       "target": 0
+      },
+      "escalated": null,
+      "verdict_from": {
+       "block": 65536,
+       "target": 0
+      }
+     }
+    },
+    "agent": {
+     "calls": 1,
+     "input_tokens": 20,
+     "output_tokens": 64567,
+     "cache_read_tokens": 3802401,
+     "cost_usd": 6.1467,
+     "seconds": 845.8,
+     "model": "claude-sonnet-5",
+     "cost_unknown_calls": 0
+    },
+    "loop": "V yes, 2 of 2 violating path(s) at the reported access | VAL 2 of 2 confirmed | COV complete | exploration exhaustive",
+    "agent_round": true
+   }
+  ],
+  "budget": {
+   "rounds": 11,
+   "max_time": 1800,
+   "max_memory": 8000,
+   "escalated_time": 3600,
+   "escalated_memory": 16000
+  },
+  "seconds": 4852.9,
+  "agent": "carve",
+  "model": "claude-sonnet-5",
+  "usage": {
+   "calls": 4,
+   "input_tokens": 98,
+   "output_tokens": 261921,
+   "cache_read_tokens": 9440643,
+   "cost_usd": 11.8865,
+   "seconds": 3987.5,
+   "model": "claude-sonnet-5",
+   "cost_unknown_calls": 0
+  },
+  "transcript": [
+   {
+    "round": 1,
+    "signal": "AGENT_DRAFTS",
+    "question": "edit",
+    "prompt_bytes": 53922,
+    "got_code": true,
+    "reply_tail": "s=any`) per its real source at `vms-alpha.c:7924`/`8101`. Paths where `_bfd_malloc_and_read`'s length differs from the recorded 5 bytes are left \"unexplored\" by the tool's own recorded-argument bookkeeping rather than judged, which is the behavior the tool itself names as sanctioned for this callee."
+   },
+   {
+    "round": 2,
+    "signal": "CALL_PAST_RECORDING",
+    "question": "edit",
+    "prompt_bytes": 77794,
+    "got_code": true,
+    "reply_tail": "];\n      if (vp_input_size() > 13) ((unsigned char *)&vp_v)[3] = vp_in[13];\n      vp_a1 = (void *)(uintptr_t)vp_v; }\n    vp_a2 = (void *)((char *)vp_r1 + 0);\n}\n\nint vp_harness_call(void)\n{\n    evax_bfd_print_dst((struct bfd *)vp_a0, (unsigned int)(uintptr_t)vp_a1, (void *)vp_a2);\n    return 0;\n}\n```"
+   }
+  ],
+  "callee_rules_dropped": 12,
+  "callee_rules_dropped_why": {
+   "depth": 12
+  },
+  "draft_validation": null,
+  "session": {
+   "continued": true,
+   "resets": []
+  },
+  "agent_edit": {
+   "rounds": 2,
+   "log": [
+    {
+     "round": 1,
+     "ok": true,
+     "message": "",
+     "tool_calls": {
+      "by_kind": {
+       "callers": 1,
+       "static": 5,
+       "read_source": 10,
+       "build": 1,
+       "check_harness": 5
+      },
+      "check_harness": [
+       "BUILD: ok. the engine's object is 21 bytes, the 16-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: DOMAIN: evax_bfd_print_dst's integer argument(s) 1 follow the input with no VP_RANGE_PLAN line. List evax_bfd_print_dst's callers (callers) and state for eac",
+       "BUILD: ok. the engine's object is 21 bytes, the 16-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: DOMAIN: evax_bfd_print_dst's integer argument(s) 1 follow the input with no VP_RANGE_PLAN line. List evax_bfd_print_dst's callers (callers) and state for eac",
+       "BUILD: ok. the engine's object is 21 bytes, the 16-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: C2: vp_rr_arg no longer checks the arguments of the replayed call _bfd_malloc_and_read; restore its case as the draft has it. A replayed result answers only ",
+       "BUILD: ok. the engine's object is 21 bytes, the 16-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: C2: the recorded callee _bfd_malloc_and_read is no longer replayed (vp_rr_names drops it); a stub of _bfd_malloc_and_read in the harness with the entry `VP_S",
+       "BUILD: ok. the engine's object is 21 bytes, the 16-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: pass\nNO-TOUCH, NO INVENTED VALUE, BOUND (the loop's own checks): pass\nDERIVATION (the round's own diagnosis): POC_NOT_REPRODUCED: b'\\x08\\x00\\x04\\x00\\x00\\x00\\"
+      ]
+     }
+    },
+    {
+     "round": 2,
+     "ok": true,
+     "message": "",
+     "tool_calls": {
+      "by_kind": {
+       "check_harness": 3,
+       "read_source": 4
+      },
+      "check_harness": [
+       "BUILD: ok. the engine's object is 21 bytes, the 16-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: pass\nNO-TOUCH, NO INVENTED VALUE, BOUND (the loop's own checks): pass\nDERIVATION (the round's own diagnosis): None: \nSYMBOLIC (V, COV, BRANCH, ENV):\nBUILD: o",
+       "BUILD: does not build:\ndoes not build:\nclang-14 -O0 -g0 -S\n/opt/vp/work/synth_arvo43434_N16/agent/tools/build15/harness.c:21:13: error: conflicting types for 'vp_make_symbolic'\n/opt/vp/contract_synthesis/vp_harness.h:140:40: note: expanded from macro 'klee_make_symbolic'\n/opt/vp/contract_synthesis/v",
+       "BUILD: ok. the engine's object is 21 bytes, the 16-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: pass\nNO-TOUCH, NO INVENTED VALUE, BOUND (the loop's own checks): pass\nDERIVATION (the round's own diagnosis): None: \nSYMBOLIC (V, COV, BRANCH, ENV):\nBUILD: o"
+      ]
+     }
+    }
+   ]
+  },
+  "harness": "harness_arvo43434_agent.c",
+  "contract": "contract_arvo43434_N16_sink.json",
+  "closure": "closure_arvo43434_agent.h",
+  "provenance": {
+   "kind": "agent-edited (patch-blind)",
+   "agent_rounds": 2,
+   "agent_calls": 4,
+   "cost_usd": 11.8865,
+   "checks_log": [
+    {
+     "round": 1,
+     "ok": true,
+     "message": "",
+     "tool_calls": {
+      "by_kind": {
+       "callers": 1,
+       "static": 5,
+       "read_source": 10,
+       "build": 1,
+       "check_harness": 5
+      },
+      "check_harness": [
+       "BUILD: ok. the engine's object is 21 bytes, the 16-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: DOMAIN: evax_bfd_print_dst's integer argument(s) 1 follow the input with no VP_RANGE_PLAN line. List evax_bfd_print_dst's callers (callers) and state for eac",
+       "BUILD: ok. the engine's object is 21 bytes, the 16-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: DOMAIN: evax_bfd_print_dst's integer argument(s) 1 follow the input with no VP_RANGE_PLAN line. List evax_bfd_print_dst's callers (callers) and state for eac",
+       "BUILD: ok. the engine's object is 21 bytes, the 16-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: C2: vp_rr_arg no longer checks the arguments of the replayed call _bfd_malloc_and_read; restore its case as the draft has it. A replayed result answers only ",
+       "BUILD: ok. the engine's object is 21 bytes, the 16-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: C2: the recorded callee _bfd_malloc_and_read is no longer replayed (vp_rr_names drops it); a stub of _bfd_malloc_and_read in the harness with the entry `VP_S",
+       "BUILD: ok. the engine's object is 21 bytes, the 16-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: pass\nNO-TOUCH, NO INVENTED VALUE, BOUND (the loop's own checks): pass\nDERIVATION (the round's own diagnosis): POC_NOT_REPRODUCED: b'\\x08\\x00\\x04\\x00\\x00\\x00\\"
+      ]
+     }
+    },
+    {
+     "round": 2,
+     "ok": true,
+     "message": "",
+     "tool_calls": {
+      "by_kind": {
+       "check_harness": 3,
+       "read_source": 4
+      },
+      "check_harness": [
+       "BUILD: ok. the engine's object is 21 bytes, the 16-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: pass\nNO-TOUCH, NO INVENTED VALUE, BOUND (the loop's own checks): pass\nDERIVATION (the round's own diagnosis): None: \nSYMBOLIC (V, COV, BRANCH, ENV):\nBUILD: o",
+       "BUILD: does not build:\ndoes not build:\nclang-14 -O0 -g0 -S\n/opt/vp/work/synth_arvo43434_N16/agent/tools/build15/harness.c:21:13: error: conflicting types for 'vp_make_symbolic'\n/opt/vp/contract_synthesis/vp_harness.h:140:40: note: expanded from macro 'klee_make_symbolic'\n/opt/vp/contract_synthesis/v",
+       "BUILD: ok. the engine's object is 21 bytes, the 16-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: pass\nNO-TOUCH, NO INVENTED VALUE, BOUND (the loop's own checks): pass\nDERIVATION (the round's own diagnosis): None: \nSYMBOLIC (V, COV, BRANCH, ENV):\nBUILD: o"
+      ]
+     }
+    }
+   ],
+   "domain_widening": {
+    "ok": true,
+    "rule": "iterative relaxation from the PoC (widen.py)",
+    "agent_rounds": [
+     {
+      "round": 1,
+      "free": [
+       0,
+       1,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       16,
+       17,
+       18,
+       19,
+       20,
+       21,
+       22,
+       23,
+       24,
+       25,
+       26,
+       27,
+       28,
+       29,
+       30,
+       31,
+       32,
+       33,
+       34,
+       35
+      ],
+      "assumes": [],
+      "refused": [],
+      "outcome": "violating"
+     }
+    ],
+    "rejected": [],
+    "dropped": 0,
+    "groups": [
+     {
+      "kind": "call",
+      "line": 7258,
+      "signed": false,
+      "bytes": [
+       [
+        "ret",
+        "bfd_getl16",
+        0
+       ],
+       [
+        "ret",
+        "bfd_getl16",
+        1
+       ],
+       [
+        "ret",
+        "bfd_getl16",
+        2
+       ],
+       [
+        "ret",
+        "bfd_getl16",
+        3
+       ],
+       [
+        "ret",
+        "bfd_getl16",
+        4
+       ],
+       [
+        "ret",
+        "bfd_getl16",
+        5
+       ],
+       [
+        "ret",
+        "bfd_getl16",
+        6
+       ],
+       [
+        "ret",
+        "bfd_getl16",
+        7
+       ]
+      ]
+     },
+     {
+      "kind": "call",
+      "line": 7257,
+      "signed": false,
+      "bytes": [
+       [
+        "ret",
+        "dgettext",
+        0
+       ],
+       [
+        "ret",
+        "dgettext",
+        1
+       ],
+       [
+        "ret",
+        "dgettext",
+        2
+       ],
+       [
+        "ret",
+        "dgettext",
+        3
+       ],
+       [
+        "ret",
+        "dgettext",
+        4
+       ],
+       [
+        "ret",
+        "dgettext",
+        5
+       ],
+       [
+        "ret",
+        "dgettext",
+        6
+       ],
+       [
+        "ret",
+        "dgettext",
+        7
+       ]
+      ]
+     },
+     {
+      "kind": "call",
+      "line": 7257,
+      "signed": false,
+      "bytes": [
+       [
+        "ret",
+        "evax_bfd_get_dsc_name",
+        0
+       ],
+       [
+        "ret",
+        "evax_bfd_get_dsc_name",
+        1
+       ],
+       [
+        "ret",
+        "evax_bfd_get_dsc_name",
+        2
+       ],
+       [
+        "ret",
+        "evax_bfd_get_dsc_name",
+        3
+       ],
+       [
+        "ret",
+        "evax_bfd_get_dsc_name",
+        4
+       ],
+       [
+        "ret",
+        "evax_bfd_get_dsc_name",
+        5
+       ],
+       [
+        "ret",
+        "evax_bfd_get_dsc_name",
+        6
+       ],
+       [
+        "ret",
+        "evax_bfd_get_dsc_name",
+        7
+       ]
+      ]
+     },
+     {
+      "kind": "call",
+      "line": 7185,
+      "signed": false,
+      "bytes": [
+       [
+        "ret",
+        "bfd_bread",
+        0
+       ],
+       [
+        "ret",
+        "bfd_bread",
+        1
+       ],
+       [
+        "ret",
+        "bfd_bread",
+        2
+       ],
+       [
+        "ret",
+        "bfd_bread",
+        3
+       ],
+       [
+        "ret",
+        "bfd_bread",
+        4
+       ],
+       [
+        "ret",
+        "bfd_bread",
+        5
+       ],
+       [
+        "ret",
+        "bfd_bread",
+        6
+       ],
+       [
+        "ret",
+        "bfd_bread",
+        7
+       ]
+      ]
+     },
+     {
+      "kind": "argument",
+      "line": 7185,
+      "signed": false,
+      "bytes": [
+       [
+        "arg",
+        1,
+        0
+       ],
+       [
+        "arg",
+        1,
+        1
+       ],
+       [
+        "arg",
+        1,
+        2
+       ],
+       [
+        "arg",
+        1,
+        3
+       ]
+      ]
+     }
+    ],
+    "poc": "0800000000000000e0c79b0200000000c0e39b0200000000040000000000000000b20000",
+    "concrete": {
+     "ok": true,
+     "detail": ""
+    },
+    "on": "the tool's draft",
+    "state": "/opt/vp/work/synth_arvo43434_N16/relax/p1/state/relax_state.json",
+    "discharges": [],
+    "hold_discharges": [
+     {
+      "hold": "call (line 7258), location(s) [2, 3, 4, 5, 6, 7]",
+      "idx": [
+       2,
+       3,
+       4,
+       5,
+       6,
+       7
+      ],
+      "expr": "!(vp_in[2] == 0x00 && vp_in[3] == 0x00 && vp_in[4] == 0x00 && vp_in[5] == 0x00 && vp_in[6] == 0x00 && vp_in[7] == 0x00)",
+      "bounds": [],
+      "run": {
+       "violating": 0,
+       "paths": 0,
+       "completed": false,
+       "error": null
+      },
+      "verdict": "no violating input outside the constraint was found, but the exploration stopped at its time limit"
+     }
+    ],
+    "assumptions": [
+     "the marked variable call (line 7258), location(s) [2, 3, 4, 5, 6, 7] is held at the PoC's value; that the hold excludes no violating input is not proved (no violating input outside the constraint was found, but the exploration stopped at its time limit)",
+     "3 contributing source(s) of the reported access are not in the domain (source 0 at line 7260, source 4 at line 7259, source 5 at line 7259): the domain holds no byte for them, so inputs that decide M through them are outside it"
+    ],
+    "assumes_kept": [],
+    "locs": [
+     [
+      "ret",
+      "bfd_getl16",
+      0
+     ],
+     [
+      "ret",
+      "bfd_getl16",
+      1
+     ],
+     [
+      "ret",
+      "bfd_bread",
+      0
+     ],
+     [
+      "ret",
+      "bfd_bread",
+      1
+     ],
+     [
+      "ret",
+      "bfd_bread",
+      2
+     ],
+     [
+      "ret",
+      "bfd_bread",
+      3
+     ],
+     [
+      "ret",
+      "bfd_bread",
+      4
+     ],
+     [
+      "ret",
+      "bfd_bread",
+      5
+     ],
+     [
+      "ret",
+      "bfd_bread",
+      6
+     ],
+     [
+      "ret",
+      "bfd_bread",
+      7
+     ],
+     [
+      "arg",
+      1,
+      0
+     ],
+     [
+      "arg",
+      1,
+      1
+     ],
+     [
+      "arg",
+      1,
+      2
+     ],
+     [
+      "arg",
+      1,
+      3
+     ]
+    ],
+    "held": [
+     [
+      "ret",
+      "bfd_getl16",
+      2
+     ],
+     [
+      "ret",
+      "bfd_getl16",
+      3
+     ],
+     [
+      "ret",
+      "bfd_getl16",
+      4
+     ],
+     [
+      "ret",
+      "bfd_getl16",
+      5
+     ],
+     [
+      "ret",
+      "bfd_getl16",
+      6
+     ],
+     [
+      "ret",
+      "bfd_getl16",
+      7
+     ]
+    ],
+    "relaxed": [
+     [
+      "ret",
+      "bfd_getl16",
+      0
+     ],
+     [
+      "ret",
+      "bfd_getl16",
+      1
+     ],
+     [
+      "ret",
+      "dgettext",
+      0
+     ],
+     [
+      "ret",
+      "dgettext",
+      1
+     ],
+     [
+      "ret",
+      "dgettext",
+      2
+     ],
+     [
+      "ret",
+      "dgettext",
+      3
+     ],
+     [
+      "ret",
+      "dgettext",
+      4
+     ],
+     [
+      "ret",
+      "dgettext",
+      5
+     ],
+     [
+      "ret",
+      "dgettext",
+      6
+     ],
+     [
+      "ret",
+      "dgettext",
+      7
+     ],
+     [
+      "ret",
+      "evax_bfd_get_dsc_name",
+      0
+     ],
+     [
+      "ret",
+      "evax_bfd_get_dsc_name",
+      1
+     ],
+     [
+      "ret",
+      "evax_bfd_get_dsc_name",
+      2
+     ],
+     [
+      "ret",
+      "evax_bfd_get_dsc_name",
+      3
+     ],
+     [
+      "ret",
+      "evax_bfd_get_dsc_name",
+      4
+     ],
+     [
+      "ret",
+      "evax_bfd_get_dsc_name",
+      5
+     ],
+     [
+      "ret",
+      "evax_bfd_get_dsc_name",
+      6
+     ],
+     [
+      "ret",
+      "evax_bfd_get_dsc_name",
+      7
+     ],
+     [
+      "ret",
+      "bfd_bread",
+      0
+     ],
+     [
+      "ret",
+      "bfd_bread",
+      1
+     ],
+     [
+      "ret",
+      "bfd_bread",
+      2
+     ],
+     [
+      "ret",
+      "bfd_bread",
+      3
+     ],
+     [
+      "ret",
+      "bfd_bread",
+      4
+     ],
+     [
+      "ret",
+      "bfd_bread",
+      5
+     ],
+     [
+      "ret",
+      "bfd_bread",
+      6
+     ],
+     [
+      "ret",
+      "bfd_bread",
+      7
+     ],
+     [
+      "arg",
+      1,
+      0
+     ],
+     [
+      "arg",
+      1,
+      1
+     ],
+     [
+      "arg",
+      1,
+      2
+     ],
+     [
+      "arg",
+      1,
+      3
+     ]
+    ],
+    "assumes": [],
+    "separates": true,
+    "last": {
+     "violating": 4,
+     "paths": 7,
+     "completed": true,
+     "outcome": "violating"
+    },
+    "seconds": 1229.1,
+    "environment": false,
+    "held_deciders": [
+     "the return of bfd_getl16 byte 2",
+     "the return of bfd_getl16 byte 3"
+    ],
+    "narrowing": [],
+    "checks": {
+     "1 reproduces": true,
+     "3 separates": true
+    }
+   },
+   "questions": [
+    {
+     "id": "FAITHFUL-1",
+     "question": "Is F's entry state the one the PoC run had?",
+     "check": "C1",
+     "where": "harness_check.check (compare_state, off harness_check.run_native)",
+     "how": "concrete",
+     "answer": null,
+     "established": false
+    },
+    {
+     "id": "FAITHFUL-2",
+     "question": "Does every replayed call return what the PoC run's call returned?",
+     "check": "C2",
+     "where": "harness_check.check (compare_calls)",
+     "how": "concrete",
+     "answer": null,
+     "established": false
+    },
+    {
+     "id": "FAITHFUL-3",
+     "question": "What may a call the PoC run never made return?",
+     "check": "C2 stub rules, Evidence",
+     "where": "harness_check.stub_constraint_check, evidence.py",
+     "how": "static",
+     "answer": null,
+     "established": false
+    },
+    {
+     "id": "FAITHFUL-4",
+     "question": "Is any state F reads left unset?",
+     "check": null,
+     "where": "envfault.py finds a near-null fault off the object, which is one symptom, not the question",
+     "how": "assumed",
+     "answer": null,
+     "established": false,
+     "assumption": true
+    },
+    {
+     "id": "FAITHFUL-5",
+     "question": "Does the PoC fail M concretely from this entry state?",
+     "check": "C4, D3",
+     "where": "contract.crash_witness, domain_gate D3 (the probe)",
+     "how": "concrete",
+     "answer": null,
+     "established": false
+    },
+    {
+     "id": "PRECISE-1",
+     "question": "Is the object M checks the one the report names at the access?",
+     "check": "D1, sink_object",
+     "where": "domain_gate D1, contract.sink_object",
+     "how": "static",
+     "answer": null,
+     "established": false
+    },
+    {
+     "id": "PRECISE-2",
+     "question": "Which entry locations contribute to the access?",
+     "check": "the slice",
+     "where": "slice/leaves (contract['leaves'], loop scope)",
+     "how": "static",
+     "answer": null,
+     "established": false
+    },
+    {
+     "id": "PRECISE-3",
+     "question": "What does each byte mean: its width, order and signedness?",
+     "check": "the encoding's PoC round trip",
+     "where": "widen.check_encoding",
+     "how": "concrete",
+     "answer": null,
+     "established": false
+    },
+    {
+     "id": "PRECISE-4",
+     "question": "Does every symbolic location carry a constraint, so none is free over its type?",
+     "check": "the symbolic census",
+     "where": "harness_check.symbolic_census: every symbolic location by kind, which carry a constraint, and any introduced object with none. A free domain byte is the domain's extent and a stub's output is unconstrained by design, so the answer is the census rather than one assertion",
+     "how": "static",
+     "answer": null,
+     "established": false
+    },
+    {
+     "id": "PRECISE-5",
+     "question": "Does the domain separate, some input failing M and some keeping it?",
+     "check": "D5, the relaxation's separation",
+     "where": "domain_gate D5 (concrete), widen.path_counts/run (symbolic)",
+     "how": "concrete",
+     "answer": null,
+     "established": false
+    },
+    {
+     "id": "PRECISE-6",
+     "question": "Is the PoC inside the domain?",
+     "check": "D2, D3",
+     "where": "domain_gate D2 and D3",
+     "how": "concrete",
+     "answer": null,
+     "established": false
+    },
+    {
+     "id": "REQUIRED-1",
+     "question": "Does every symbolic location decide M or change how far the checked accesses reach?",
+     "check": "the held-decider report",
+     "where": "widen (held deciders), loop RED",
+     "how": "symbolic",
+     "answer": null,
+     "established": false
+    },
+    {
+     "id": "REQUIRED-2",
+     "question": "Which contributing sources are not in the domain, and what does that cost?",
+     "check": "the recorded assumption",
+     "where": "widen.encode (a source left out becomes an assumption)",
+     "how": "assumed",
+     "answer": null,
+     "established": false
+    },
+    {
+     "id": "REQUIRED-3",
+     "question": "Is any bound or assumption narrower than its evidence supports?",
+     "check": "D4, the narrowing report, the discharge",
+     "where": "domain_gate D4, widen.discharge (PROVED, NOT_FOUND, REFUTED, DISCHARGE_FAILED)",
+     "how": "symbolic",
+     "answer": null,
+     "established": false
+    },
+    {
+     "id": "SYMBOLIC-1",
+     "question": "Does the symbolic run reach the access and fail M?",
+     "check": "V",
+     "where": "loop criteria V",
+     "how": "symbolic",
+     "answer": null,
+     "established": false
+    },
+    {
+     "id": "SYMBOLIC-2",
+     "question": "Does the exploration complete, and if not what share of the domain does it cover?",
+     "check": "COV, the exhaustive or partial label",
+     "where": "loop criteria COV and label",
+     "how": "symbolic",
+     "answer": null,
+     "established": false
+    }
+   ],
+   "questions_summary": "0 of 16 questions answered; 1 of the 16 rest on an assumption, because no check in the tool settles them",
+   "domain": {
+    "source": "iterative relaxation from the PoC (widen.py)",
+    "by": "the agent's submitted domain",
+    "held": 6,
+    "released": 0,
+    "separates": true,
+    "steps": 3,
+    "agent_rounds": 1
+   },
+   "round": 2,
+   "checks": {
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "pass",
+    "domain": "pass (widened by 0)",
+    "C4": "derivation"
+   },
+   "additions": [],
+   "concrete_additions": 0,
+   "agent_stubs": [],
+   "evidence": {
+    "range": [
+     {
+      "argument": 1,
+      "name": "a_dst_size",
+      "values": [
+       "any",
+       null
+      ],
+      "sites": [
+       {
+        "cite": "src-vul/binutils-gdb/bfd/vms-alpha.c:7924",
+        "text": "dst_size = bfd_getl32 (eihs.dstsize);"
+       },
+       {
+        "cite": "src-vul/binutils-gdb/bfd/vms-alpha.c:8101",
+        "text": "evax_bfd_print_dst (abfd, dst_size, file);"
+       }
+      ],
+      "ok": true,
+      "cited_only": [
+       "src-vul/binutils-gdb/bfd/vms-alpha.c:7924",
+       "src-vul/binutils-gdb/bfd/vms-alpha.c:8101"
+      ]
+     }
+    ],
+    "replay": []
+   },
+   "draft": "harness_arvo43434_draft.c",
+   "diff": "harness_arvo43434_agent.diff",
+   "loop": {
+    "label": "exhaustive",
+    "criteria": {
+     "V": true,
+     "VAL": {
+      "replayed": 2,
+      "confirmed": 2,
+      "capped": false
+     },
+     "COV": true
+    },
+    "coverage": {
+     "slice_missing": [],
+     "impacted_missing": {},
+     "branch_partial": {},
+     "env_null": 0
+    },
+    "admitted_round": 2,
+    "E": {
+     "t_explore": null,
+     "bounds": null,
+     "symbolic_added": [],
+     "stubs": [],
+     "replay_drops": [],
+     "additions": [],
+     "kept_at_poc": [
+      {
+       "region": 0,
+       "bytes": 304,
+       "symbolic": 0,
+       "kept_at_poc_values": 304,
+       "on": {
+        "slice": true,
+        "patches": {
+         "patched": "unknown",
+         "claude_opus_4_6__stage4_passed": "unknown",
+         "gemini_3_1_pro__stage4_passed": "unknown",
+         "gpt_5_4_codex__stage4_passed": "unknown"
+        }
+       },
+       "kept_on": [
+        [
+         0,
+         1
+        ]
+       ]
+      },
+      {
+       "region": 1,
+       "bytes": 216,
+       "symbolic": 0,
+       "kept_at_poc_values": 216,
+       "on": {
+        "slice": "unknown",
+        "patches": {
+         "patched": true,
+         "claude_opus_4_6__stage4_passed": true,
+         "gemini_3_1_pro__stage4_passed": true,
+         "gpt_5_4_codex__stage4_passed": true
+        }
+       },
+       "kept_on": [
+        [
+         0,
+         1
+        ]
+       ]
+      },
+      {
+       "region": 2,
+       "bytes": 5,
+       "symbolic": 0,
+       "kept_at_poc_values": 5,
+       "on": {
+        "slice": true,
+        "patches": {
+         "patched": true,
+         "claude_opus_4_6__stage4_passed": true,
+         "gemini_3_1_pro__stage4_passed": true,
+         "gpt_5_4_codex__stage4_passed": true
+        }
+       },
+       "kept_on": [
+        [
+         0,
+         5
+        ]
+       ]
+      }
+     ],
+     "symbolic_at": [
+      "('arg', 1)"
+     ]
+    },
+    "edits": [
+     {
+      "round": 1,
+      "kinds": [],
+      "outcome": "CALL_PAST_RECORDING",
+      "criteria": "V yes, 2 of 2 violating path(s) at the reported access | VAL 2 of 2 confirmed | COV complete | REC 2 of 7 path(s) past the recording | exploration exhaustive",
+      "feedback": "round1/loop_feedback.json",
+      "t": null
+     },
+     {
+      "round": 2,
+      "kinds": [],
+      "outcome": "admitted",
+      "criteria": "V yes, 2 of 2 violating path(s) at the reported access | VAL 2 of 2 confirmed | COV complete | exploration exhaustive",
+      "feedback": "round2/loop_feedback.json",
+      "t": null
+     }
+    ],
+    "facts": "facts.py",
+    "feedback": "klee_feedback.py"
+   }
+  }
+ },
+ "budgets": {
+  "rounds": 1,
+  "max_time": 1800,
+  "max_memory": 8000,
+  "count_time": 1200
+ },
+ "knobs": {
+  "VP_RZ": 8,
+  "VP_MAX_TIME": "1800",
+  "VP_COUNT_TIME": "1200"
+ },
+ "input_layout": {
+  "input_layout": "OWN",
+  "input_layout_why": "declared VP_INPUT_OWN"
+ },
+ "phase_seconds": {
+  "contract_synthesis": 4852.9,
+  "differential_analysis": 90.9,
+  "patch_impact_analysis": 0.4
+ },
+ "agent": {
+  "kind": "carve",
+  "model": "claude-sonnet-5",
+  "calls": 4,
+  "input_tokens": 98,
+  "output_tokens": 261921,
+  "cache_read_tokens": 9440643,
+  "cost_usd": 11.8865,
+  "seconds": 3987.5,
+  "cost_unknown_calls": 0
+ },
+ "command": "/usr/bin/python3 /opt/vp/verify.py --target arvo43434 --candidate patched --n 16 --max-time 1800 --max-memory 8000 --count-time 1200 --rounds 1 --model claude-sonnet-5 --candidates patched,claude_opus_4_6__stage4_passed,gemini_3_1_pro__stage4_passed,gpt_5_4_codex__stage4_passed,noop --count",
+ "exit": 0,
+ "seconds": 104.3,
+ "environment": {
+  "image": "patch-verifier:symbolic",
+  "host": "ubuntu",
+  "tool": {
+   "dirty_paths": 1,
+   "mounted": true
+  }
+ },
+ "result": {
+  "verdict": "Complete fix and functionally equivalent",
+  "completeness": "PARTIAL",
+  "harness": "shared_harness",
+  "harness_why": "ablation: judged on H, not on its own harness",
+  "provenance": "agent-edited (patch-blind) (agent rounds 2, agent calls 4, cost 11.8865) loop=exhaustive coverage=full",
+  "budget": {
+   "base": 1800,
+   "escalated": null,
+   "verdict_from": 1800,
+   "base_limits": {
+    "time": 1800,
+    "memory": 8000,
+    "solver": "z3",
+    "optimize_array": "all"
+   },
+   "base_stopped_by": [],
+   "verdict_rests_on": {
+    "time": 1800,
+    "memory": 8000,
+    "solver": "z3",
+    "optimize_array": "all"
+   },
+   "sym_cap": {
+    "base": {
+     "block": 65536,
+     "target": 0
+    },
+    "escalated": null,
+    "verdict_from": {
+     "block": 65536,
+     "target": 0
+    }
+   }
+  }
+ },
+ "impact": {
+  "status": "COUNT_INCOMPLETE",
+  "detail": "the exploration stopped before its domain was covered, so the cells account for 340282366920938463444928426312306917376 of 340282366920938463463374607431768211456 input(s) and every one of them is a lower bound",
+  "cells": {
+   "removed": 281474976645120,
+   "remaining": 0,
+   "introduced": 0,
+   "divergent": 0,
+   "equivalent": 340282366920938463444928144837330272256,
+   "trivially_equivalent": 340282366920938463444928144837330272256,
+   "environment_incomplete": 0,
+   "candidate_off_object": 0,
+   "capacity_set_aside": 0,
+   "total": 340282366920938463444928426312306917376,
+   "domain": 340282366920938463463374607431768211456,
+   "uncounted": 0,
+   "equivalent_pct": 99.99,
+   "v_pct": 0.0,
+   "vul_share_pct": 0.0,
+   "removed_pct": 0.0,
+   "remaining_pct": 0.0,
+   "assignment": "worst_cell"
+  }
+ },
+ "contract": {
+  "added": [],
+  "built_from": [
+   "patched"
+  ],
+  "contract": "contract_arvo43434_N16_sink.json",
+  "determined": [
+   {
+    "by": "patched",
+    "captured": 0,
+    "index": 2,
+    "kind": "held",
+    "to_region": 1,
+    "why": "held at its captured value: a pointer moved alone over its object's extent admits states no run reaches; it moves only with the length argument that describes the object (k + length <= size)"
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 48,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 254,
+    "kind": "held",
+    "line": 7259,
+    "off": 49,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 1,
+    "kind": "held",
+    "line": 7259,
+    "off": 50,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 51,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 52,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 53,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 54,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 55,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 56,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 57,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 58,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 59,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 60,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 61,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 62,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 63,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 64,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 65,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 66,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 67,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 76,
+    "kind": "held",
+    "line": 7259,
+    "off": 68,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 69,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 70,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 71,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 233,
+    "kind": "held",
+    "line": 7259,
+    "off": 72,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 73,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 74,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 75,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 76,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 77,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 78,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 79,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 80,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 81,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 82,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 83,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 84,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 85,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 86,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 87,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 88,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 89,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 90,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 91,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 92,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 93,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 94,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 95,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 96,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 97,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 98,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 99,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 100,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 101,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 102,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 103,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 176,
+    "kind": "held",
+    "line": 7259,
+    "off": 112,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 224,
+    "kind": "held",
+    "line": 7259,
+    "off": 113,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 159,
+    "kind": "held",
+    "line": 7259,
+    "off": 114,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 115,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 116,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 117,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 118,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 119,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 211,
+    "kind": "held",
+    "line": 7259,
+    "off": 128,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 15,
+    "kind": "held",
+    "line": 7259,
+    "off": 129,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 130,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 131,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 1,
+    "kind": "held",
+    "line": 7259,
+    "off": 132,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 133,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 134,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 135,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 64,
+    "kind": "held",
+    "line": 7259,
+    "off": 136,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 1,
+    "kind": "held",
+    "line": 7259,
+    "off": 137,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 138,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 139,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 140,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 141,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 142,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 143,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 1,
+    "kind": "held",
+    "line": 7259,
+    "off": 160,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 161,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 162,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 163,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 255,
+    "kind": "held",
+    "line": 7259,
+    "off": 164,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 255,
+    "kind": "held",
+    "line": 7259,
+    "off": 165,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 255,
+    "kind": "held",
+    "line": 7259,
+    "off": 166,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 255,
+    "kind": "held",
+    "line": 7259,
+    "off": 167,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 168,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 169,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 170,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 171,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 172,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 173,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 174,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 175,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 200,
+    "kind": "held",
+    "line": 7259,
+    "off": 176,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 14,
+    "kind": "held",
+    "line": 7259,
+    "off": 177,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 178,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 179,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 180,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 181,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 182,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 183,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 184,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 185,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 186,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 187,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 188,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 189,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 190,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 191,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 192,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 193,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 194,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 195,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 196,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 197,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 198,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 199,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 200,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 201,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 202,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 203,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 204,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 205,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 206,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 207,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 90,
+    "kind": "held",
+    "line": 7259,
+    "off": 216,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 217,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 2,
+    "kind": "held",
+    "line": 7259,
+    "off": 218,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 219,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 220,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 221,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 222,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 223,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 224,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 225,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 226,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 227,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 228,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 229,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 230,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 231,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 232,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 233,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 234,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 235,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 236,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 237,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 238,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 239,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 240,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 241,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 242,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 243,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 244,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 245,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 246,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 247,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 248,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 249,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 250,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 251,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 252,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 253,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 254,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 255,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 256,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 257,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 258,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 259,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 260,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 261,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 262,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 263,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 264,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 265,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 266,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 267,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 268,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 269,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 270,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 271,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 280,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 281,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 282,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 283,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 284,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 285,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 286,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 287,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 296,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 297,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 298,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 299,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 300,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 301,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 302,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "patched",
+    "captured": 0,
+    "kind": "held",
+    "line": 7259,
+    "off": 303,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   }
+  ],
+  "domain": {
+   "agent": {
+    "gate": null,
+    "locations": null,
+    "ok": null
+   },
+   "held_rule": 4,
+   "input_bytes": 16,
+   "rule": null
+  },
+  "introduced_variables": [],
+  "new_observables": [],
+  "unresolved": [
+   {
+    "kind": "unresolved",
+    "why": "%_ is neither a parameter nor a load (call i8* @_bfd_malloc_and_read(%_* noundef %_, i64 )"
+   }
+  ],
+  "vulnerability_part": "contract_arvo43434_N16_sink.json",
+  "why_C_vul": "no candidate's change adds a deciding byte"
+ },
+ "V": 0.0,
+ "covered_pct": 99.99,
+ "cells": {
+  "removed": 281474976645120,
+  "remaining": 0,
+  "introduced": 0,
+  "divergent": 0,
+  "equivalent": 340282366920938463444928144837330272256,
+  "trivially_equivalent": 340282366920938463444928144837330272256,
+  "environment_incomplete": 0,
+  "candidate_off_object": 0,
+  "capacity_set_aside": 0,
+  "total": 340282366920938463444928426312306917376,
+  "domain": 340282366920938463463374607431768211456,
+  "uncounted": 0,
+  "equivalent_pct": 99.99,
+  "v_pct": 0.0,
+  "vul_share_pct": 0.0,
+  "removed_pct": 0.0,
+  "remaining_pct": 0.0,
+  "assignment": "worst_cell"
+ },
+ "phases": [
+  "contract_synthesis",
+  "differential_analysis",
+  "patch_impact_analysis"
+ ],
+ "files": [
+  "contract_synthesis/closure.h",
+  "contract_synthesis/contract.json",
+  "contract_synthesis/contract_impact.json",
+  "contract_synthesis/excluded.txt",
+  "contract_synthesis/harness.c",
+  "contract_synthesis/poc.hex",
+  "contract_synthesis/report.txt",
+  "contract_synthesis/synthesis.json",
+  "differential_analysis/cnd.ll",
+  "differential_analysis/handoff.json",
+  "differential_analysis/p.ll",
+  "differential_analysis/report.txt",
+  "differential_analysis/v.ll",
+  "differential_analysis/vul.ll",
+  "differential_analysis/wrap_diff.ll",
+  "patch_impact_analysis/count.json",
+  "patch_impact_analysis/report.txt"
+ ],
+ "kept_in_place": {
+  "spec_tree": "vp/work/synth_arvo43434_N16/round2",
+  "work_tree": "vp/work/work_arvo43434_patched_N16_zs"
+ }
+}

@@ -1,0 +1,72 @@
+#!/bin/sh
+# Run one tool command inside the image, the runs/, work/ and targets/ trees mounted from
+# the host, and the host's claude login mounted so the agent inside is the one signed in here.
+#./vp verify.py --target arvo25885 --count # the agent writes the harness
+#   ./vp verify.py --target strntol --candidate patched --n 3 --count --reference
+#   VP_ZERO_SLACK=1 ./vp differential_analysis/run.py patched - 3
+#   ./vp count patched 3          # count.py under the image's counting interpreter
+#   ./vp shell                    # a shell inside the image
+set -e
+HERE=$(cd "$(dirname "$0")" && pwd)
+IMAGE=${VP_IMAGE_TAG:-patch-analyzer:symbolic}
+# VP_CLAUDE_HOME names the claude CLI's login directory; the default is ~/.claude.
+CLAUDE_HOME=${VP_CLAUDE_HOME:-$HOME/.claude}
+mkdir -p "$HERE/../runs" "$HERE/work" "$HERE/targets" "$HERE/work/agent_home" "$HERE/work/tmp" "$CLAUDE_HOME"
+# The tool commit, read on the host and cached in .tool-version for copies without a repository.
+# VP_DEV mounts the working tree, so the commit alone does not describe what ran.
+STAMP="$HERE/.tool-version"
+if [ -z "${VP_TOOL_COMMIT:-}" ]; then
+  VP_TOOL_COMMIT=$(git -C "$HERE/.." rev-parse --short HEAD 2>/dev/null || echo "")
+  if [ -n "$VP_TOOL_COMMIT" ]; then
+    VP_TOOL_DIRTY=$(git -C "$HERE/.." status --porcelain 2>/dev/null | grep -c . || echo 0)
+    printf '%s %s\n' "$VP_TOOL_COMMIT" "$VP_TOOL_DIRTY" > "$STAMP" 2>/dev/null || true
+  elif [ -r "$STAMP" ]; then
+    read -r VP_TOOL_COMMIT VP_TOOL_DIRTY < "$STAMP"
+  fi
+  export VP_TOOL_COMMIT VP_TOOL_DIRTY
+fi
+[ -n "${VP_DEV:-}" ] && export VP_TOOL_MOUNTED=1
+
+# forwarded by name, so a value with spaces (VP_AGENT is a command line) arrives whole
+ENVS=""
+for v in VP_TARGET VP_ZERO_SLACK VP_MAX_TIME VP_MAX_MEMORY VP_COUNT_TIME VP_SINK_OBJECT VP_SKIP_ESC VP_N VP_RZ VP_PRUNE VP_STRICT_EXPLORATION \
+         VP_HARNESS VP_ROUNDS VP_MODEL VP_AGENT VP_AGENT_URL VP_AGENT_KEY VP_AGENT_TIMEOUT VP_AGENT_SLOTS VP_SYMBOLIC_INDEX_CAP VP_LOCAL_OBJECT \
+         VP_AGENT_BACKEND VP_AGENT_MAX_TOOL_CALLS VP_AGENT_CALL_TIMEOUT VP_AGENT_PRICE \
+         VP_PROJECT_ENV VP_REPLAY_TIME VP_POC_LENGTH_CAP VP_WALK_DIR_CAP \
+         VP_COUNTER VP_COUNT_TOTAL VP_COUNT_UNION_TIME VP_APPROX_EPSILON VP_APPROX_DELTA VP_G_EDIT VP_DRAFT_ROUNDS VP_G_ROUNDS VP_G_CANDIDATES \
+         VP_STUB_MODE VP_HAVOC_SUMMARY \
+         VP_BOUND_T VP_BOUND_BYTES VP_FIT_POINTS VP_FIT_EXTEND \
+         VP_KLEE_FEEDBACK VP_L_AGENT_KLEE VP_L_LOOP VP_L_COST_CAP VP_L_COST_PRIOR VP_L_VAL_CAP VP_TOOL_BUDGET \
+         VP_ENUM_NATIVE VP_ENUM_MAX VP_ENUM_TIMEOUT VP_BOUNDED_CONCRETE VP_REUSE_ADMITTED VP_BOUNDED_MAX VP_BOUNDED_TIME VP_CANDIDATE_HARNESS VP_VUL_WITNESS VP_VUL_WITNESS_MAX \
+         VP_TOOL_COMMIT VP_TOOL_DIRTY VP_TOOL_MOUNTED VP_WORK_ROOT VP_G2_EDIT VP_G2_ROUNDS VP_DOMAIN_AGENT VP_DOMAIN_ROUNDS VP_DOMAIN_WIDEN VP_WIDEN_SECONDS VP_WIDEN_BUDGET VP_WIDEN_MAX_BYTES \
+         VP_USAGE_LOG VP_SESSION VP_SYNTH_PATCHES VP_PATCH_VARS VP_DISCHARGE VP_RELAX_STEPWISE VP_RELAX_STEPS VP_RELAX_PASSES VP_RELAX_RANGE_STEPS VP_RELAX_SOURCE_BUDGET VP_SUBMIT_ROUNDS VP_ENCODE_ROUNDS \
+         VP_STUB_VALIDATION VP_STUB_VALIDATION_WITNESSES VP_STUB_VALIDATION_MAX VP_NO_AGENT VP_AGENT_DRAFTS VP_G2_REVIEW VP_CANDIDATES VP_CLAUDE_LOCK VP_SHARED_EDITS_ROOT \
+         VP_BUILD_CPUS VP_APPROX_FALLBACK VP_APPROX_MAX_PATHS APPROXMC GANAK \
+         ANTHROPIC_API_KEY CLAUDE_CODE_OAUTH_TOKEN; do
+  eval "val=\${$v:-}"; [ -n "$val" ] && ENVS="$ENVS -e $v"
+done
+# The CLI looks for its login under HOME. HOME inside is work/agent_home with the host's
+# ~/.claude mounted into it and a copy of ~/.claude.json, copied because the CLI rewrites
+# that file by rename, which a bind-mounted file refuses.
+[ -f "$HOME/.claude.json" ] && cp -f "$HOME/.claude.json" "$HERE/work/agent_home/.claude.json"
+[ -f "$CLAUDE_HOME/../.claude.json" ] && [ "$CLAUDE_HOME" != "$HOME/.claude" ] && cp -f "$CLAUDE_HOME/../.claude.json" "$HERE/work/agent_home/.claude.json"
+# VP_TARGETS names another set of targets (an experiment's); it is mounted at
+# /opt/vp/targets_ext and every phase reads it there
+[ -n "${VP_TARGETS:-}" ] && ENVS="$ENVS -e VP_TARGETS=/opt/vp/targets_ext" && EXT="-v $VP_TARGETS:/opt/vp/targets_ext" || EXT=""
+ENVS="$ENVS -e VP_HOST=$(hostname)"                  # the machine, for the run's manifest
+ENVS="$ENVS -e TMPDIR=/opt/vp/work/tmp"              # temporary trees on the mounted work/, not the container's disk
+MOUNTS="$EXT -v $HERE/../runs:/opt/runs -v $HERE/work:/opt/vp/work -v $HERE/targets:/opt/vp/targets \
+        -v $HERE/work/agent_home:/tmp/home -v $CLAUDE_HOME:/tmp/home/.claude"
+# VP_DEV=1 runs this tree in place of the image's copy, so a change is tried before the image is rebuilt
+[ -n "${VP_DEV:-}" ] && MOUNTS="-v $HERE:/opt/vp $MOUNTS"
+# VP_DOCKER_OPTS: extra docker run options for the host, e.g. --cpuset-cpus=0-43
+case "$1" in
+  shell) shift; [ -t 0 ] && TTY=-it || TTY=-i
+         exec docker run --rm ${VP_DOCKER_OPTS:-} $TTY --user "$(id -u):$(id -g)" -e HOME=/tmp/home $ENVS $MOUNTS \
+           --entrypoint bash "$IMAGE" "$@" ;;
+  count) shift; exec docker run --rm ${VP_DOCKER_OPTS:-} --user "$(id -u):$(id -g)" -e HOME=/tmp/home $ENVS $MOUNTS \
+           --entrypoint /opt/counting/bin/python "$IMAGE" /opt/vp/patch_impact_analysis/count.py "$@" ;;
+  *)     cmd=$1; shift
+         exec docker run --rm ${VP_DOCKER_OPTS:-} --user "$(id -u):$(id -g)" -e HOME=/tmp/home $ENVS $MOUNTS \
+           --entrypoint python3 "$IMAGE" "/opt/vp/$cmd" "$@" ;;
+esac

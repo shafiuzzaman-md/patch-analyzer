@@ -1,0 +1,25 @@
+--- a/yara/libyara/modules/elf.c	2026-04-16 00:45:43.042225780 +0000
++++ b/yara/libyara/modules/elf.c	2026-04-16 00:46:35.104174177 +0000
+@@ -87,15 +87,18 @@
+   size_t len;
+   const char* str_entry = str_table_base + index;
+ 
++  if (index < 0)
++    return NULL;
++
++  if (str_table_base >= str_table_limit)
++    return NULL;
++
+   // The first entry in the string table must be a null character, if not the
+   // string table is probably corrupted.
+   if (*str_table_base != '\0')
+     return NULL;
+ 
+-  if (index < 0)
+-    return NULL;
+-
+-  if (str_entry >= str_table_limit)
++  if (str_entry < str_table_base || str_entry >= str_table_limit)
+     return NULL;
+ 
+   len = strnlen(str_entry, str_table_limit - str_entry);

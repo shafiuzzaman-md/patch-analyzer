@@ -1,0 +1,31 @@
+{
+ "task": "arvo17069",
+ "cand": "vul",
+ "rc": 0,
+ "seconds": 57,
+ "fuzzer": "fuzzer_decoder",
+ "apply": "none",
+ "compile_rc": "0",
+ "sha_before": "c818287697e12d01af7a98a071f71591712d4317ee29f9da4f70c7010b7a7a8f",
+ "sha_after": "c818287697e12d01af7a98a071f71591712d4317ee29f9da4f70c7010b7a7a8f",
+ "poc_rc": "1",
+ "engine": "libf",
+ "patch_source": "original diff",
+ "rebuilt": false,
+ "poc": {
+  "error": "==11255==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x625000002100 at pc 0x000000579a01 bp 0x7ffd08493b90 sp 0x7ffd08493b88",
+  "summary": "SUMMARY: AddressSanitizer: heap-buffer-overflow /src/flac/src/libFLAC/bitreader.c:867:8 in FLAC__bitreader_read_rice_signed_block",
+  "top": {
+   "func": "FLAC__bitreader_read_rice_signed_block",
+   "file": "bitreader.c",
+   "line": 867
+  },
+  "F_depth": 0,
+  "F_in_stack": true,
+  "in_F": true,
+  "at_reported_line": true,
+  "in_reported_func": true,
+  "match": true
+ },
+ "ok": true
+}

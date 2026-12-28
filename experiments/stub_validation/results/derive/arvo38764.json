@@ -1,0 +1,47 @@
+{
+ "mode": "report",
+ "version": "vul.c",
+ "harness": "harness_arvo38764_agent.c",
+ "witnesses": 1,
+ "reproduced": 1,
+ "checked": 1,
+ "callees": [
+  {
+   "callee": "__archive_read_ahead",
+   "stub": "replayed",
+   "built": true,
+   "added": [
+    "__archive_read_ahead",
+    "__archive_read_filter_ahead",
+    "archive_set_error",
+    "archive_string_vsprintf"
+   ],
+   "stood_in": [
+    "__archive_errx",
+    "append_int",
+    "append_uint",
+    "archive_strappend_char",
+    "archive_strcat",
+    "archive_string_append_from_wcs",
+    "archive_string_ensure",
+    "client_switch_proxy"
+   ],
+   "library": [
+    "wcslen"
+   ],
+   "inner": [],
+   "globals": [],
+   "recorded": true
+  }
+ ],
+ "outcomes": {
+  "unchecked": 1
+ },
+ "inconsistent": [],
+ "unchecked": [
+  {
+   "witness": "vp_input=01010101010101010008010000000000010101010101010101",
+   "why": "__archive_read_ahead: the run with the callee's own code faults outside the target object"
+  }
+ ]
+}

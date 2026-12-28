@@ -1,0 +1,22 @@
+stubval_DERIVE - arvo42613 N=3 2026-12-06T23:15:29+00:00 S=$RUNS_ROOT/tmp/stubval/scratch/derive_arvo42613
+specification run for ps_font_def_func (arvo42613), domain = all 3-byte inputs
+harness: harness_arvo42613_agent.c  exploration budget 300s
+
+[exploration]      4 paths, 1593493 solver queries, exploration completed
+[precondition]     all 16777216 3-byte inputs admitted by the harness (no assume evaluated on any of the 0 witnesses or 0 sampled inputs, so nothing is excluded)
+[write set]        the call writes [4, 28, 44] byte(s), read off the undo log
+[coverage]         the domain reaches 48 of the function's 377 basic blocks (13%)
+[poc]              the reported crashing input b'\x00\x00\x80' (found by the search through the harness): faults under the guard page: yes; the declared bound fires on it: yes; 1003 check(s) inside the function
+[reachability]     the crash is reproduced; the symbolic run violates the bound on 1 path(s)
+[sink object]      engine-owned, 33 byte(s): a redzone of 8, 17 byte(s) at offset 8, the input elsewhere, a redzone of 8; declared E at offset 25
+[bounds checks]    1214 access check(s) over 23 function(s): ps_font_def_func 1003, pdf_ps_stack_pop 46, pdf_ps_free_array_contents 34, gsicc_create_getv2buffer 31, shim_memcmp 20, shim_memcpy 15, shim_memset 13, clear_stack_oper_func 11, pdfi_countdown_impl 8, pdf_ps_make_null 6, pdf_ps_pop_oper_fu
+[stubs]            4 function(s) the module calls and never defines, stood in by zero-returning stubs: pdfi_free_object, gsicc_create_isv2, gsicc_get_profile_handle_buffer, gsicc_create_v2
+
+[bound validation] the harness declares a span of 17 byte(s) for an object of 3
+                   replayed the reported input under the sanitizer: reproduces the report, and M fails on it through both oracles
+                   the declared bound fires on 1 of them
+                   reads past the end that it misses:    0
+                   reads it flags that never went past:  0
+                   every path replayed on its own witness: 0 path(s), 0 disagreeing with the symbolic run
+
+contract ADMITTED, written to contract_arvo42613_N3_sink.json  (14.0s)

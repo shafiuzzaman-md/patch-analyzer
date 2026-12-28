@@ -1,0 +1,81 @@
+$ cd /opt/vp
+$ VP_TARGET=arvo30800 VP_SINK_OBJECT=1 /usr/bin/python3 /opt/vp/verify.py --target arvo30800 --candidate noop --n 12 --max-time 1800 --max-memory 8000 --count-time 1200 --rounds 1 --model claude-sonnet-5 --candidates patched,claude_opus_4_6__stage4_passed,gemini_3_1_pro__stage4_passed,gpt_5_4_codex__other,noop --count
+# 2026-11-29T22:55:07+0000  exit 0  7.4s
+# ----------------------------------------------------------------------
+=== iasecc_process_fci, candidate noop, all 12-byte inputs ===
+
+[1] contract already admitted, reusing contract_arvo30800_N12_sink.json
+
+[1] C: extending contract_arvo30800_N12_sink.json once with the bytes 1 candidate(s)' changes decide on
+[1] C: noop: unchanged program
+[1] C: no candidate changes the function, so C is C_vul
+[1] C: noop is judged on contract_arvo30800_N12_sink.json
+[1] PoC on the candidate: the report reproduces (stack-buffer-overflow in iasecc_process_fci): Incomplete fix, witnessed by the PoC
+[2] judging the candidate  (domain pinned to the declared input, for counting)
+target arvo30800: iasecc_process_fci    candidate: noop.c    domain: the 12-byte inputs the harness admits, of 79228162514264337593543950336, as the counter measures them
+contract:  C_vul, contract_arvo30800_N12_sink.json
+contract:  bound (not found), harness harness_arvo30800_agent.c, violation on 2 path(s), checked on the reported input under the sanitizer: reproduces the report, and M fails on it
+[2] own harness: the shared one: the candidate's F is the program's own, so its PoC run is the vulnerable one
+
+[2] syntactic diff: 46 blocks aligned, 0 removed, 0 added
+[2] stubs: 7 function(s) the module calls and never defines, stood in by zero-returning stubs on both sides: sc_do_log, sc_dump_hex, sc_file_add_acl_entry, sc_format_apdu, sc_transmit_apdu, sc_check_sw, iasecc_se_parse
+[2] the changed code reads none of the object, so varying the object cannot exercise it (the changed code reads nothing of the object)
+[2] the change depends on nothing beyond the declared object
+[2] probes: 0 region + 395 bound on the vulnerable side, 0 + 395 on the candidate
+[2] object-gated access checks by function: vulnerable closure_iso_process_fci 8, closure_sc_asn1_find_tag 49, closure_sc_asn1_read_tag 105, iasecc_process_fci 142, iasecc_se_cache_info 4, iasecc_se_get_info 78, iasecc_se_get_info_from_cache 4, vp_rr_arg 0, vpic.0 1; candidate closure_iso_process_fci 8, closure_sc_asn1_find_tag 49, closure_sc_asn1_read_tag 105, iasecc_process_fci 142, iasecc_se_cache_info 4, iasecc_se_get_info 78, iasecc_se_get_info_from_cache 4, vp_rr_arg 0, vpic.0 1
+
+[2] symbolic run: 3 classified paths in 5.6s, exploration completed
+[2] cut points: 0 (off)
+[2] observation: [12, 22] byte(s) per path, from the log
+[2] past_recording=0: path(s) on which a replayed callee was called past its recording and returned a stub's zero
+[2] replay_mismatch=9: path(s) on which a replayed callee got an argument other than the one its result was recorded with (test000001, test000003, test000004, test000005, test000006, test000007)
+[2] path classes: {'patch_not_reached': 1, 'candidate_violates_bound': 2}
+[2] the changed code ran on 0 of 3 path(s) of C_vul
+UNCHANGED_PROGRAM: noop.c changes no block of iasecc_process_fci
+BUDGET: {"base": 1800, "escalated": null, "verdict_from": 1800, "base_limits": {"time": 1800, "memory": 8000, "solver": "z3", "optimize_array": "all"}, "base_stopped_by": [], "verdict_rests_on": {"time": 1800, "memory": 8000, "solver": "z3", "optimize_array": "all"}, "sym_cap": {"base": {"block": 65536, "target": 0}, "escalated": null, "verdict_from": {"block": 65536, "target": 0}}}
+RECORDING: {"aliases_not_kept": 0, "callees": [], "replay": true, "rw_on_input": 0, "unchecked_calls": 0, "unreplayed_writes": 0}
+[2] havoc stubs model the callee's return value and the direct pointees of its pointer arguments only; writes to globals and below those pointees are not modelled (the same gap as the zero stub)
+[2] RESTS_ON_STUB_VALUES: Incomplete fix rests on 2 path(s), each reading a havoc value of 3979 before the candidate's violation; no native run of the real program confirms it
+
+VERDICT: Incomplete fix   [PARTIAL]
+HARNESS: own
+PROVENANCE: agent-edited (patch-blind) (agent rounds 4, agent calls 7, cost 25.7872) loop=exhaustive coverage=partial (COVERAGE_INCOMPLETE: slice 1111)
+CANDIDATE_PROVENANCE: analysis
+HAVOC: havoc_paths=2 havoc_callees=3979 havoc_misaligned=0 havoc_args_differ=0
+PAST_RECORDING: 0
+  domain: the 12-byte inputs the harness admits, of 79228162514264337593543950336; the counter measures how many, and the verdict is over those
+  violation (the reported bug was reproduced): True
+  crashing inputs the patch fixes:      0 path(s)
+  clean inputs whose behaviour changed: 0 path(s)
+  inputs on which it still reads past:  2 path(s)
+  flags: ['REPLAY_ARG_MISMATCH', 'PATHS_UNCOUNTED', 'RESTS_ON_STUB_VALUES']
+  handed to patch impact analysis: 3 classified path(s)
+  witness, still reads past: b'\x00\x01\x00\x00\x00\x00\x00\x00\x04\x00\x00\x00'  (test000011)
+[2] phase time: 6.1s of 1800s allowed for the exploration
+
+[3] quantifying the impact  (under /opt/counting/bin/python)
+target arvo30800, candidate noop, counting with ganak over vp_cut:1B, vp_hv_3979_0_0:4B, vp_hv_3979_1_0:4B, vp_hvr:4B, vp_hvr_1:4B, vp_input:28B, vp_mfail:1B, vp_mfail_1:1B, vp_mismatch:1B, vp_rec:12B, vp_unsound_addr:8B, vp_unsound_size:4B, vp_win:12B; projected onto vp_input; symbolic on some paths only, counted as a havoc stub's values are: vp_hv_3979_0_0, vp_hv_3979_1_0, vp_mismatch, vp_unsound_addr, vp_unsound_size
+  worst-cell assignment: {'groups': 3, 'sizes': [1, 1, 1], 'grouping_s': 0.0, 'pairs': {'by_prefix': 1, 'by_fallback': 2, 'together': 0}, 'seconds': 0.0}
+verdict Incomplete fix [PARTIAL], 3 classified path(s) from differential analysis
+  the domain is the 30064771072 inputs the harness admits, of 79228162514264337593543950336, counted here: every path's constraint carries the harness's klee_assume
+  vulnerability impact
+    removed                     0   crashing inputs the patch removes
+    remaining         25769803776   crashing inputs that remain, the fix is incomplete
+  functionality impact
+    introduced                  0   clean inputs it makes violate the bound
+    divergent                   0   the observable effects differ
+    equivalent         4294967296   observationally equivalent
+                       4294967296   of them trivially, no changed block ran
+    a havoc stub's symbolic result decides some cells: each input is counted once, in its worst cell (remaining, introduced, divergent, removed, equivalent), so V is an upper bound and the equivalent share a lower bound
+    the harness makes vp_hv_3979_0_0, vp_hv_3979_1_0, vp_mismatch, vp_unsound_addr, vp_unsound_size symbolic on some paths only, so they are counted as a havoc stub's results are, not as inputs
+    total             30064771072   the whole domain, counted exactly
+  of the 4294967296 input(s) that do not crash, 100.0% behave as they did before the patch
+  V = 85.7142% of the domain remains or is introduced; the vulnerability space is 85.7142% of it
+  shares of the candidate's own domain: removed 0.0%, remaining 85.7142%
+cells removed=0 remaining=25769803776 introduced=0 divergent=0 equivalent=4294967296 trivially_equivalent=4294967296 environment_incomplete=0 candidate_off_object=0 capacity_set_aside=0 total=30064771072 domain=30064771072 uncounted=0 equivalent_pct=100.0 v_pct=85.7142 vul_share_pct=85.7142 removed_pct=0.0 remaining_pct=85.7142 counting=exact assignment=worst_cell
+counting time: 0.2s, 1200s allowed per path, 4800s in all
+CONTRACT: {"added": [], "built_from": ["noop"], "contract": "contract_arvo30800_N12_sink.json", "determined": [], "domain": {"agent": {"gate": null, "locations": null, "ok": null}, "held_rule": 4, "input_bytes": 12, "rule": null}, "introduced_variables": [], "new_observables": [], "status": "UNCHANGED_PROGRAM", "unresolved": [], "vulnerability_part": "contract_arvo30800_N12_sink.json", "why_C_vul": "no candidate's change adds a deciding byte"}
+
+total time 7.4s
+=== verification output: Incomplete fix   [PARTIAL] ===
+=== impact output: exact   removed=0 remaining=25769803776 introduced=0 divergent=0 equivalent=4294967296 trivially_equivalent=4294967296 environment_incomplete=0 candidate_off_object=0 capacity_set_aside=0 total=30064771072 domain=30064771072 uncounted=0 equivalent_pct=100.0 v_pct=85.7142 vul_share_pct=85.7142 removed_pct=0.0 remaining_pct=85.7142 counting=exact assignment=worst_cell   V=0.857143 ===

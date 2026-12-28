@@ -1,0 +1,13 @@
+--- a/yara/libyara/modules/dotnet/dotnet.c
++++ b/yara/libyara/modules/dotnet/dotnet.c
+@@ -438,6 +438,10 @@ void dotnet_parse_tilde_2(
+     if (!((yr_le64toh(tilde_header->Valid) >> bit_check) & 0x01))
+       continue;
+
++    if (!fits_in_pe(
++            pe, row_offset, (matched_bits + 1) * sizeof(uint32_t)))
++      return;
++
+     num_rows = yr_le32toh(*(row_offset + matched_bits));
+
+     // Make sure that num_rows has a reasonable value. For example

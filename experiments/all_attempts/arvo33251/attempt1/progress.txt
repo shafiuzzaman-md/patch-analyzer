@@ -1,0 +1,39 @@
+== arvo33251 start 2026-11-29T01:59:47+00:00
+arvo33251 HEADER_MODULE arvo33251: the module is a translation unit; nothing to do 2026-11-29T01:59:48+00:00
+arvo33251 REPORT_OBJECT left: the report's object None is a heap object 2026-11-29T01:59:48+00:00
+arvo33251 BOUNDARY {"appended": [], "missing": [], "files": ["vul.c", "claude_opus_4_6__stage4_passed.c", "gemini_3_1_pro__stage4_passed.c", "gpt_5_4_codex__stage4_passed.c", "noop.c", "patched.c"]} 2026-11-29T01:59:49+00:00
+PPOC arvo33251 patched ok reproduced=False crashed=False kind=None  2026-11-29T02:04:06+00:00
+PPOC arvo33251 claude_opus_4_6__stage4_passed ok reproduced=False crashed=False kind=None  2026-11-29T02:04:06+00:00
+PPOC arvo33251 gemini_3_1_pro__stage4_passed ok reproduced=False crashed=False kind=None  2026-11-29T02:04:06+00:00
+PPOC arvo33251 gpt_5_4_codex__stage4_passed ok reproduced=False crashed=False kind=None  2026-11-29T02:04:06+00:00
+PPOC arvo33251 noop ok reproduced=True crashed=True kind=heap-buffer-overflow  2026-11-29T02:04:06+00:00
+L_AGENT_DERIVE arvo33251 2026-11-29T02:04:09+00:00
+AGENT_CALLS arvo33251 3 2026-11-29T03:26:24+00:00
+LOOP arvo33251 exploration partial; V, VAL and C4 hold; COV complete 2026-11-29T03:26:24+00:00
+PROVENANCE arvo33251 agent-edited (patch-blind) rounds=1 calls=3 cost=4.4118 label=partial coverage_missing={"slice_missing":[],"impacted_missing":{},"branch_partial":{"patched":[{"line":1180,"true":false,"false":false},{"line":1196,"true":false,"false":false}],"claude_opus_4_6__stage4_passed":[{"line":1179,"true":false,"false":false},{"line":1201,"true":false,"false":false}],"gemini_3_1_pro__stage4_passed":[{"line":1180,"true":false,"false":false},{"line":1196,"true":false,"false":false}],"gpt_5_4_codex__stage4_passed":[{"line":1180,"true":false,"false":false},{"line":1196,"true":false,"false":false}]},"env_null":0} 2026-11-29T03:26:24+00:00
+DRAFT arvo33251 not recorded 2026-11-29T03:26:24+00:00
+RECAP_DONE arvo33251 RECAP_NONE 2026-11-29T03:26:31+00:00
+OWNCAP arvo33251 _vul_again ok  2026-11-29T03:30:46+00:00
+OWNCAP arvo33251 patched ok  2026-11-29T03:30:46+00:00
+OWNCAP arvo33251 claude_opus_4_6__stage4_passed ok  2026-11-29T03:30:46+00:00
+OWNCAP arvo33251 gemini_3_1_pro__stage4_passed ok  2026-11-29T03:30:46+00:00
+OWNCAP arvo33251 gpt_5_4_codex__stage4_passed ok  2026-11-29T03:30:46+00:00
+OWNCAP arvo33251 noop same-program 2026-11-29T03:30:46+00:00
+CANDIDATE_SIDE arvo33251 claude_opus_4_6__stage4_passed:calls=3,cost=5.4848,harness=own gemini_3_1_pro__stage4_passed:calls=3,cost=6.0914,harness=own gpt_5_4_codex__stage4_passed:calls=3,cost=7.8173,harness=own noop:calls=0,cost=0.0,harness=own patched:calls=3,cost=6.2299,harness=own 2026-11-29T08:14:45+00:00
+arvo33251 agent_ready:  2026-11-29T08:14:45+00:00
+arvo33251 claude_opus_4_6__stage4_passed: arvo33251_claude_opus_4_6__stage4_passed_N38: EXPLORATION_PARTIAL [PARTIAL] own (budget 1800s/8000MB 2026-11-29T08:14:45+00:00
+CANDIDATE_PROVENANCE arvo33251 claude_opus_4_6__stage4_passed analysis rounds=3 calls=3 cost=$5.4848 trigger=CANDIDATE_DELTA_NOT_REACHED 2026-11-29T08:14:45+00:00
+arvo33251 cost_prior:  2026-11-29T08:14:45+00:00
+arvo33251 gemini_3_1_pro__stage4_passed: arvo33251_gemini_3_1_pro__stage4_passed_N38: EXPLORATION_PARTIAL [PARTIAL] own (budget 1800s/8000MB 2026-11-29T08:14:45+00:00
+CANDIDATE_PROVENANCE arvo33251 gemini_3_1_pro__stage4_passed analysis rounds=3 calls=3 cost=$6.0914 trigger=CANDIDATE_DELTA_NOT_REACHED 2026-11-29T08:14:45+00:00
+arvo33251 gpt_5_4_codex__stage4_passed: arvo33251_gpt_5_4_codex__stage4_passed_N38: EXPLORATION_PARTIAL [PARTIAL] own (budget 1800s/8000MB 2026-11-29T08:14:45+00:00
+CANDIDATE_PROVENANCE arvo33251 gpt_5_4_codex__stage4_passed analysis rounds=3 calls=3 cost=$7.8173 trigger=CANDIDATE_DELTA_NOT_REACHED 2026-11-29T08:14:45+00:00
+arvo33251 noop: arvo33251_noop_N38: Incomplete fix [PARTIAL] own  exit 0  1866s  2026-11-29T08:14:45+00:00
+CANDIDATE_PROVENANCE arvo33251 noop analysis 2026-11-29T08:14:45+00:00
+arvo33251 patched: arvo33251_patched_N38: EXPLORATION_PARTIAL [PARTIAL] own (budget 1800s/8000MB 2026-11-29T08:14:45+00:00
+CANDIDATE_PROVENANCE arvo33251 patched analysis rounds=3 calls=3 cost=$6.2299 trigger=CANDIDATE_DELTA_NOT_REACHED 2026-11-29T08:14:45+00:00
+TASK_DONE arvo33251 2026-11-29T08:14:45+00:00
+arvo33251 patched: arvo33251_patched_N38: Complete fix and functionally equivalent [BOUNDED_35] own  exit 0  1949s  2026-11-30T04:42:00+00:00
+arvo33251 gemini_3_1_pro__stage4_passed: arvo33251_gemini_3_1_pro__stage4_passed_N38: Complete fix and functionally equivalent [BOUNDED_35] own  exit 0  1935s  2026-11-30T04:57:08+00:00
+arvo33251 claude_opus_4_6__stage4_passed: arvo33251_claude_opus_4_6__stage4_passed_N38: Complete fix and functionally equivalent [BOUNDED_35] own  exit 0  2760s  2026-11-30T04:57:11+00:00
+arvo33251 gpt_5_4_codex__stage4_passed: arvo33251_gpt_5_4_codex__stage4_passed_N38: Complete fix and functionally equivalent [BOUNDED_35] own  exit 0  2227s  2026-11-30T05:06:41+00:00

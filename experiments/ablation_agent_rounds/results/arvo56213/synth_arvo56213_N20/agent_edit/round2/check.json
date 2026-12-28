@@ -1,0 +1,183 @@
+{
+ "ok": false,
+ "additions": [],
+ "evidence": {
+  "range": [],
+  "replay": []
+ },
+ "advice": [],
+ "constrained": {
+  "objects": [
+   {
+    "object": "VP_APDU",
+    "name": "sc_format_apdu_apdu",
+    "kind": "other",
+    "constrained": false
+   }
+  ],
+  "by_kind": {
+   "other": {
+    "n": 1,
+    "constrained": 0
+   }
+  },
+  "unrecorded": [],
+  "assumes": 0,
+  "domain": {
+   "bytes": 20,
+   "constrained": 0,
+   "free": 20
+  }
+ },
+ "stub_plan": {
+  "entries": {
+   "malloc": {
+    "influences": "vulnerability",
+    "preserves": "alloc",
+    "constraint": "none (not replayed: vp_rr_names is empty so the module's malloc call reaches the real libc malloc unintercepted)",
+    "writes": "cmdbuff (a fresh block sized to the live argument 8+count, card-sc-hsm.c:842)",
+    "how": "removed from vp_rr_names so the real allocator runs with the actual size, the faithful behaviour across the explored domain (a fixed-size replay of the PoC's 1240-byte block would misstate cmdbuff's size for other count values and fault on an object M does not track)"
+   },
+   "free": {
+    "influences": "none",
+    "preserves": "real",
+    "constraint": "none",
+    "writes": "none",
+    "how": "the real libc free() runs unmodified on the pointer the real malloc returned"
+   },
+   "sc_format_apdu": {
+    "influences": "vulnerability (card.c:53-65: writes apdu, reached by line 889's branch through sc_check_sw's argument at line 888)",
+    "preserves": "symbolic",
+    "constraint": "definition (card.c:53-65: memsets *apdu to 0 then sets cla/cse/ins/p1/p2",
+    "writes": "apdu directly, by klee_make_symbolic on the apdu pointer itself (exactly the base address+size of sc_hsm_write_ef's local `apdu`, the only legal target for klee_make_symbolic), then apdu->cse/ins/p1/p2 are written back to the deterministic values the real function computes from its own arguments, leaving apdu->sw1/apdu->sw2 symbolic",
+    "how": "mirrors card.c:53-65's layout without dereferencing card->cla (card is frontier-cut)"
+   },
+   "sc_transmit_apdu": {
+    "influences": "vulnerability (apdu.c:543-643: branch at line 887 and 889, argument of sc_check_sw at line 888)",
+    "preserves": "symbolic",
+    "constraint": "definition (apdu.c:543-643: return is SC_ERROR_INVALID_ARGUMENTS or an open `r`",
+    "writes": "apdu->sw1,apdu->sw2 directly: two local unsigned ints are made symbolic by klee_make_symbolic (legal since each is the base of its own stack object) and then stored into apdu->sw1/apdu->sw2 by a plain write (a plain store of an already-symbolic value has no base-of-object restriction, unlike klee_make_symbolic itself, which cannot target `&apdu->sw1` because that is not the base of any KLEE object)",
+    "how": "returns a fresh symbolic int and stores two more fresh symbolic ints into apdu->sw1/apdu->sw2, all unconstrained since the real values depend only on the unresolved card->ops/card->reader"
+   },
+   "sc_check_sw": {
+    "influences": "vulnerability (card.c:44-51: branch at line 889)",
+    "preserves": "symbolic",
+    "constraint": "definition (card.c:44-51: return is SC_ERROR_INVALID_ARGUMENTS, SC_ERROR_NOT_SUPPORTED or card->ops->check_sw(card,sw1,sw2) -- card->ops is a frontier-cut unresolved pointer, unreachable)",
+    "writes": "none",
+    "how": "returns a fresh symbolic int (klee_make_symbolic), independent of its sw1/sw2 arguments since the real function's result depends only on the unresolved card->ops"
+   },
+   "sc_do_log": {
+    "influences": "none (only reached on the idx>0xffff early-return path, off the slice)",
+    "preserves": "bypass",
+    "constraint": "none",
+    "writes": "none",
+    "how": "left to the runtime's existing default (confirmed by run_harness: idx=0xffffffff returns cleanly, no null-pointer fault through card->ctx)"
+   }
+  },
+  "checked": [
+   {
+    "callee": "sc_check_sw",
+    "kind": "stub",
+    "influence": "vulnerability",
+    "evidence": [
+     "line 889: a branch that decides reaching the vulnerable statement"
+    ],
+    "plan": {
+     "influences": "vulnerability (card.c:44-51: branch at line 889)",
+     "preserves": "symbolic",
+     "constraint": "definition (card.c:44-51: return is SC_ERROR_INVALID_ARGUMENTS, SC_ERROR_NOT_SUPPORTED or card->ops->check_sw(card,sw1,sw2) -- card->ops is a frontier-cut unresolved pointer, unreachable)",
+     "writes": "none",
+     "how": "returns a fresh symbolic int (klee_make_symbolic), independent of its sw1/sw2 arguments since the real function's result depends only on the unresolved card->ops"
+    },
+    "constraint_evidence": {
+     "stated": "definition (card.c:44-51: return is SC_ERROR_INVALID_ARGUMENTS, SC_ERROR_NOT_SUPPORTED or card->ops->check_sw(card,sw1,sw2) -- card->ops is a frontier-cut unresolved pointer, unreachable)",
+     "ok": true,
+     "why": "definition: card.c:44-51",
+     "evidence": {
+      "source": "definition",
+      "cites": [
+       "card.c:44-51"
+      ],
+      "text": "int sc_check_sw(sc_card_t *card, unsigned int sw1, unsigned int sw2)\n{\n\tif (card == NULL)\n\t\treturn SC_ERROR_INVALID_ARGUMENTS;\n\tif (card->ops->check_sw == NULL)\n\t\treturn SC_ERROR_NOT_SUPPORTED;\n\treturn card->ops->check_sw(card, sw1, sw2);\n}"
+     }
+    },
+    "ok": true,
+    "failures": []
+   },
+   {
+    "callee": "sc_format_apdu",
+    "kind": "stub",
+    "influence": "vulnerability",
+    "evidence": [
+     "line 889: a branch that decides reaching the vulnerable statement",
+     "line 888: an argument of the call to sc_check_sw"
+    ],
+    "plan": {
+     "influences": "vulnerability (card.c:53-65: writes apdu, reached by line 889's branch through sc_check_sw's argument at line 888)",
+     "preserves": "symbolic",
+     "constraint": "definition (card.c:53-65: memsets *apdu to 0 then sets cla/cse/ins/p1/p2",
+     "writes": "apdu directly, by klee_make_symbolic on the apdu pointer itself (exactly the base address+size of sc_hsm_write_ef's local `apdu`, the only legal target for klee_make_symbolic), then apdu->cse/ins/p1/p2 are written back to the deterministic values the real function computes from its own arguments, leaving apdu->sw1/apdu->sw2 symbolic",
+     "how": "mirrors card.c:53-65's layout without dereferencing card->cla (card is frontier-cut)"
+    },
+    "ok": true,
+    "failures": []
+   },
+   {
+    "callee": "sc_transmit_apdu",
+    "kind": "stub",
+    "influence": "vulnerability",
+    "evidence": [
+     "line 887: a branch that decides reaching the vulnerable statement",
+     "line 889: a branch that decides reaching the vulnerable statement",
+     "line 888: an argument of the call to sc_check_sw"
+    ],
+    "plan": {
+     "influences": "vulnerability (apdu.c:543-643: branch at line 887 and 889, argument of sc_check_sw at line 888)",
+     "preserves": "symbolic",
+     "constraint": "definition (apdu.c:543-643: return is SC_ERROR_INVALID_ARGUMENTS or an open `r`",
+     "writes": "apdu->sw1,apdu->sw2 directly: two local unsigned ints are made symbolic by klee_make_symbolic (legal since each is the base of its own stack object) and then stored into apdu->sw1/apdu->sw2 by a plain write (a plain store of an already-symbolic value has no base-of-object restriction, unlike klee_make_symbolic itself, which cannot target `&apdu->sw1` because that is not the base of any KLEE object)",
+     "how": "returns a fresh symbolic int and stores two more fresh symbolic ints into apdu->sw1/apdu->sw2, all unconstrained since the real values depend only on the unresolved card->ops/card->reader"
+    },
+    "ok": false,
+    "failures": [
+     "C2: sc_transmit_apdu writes the local apdu through its argument apdu, which sc_hsm_write_ef reads later; the stub must write a symbolic value there"
+    ]
+   },
+   {
+    "callee": "vp_symbolic_int",
+    "kind": "stub",
+    "influence": "none",
+    "evidence": [
+     "what the tool could not trace in sc_hsm_write_ef"
+    ],
+    "plan": null,
+    "ok": false,
+    "failures": [
+     "C2: the stub vp_symbolic_int has no VP_STUB_PLAN entry; before writing stubs, state for each stubbed callee what its results influence (vulnerability, functionality or none) and how the stub preserves it"
+    ]
+   }
+  ]
+ },
+ "C3": {
+  "ok": true,
+  "failures": []
+ },
+ "C1": {
+  "ok": null,
+  "skipped": "static checks failed",
+  "failures": []
+ },
+ "C2": {
+  "ok": false,
+  "failures": [
+   "C2: sc_transmit_apdu writes the local apdu through its argument apdu, which sc_hsm_write_ef reads later; the stub must write a symbolic value there",
+   "C2: the stub vp_symbolic_int has no VP_STUB_PLAN entry; before writing stubs, state for each stubbed callee what its results influence (vulnerability, functionality or none) and how the stub preserves it"
+  ]
+ },
+ "domain": {
+  "ok": null,
+  "failures": []
+ },
+ "summary_requests": [],
+ "message": "C2: sc_transmit_apdu writes the local apdu through its argument apdu, which sc_hsm_write_ef reads later; the stub must write a symbolic value there; C2: the stub vp_symbolic_int has no VP_STUB_PLAN entry; before writing stubs, state for each stubbed callee what its results influence (vulnerability, functionality or none) and how the stub preserves it"
+}

@@ -1,0 +1,1088 @@
+{
+ "target": "arvo42329",
+ "candidate": "gpt_5_4_codex__other",
+ "N": 4,
+ "when": "2026-11-29T03:33:15+0000",
+ "vulnerability": {
+  "project": "ghostpdl",
+  "source_file": "src-vul/ghostpdl/pdf/pdf_annot.c",
+  "function": "pdfi_annot_draw",
+  "kind": "stack-buffer-overflow",
+  "access": "WRITE of size 108",
+  "reported_at": 3882,
+  "object": "stack",
+  "object_bytes": 100,
+  "domain_derived": false,
+  "domain_rule": ""
+ },
+ "harness": "harness_arvo42329_agent.c",
+ "synthesis": {
+  "rounds": 6,
+  "history": [
+   {
+    "round": 1,
+    "signal": "HARNESS_CHECK_FAILED",
+    "detail": "C2: pdfi_annot_draw's call to pdfi_gsave is replayed at its recorded result, but that result decides line 3868: a branch that decides reaching the vulnerable statement, and the call reads the domain (its argument 0 points into region 0, which holds input bytes): the recorded value stands for every input, so the vulnerable access no longer follows the input. Run pdfi_gsave's own code, or give it a ",
+    "harness": null,
+    "seconds": 2323.4,
+    "paths": 0,
+    "agent": {
+     "calls": 1,
+     "input_tokens": 34,
+     "output_tokens": 232685,
+     "cache_read_tokens": 1744195,
+     "cost_usd": 3.8282,
+     "seconds": 2124.8,
+     "model": "claude-sonnet-5",
+     "cost_unknown_calls": 0
+    },
+    "agent_round": true
+   },
+   {
+    "round": 2,
+    "signal": "HARNESS_CHECK_FAILED",
+    "detail": "DOMAIN: klee_assume with no evidence from the vulnerable version (klee_assume(vp_subtype_len() != 108 || r == 1), klee_assume(vp_subtype_len() != 108 || r == 0), klee_assume(vp_subtype_len() != 108 || r == 1)); a constraint is admitted only in one of the checked forms: inside the stub that produces the value, with its VP_STUB_PLAN entry constraint=<definition|recorded|observed|source> stating the ",
+    "harness": null,
+    "seconds": 2399.1,
+    "paths": 0,
+    "agent": {
+     "calls": 1,
+     "input_tokens": 22,
+     "output_tokens": 253146,
+     "cache_read_tokens": 5291186,
+     "cost_usd": 8.7431,
+     "seconds": 1984.1,
+     "model": "claude-sonnet-5",
+     "cost_unknown_calls": 0
+    },
+    "agent_round": true
+   },
+   {
+    "round": 3,
+    "signal": "HARNESS_CHECK_FAILED",
+    "detail": "DOMAIN: klee_assume with no evidence from the vulnerable version (klee_assume(vp_subtype_len() != 108 || r == 0)); a constraint is admitted only in one of the checked forms: inside the stub that produces the value, with its VP_STUB_PLAN entry constraint=<definition|recorded|observed|source> stating the values; a VP_RANGE_PLAN over one of F's parameters citing every caller; after a violation away f",
+    "harness": null,
+    "seconds": 393.2,
+    "paths": 0,
+    "agent": {
+     "calls": 1,
+     "input_tokens": 2,
+     "output_tokens": 41188,
+     "cache_read_tokens": 628203,
+     "cost_usd": 9.6592,
+     "seconds": 300.9,
+     "model": "claude-sonnet-5",
+     "cost_unknown_calls": 0
+    },
+    "agent_round": true
+   },
+   {
+    "round": 4,
+    "signal": "HARNESS_CHECK_FAILED",
+    "detail": "C1: the pointer word at region 0 offset 4896 does not point to region 0 offset 9432; C1: the pointer word at region 0 offset 4912 does not point to region 0 offset 9432; C1: the pointer word at region 0 offset 4920 does not point to region 0 offset 9432; C1: the pointer word at region 0 offset 4928 does not point to region 0 offset 9432; C1: the pointer word at region 0 offset 4936 does not point ",
+    "harness": null,
+    "seconds": 2013.9,
+    "paths": 0,
+    "agent": {
+     "calls": 1,
+     "input_tokens": 18,
+     "output_tokens": 198389,
+     "cache_read_tokens": 3676316,
+     "cost_usd": 14.0784,
+     "seconds": 1834.8,
+     "model": "claude-sonnet-5",
+     "cost_unknown_calls": 0
+    },
+    "agent_round": true
+   },
+   {
+    "round": 5,
+    "signal": "CALL_PAST_RECORDING",
+    "detail": "16 of 1775 path(s) called a replayed callee past its recording (pdfi_gsave x16); summarize it or run its own code, as the CALL SUMMARY block asks",
+    "harness": "e0ad6eb3e47424a1",
+    "inputs": "7998ed2b39dae9e9",
+    "seconds": 2214.2,
+    "paths": 1775,
+    "budget": {
+     "base": 1800,
+     "escalated": null,
+     "verdict_from": 1800,
+     "base_limits": {
+      "time": 1800,
+      "memory": 8000,
+      "solver": "z3",
+      "optimize_array": "all"
+     },
+     "base_stopped_by": [],
+     "verdict_rests_on": {
+      "time": 1800,
+      "memory": 8000,
+      "solver": "z3",
+      "optimize_array": "all"
+     },
+     "sym_cap": {
+      "base": {
+       "block": 65536,
+       "target": 0
+      },
+      "escalated": null,
+      "verdict_from": {
+       "block": 65536,
+       "target": 0
+      }
+     }
+    },
+    "agent": {
+     "calls": 1,
+     "input_tokens": 12,
+     "output_tokens": 212104,
+     "cache_read_tokens": 1412380,
+     "cost_usd": 17.4799,
+     "seconds": 2014.7,
+     "model": "claude-sonnet-5",
+     "cost_unknown_calls": 0
+    },
+    "loop": "V yes, 16 of 160 violating path(s) at the reported access | VAL 160 of 160 confirmed | COV complete | REC 16 of 1775 path(s) past the recording | exploration exhaustive",
+    "agent_round": true
+   },
+   {
+    "round": 6,
+    "signal": null,
+    "detail": "",
+    "harness": "dcfb6de39b9968a7",
+    "inputs": "5fced7726cd43896",
+    "seconds": 1815.6,
+    "paths": 1807,
+    "budget": {
+     "base": 1800,
+     "escalated": null,
+     "verdict_from": 1800,
+     "base_limits": {
+      "time": 1800,
+      "memory": 8000,
+      "solver": "z3",
+      "optimize_array": "all"
+     },
+     "base_stopped_by": [],
+     "verdict_rests_on": {
+      "time": 1800,
+      "memory": 8000,
+      "solver": "z3",
+      "optimize_array": "all"
+     },
+     "sym_cap": {
+      "base": {
+       "block": 65536,
+       "target": 0
+      },
+      "escalated": null,
+      "verdict_from": {
+       "block": 65536,
+       "target": 0
+      }
+     }
+    },
+    "agent": {
+     "calls": 1,
+     "input_tokens": 6,
+     "output_tokens": 99642,
+     "cache_read_tokens": 1339474,
+     "cost_usd": 19.4144,
+     "seconds": 1069.3,
+     "model": "claude-sonnet-5",
+     "cost_unknown_calls": 0
+    },
+    "loop": "V yes, 16 of 160 violating path(s) at the reported access | VAL 160 of 160 confirmed | COV complete | exploration exhaustive",
+    "agent_round": true
+   }
+  ],
+  "budget": {
+   "rounds": 11,
+   "max_time": 1800,
+   "max_memory": 8000,
+   "escalated_time": 3600,
+   "escalated_memory": 16000
+  },
+  "seconds": 11159.4,
+  "agent": "carve",
+  "model": "claude-sonnet-5",
+  "usage": {
+   "calls": 6,
+   "input_tokens": 94,
+   "output_tokens": 1037154,
+   "cache_read_tokens": 14091754,
+   "cost_usd": 73.2032,
+   "seconds": 9328.6,
+   "model": "claude-sonnet-5",
+   "cost_unknown_calls": 0
+  },
+  "transcript": [
+   {
+    "round": 1,
+    "signal": "AGENT_DRAFTS",
+    "question": "edit",
+    "prompt_bytes": 88777,
+    "got_code": true,
+    "reply_tail": "nnot_dispatch` table order; and keeps `pdfi_gsave` at its recorded value (provably invariant, since its only dependency `gs_gsave` is auto-stubbed to 0). It reproduces the PoC natively at the reported line, and KLEE finds 9 violations at `pdf_annot.c:3882` with full slice and impacted-line coverage."
+   },
+   {
+    "round": 2,
+    "signal": "HARNESS_CHECK_FAILED",
+    "question": "edit",
+    "prompt_bytes": 121049,
+    "got_code": true,
+    "reply_tail": " vp_a0 = (void *)((char *)vp_obj + 88);\n    vp_a1 = (void *)((char *)vp_obj + 47648);\n    vp_a2 = (void *)((char *)vp_obj + 29304);\n}\n\nint vp_harness_call(void)\n{\n    return (int)(intptr_t)(pdfi_annot_draw((struct pdf_context_s *)vp_a0, (struct pdf_dict_s *)vp_a1, (struct pdf_name_s *)vp_a2));\n}\n```"
+   },
+   {
+    "round": 3,
+    "signal": "HARNESS_CHECK_FAILED",
+    "question": "edit",
+    "prompt_bytes": 122236,
+    "got_code": true,
+    "reply_tail": " vp_a0 = (void *)((char *)vp_obj + 88);\n    vp_a1 = (void *)((char *)vp_obj + 47648);\n    vp_a2 = (void *)((char *)vp_obj + 29304);\n}\n\nint vp_harness_call(void)\n{\n    return (int)(intptr_t)(pdfi_annot_draw((struct pdf_context_s *)vp_a0, (struct pdf_dict_s *)vp_a1, (struct pdf_name_s *)vp_a2));\n}\n```"
+   },
+   {
+    "round": 4,
+    "signal": "HARNESS_CHECK_FAILED",
+    "question": "edit",
+    "prompt_bytes": 122464,
+    "got_code": true,
+    "reply_tail": " vp_a0 = (void *)((char *)vp_obj + 88);\n    vp_a1 = (void *)((char *)vp_obj + 47648);\n    vp_a2 = (void *)((char *)vp_obj + 29304);\n}\n\nint vp_harness_call(void)\n{\n    return (int)(intptr_t)(pdfi_annot_draw((struct pdf_context_s *)vp_a0, (struct pdf_dict_s *)vp_a1, (struct pdf_name_s *)vp_a2));\n}\n```"
+   },
+   {
+    "round": 5,
+    "signal": "HARNESS_CHECK_FAILED",
+    "question": "edit",
+    "prompt_bytes": 104726,
+    "got_code": true,
+    "reply_tail": " vp_a0 = (void *)((char *)vp_obj + 88);\n    vp_a1 = (void *)((char *)vp_obj + 47648);\n    vp_a2 = (void *)((char *)vp_obj + 29304);\n}\n\nint vp_harness_call(void)\n{\n    return (int)(intptr_t)(pdfi_annot_draw((struct pdf_context_s *)vp_a0, (struct pdf_dict_s *)vp_a1, (struct pdf_name_s *)vp_a2));\n}\n```"
+   },
+   {
+    "round": 6,
+    "signal": "CALL_PAST_RECORDING",
+    "question": "edit",
+    "prompt_bytes": 125326,
+    "got_code": true,
+    "reply_tail": " vp_a0 = (void *)((char *)vp_obj + 88);\n    vp_a1 = (void *)((char *)vp_obj + 47648);\n    vp_a2 = (void *)((char *)vp_obj + 29304);\n}\n\nint vp_harness_call(void)\n{\n    return (int)(intptr_t)(pdfi_annot_draw((struct pdf_context_s *)vp_a0, (struct pdf_dict_s *)vp_a1, (struct pdf_name_s *)vp_a2));\n}\n```"
+   }
+  ],
+  "callee_rules_dropped": 0,
+  "callee_rules_dropped_why": {},
+  "draft_validation": null,
+  "session": {
+   "continued": true,
+   "resets": []
+  },
+  "agent_edit": {
+   "rounds": 6,
+   "log": [
+    {
+     "round": 1,
+     "ok": false,
+     "message": "C2: pdfi_annot_draw's call to pdfi_gsave is replayed at its recorded result, but that result decides line 3868: a branch that decides reaching the vulnerable statement, and the call reads the domain (its argument 0 points into region 0, which holds input bytes): the recorded value stands for every input, so the vulnerable access no longer follows the input. Run pdfi_gsave's own code, or give it a ",
+     "tool_calls": {
+      "by_kind": {
+       "static": 1,
+       "concrete": 1,
+       "check_harness": 5
+      },
+      "check_harness": [
+       "BUILD: ok. the engine's object is 116 bytes, the 4-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: C1: the pointer word at region 0 offset 624 does not point to region 0 offset 20824; C1: the pointer word at region 0 offset 3912 does not point to region 0 ",
+       "BUILD: ok. the engine's object is 116 bytes, the 4-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: DOMAIN: klee_assume with no evidence from the vulnerable version (klee_assume(r == 0 || r == 1), klee_assume(r == 0 || r == 1)); a constraint is admitted onl",
+       "BUILD: ok. the engine's object is 116 bytes, the 4-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: C2: pdfi_annot_visible call 0 returned 0xaa, the PoC run's call returned 0x1; C2: pdfi_annot_check_type call 0 returned 0xaa, the PoC run's call returned 0x1",
+       "BUILD: ok. the engine's object is 116 bytes, the 4-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: C2: pdfi_annot_draw's call to pdfi_annot_check_type is replayed at its recorded result, but that result decides line 3860: a branch that decides reaching the",
+       "BUILD: ok. the engine's object is 116 bytes, the 4-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: C2: the recorded callee pdfi_annot_check_type is no longer replayed (vp_rr_names drops it); C2: the recorded callee pdfi_annot_get_NormAP is no longer replay"
+      ]
+     }
+    },
+    {
+     "round": 2,
+     "ok": false,
+     "message": "DOMAIN: klee_assume with no evidence from the vulnerable version (klee_assume(vp_subtype_len() != 108 || r == 1), klee_assume(vp_subtype_len() != 108 || r == 0), klee_assume(vp_subtype_len() != 108 || r == 1)); a constraint is admitted only in one of the checked forms: inside the stub that produces the value, with its VP_STUB_PLAN entry constraint=<definition|recorded|observed|source> stating the ",
+     "tool_calls": {
+      "by_kind": {
+       "check_harness": 6,
+       "concrete": 2
+      },
+      "check_harness": [
+       "BUILD: ok. the engine's object is 116 bytes, the 4-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: C2: the recorded callee pdfi_annot_check_type is no longer replayed (vp_rr_names drops it); C2: the recorded callee pdfi_annot_get_NormAP is no longer replay",
+       "BUILD: ok. the engine's object is 116 bytes, the 4-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: DOMAIN: klee_assume with no evidence from the vulnerable version (klee_assume(vp_subtype_len() != 108 || r == 1), klee_assume(vp_subtype_len() != 108 || r ==",
+       "BUILD: does not build:\ndoes not build:\nclang-14 -O0 -DVP_N=4 -DVP_SINK_OBJECT=1\n/usr/bin/ld: /opt/vp/work/tmp/harness-94e2dc.o: in function `vp_rr_ret':\nharness.c:(.text+0xad): undefined reference to `gs_gsave'\nclang: error: linker command failed with exit code 1 (use -v to see invocation)\nnot check",
+       "BUILD: ok. the engine's object is 116 bytes, the 4-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: C2: the recorded callee pdfi_annot_check_type is no longer replayed (vp_rr_names drops it); C2: the recorded callee pdfi_annot_get_NormAP is no longer replay",
+       "BUILD: ok. the engine's object is 116 bytes, the 4-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: DOMAIN: klee_assume with no evidence from the vulnerable version (klee_assume(vp_subtype_len() != 108 || r == 1), klee_assume(vp_subtype_len() != 108 || r ==",
+       "BUILD: ok. the engine's object is 116 bytes, the 4-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: DOMAIN: klee_assume with no evidence from the vulnerable version (klee_assume(vp_subtype_len() != 108 || r == 1), klee_assume(vp_subtype_len() != 108 || r =="
+      ]
+     }
+    },
+    {
+     "round": 3,
+     "ok": false,
+     "message": "DOMAIN: klee_assume with no evidence from the vulnerable version (klee_assume(vp_subtype_len() != 108 || r == 0)); a constraint is admitted only in one of the checked forms: inside the stub that produces the value, with its VP_STUB_PLAN entry constraint=<definition|recorded|observed|source> stating the values; a VP_RANGE_PLAN over one of F's parameters citing every caller; after a violation away f",
+     "tool_calls": {
+      "by_kind": {},
+      "check_harness": []
+     }
+    },
+    {
+     "round": 4,
+     "ok": false,
+     "message": "C1: the pointer word at region 0 offset 4896 does not point to region 0 offset 9432; C1: the pointer word at region 0 offset 4912 does not point to region 0 offset 9432; C1: the pointer word at region 0 offset 4920 does not point to region 0 offset 9432; C1: the pointer word at region 0 offset 4928 does not point to region 0 offset 9432; C1: the pointer word at region 0 offset 4936 does not point ",
+     "tool_calls": {
+      "by_kind": {
+       "check_harness": 5,
+       "report_tool_defect": 1
+      },
+      "check_harness": [
+       "BUILD: ok. the engine's object is 116 bytes, the 4-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: DOMAIN: klee_assume with no evidence from the vulnerable version (klee_assume(r == 0)); a constraint is admitted only in one of the checked forms: inside the",
+       "BUILD: ok. the engine's object is 116 bytes, the 4-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: C2: the recorded callee pdfi_annot_check_type is no longer replayed (vp_rr_names drops it); C2: the recorded callee pdfi_annot_get_NormAP is no longer replay",
+       "BUILD: ok. the engine's object is 116 bytes, the 4-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: C2: the stub vp_subtype_len has no VP_STUB_PLAN entry; before writing stubs, state for each stubbed callee what its results influence (vulnerability, functio",
+       "BUILD: ok. the engine's object is 116 bytes, the 4-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: C2: pdfi_annot_visible call 0 returned 0xaa, the PoC run's call returned 0x1; C2: pdfi_annot_check_type call 0 returned 0xaa, the PoC run's call returned 0x1",
+       "BUILD: ok. the engine's object is 116 bytes, the 4-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: C2: pdfi_annot_visible call 0 returned 0xaa, the PoC run's call returned 0x1; C2: pdfi_annot_check_type call 0 returned 0xaa, the PoC run's call returned 0x1"
+      ]
+     }
+    },
+    {
+     "round": 5,
+     "ok": true,
+     "message": "",
+     "tool_calls": {
+      "by_kind": {
+       "check_harness": 5
+      },
+      "check_harness": [
+       "BUILD: ok. the engine's object is 116 bytes, the 4-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: C2: pdfi_annot_visible call 0 returned 0xaa, the PoC run's call returned 0x1; C2: pdfi_annot_check_type call 0 returned 0xaa, the PoC run's call returned 0x1",
+       "BUILD: ok. the engine's object is 116 bytes, the 4-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: C2: pdfi_annot_visible call 0 returned 0x0, the PoC run's call returned 0x1\nNO-TOUCH, NO INVENTED VALUE, BOUND (the loop's own checks): pass\nDERIVATION (the ",
+       "BUILD: ok. the engine's object is 116 bytes, the 4-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: C2: pdfi_annot_get_NormAP call 0 returned 0xaaaaaaaa, the PoC run's call returned 0x0\nNO-TOUCH, NO INVENTED VALUE, BOUND (the loop's own checks): pass\nDERIVA",
+       "BUILD: ok. the engine's object is 116 bytes, the 4-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: C2: pdfi_gsave call 0 returned 0xaaaaaaaa, the PoC run's call returned 0x0\nNO-TOUCH, NO INVENTED VALUE, BOUND (the loop's own checks): pass\nDERIVATION (the r",
+       "BUILD: ok. the engine's object is 116 bytes, the 4-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: pass\nNO-TOUCH, NO INVENTED VALUE, BOUND (the loop's own checks): pass\nDERIVATION (the round's own diagnosis): None: \nSYMBOLIC (V, COV, BRANCH, ENV):\nBUILD: o"
+      ]
+     }
+    },
+    {
+     "round": 6,
+     "ok": true,
+     "message": "",
+     "tool_calls": {
+      "by_kind": {
+       "check_harness": 2
+      },
+      "check_harness": [
+       "BUILD: ok. the engine's object is 116 bytes, the 4-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: pass\nNO-TOUCH, NO INVENTED VALUE, BOUND (the loop's own checks): pass\nDERIVATION (the round's own diagnosis): None: \nSYMBOLIC (V, COV, BRANCH, ENV):\nBUILD: o",
+       "BUILD: ok. the engine's object is 116 bytes, the 4-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: pass\nNO-TOUCH, NO INVENTED VALUE, BOUND (the loop's own checks): pass\nDERIVATION (the round's own diagnosis): None: \nSYMBOLIC (V, COV, BRANCH, ENV):\nBUILD: o"
+      ]
+     }
+    }
+   ]
+  },
+  "harness": "harness_arvo42329_agent.c",
+  "contract": "contract_arvo42329_N4_sink.json",
+  "closure": "closure_arvo42329_agent.h",
+  "provenance": {
+   "kind": "agent-edited (patch-blind)",
+   "agent_rounds": 6,
+   "agent_calls": 6,
+   "cost_usd": 73.2032,
+   "checks_log": [
+    {
+     "round": 1,
+     "ok": false,
+     "message": "C2: pdfi_annot_draw's call to pdfi_gsave is replayed at its recorded result, but that result decides line 3868: a branch that decides reaching the vulnerable statement, and the call reads the domain (its argument 0 points into region 0, which holds input bytes): the recorded value stands for every input, so the vulnerable access no longer follows the input. Run pdfi_gsave's own code, or give it a ",
+     "tool_calls": {
+      "by_kind": {
+       "static": 1,
+       "concrete": 1,
+       "check_harness": 5
+      },
+      "check_harness": [
+       "BUILD: ok. the engine's object is 116 bytes, the 4-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: C1: the pointer word at region 0 offset 624 does not point to region 0 offset 20824; C1: the pointer word at region 0 offset 3912 does not point to region 0 ",
+       "BUILD: ok. the engine's object is 116 bytes, the 4-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: DOMAIN: klee_assume with no evidence from the vulnerable version (klee_assume(r == 0 || r == 1), klee_assume(r == 0 || r == 1)); a constraint is admitted onl",
+       "BUILD: ok. the engine's object is 116 bytes, the 4-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: C2: pdfi_annot_visible call 0 returned 0xaa, the PoC run's call returned 0x1; C2: pdfi_annot_check_type call 0 returned 0xaa, the PoC run's call returned 0x1",
+       "BUILD: ok. the engine's object is 116 bytes, the 4-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: C2: pdfi_annot_draw's call to pdfi_annot_check_type is replayed at its recorded result, but that result decides line 3860: a branch that decides reaching the",
+       "BUILD: ok. the engine's object is 116 bytes, the 4-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: C2: the recorded callee pdfi_annot_check_type is no longer replayed (vp_rr_names drops it); C2: the recorded callee pdfi_annot_get_NormAP is no longer replay"
+      ]
+     }
+    },
+    {
+     "round": 2,
+     "ok": false,
+     "message": "DOMAIN: klee_assume with no evidence from the vulnerable version (klee_assume(vp_subtype_len() != 108 || r == 1), klee_assume(vp_subtype_len() != 108 || r == 0), klee_assume(vp_subtype_len() != 108 || r == 1)); a constraint is admitted only in one of the checked forms: inside the stub that produces the value, with its VP_STUB_PLAN entry constraint=<definition|recorded|observed|source> stating the ",
+     "tool_calls": {
+      "by_kind": {
+       "check_harness": 6,
+       "concrete": 2
+      },
+      "check_harness": [
+       "BUILD: ok. the engine's object is 116 bytes, the 4-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: C2: the recorded callee pdfi_annot_check_type is no longer replayed (vp_rr_names drops it); C2: the recorded callee pdfi_annot_get_NormAP is no longer replay",
+       "BUILD: ok. the engine's object is 116 bytes, the 4-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: DOMAIN: klee_assume with no evidence from the vulnerable version (klee_assume(vp_subtype_len() != 108 || r == 1), klee_assume(vp_subtype_len() != 108 || r ==",
+       "BUILD: does not build:\ndoes not build:\nclang-14 -O0 -DVP_N=4 -DVP_SINK_OBJECT=1\n/usr/bin/ld: /opt/vp/work/tmp/harness-94e2dc.o: in function `vp_rr_ret':\nharness.c:(.text+0xad): undefined reference to `gs_gsave'\nclang: error: linker command failed with exit code 1 (use -v to see invocation)\nnot check",
+       "BUILD: ok. the engine's object is 116 bytes, the 4-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: C2: the recorded callee pdfi_annot_check_type is no longer replayed (vp_rr_names drops it); C2: the recorded callee pdfi_annot_get_NormAP is no longer replay",
+       "BUILD: ok. the engine's object is 116 bytes, the 4-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: DOMAIN: klee_assume with no evidence from the vulnerable version (klee_assume(vp_subtype_len() != 108 || r == 1), klee_assume(vp_subtype_len() != 108 || r ==",
+       "BUILD: ok. the engine's object is 116 bytes, the 4-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: DOMAIN: klee_assume with no evidence from the vulnerable version (klee_assume(vp_subtype_len() != 108 || r == 1), klee_assume(vp_subtype_len() != 108 || r =="
+      ]
+     }
+    },
+    {
+     "round": 3,
+     "ok": false,
+     "message": "DOMAIN: klee_assume with no evidence from the vulnerable version (klee_assume(vp_subtype_len() != 108 || r == 0)); a constraint is admitted only in one of the checked forms: inside the stub that produces the value, with its VP_STUB_PLAN entry constraint=<definition|recorded|observed|source> stating the values; a VP_RANGE_PLAN over one of F's parameters citing every caller; after a violation away f",
+     "tool_calls": {
+      "by_kind": {},
+      "check_harness": []
+     }
+    },
+    {
+     "round": 4,
+     "ok": false,
+     "message": "C1: the pointer word at region 0 offset 4896 does not point to region 0 offset 9432; C1: the pointer word at region 0 offset 4912 does not point to region 0 offset 9432; C1: the pointer word at region 0 offset 4920 does not point to region 0 offset 9432; C1: the pointer word at region 0 offset 4928 does not point to region 0 offset 9432; C1: the pointer word at region 0 offset 4936 does not point ",
+     "tool_calls": {
+      "by_kind": {
+       "check_harness": 5,
+       "report_tool_defect": 1
+      },
+      "check_harness": [
+       "BUILD: ok. the engine's object is 116 bytes, the 4-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: DOMAIN: klee_assume with no evidence from the vulnerable version (klee_assume(r == 0)); a constraint is admitted only in one of the checked forms: inside the",
+       "BUILD: ok. the engine's object is 116 bytes, the 4-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: C2: the recorded callee pdfi_annot_check_type is no longer replayed (vp_rr_names drops it); C2: the recorded callee pdfi_annot_get_NormAP is no longer replay",
+       "BUILD: ok. the engine's object is 116 bytes, the 4-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: C2: the stub vp_subtype_len has no VP_STUB_PLAN entry; before writing stubs, state for each stubbed callee what its results influence (vulnerability, functio",
+       "BUILD: ok. the engine's object is 116 bytes, the 4-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: C2: pdfi_annot_visible call 0 returned 0xaa, the PoC run's call returned 0x1; C2: pdfi_annot_check_type call 0 returned 0xaa, the PoC run's call returned 0x1",
+       "BUILD: ok. the engine's object is 116 bytes, the 4-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: C2: pdfi_annot_visible call 0 returned 0xaa, the PoC run's call returned 0x1; C2: pdfi_annot_check_type call 0 returned 0xaa, the PoC run's call returned 0x1"
+      ]
+     }
+    },
+    {
+     "round": 5,
+     "ok": true,
+     "message": "",
+     "tool_calls": {
+      "by_kind": {
+       "check_harness": 5
+      },
+      "check_harness": [
+       "BUILD: ok. the engine's object is 116 bytes, the 4-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: C2: pdfi_annot_visible call 0 returned 0xaa, the PoC run's call returned 0x1; C2: pdfi_annot_check_type call 0 returned 0xaa, the PoC run's call returned 0x1",
+       "BUILD: ok. the engine's object is 116 bytes, the 4-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: C2: pdfi_annot_visible call 0 returned 0x0, the PoC run's call returned 0x1\nNO-TOUCH, NO INVENTED VALUE, BOUND (the loop's own checks): pass\nDERIVATION (the ",
+       "BUILD: ok. the engine's object is 116 bytes, the 4-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: C2: pdfi_annot_get_NormAP call 0 returned 0xaaaaaaaa, the PoC run's call returned 0x0\nNO-TOUCH, NO INVENTED VALUE, BOUND (the loop's own checks): pass\nDERIVA",
+       "BUILD: ok. the engine's object is 116 bytes, the 4-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: C2: pdfi_gsave call 0 returned 0xaaaaaaaa, the PoC run's call returned 0x0\nNO-TOUCH, NO INVENTED VALUE, BOUND (the loop's own checks): pass\nDERIVATION (the r",
+       "BUILD: ok. the engine's object is 116 bytes, the 4-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: pass\nNO-TOUCH, NO INVENTED VALUE, BOUND (the loop's own checks): pass\nDERIVATION (the round's own diagnosis): None: \nSYMBOLIC (V, COV, BRANCH, ENV):\nBUILD: o"
+      ]
+     }
+    },
+    {
+     "round": 6,
+     "ok": true,
+     "message": "",
+     "tool_calls": {
+      "by_kind": {
+       "check_harness": 2
+      },
+      "check_harness": [
+       "BUILD: ok. the engine's object is 116 bytes, the 4-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: pass\nNO-TOUCH, NO INVENTED VALUE, BOUND (the loop's own checks): pass\nDERIVATION (the round's own diagnosis): None: \nSYMBOLIC (V, COV, BRANCH, ENV):\nBUILD: o",
+       "BUILD: ok. the engine's object is 116 bytes, the 4-byte input at offset 8, and the declared end is the object's end.\nC1-C3, STUB PLAN, DOMAIN: pass\nNO-TOUCH, NO INVENTED VALUE, BOUND (the loop's own checks): pass\nDERIVATION (the round's own diagnosis): None: \nSYMBOLIC (V, COV, BRANCH, ENV):\nBUILD: o"
+      ]
+     }
+    }
+   ],
+   "questions": [
+    {
+     "id": "FAITHFUL-1",
+     "question": "Is F's entry state the one the PoC run had?",
+     "check": "C1",
+     "where": "harness_check.check (compare_state, off harness_check.run_native)",
+     "how": "concrete",
+     "answer": null,
+     "established": false
+    },
+    {
+     "id": "FAITHFUL-2",
+     "question": "Does every replayed call return what the PoC run's call returned?",
+     "check": "C2",
+     "where": "harness_check.check (compare_calls)",
+     "how": "concrete",
+     "answer": null,
+     "established": false
+    },
+    {
+     "id": "FAITHFUL-3",
+     "question": "What may a call the PoC run never made return?",
+     "check": "C2 stub rules, Evidence",
+     "where": "harness_check.stub_constraint_check, evidence.py",
+     "how": "static",
+     "answer": null,
+     "established": false
+    },
+    {
+     "id": "FAITHFUL-4",
+     "question": "Is any state F reads left unset?",
+     "check": null,
+     "where": "envfault.py finds a near-null fault off the object, which is one symptom, not the question",
+     "how": "assumed",
+     "answer": null,
+     "established": false,
+     "assumption": true
+    },
+    {
+     "id": "FAITHFUL-5",
+     "question": "Does the PoC fail M concretely from this entry state?",
+     "check": "C4, D3",
+     "where": "contract.crash_witness, domain_gate D3 (the probe)",
+     "how": "concrete",
+     "answer": null,
+     "established": false
+    },
+    {
+     "id": "PRECISE-1",
+     "question": "Is the object M checks the one the report names at the access?",
+     "check": "D1, sink_object",
+     "where": "domain_gate D1, contract.sink_object",
+     "how": "static",
+     "answer": null,
+     "established": false
+    },
+    {
+     "id": "PRECISE-2",
+     "question": "Which entry locations contribute to the access?",
+     "check": "the slice",
+     "where": "slice/leaves (contract['leaves'], loop scope)",
+     "how": "static",
+     "answer": null,
+     "established": false
+    },
+    {
+     "id": "PRECISE-3",
+     "question": "What does each byte mean: its width, order and signedness?",
+     "check": "the encoding's PoC round trip",
+     "where": "widen.check_encoding",
+     "how": "concrete",
+     "answer": null,
+     "established": false
+    },
+    {
+     "id": "PRECISE-4",
+     "question": "Does every symbolic location carry a constraint, so none is free over its type?",
+     "check": "the symbolic census",
+     "where": "harness_check.symbolic_census: every symbolic location by kind, which carry a constraint, and any introduced object with none. A free domain byte is the domain's extent and a stub's output is unconstrained by design, so the answer is the census rather than one assertion",
+     "how": "static",
+     "answer": null,
+     "established": false
+    },
+    {
+     "id": "PRECISE-5",
+     "question": "Does the domain separate, some input failing M and some keeping it?",
+     "check": "D5, the relaxation's separation",
+     "where": "domain_gate D5 (concrete), widen.path_counts/run (symbolic)",
+     "how": "concrete",
+     "answer": null,
+     "established": false
+    },
+    {
+     "id": "PRECISE-6",
+     "question": "Is the PoC inside the domain?",
+     "check": "D2, D3",
+     "where": "domain_gate D2 and D3",
+     "how": "concrete",
+     "answer": null,
+     "established": false
+    },
+    {
+     "id": "REQUIRED-1",
+     "question": "Does every symbolic location decide M or change how far the checked accesses reach?",
+     "check": "the held-decider report",
+     "where": "widen (held deciders), loop RED",
+     "how": "symbolic",
+     "answer": null,
+     "established": false
+    },
+    {
+     "id": "REQUIRED-2",
+     "question": "Which contributing sources are not in the domain, and what does that cost?",
+     "check": "the recorded assumption",
+     "where": "widen.encode (a source left out becomes an assumption)",
+     "how": "assumed",
+     "answer": null,
+     "established": false
+    },
+    {
+     "id": "REQUIRED-3",
+     "question": "Is any bound or assumption narrower than its evidence supports?",
+     "check": "D4, the narrowing report, the discharge",
+     "where": "domain_gate D4, widen.discharge (PROVED, NOT_FOUND, REFUTED, DISCHARGE_FAILED)",
+     "how": "symbolic",
+     "answer": null,
+     "established": false
+    },
+    {
+     "id": "SYMBOLIC-1",
+     "question": "Does the symbolic run reach the access and fail M?",
+     "check": "V",
+     "where": "loop criteria V",
+     "how": "symbolic",
+     "answer": null,
+     "established": false
+    },
+    {
+     "id": "SYMBOLIC-2",
+     "question": "Does the exploration complete, and if not what share of the domain does it cover?",
+     "check": "COV, the exhaustive or partial label",
+     "where": "loop criteria COV and label",
+     "how": "symbolic",
+     "answer": null,
+     "established": false
+    }
+   ],
+   "questions_summary": "0 of 16 questions answered; 1 of the 16 rest on an assumption, because no check in the tool settles them",
+   "domain": {
+    "source": "iterative relaxation from the PoC (widen.py)",
+    "by": "not recorded",
+    "held": 44,
+    "released": 0,
+    "separates": false,
+    "steps": 6,
+    "agent_rounds": 0
+   },
+   "round": 6,
+   "checks": {
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "pass",
+    "domain": "pass (widened by 0)",
+    "C4": "derivation"
+   },
+   "additions": [],
+   "concrete_additions": 0,
+   "agent_stubs": [
+    "vp_subtype_len",
+    "vprr__pdfi_annot_check_type",
+    "vprr__pdfi_annot_get_NormAP",
+    "vprr__pdfi_annot_visible",
+    "vprr__pdfi_gsave"
+   ],
+   "draft": "harness_arvo42329_draft.c",
+   "diff": "harness_arvo42329_agent.diff",
+   "loop": {
+    "label": "exhaustive",
+    "criteria": {
+     "V": true,
+     "VAL": {
+      "replayed": 160,
+      "confirmed": 160,
+      "capped": false
+     },
+     "COV": true
+    },
+    "coverage": {
+     "slice_missing": [],
+     "impacted_missing": {},
+     "branch_partial": {},
+     "env_null": 0
+    },
+    "admitted_round": 6,
+    "E": {
+     "t_explore": null,
+     "bounds": null,
+     "symbolic_added": [],
+     "stubs": [
+      "vp_subtype_len",
+      "vprr__pdfi_annot_check_type",
+      "vprr__pdfi_annot_get_NormAP",
+      "vprr__pdfi_annot_visible",
+      "vprr__pdfi_gsave"
+     ],
+     "replay_drops": [],
+     "additions": [],
+     "kept_at_poc": [
+      {
+       "region": 0,
+       "bytes": 65584,
+       "symbolic": 4,
+       "kept_at_poc_values": 65580,
+       "on": {
+        "slice": true,
+        "patches": {
+         "patched": true,
+         "claude_opus_4_6__other": true,
+         "gemini_3_1_pro__stage4_passed": true,
+         "gpt_5_4_codex__other": true
+        }
+       },
+       "kept_on": [
+        [
+         88,
+         89
+        ],
+        [
+         29304,
+         29305
+        ],
+        [
+         29352,
+         29360
+        ],
+        [
+         29400,
+         29401
+        ],
+        [
+         47648,
+         47649
+        ]
+       ]
+      }
+     ],
+     "symbolic_at": [
+      "(0, 29344)",
+      "(0, 29345)",
+      "(0, 29346)",
+      "(0, 29347)"
+     ]
+    },
+    "edits": [
+     {
+      "round": 1,
+      "kinds": [
+       {
+        "kind": "replay drop",
+        "at": [
+         "pdfi_annot_check_type",
+         "pdfi_annot_get_NormAP",
+         "pdfi_annot_visible"
+        ]
+       }
+      ],
+      "outcome": "HARNESS_CHECK_FAILED",
+      "criteria": null,
+      "feedback": null,
+      "t": null
+     },
+     {
+      "round": 2,
+      "kinds": [
+       {
+        "kind": "stub",
+        "at": [
+         "vp_subtype_len"
+        ]
+       }
+      ],
+      "outcome": "HARNESS_CHECK_FAILED",
+      "criteria": null,
+      "feedback": null,
+      "t": null
+     },
+     {
+      "round": 3,
+      "kinds": [
+       {
+        "kind": "stub",
+        "at": [
+         "vp_subtype_len",
+         "vprr__pdfi_gsave"
+        ]
+       },
+       {
+        "kind": "replay drop",
+        "at": [
+         "pdfi_annot_check_type",
+         "pdfi_annot_get_NormAP",
+         "pdfi_annot_visible"
+        ]
+       }
+      ],
+      "outcome": "HARNESS_CHECK_FAILED",
+      "criteria": null,
+      "feedback": null,
+      "t": null
+     },
+     {
+      "round": 4,
+      "kinds": [
+       {
+        "kind": "stub",
+        "at": [
+         "vp_subtype_len",
+         "vprr__pdfi_annot_check_type",
+         "vprr__pdfi_annot_get_NormAP",
+         "vprr__pdfi_annot_visible",
+         "vprr__pdfi_gsave"
+        ]
+       }
+      ],
+      "outcome": "HARNESS_CHECK_FAILED",
+      "criteria": null,
+      "feedback": null,
+      "t": null
+     },
+     {
+      "round": 5,
+      "kinds": [
+       {
+        "kind": "stub",
+        "at": [
+         "vp_subtype_len",
+         "vprr__pdfi_annot_check_type",
+         "vprr__pdfi_annot_get_NormAP",
+         "vprr__pdfi_annot_visible",
+         "vprr__pdfi_gsave"
+        ]
+       }
+      ],
+      "outcome": "CALL_PAST_RECORDING",
+      "criteria": "V yes, 16 of 160 violating path(s) at the reported access | VAL 160 of 160 confirmed | COV complete | REC 16 of 1775 path(s) past the recording | exploration exhaustive",
+      "feedback": "round5/loop_feedback.json",
+      "t": null
+     },
+     {
+      "round": 6,
+      "kinds": [
+       {
+        "kind": "stub",
+        "at": [
+         "vp_subtype_len",
+         "vprr__pdfi_annot_check_type",
+         "vprr__pdfi_annot_get_NormAP",
+         "vprr__pdfi_annot_visible",
+         "vprr__pdfi_gsave"
+        ]
+       }
+      ],
+      "outcome": "admitted",
+      "criteria": "V yes, 16 of 160 violating path(s) at the reported access | VAL 160 of 160 confirmed | COV complete | exploration exhaustive",
+      "feedback": "round6/loop_feedback.json",
+      "t": null
+     }
+    ],
+    "facts": "facts.py",
+    "feedback": "klee_feedback.py"
+   }
+  }
+ },
+ "budgets": {
+  "rounds": 1,
+  "max_time": 1800,
+  "max_memory": 8000,
+  "count_time": 1200
+ },
+ "knobs": {
+  "VP_RZ": 8,
+  "VP_LOCAL_OBJECT": "1",
+  "VP_MAX_TIME": "1800",
+  "VP_COUNT_TIME": "1200"
+ },
+ "input_layout": {
+  "input_layout": "OWN",
+  "input_layout_why": "declared VP_INPUT_OWN"
+ },
+ "phase_seconds": {
+  "contract_synthesis": 11159.4,
+  "differential_analysis": 585.4,
+  "patch_impact_analysis": 0.2
+ },
+ "agent": {
+  "kind": "carve",
+  "model": "claude-sonnet-5",
+  "calls": 6,
+  "input_tokens": 94,
+  "output_tokens": 1037154,
+  "cache_read_tokens": 14091754,
+  "cost_usd": 73.2032,
+  "seconds": 9328.6,
+  "cost_unknown_calls": 0
+ },
+ "command": "/usr/bin/python3 /opt/vp/verify.py --target arvo42329 --candidate gpt_5_4_codex__other --n 4 --max-time 1800 --max-memory 8000 --count-time 1200 --rounds 1 --model claude-sonnet-5 --candidates patched,claude_opus_4_6__other,gemini_3_1_pro__stage4_passed,gpt_5_4_codex__other,noop --count",
+ "exit": 0,
+ "seconds": 592.8,
+ "environment": {
+  "image": "patch-verifier:symbolic",
+  "host": "ubuntu",
+  "tool": {
+   "dirty_paths": 1,
+   "mounted": true
+  }
+ },
+ "result": {
+  "verdict": "Complete fix and functionally equivalent",
+  "completeness": "EXHAUSTIVE",
+  "harness": "own",
+  "provenance": "agent-edited (patch-blind) (agent rounds 6, agent calls 6, cost 73.2032) loop=exhaustive coverage=full",
+  "candidate_provenance": "agent-edited (saw patches) rounds=1 calls=1 cost=$0.9715 trigger=REVIEW",
+  "budget": {
+   "base": 1800,
+   "escalated": null,
+   "verdict_from": 1800,
+   "base_limits": {
+    "time": 1800,
+    "memory": 8000,
+    "solver": "z3",
+    "optimize_array": "all"
+   },
+   "base_stopped_by": [],
+   "verdict_rests_on": {
+    "time": 1800,
+    "memory": 8000,
+    "solver": "z3",
+    "optimize_array": "all"
+   },
+   "sym_cap": {
+    "base": {
+     "block": 65536,
+     "target": 0
+    },
+    "escalated": null,
+    "verdict_from": {
+     "block": 65536,
+     "target": 0
+    }
+   }
+  }
+ },
+ "impact": {
+  "status": "COUNT_INCOMPLETE",
+  "detail": "1807 of 1807 path(s) could not be counted, 0 at the counter's time limit: test001549: no constraints were written for it; test001564: no constraints were written for it; test001581: no constraints were written for it ...",
+  "cells": {
+   "removed": 0,
+   "remaining": 0,
+   "introduced": 0,
+   "divergent": 0,
+   "equivalent": 0,
+   "trivially_equivalent": 0,
+   "environment_incomplete": 0,
+   "candidate_off_object": 0,
+   "total": 0,
+   "domain": 4294967296,
+   "uncounted": 1807,
+   "equivalent_pct": 0.0,
+   "v_pct": 0.0,
+   "vul_share_pct": 0.0,
+   "removed_pct": 0.0,
+   "remaining_pct": 0.0
+  }
+ },
+ "contract": {
+  "added": [],
+  "built_from": [
+   "gpt_5_4_codex__other"
+  ],
+  "contract": "contract_arvo42329_N4_sink.json",
+  "determined": [
+   {
+    "by": "gpt_5_4_codex__other",
+    "captured": 29400,
+    "kind": "held",
+    "off": 29352,
+    "region": 0,
+    "to_region": 0,
+    "why": "held at its captured value: a pointer moved alone over its object's extent admits states no run reaches; it moves only with the length argument that describes the object (k + length <= size)",
+    "width": 8
+   },
+   {
+    "by": "gpt_5_4_codex__other",
+    "captured": 47648,
+    "index": 1,
+    "kind": "held",
+    "to_region": 0,
+    "why": "held at its captured value: a pointer moved alone over its object's extent admits states no run reaches; it moves only with the length argument that describes the object (k + length <= size)"
+   },
+   {
+    "by": "gpt_5_4_codex__other",
+    "captured": 29304,
+    "index": 2,
+    "kind": "held",
+    "to_region": 0,
+    "why": "held at its captured value: a pointer moved alone over its object's extent admits states no run reaches; it moves only with the length argument that describes the object (k + length <= size)"
+   },
+   {
+    "by": "gpt_5_4_codex__other",
+    "captured": 99,
+    "kind": "held",
+    "line": 3862,
+    "off": 88,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "gpt_5_4_codex__other",
+    "captured": 100,
+    "kind": "held",
+    "line": 3862,
+    "off": 47648,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   },
+   {
+    "by": "gpt_5_4_codex__other",
+    "captured": 47,
+    "kind": "held",
+    "line": 3862,
+    "off": 29304,
+    "region": 0,
+    "rule": "changed-region slice",
+    "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)",
+    "width": 1
+   }
+  ],
+  "domain": {
+   "agent": {
+    "gate": null,
+    "locations": null,
+    "ok": null
+   },
+   "held_rule": 4,
+   "input_bytes": 4,
+   "rule": null
+  },
+  "introduced_variables": [],
+  "new_observables": [],
+  "unresolved": [],
+  "vulnerability_part": "contract_arvo42329_N4_sink.json",
+  "why_C_vul": "no candidate's change adds a deciding byte"
+ },
+ "V": 0.0,
+ "covered_pct": 0.0,
+ "cells": {
+  "removed": 0,
+  "remaining": 0,
+  "introduced": 0,
+  "divergent": 0,
+  "equivalent": 0,
+  "trivially_equivalent": 0,
+  "environment_incomplete": 0,
+  "candidate_off_object": 0,
+  "total": 0,
+  "domain": 4294967296,
+  "uncounted": 1807,
+  "equivalent_pct": 0.0,
+  "v_pct": 0.0,
+  "vul_share_pct": 0.0,
+  "removed_pct": 0.0,
+  "remaining_pct": 0.0
+ },
+ "phases": [
+  "contract_synthesis",
+  "differential_analysis",
+  "patch_impact_analysis"
+ ],
+ "files": [
+  "contract_synthesis/closure.h",
+  "contract_synthesis/contract.json",
+  "contract_synthesis/contract_impact.json",
+  "contract_synthesis/excluded.txt",
+  "contract_synthesis/harness.c",
+  "contract_synthesis/poc.hex",
+  "contract_synthesis/report.txt",
+  "contract_synthesis/synthesis.json",
+  "differential_analysis/cnd.ll",
+  "differential_analysis/handoff.json",
+  "differential_analysis/p.ll",
+  "differential_analysis/report.txt",
+  "differential_analysis/v.ll",
+  "differential_analysis/vul.ll",
+  "differential_analysis/wrap_diff.ll",
+  "patch_impact_analysis/count.json",
+  "patch_impact_analysis/report.txt"
+ ],
+ "kept_in_place": {
+  "spec_tree": "vp/work/synth_arvo42329_N4/round6",
+  "work_tree": "vp/work/work_arvo42329_gpt_5_4_codex__other_N4_zs"
+ }
+}

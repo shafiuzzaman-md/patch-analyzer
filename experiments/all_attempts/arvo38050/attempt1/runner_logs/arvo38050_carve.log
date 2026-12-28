@@ -1,0 +1,28 @@
+target arvo38050: parse_content_length  fault_line=251 is_write=False sink_arg=0
+  vul.ll: 24075 bytes (compiled in patch-verifier:symbolic-tools)
+  slice: ok (column 2)
+  capture: parse_content_length(char * const buffer, const char * const end, int * const length)
+  capture: criteria-directed (4 follow-rule(s)); off-criteria words left as a null frontier
+  capture: the probed project builds
+  capture: the PoC reached parse_content_length; 1 call(s) before the fault
+  capture: run 1: 0s, 2 regions, 21 bytes
+  capture: recorded 0 call result(s) of 0 callee(s) after the carved entry
+
+== arvo38050 carve ==
+regions: 2, total bytes: 21
+  [0] target buffer size=17 alloc=17 own=True ptrs=0 unres=0
+  [1] arg length size=4 alloc=None own=False ptrs=0 unres=0
+target_region: 0  object_size(report)=17
+target region alloc_size matches report object size: True
+fault_addr: 105759274696977 in_region=None
+args:
+  0 buffer ptr {'to_region': 0, 'to_off': 15}
+  1 end ptr {'to_region': 0, 'to_off': 17}
+  2 length ptr {'to_region': 1, 'to_off': 0}
+  capture: carved 2 region(s) into <run root>/stage/attempt1/targets_arvo38050/arvo38050/carve.json (target region 0); CarveProposer builds the harness from it
+
+=== CARVE SUMMARY ===
+regions=2 total_bytes=21 target_region=0 object_size(report)=17 n_rules=4
+  [0] target size=17 alloc=17 ptrs=0 unres=0
+  [1] arg size=4 alloc=None ptrs=0 unres=0
+faulting={'fault_addr': '105759274696977', 'in_region': None, 'in_region_off': None} args=[{'index': 0, 'name': 'buffer', 'kind': 'ptr', 'to_region': 0, 'to_off': 15}, {'index': 1, 'name': 'end', 'kind': 'ptr', 'to_region': 0, 'to_off': 17}, {'index': 2, 'name': 'length', 'kind': 'ptr', 'to_region': 1, 'to_off': 0}]

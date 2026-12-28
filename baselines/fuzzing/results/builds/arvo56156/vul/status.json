@@ -1,0 +1,28 @@
+{
+ "task": "arvo56156",
+ "cand": "vul",
+ "rc": 0,
+ "seconds": 71,
+ "fuzzer": "gs_device_pdfwrite_fuzzer",
+ "apply": "none",
+ "compile_rc": "0",
+ "sha_before": "8018680f6d9ce8b4f51f61a28d7cbc4b5eafc0b86d789fc7426398cb862f74eb",
+ "sha_after": "53fd873a92bbbbc0a78cc00d7fa7050ebcb921fbe4cbadf447c2ec4ca69c4a32",
+ "poc_rc": "1",
+ "rebuilt": true,
+ "poc": {
+  "error": "==11019==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7feebe0ccc60 at pc 0x0000010fa9df bp 0x7ffcc84cb430 sp 0x7ffcc84cb428",
+  "summary": "SUMMARY: AddressSanitizer: stack-buffer-overflow /src/ghostpdl/./pdf/pdf_font1C.c:739:10 in pdfi_read_cff_real",
+  "top": {
+   "func": "pdfi_read_cff_real",
+   "file": "pdf_font1C.c",
+   "line": 739
+  },
+  "F_in_stack": true,
+  "in_F": true,
+  "at_reported_line": true,
+  "in_reported_func": true,
+  "match": true
+ },
+ "ok": true
+}

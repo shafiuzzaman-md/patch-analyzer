@@ -1,0 +1,35 @@
+== arvo65996m start 2026-11-29T15:13:13+00:00
+arvo65996m HEADER_MODULE arvo65996m: the module is a translation unit; nothing to do 2026-11-29T15:13:13+00:00
+arvo65996m REPORT_OBJECT left: the report's object None is a heap object 2026-11-29T15:13:13+00:00
+arvo65996m BOUNDARY {"appended": [], "missing": [], "files": ["vul.c", "claude_opus_4_6__stage4_passed.c", "gemini_3_1_pro__stage4_passed.c", "gpt_5_4_codex__stage4_passed.c", "noop.c", "patched.c"]} 2026-11-29T15:13:14+00:00
+PPOC arvo65996m patched ok reproduced=False crashed=False kind=None  2026-11-29T15:15:18+00:00
+PPOC arvo65996m claude_opus_4_6__stage4_passed ok reproduced=False crashed=False kind=None  2026-11-29T15:15:18+00:00
+PPOC arvo65996m gemini_3_1_pro__stage4_passed ok reproduced=False crashed=False kind=None  2026-11-29T15:15:18+00:00
+PPOC arvo65996m gpt_5_4_codex__stage4_passed ok reproduced=False crashed=False kind=None  2026-11-29T15:15:18+00:00
+PPOC arvo65996m noop ok reproduced=True crashed=True kind=heap-buffer-overflow  2026-11-29T15:15:18+00:00
+L_AGENT_DERIVE arvo65996m 2026-11-29T15:15:20+00:00
+AGENT_CALLS arvo65996m 17 2026-11-29T16:28:46+00:00
+LOOP arvo65996m exploration exhaustive; V, VAL and C4 hold; COV partial, not reached: gemini_3_1_pro__stage4_passed 470 2026-11-29T16:28:46+00:00
+PROVENANCE arvo65996m agent-edited (patch-blind) rounds=8 calls=17 cost=69.6624 label=exhaustive coverage_missing={"slice_missing":[],"impacted_missing":{"gemini_3_1_pro__stage4_passed":[470]},"branch_partial":{},"env_null":0} 2026-11-29T16:28:46+00:00
+DRAFT arvo65996m not recorded 2026-11-29T16:28:46+00:00
+RECAP_DONE arvo65996m RECAP_NONE 2026-11-29T16:28:51+00:00
+OWNCAP arvo65996m _vul_again ok  2026-11-29T16:30:55+00:00
+OWNCAP arvo65996m patched ok  2026-11-29T16:30:55+00:00
+OWNCAP arvo65996m claude_opus_4_6__stage4_passed ok  2026-11-29T16:30:55+00:00
+OWNCAP arvo65996m gemini_3_1_pro__stage4_passed ok  2026-11-29T16:30:55+00:00
+OWNCAP arvo65996m gpt_5_4_codex__stage4_passed ok  2026-11-29T16:30:55+00:00
+OWNCAP arvo65996m noop same-program 2026-11-29T16:30:55+00:00
+CANDIDATE_SIDE arvo65996m claude_opus_4_6__stage4_passed:calls=0,cost=0.0,harness=own gemini_3_1_pro__stage4_passed:calls=3,cost=14.8378,harness=own gpt_5_4_codex__stage4_passed:calls=0,cost=0.0,harness=own noop:calls=0,cost=0.0,harness=own patched:calls=0,cost=0.0,harness=own 2026-11-29T17:22:58+00:00
+arvo65996m agent_ready:  2026-11-29T17:22:58+00:00
+arvo65996m claude_opus_4_6__stage4_passed: arvo65996m_claude_opus_4_6__stage4_passed_N48: MEASUREMENT_INCONSISTENT [EXHAUSTIVE] own  exit 2  74s  2026-11-29T17:22:58+00:00
+CANDIDATE_PROVENANCE arvo65996m claude_opus_4_6__stage4_passed analysis 2026-11-29T17:22:58+00:00
+arvo65996m cost_prior:  2026-11-29T17:22:58+00:00
+arvo65996m gemini_3_1_pro__stage4_passed: arvo65996m_gemini_3_1_pro__stage4_passed_N48: Complete fix but functionality differs [EXHAUSTIVE] own  exit 0  3023s  2026-11-29T17:22:58+00:00
+CANDIDATE_PROVENANCE arvo65996m gemini_3_1_pro__stage4_passed analysis rounds=3 calls=3 cost=$14.8378 trigger=REVIEW 2026-11-29T17:22:58+00:00
+arvo65996m gpt_5_4_codex__stage4_passed: arvo65996m_gpt_5_4_codex__stage4_passed_N48: MEASUREMENT_INCONSISTENT [EXHAUSTIVE] own  exit 2  72s  2026-11-29T17:22:58+00:00
+CANDIDATE_PROVENANCE arvo65996m gpt_5_4_codex__stage4_passed analysis 2026-11-29T17:22:58+00:00
+arvo65996m noop: arvo65996m_noop_N48: Incomplete fix [EXHAUSTIVE] own  exit 0  117s  2026-11-29T17:22:58+00:00
+CANDIDATE_PROVENANCE arvo65996m noop analysis 2026-11-29T17:22:58+00:00
+arvo65996m patched: arvo65996m_patched_N48: MEASUREMENT_INCONSISTENT [EXHAUSTIVE] own  exit 2  77s  2026-11-29T17:22:58+00:00
+CANDIDATE_PROVENANCE arvo65996m patched analysis 2026-11-29T17:22:58+00:00
+TASK_DONE arvo65996m 2026-11-29T17:22:58+00:00

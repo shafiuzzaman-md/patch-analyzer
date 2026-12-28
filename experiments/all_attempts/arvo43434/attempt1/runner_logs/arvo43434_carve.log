@@ -1,0 +1,36 @@
+target arvo43434: evax_bfd_print_dst  fault_line=7260 is_write=False sink_arg=0
+  vul.ll: 3316365 bytes (compiled in patch-verifier:symbolic-tools)
+  slice: ok (column 42)
+  capture: 0 rule(s) from F's callees' reads (Step 9), 0 from F's own reads on every path (Step 10); callee_rules_dropped=12 (depth 12)
+  capture: evax_bfd_print_dst(struct bfd * abfd, unsigned int dst_size, FILE * file)
+  capture: criteria-directed (2 follow-rule(s)); off-criteria words left as a null frontier
+  capture: the compiler crashed building the probe; building again
+  capture: the compiler crashed building the probe; building again
+  capture: the probed project builds
+  capture: the PoC reached evax_bfd_print_dst; 1 call(s) before the fault
+  capture: run 1: 0s, 2 regions, 520 bytes
+  capture: 1 pointer word(s) name a function of the program
+  capture: the reported object is a block F got from a callee ({'name': '_bfd_malloc_and_read', 'seq': 0}), region 2
+  capture: the results' trees bounded to F's reads: 5 of 5 recorded byte(s) kept; as recorded: _bfd_malloc_and_read
+  capture: recorded 13 call result(s) of 12 callee(s) after the carved entry
+
+== arvo43434 carve ==
+regions: 3, total bytes: 525
+  [0] target abfd size=304 alloc=304 own=True ptrs=2 unres=11
+  [1] arg file size=216 alloc=None own=False ptrs=0 unres=9
+  [2] target size=5 alloc=5 own=True ptrs=0 unres=0
+target_region: 2  object_size(report)=5
+target region alloc_size matches report object size: True
+fault_addr: 105690555220021 in_region=None
+args:
+  0 abfd ptr {'to_region': 0, 'to_off': 0}
+  2 file ptr {'to_region': 1, 'to_off': 0}
+  1 dst_size int {'value': 45568}
+  capture: carved 3 region(s) into <run root>/stage/attempt1/targets_arvo43434/arvo43434/carve.json (target region 2); CarveProposer builds the harness from it
+
+=== CARVE SUMMARY ===
+regions=3 total_bytes=525 target_region=2 object_size(report)=5 n_rules=2
+  [0] target size=304 alloc=304 ptrs=2 unres=11
+  [1] arg size=216 alloc=None ptrs=0 unres=9
+  [2] target size=5 alloc=5 ptrs=0 unres=0
+faulting={'fault_addr': '105690555220021', 'in_region': None, 'in_region_off': None} args=[{'index': 0, 'name': 'abfd', 'kind': 'ptr', 'to_region': 0, 'to_off': 0}, {'index': 2, 'name': 'file', 'kind': 'ptr', 'to_region': 1, 'to_off': 0}, {'index': 1, 'name': 'dst_size', 'kind': 'int', 'value': 45568}]

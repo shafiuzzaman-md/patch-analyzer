@@ -1,0 +1,20 @@
+[1] boundary: the program's own pe_get_directory_entry, pe_rva_to_offset appended to 6 file(s)
+[1] contract already admitted, reusing contract_arvo20800_N48_sink.json
+
+[1] C: extending contract_arvo20800_N48_sink.json once with the bytes 1 candidate(s)' changes decide on
+[1] C: noop: unchanged program
+[1] C: no candidate changes the function, so C is C_vul
+[1] C: noop is judged on contract_arvo20800_N48_sink.json
+[1] PoC on the candidate: the report reproduces (heap-buffer-overflow in pe_parse_debug_directory): Incomplete fix, witnessed by the PoC
+
+contract for pe_parse_debug_directory  (harness harness_arvo20800_agent.c, admitted: True)
+  bound         (not found)
+  exploration   412 paths, completed: True
+  domain        None of 39402006196394479212279040100143613805079739270465446667948293404245721771497210611414266254884915640806627990306816 48-byte inputs admitted, None excluded, counted: True
+  coverage      39 of 47 blocks
+  poc           b'\xf5\x10\x00\x00\x00\x00\x00\x00\xf7\x10\x00\x00\x00\x00\x00\x00MZ!\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00': faulted True, declared bound fired True
+  violation        present True, on 1 path(s)
+  validation    bound fires on 1 of 412 replayed, missed 0, spurious 0
+  stubs         4 function(s) the module never defines, stood in: yr_object_set_string, yr_object_create, fprintf, yr_object_function_create
+  closure       2226 byte(s) from the agent: 2 macro(s), 0 type(s), 0 function(s)
+  synthesis     2 round(s): 1: COVERAGE_INCOMPLETE; 2: ADMITTED

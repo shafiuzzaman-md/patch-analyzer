@@ -1,0 +1,100 @@
+$ cd /opt/vp
+$ VP_TARGET=arvo44089v VP_SINK_OBJECT=1 /usr/bin/python3 /opt/vp/verify.py --target arvo44089v --candidate gemini_3_1_pro__stage4_passed --n 17 --max-time 1800 --max-memory 8000 --count-time 1200 --rounds 1 --model claude-sonnet-5 --candidates patched,claude_opus_4_6__stage4_passed,gemini_3_1_pro__stage4_passed,gpt_5_4_codex__stage4_passed,noop --count
+# 2026-12-04T03:25:01+0000  exit 0  1182.9s
+# ----------------------------------------------------------------------
+=== parse_primitive, candidate gemini_3_1_pro__stage4_passed, all 17-byte inputs ===
+
+[1] contract already admitted, reusing contract_arvo44089v_N17_sink.json
+
+[1] C: extending contract_arvo44089v_N17_sink.json once with the bytes 1 candidate(s)' changes decide on
+  domain agent: the gated plan of 17 deciding byte(s) from the run at another width does not fit this carve (D7: the plan names 17 location(s); at most 8 keep the exploration and the count tractable); the analysis's plan stands
+  relaxation: the PoC's values fail M natively through this harness 
+  relaxation step 1, the PoC path alone (every location held at its PoC value): violating (1 of 1 path(s) fail M)
+  relaxation step 2, free scan whole (region 3 offset 4, region 3 offset 5, region 3 offset 6, region 3 offset 7, region 3 offset 8, region 3 offset 9, region 3 offset 10, region 3 offset 11, region 3 offset 12, region 3 offset 13, region 3 offset 14, region 3 offset 15, region 3 offset 16, region 3 offset 17, region 3 offset 18, region 3 offset 19): violating (2 of 3 path(s) fail M)
+  relaxation step 3, free captured whole (region 2 offset 0, region 2 offset 1, region 2 offset 2, region 2 offset 3): violating (3 of 6 path(s) fail M)
+  relaxation step 4, free scan whole (region 3 offset 20, region 3 offset 21, region 3 offset 22, region 3 offset 23): violating (7 of 10 path(s) fail M)
+  relaxation step 5, free scan whole (region 3 offset 0, region 3 offset 1, region 3 offset 2, region 3 offset 3): violating (7 of 11 path(s) fail M)
+  relaxation step 6, free scan whole (region 0 offset 0): violating (8 of 17 path(s) fail M)
+  relaxation: 29 deciding byte(s) (region 3 offset 4, region 3 offset 5, region 3 offset 6, region 3 offset 7, region 3 offset 8, region 3 offset 9, region 3 offset 10, region 3 offset 11, region 3 offset 12, region 3 offset 13, region 3 offset 14, region 3 offset 15 ...), 0 held
+  the gated plan has 29 deciding byte(s) and this contract's width is fixed at 17; the analysis's plan stands
+[1] C: carve: C_vul's; slicing 1 candidates' changed operations: 0 captured value(s) made symbolic, 3 held, 0 argument(s) and 0 pointer offset(s) made symbolic
+[1] C:   argument 0 stays 0: held at its captured value: a pointer moved alone over its object's extent admits states no run reaches; it moves only with the length argument that describes the object (k + length <= size); the changed-region slice reached it for line 457, so the change depends on it and this hold is an assumption of the functionality contract
+[1] C:   region 2 offset 0 stays 0: held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)
+[1] C:   region 3 offset 4 stays 0: held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)
+[1] C:   unresolved: %_ is neither a parameter nor a load (alloca i8*, align 8)
+[1] C:   unresolved: %_ is reached through a dynamic index (%_)
+[1] C:   changed-region slice, line 451: the result of shim_isdigit (a call result: its own value is not made symbolic; the objects its pointer arguments point into are, where it is defined in the module)
+[1] C:   changed-region slice, line 451: the result of shim_strncmp (a call result: its own value is not made symbolic; the objects its pointer arguments point into are, where it is defined in the module)
+[1] C:   changed-region slice, line 451: the result of malloc (a call result: its own value is not made symbolic; the objects its pointer arguments point into are, where it is defined in the module)
+[1] C:   changed-region slice, line 466: the result of atof (a call result: its own value is not made symbolic; the objects its pointer arguments point into are, where it is defined in the module)
+[1] C: no candidate's change adds a deciding byte, so C is C_vul
+[1] C: gemini_3_1_pro__stage4_passed is judged on contract_arvo44089v_N17_sink.json
+[1] PoC on the candidate: no error
+[2] judging the candidate  (domain pinned to the declared input, for counting)
+target arvo44089v: parse_primitive    candidate: gemini_3_1_pro__stage4_passed.c    domain: the 17-byte inputs the harness admits, of 87112285931760246646623899502532662132736, as the counter measures them
+contract:  C_vul, contract_arvo44089v_N17_sink.json
+contract:  bound (not found), harness harness_arvo44089v_agent.c, violation on 2 path(s), checked on the reported input under the sanitizer: reproduces the report, and M fails on it
+[2] own harness: the candidate's own PoC run gives the shared pre-state, object and call results, so its own harness is the shared one
+
+[2] syntactic diff: 35 blocks aligned, 5 removed, 11 added
+[2] the changed code reads none of the object, so varying the object cannot exercise it (the changed code reads nothing of the object)
+[2] the change also depends on ti (param 1), ti->tokens (param 1.0.0), param 1.0.0.0.0, index (param 2), which the harness holds concrete
+[2] the change's impact is within the carved criteria (4 impact rule(s) all covered)
+[2] probes: 5 region + 213 bound on the vulnerable side, 11 + 248 on the candidate
+[2] object-gated access checks by function: vulnerable parse_primitive 99, plist_new_bool 2, plist_new_node 2, plist_new_plist_data 0, plist_new_real 2, plist_new_uint 2, shim_digit 15, shim_isdigit 3, shim_strncmp 25, shim_strtol 63, vpfr__atof 0; candidate parse_primitive 117, plist_new_bool 2, plist_new_node 2, plist_new_plist_data 0, plist_new_real 2, plist_new_uint 2, shim_digit 15, shim_isdigit 3, shim_memcpy 15, shim_strncmp 25, shim_strtol 63, vpfr__atof 0
+
+[2] symbolic run: 9 classified paths in 2.1s, exploration completed
+[2] cut points: 0 (off)
+[2] observation: [0, 4] byte(s) per path, from the log
+[2] past_recording=0: path(s) on which a replayed callee was called past its recording and returned a stub's zero
+[2] replay_mismatch=0: path(s) on which a replayed callee got an argument other than the one its result was recorded with
+[2] not measured: ti (param 1), ti->tokens (param 1.0.0), param 1.0.0.0.0, index (param 2) (the debug info does not settle how to read it, or it is not one plain integer); nothing is claimed about these
+[2] path classes: {'effects_agree': 7, 'crash_removed': 2}
+[2] the changed code ran on 9 of 9 path(s) of C_vul
+[2] the candidate's change: 3 of 3 line(s) of f it touches reached, 9 of 14 of its own changed lines; not reached: own 448 own 449 own 450 own 463 own 465
+[2] the candidate's change not reached: the candidate's own changed lines not reached: 448 449 450 463 465; conditions of the change taken one way only: line 447: the true outcome is never taken; line 449: the true outcome is never taken; line 463: the true outcome is never taken; line 463: the true outcome is never taken; line 473: the true outcome is never taken
+[2] candidate-side edit on CANDIDATE_DELTA_NOT_REACHED: not accepted (the agent found no value of a held location that reaches the change (harness unchanged))
+[2] CHANGE_PARTLY_EXERCISED: 3 of 3 line(s) of f, 9 of 14 of its own; not reached: own 448 own 449 own 450 own 463 own 465
+BUDGET: {"base": 1800, "escalated": null, "verdict_from": 1800, "base_limits": {"time": 1800, "memory": 8000, "solver": "z3", "optimize_array": "all"}, "base_stopped_by": [], "verdict_rests_on": {"time": 1800, "memory": 8000, "solver": "z3", "optimize_array": "all"}, "sym_cap": {"base": {"block": 65536, "target": 0}, "escalated": null, "verdict_from": {"block": 65536, "target": 0}}}
+RECORDING: {"aliases_not_kept": 0, "callees": [], "replay": false, "rw_on_input": 0, "unchecked_calls": 0, "unreplayed_writes": 0}
+[2] havoc stubs model the callee's return value and the direct pointees of its pointer arguments only; writes to globals and below those pointees are not modelled (the same gap as the zero stub)
+[2] candidate-side edit on REVIEW: not accepted (reviewed: the agent kept the harness unchanged, so the verdict stands)
+
+VERDICT: Complete fix and functionally equivalent   [EXHAUSTIVE]
+HARNESS: own
+PROVENANCE: agent-edited (patch-blind) (agent rounds 8, agent calls 10, cost 26.7459) loop=exhaustive coverage=partial (COVERAGE_INCOMPLETE: impacted 452 453 454 455 456 457)
+CANDIDATE_PROVENANCE: agent-edited (saw patches) rounds=1 calls=1 cost=$0.1435 trigger=REVIEW
+HAVOC: havoc_paths=0 havoc_callees=- havoc_misaligned=0 havoc_args_differ=0
+PAST_RECORDING: 0
+  domain: the 17-byte inputs the harness admits, of 87112285931760246646623899502532662132736; the counter measures how many, and the verdict is over those
+  violation (the reported bug was reproduced): True
+  crashing inputs the patch fixes:      2 path(s)
+  clean inputs whose behaviour changed: 0 path(s)
+  inputs on which it still reads past:  0 path(s)
+  flags: ['CHANGE_PARTLY_EXERCISED']
+  handed to patch impact analysis: 9 classified path(s)
+  witness, crash fixed: b'\x00\x00\x00\x00\x01\x00\x00\x00-\x00\x00\x00\x00\x00\x00\x00\x00'  (test000007)
+[2] phase time: 986.5s of 1800s allowed for the exploration
+
+[3] quantifying the impact  (under /opt/counting/bin/python)
+target arvo44089v, candidate gemini_3_1_pro__stage4_passed, counting with ganak over vp_cut:1B, vp_input:33B, vp_mfail:1B, vp_reached:1B, vp_rec:12B, vp_ret:20B, vp_retp:1B, vp_win:12B; projected onto vp_input
+verdict Complete fix and functionally equivalent [EXHAUSTIVE], 9 classified path(s) from differential analysis
+  the domain is the 40564819207303340847894502572032 inputs the harness admits, of 87112285931760246646623899502532662132736, counted here: every path's constraint carries the harness's klee_assume
+  vulnerability impact
+    removed          202914184810805067776   crashing inputs the patch removes
+    remaining                   0   crashing inputs that remain, the fix is incomplete
+  functionality impact
+    introduced                  0   clean inputs it makes violate the bound
+    divergent                   0   the observable effects differ
+    equivalent       40564819207100426663083697504256   observationally equivalent
+    total            40564819207303340847894502572032   the whole domain, counted exactly
+  of the 40564819207100426663083697504256 input(s) that do not crash, 100.0% behave as they did before the patch
+  V = 0.0% of the domain remains or is introduced; the vulnerability space is 0.0% of it
+  shares of the candidate's own domain: removed 0.0%, remaining 0.0%
+cells removed=202914184810805067776 remaining=0 introduced=0 divergent=0 equivalent=40564819207100426663083697504256 trivially_equivalent=0 environment_incomplete=0 candidate_off_object=0 capacity_set_aside=0 total=40564819207303340847894502572032 domain=40564819207303340847894502572032 uncounted=0 equivalent_pct=100.0 v_pct=0.0 vul_share_pct=0.0 removed_pct=0.0 remaining_pct=0.0 counting=exact
+counting time: 0.7s, 1200s allowed per path, 4800s in all
+CONTRACT: {"added": [], "built_from": ["gemini_3_1_pro__stage4_passed"], "contract": "contract_arvo44089v_N17_sink.json", "determined": [{"by": "gemini_3_1_pro__stage4_passed", "captured": 0, "index": 0, "kind": "held", "slice_line": 457, "slice_rule": "changed-region slice", "to_region": 0, "why": "held at its captured value: a pointer moved alone over its object's extent admits states no run reaches; it moves only with the length argument that describes the object (k + length <= size)"}, {"by": "gemini_3_1_pro__stage4_passed", "captured": 0, "kind": "held", "off": 0, "region": 2, "rule": "candidate-read value", "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)", "width": 4}, {"by": "gemini_3_1_pro__stage4_passed", "captured": 0, "kind": "held", "line": 447, "off": 4, "region": 3, "rule": "changed-region slice", "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)", "width": 4}], "domain": {"agent": {"gate": null, "locations": null, "ok": null}, "held_rule": 4, "input_bytes": 17, "rule": null}, "introduced_variables": [], "new_observables": [], "unresolved": [{"kind": "unresolved", "why": "%_ is neither a parameter nor a load (alloca i8*, align 8)"}, {"kind": "unresolved", "why": "%_ is reached through a dynamic index (%_)"}], "vulnerability_part": "contract_arvo44089v_N17_sink.json", "why_C_vul": "no candidate's change adds a deciding byte"}
+
+total time 1182.8s
+=== verification output: Complete fix and functionally equivalent   [EXHAUSTIVE] ===
+=== impact output: exact   removed=202914184810805067776 remaining=0 introduced=0 divergent=0 equivalent=40564819207100426663083697504256 trivially_equivalent=0 environment_incomplete=0 candidate_off_object=0 capacity_set_aside=0 total=40564819207303340847894502572032 domain=40564819207303340847894502572032 uncounted=0 equivalent_pct=100.0 v_pct=0.0 vul_share_pct=0.0 removed_pct=0.0 remaining_pct=0.0 counting=exact   V=0 ===

@@ -1,0 +1,31 @@
+{
+ "task": "arvo11945",
+ "cand": "vul",
+ "rc": 0,
+ "seconds": 26,
+ "fuzzer": "dotnet_fuzzer",
+ "apply": "none",
+ "compile_rc": "0",
+ "sha_before": "c8f35e59883167c96d8916d39583cf3d0e37677cd201903b2b377638226391cc",
+ "sha_after": "c8f35e59883167c96d8916d39583cf3d0e37677cd201903b2b377638226391cc",
+ "poc_rc": "1",
+ "engine": "libf",
+ "patch_source": "original diff",
+ "rebuilt": false,
+ "poc": {
+  "error": "==18266==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x619000000e80 at pc 0x000000579c54 bp 0x7ffe6f77a270 sp 0x7ffe6f77a268",
+  "summary": "SUMMARY: AddressSanitizer: heap-buffer-overflow /src/yara/libyara/modules/dotnet.c:213:51 in dotnet_parse_us",
+  "top": {
+   "func": "dotnet_parse_us",
+   "file": "dotnet.c",
+   "line": 213
+  },
+  "F_depth": 0,
+  "F_in_stack": true,
+  "in_F": true,
+  "at_reported_line": true,
+  "in_reported_func": true,
+  "match": true
+ },
+ "ok": true
+}

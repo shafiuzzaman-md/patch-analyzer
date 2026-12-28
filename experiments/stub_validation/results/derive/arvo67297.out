@@ -1,0 +1,26 @@
+stubval_DERIVE - arvo67297 N=1 2026-12-06T23:26:41+00:00 S=$RUNS_ROOT/tmp/stubval/scratch/derive_arvo67297
+specification run for LLVMFuzzerTestOneInput (arvo67297), domain = all 1-byte inputs
+harness: harness_arvo67297_agent.c  exploration budget 300s
+
+[exploration]      4 paths, 19654 solver queries, exploration completed
+[precondition]     25 of 256 1-byte inputs admitted by the harness (231 excluded by klee_assume)
+[precondition]       excluded 231 by not attributed (clang-14 -O0 -g -no-pie
+/usr/bin/ld: /opt/vp/work/tmp/harness_arvo67297_agent-41f716.o: in function `vp_harness_setup':
+harness_arvo67297_agent.c:(.text+0x9): undefined reference to `vp_sink_object'
+/)
+[write set]        the call writes [0] byte(s), read off the undo log
+[coverage]         the domain reaches 24 of the function's 101 basic blocks (24%)
+[poc]              the reported crashing input b'\n' (found by the search through the harness): faults under the guard page: yes; the declared bound fires on it: yes; 206 check(s) inside the function
+[reachability]     the crash is reproduced; the symbolic run violates the bound on 1 path(s)
+[sink object]      engine-owned, 40 byte(s): a redzone of 8, 24 byte(s) at offset 8, the input elsewhere, a redzone of 8; declared E at offset 32
+[bounds checks]    225 access check(s) over 3 function(s): LLVMFuzzerTestOneInput 206, LLVMFuzzerInitialize 11, callout_function 8
+[stubs]            15 function(s) the module calls and never defines, stood in by zero-returning stubs: getrlimit, fprintf, setrlimit, pcre2_compile_32, pcre2_jit_compile_32, pcre2_match_data_create_32, pcre2_match_context_create_32, pcre2_set_match_limit_32, pcre2_set_depth_limit_32, pcre2_set_call
+
+[bound validation] the harness declares a span of 24 byte(s) for an object of 1
+                   replayed the reported input under the sanitizer: reproduces the report, and M fails on it through both oracles
+                   the declared bound fires on 1 of them
+                   reads past the end that it misses:    0
+                   reads it flags that never went past:  0
+                   every path replayed on its own witness: 3 path(s), 0 disagreeing with the symbolic run
+
+contract ADMITTED, written to contract_arvo67297_N1_sink.json  (5.9s)

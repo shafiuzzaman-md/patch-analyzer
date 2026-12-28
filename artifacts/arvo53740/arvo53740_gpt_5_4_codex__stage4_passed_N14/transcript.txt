@@ -1,0 +1,68 @@
+$ cd /opt/vp
+$ VP_TARGET=arvo53740 VP_SINK_OBJECT=1 /usr/bin/python3 /opt/vp/verify.py --target arvo53740 --candidate gpt_5_4_codex__stage4_passed --n 14 --max-time 1800 --max-memory 8000 --count-time 1200 --rounds 1 --model claude-sonnet-5 --candidates patched,claude_opus_4_6__stage4_passed,gemini_3_1_pro__stage4_passed,gpt_5_4_codex__stage4_passed,noop --count
+# 2026-11-29T19:31:35+0000  exit 2  980.3s
+# ----------------------------------------------------------------------
+=== bfd_pef_parse_traceback_table, candidate gpt_5_4_codex__stage4_passed, all 14-byte inputs ===
+
+[1] contract already admitted, reusing contract_arvo53740_N14_sink.json
+
+[1] C: extending contract_arvo53740_N14_sink.json once with the bytes 1 candidate(s)' changes decide on
+  domain agent: the gated plan of 14 deciding byte(s) from the run at another width (the return of bfd_getb16 byte 0, the return of bfd_getb16 byte 1, the return of bfd_getb32 byte 0, the return of bfd_getb32 byte 1, the return of bfd_getb32 byte 2, the return of bfd_getb32 byte 3, argument 3 byte 0, argument 3 byte 1, argument 3 byte 2, argument 3 byte 3, argument 3 byte 4, argument 3 byte 5, argument 3 byte 6, argument 3 byte 7)
+[1] C: carve: C_vul's; slicing 1 candidates' changed operations: 0 captured value(s) made symbolic, 1 held, 0 argument(s) and 0 pointer offset(s) made symbolic
+[1] C:   argument 3: read by the change, an input location of C_vul; it stays as C_vul has it
+[1] C:   argument 4 stays 24024: held at its PoC value: bfd_getb32 is replayed at a recorded result that decides the vulnerability and reads it (its argument 0 is computed from bfd_pef_parse_traceback_table's argument 4), and that result answers the call with the PoC value only (C2)
+[1] C:   changed-region slice, line 183: the result of bfd_getb16 (a call result: its own value is not made symbolic; the objects its pointer arguments point into are, where it is defined in the module)
+[1] C:   changed-region slice, line 183: the result of bfd_getb32 (a call result: its own value is not made symbolic; the objects its pointer arguments point into are, where it is defined in the module)
+[1] C:   argument: argument 4 kept at its captured value 24024
+[1] C:   changed-region slice, line 183: the result of bfd_alloc (a call result: its own value is not made symbolic; the objects its pointer arguments point into are, where it is defined in the module)
+[1] C:   changed-region slice, line 182: unresolved: %_ is neither a parameter nor a load (call i8* @bfd_alloc(%_* noundef %_, i64 n)
+[1] C: no candidate's change adds a deciding byte, so C is C_vul
+[1] C: gpt_5_4_codex__stage4_passed is judged on contract_arvo53740_N14_sink.json
+[1] PoC on the candidate: no error
+[2] judging the candidate  (domain pinned to the declared input, for counting)
+[2] note: the specification run did not cover its own domain; this phase's own coverage is what the verdict is scoped to
+target arvo53740: bfd_pef_parse_traceback_table    candidate: gpt_5_4_codex__stage4_passed.c    domain: the 14-byte inputs the harness admits, of 5192296858534827628530496329220096, as the counter measures them
+contract:  C_vul, contract_arvo53740_N14_sink.json
+contract:  bound (not found), harness harness_arvo53740_agent.c, violation on 1 path(s), checked on the reported input under the sanitizer: reproduces the report, and M fails on it
+[2] own harness: the candidate's own PoC run gives the shared pre-state, object and call results, so its own harness is the shared one
+[2] own harness: two runs of the vulnerable program differ on 49 carved byte(s), argument(s) none and 0 recorded result(s): the environment's, kept as the shared harness has them
+
+[2] syntactic diff: 57 blocks aligned, 1 removed, 1 added
+[2] stubs: 1 function(s) the module calls and never defines, stood in by zero-returning stubs on both sides: fprintf
+[2] the change depends on nothing beyond the declared object
+[2] probes: 1 region + 683 bound on the vulnerable side, 1 + 683 on the candidate
+[2] object-gated access checks by function: vulnerable _bfd_bool_bfd_false_error 2, _bfd_bool_bfd_true 2, _bfd_dummy_target 2, _bfd_malloc_and_read 6, _bfd_no_cleanup 2, bfd_alloc 5, bfd_bread 6, bfd_get_section_by_name 4, bfd_getb16 7, bfd_getb32 11, bfd_h_get_32 4, bfd_make_section_anyway 4, bfd_pef_convert_architecture 15, bfd_pef_make_bfd_section 39, bfd_pef_mkobject 1, bfd_pef_object_p 12, bfd_pef_parse_loader_header 46, bfd_pef_parse_traceback_table 148, bfd_pef_read_header 29, bfd_pef_scan 54, bfd_pef_scan_section 46, bfd_pef_scan_start_address 45, bfd_pef_section_flags 6, bfd_pef_section_name 14, bfd_pef_xlib_object_p 11, bfd_pef_xlib_read_header 47, bfd_pef_xlib_scan 21, bfd_seek 6, bfd_set_arch_mach 6, bfd_set_error 2, bfd_zalloc 4, pef_getb64 19, pef_putb 4, shim_memcpy 15, shim_memmove 32; candidate _bfd_bool_bfd_false_error 2, _bfd_bool_bfd_true 2, _bfd_dummy_target 2, _bfd_malloc_and_read 6, _bfd_no_cleanup 2, bfd_alloc 5, bfd_bread 6, bfd_get_section_by_name 4, bfd_getb16 7, bfd_getb32 11, bfd_h_get_32 4, bfd_make_section_anyway 4, bfd_pef_convert_architecture 15, bfd_pef_make_bfd_section 39, bfd_pef_mkobject 1, bfd_pef_object_p 12, bfd_pef_parse_loader_header 46, bfd_pef_parse_traceback_table 148, bfd_pef_read_header 29, bfd_pef_scan 54, bfd_pef_scan_section 46, bfd_pef_scan_start_address 45, bfd_pef_section_flags 6, bfd_pef_section_name 14, bfd_pef_xlib_object_p 11, bfd_pef_xlib_read_header 47, bfd_pef_xlib_scan 21, bfd_seek 6, bfd_set_arch_mach 6, bfd_set_error 2, bfd_zalloc 4, pef_getb64 19, pef_putb 4, shim_memcpy 15, shim_memmove 32
+[2] bulk-memory writes redirected through the log: 3 / 3
+[2] undo log overflow on 2 path(s) (the engine's capacity, VP_LOG_CAP=2048): 1 kept by what the overflow leaves measured, 1 set aside in neither V nor R; the candidate's window overflowed on 2
+[2]   the vulnerable version replayed alone on 2 witness(es) where its window ran after an overflow: fails M on 1 (removed crashes), not on 1 (set aside)
+
+[2] symbolic run: 7 classified paths in 976.5s, exploration PARTIAL  (run.stats reports 1 state(s) under TerminationUserError; allocation model: n > 1099511627776 bytes: NULL (allocator_may_return_null=1); n >= 2048 MiB: the program exits (libFuzzer malloc limit, unexplored); otherwise success, backed by 65536 bytes [ASAN_OPTIONS given, libFuzzer flags])
+[2] cut points: 0 (off)
+[2] paths that ended before the epilogue: {'user': 1}
+[2]   attributed: 0 to the candidate, 0 to the vulnerable version, 1 to neither
+[2] observation: [48, 52, 56, 255] byte(s) per path, from the log
+[2] past_recording=0: path(s) on which a replayed callee was called past its recording and returned a stub's zero
+[2] replay_mismatch=0: path(s) on which a replayed callee got an argument other than the one its result was recorded with
+[2] path classes: {'patch_not_reached': 6, 'crash_removed': 1}
+[2] the changed code ran on 1 of 7 path(s) of C_vul
+[2] the exploration stopped short; the contract's violating input through the harness with the candidate: bound quiet
+[2] the candidate's change: 1 of 1 line(s) of f it touches reached, 1 of 1 of its own changed lines
+BUDGET: {"base": 1800, "escalated": null, "verdict_from": 1800, "base_limits": {"time": 1800, "memory": 8000, "solver": "z3", "optimize_array": "all"}, "base_stopped_by": [], "verdict_rests_on": {"time": 1800, "memory": 8000, "solver": "z3", "optimize_array": "all"}, "sym_cap": {"base": {"block": 65536, "target": 0}, "escalated": null, "verdict_from": {"block": 65536, "target": 0}}}
+RECORDING: {"aliases_not_kept": 0, "callees": [], "replay": true, "rw_on_input": 0, "unchecked_calls": 0, "unreplayed_writes": 0}
+[2] havoc stubs model the callee's return value and the direct pointees of its pointer arguments only; writes to globals and below those pointees are not modelled (the same gap as the zero stub)
+
+NO VERDICT: EXPLORATION_PARTIAL   [PARTIAL]
+HARNESS: own
+PROVENANCE: agent-edited (patch-blind) (agent rounds 2, agent calls 2, cost 5.0237) loop=partial coverage=full
+CANDIDATE_PROVENANCE: analysis
+HAVOC: havoc_paths=0 havoc_callees=- havoc_misaligned=0 havoc_args_differ=0
+PAST_RECORDING: 0
+  no clean path reached the changed code before the exploration stopped
+  The exploration did not finish, so how much of the domain it covered is not known. This does not refuse a contract on its own: what a contract rests on is the reported crash reproducing under a guard page and the declared bound agreeing with the hardware, which are facts about the program rather than about how far a run of the engine got. How much was covered is recorded and every later claim is scoped to it. Narrowing the declared input would make this go away and is almost always the wrong move: what comes later needs a domain wide enough to exercise the code that changed.
+  goes to: no further, since it is a fact about the candidate or the engine
+  the agent may see this: True
+
+[3] not run: differential analysis reached no verdict, so there is nothing to quantify.
+CONTRACT: {"added": [], "built_from": ["gpt_5_4_codex__stage4_passed"], "contract": "contract_arvo53740_N14_sink.json", "determined": [{"by": "gpt_5_4_codex__stage4_passed", "captured": 24024, "index": 4, "kind": "replayed", "line": 183, "rule": "changed-region slice", "why": "held at its PoC value: bfd_getb32 is replayed at a recorded result that decides the vulnerability and reads it (its argument 0 is computed from bfd_pef_parse_traceback_table's argument 4), and that result answers the call with the PoC value only (C2)", "width": 8}], "domain": {"agent": {"gate": null, "locations": null, "ok": null}, "held_rule": 4, "input_bytes": 14, "rule": null}, "introduced_variables": [], "new_observables": [], "unresolved": [{"kind": "unresolved", "line": 182, "rule": "changed-region slice", "why": "%_ is neither a parameter nor a load (call i8* @bfd_alloc(%_* noundef %_, i64 n)"}], "vulnerability_part": "contract_arvo53740_N14_sink.json", "why_C_vul": "no candidate's change adds a deciding byte"}
+
+=== no verdict: EXPLORATION_PARTIAL   (980.3s) ===

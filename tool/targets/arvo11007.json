@@ -1,0 +1,39 @@
+{
+  "name": "arvo11007",
+  "function": "prefixcmp",
+  "ret": "int",
+  "params": [
+    [
+      "const char *",
+      "a_str"
+    ],
+    [
+      "size_t",
+      "a_str_n"
+    ],
+    [
+      "const char *",
+      "a_prefix"
+    ],
+    [
+      "bool",
+      "a_icase"
+    ]
+  ],
+  "sink_arg": 0,
+  "dir": "arvo11007",
+  "headers": [
+    "shim.h"
+  ],
+  "vulnerable": "vul.c",
+  "replay_call": "{ char vpp[16]; const char *vpa = \"author \"; size_t vpi;\n            for (vpi = 0; vpi < VPLEN && vpi < 15; vpi++) vpp[vpi] = vpa[vpi % 7];\n            vpp[vpi] = 0;\n            vp_obs = prefixcmp_vul((const char *)VPBUF, (size_t)-1, vpp, 0); }",
+  "truth_call": "{ char vpp[16]; const char *vpa = \"author \"; size_t vpi;\n        for (vpi = 0; vpi < n && vpi < 15; vpi++) vpp[vpi] = vpa[vpi % 7];\n        vpp[vpi] = 0;\n        vp_obs = FN((const char *)buf, (size_t)-1, vpp, 0); }",
+  "expect": {
+    "patched": "PATCH_VERIFIED",
+    "noop": "STILL_CRASHES"
+  },
+  "poc": {
+    "2": "6175",
+    "3": "617574"
+  }
+}

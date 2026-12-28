@@ -1,0 +1,12 @@
+--- a/yara/libyara/modules/dotnet.c
++++ b/yara/libyara/modules/dotnet.c
+@@ -210,7 +210,8 @@ void dotnet_parse_us(
+
+   // Make sure end of header is not past end of PE, and the first entry MUST be
+   // a single NULL byte.
+-  if (!fits_in_pe(pe, offset, us_header->Size) || *offset != 0x00)
++  if (us_header->Size == 0 ||
++      !fits_in_pe(pe, offset, us_header->Size) || *offset != 0x00)
+     return;
+
+   offset++;

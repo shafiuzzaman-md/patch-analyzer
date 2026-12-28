@@ -1,0 +1,55 @@
+{
+ "ok": true,
+ "additions": [],
+ "evidence": {
+  "range": [],
+  "replay": []
+ },
+ "advice": [
+  "ADVICE: the function under test returns a pointer, and cram_new_block, cram_new_metrics build or grow an object and are left to a zero-returning stub, so neither version allocates one and the two returns cannot be compared (RETURN_NOT_OBSERVED). Define the ones whose result the function returns in closure.h, as a static function returning a fresh object of the size the program asks for, and nothing more."
+ ],
+ "constrained": {
+  "objects": [],
+  "by_kind": {},
+  "unrecorded": [],
+  "assumes": 0,
+  "domain": {
+   "bytes": 2,
+   "constrained": 0,
+   "free": 2
+  }
+ },
+ "stub_plan": {
+  "entries": {},
+  "checked": []
+ },
+ "C3": {
+  "ok": true,
+  "failures": []
+ },
+ "C1": {
+  "ok": true,
+  "failures": [],
+  "additions": [],
+  "stub_state": {}
+ },
+ "C2": {
+  "ok": true,
+  "failures": []
+ },
+ "domain": {
+  "ok": true,
+  "failures": [],
+  "locations_draft": 3,
+  "locations_agent": 3,
+  "widened": 0,
+  "widened_at": [],
+  "agent_at": [
+   "('ret', 4, 0)",
+   "(7, 40)",
+   "(7, 42)"
+  ]
+ },
+ "stub_state": {},
+ "message": ""
+}

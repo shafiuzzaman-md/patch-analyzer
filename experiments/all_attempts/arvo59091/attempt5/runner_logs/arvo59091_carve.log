@@ -1,0 +1,49 @@
+target arvo59091: _dwarf_read_line_table_header  fault_line=970 is_write=False sink_arg=2
+  vul.ll: 424875 bytes (compiled in patch-verifier:symbolic-tools)
+  slice: ok (column 32)
+  capture: 1 rule(s) from F's callees' reads (Step 9), 3 from F's own reads on every path (Step 10)
+  capture: _dwarf_read_line_table_header(Dwarf_Debug dbg, Dwarf_CU_Context cu_context, Dwarf_Small * section_start, Dwarf_Small * data_start, Dwarf_Unsigned section_length, Dwarf_Small * * updated_data_start_out, Dwarf_Line_Context line_context, Dwarf_Small * * bogus_bytes_ptr, Dwarf_Unsigned * bogus_bytes, Dwarf_Error * err, int * err_count_out)
+  capture: criteria-directed (15 follow-rule(s)); off-criteria words left as a null frontier
+  capture: the probe does not build with vpic:260:5, vpic:587:9, vpic:592:9 wrapped (use of undeclared identifier 'READ_UNALIGNED_CK'); recording F's other calls
+  capture: the probed project builds
+  capture: the PoC reached _dwarf_read_line_table_header; 1 call(s) before the fault
+  capture: run 1: 0s, 6 regions, 11417 bytes
+  capture: 1 pointer word(s) name a function of the program
+  capture: 4 call site(s) through a function pointer, 0 call(s) recorded to 0 target(s); 4 indirect site(s) not recorded
+  capture: the results' trees bounded to F's reads: 5777 of 5777 recorded byte(s) kept; as recorded: malloc
+  capture: recorded 729 call result(s) of 19 callee(s) after the carved entry
+
+== arvo59091 carve ==
+regions: 6, total bytes: 11417
+  [0] target section_start size=825 alloc=825 own=True ptrs=0 unres=1
+  [1] arg updated_data_start_out size=8 alloc=None own=False ptrs=0 unres=0
+  [2] arg err size=8 alloc=None own=False ptrs=0 unres=0
+  [3] arg dbg size=9664 alloc=9664 own=True ptrs=12 unres=32
+  [4] arg cu_context size=576 alloc=None own=False ptrs=1 unres=2
+  [5] arg line_context size=336 alloc=None own=False ptrs=1 unres=0
+target_region: 0  object_size(report)=825
+target region alloc_size matches report object size: True
+fault_addr: 107202383709113 in_region=None
+args:
+  2 section_start ptr {'to_region': 0, 'to_off': 0}
+  3 data_start ptr {'to_region': 0, 'to_off': 0}
+  5 updated_data_start_out ptr {'to_region': 1, 'to_off': 0}
+  7 bogus_bytes_ptr null {}
+  8 bogus_bytes null {}
+  9 err ptr {'to_region': 2, 'to_off': 0}
+  10 err_count_out null {}
+  0 dbg ptr {'to_region': 3, 'to_off': 0}
+  1 cu_context ptr {'to_region': 4, 'to_off': 0}
+  6 line_context ptr {'to_region': 5, 'to_off': 0}
+  4 section_length int {'value': 825}
+  capture: carved 6 region(s) into <run root>/stage/attempt5/targets_arvo59091/arvo59091/carve.json (target region 0); CarveProposer builds the harness from it
+
+=== CARVE SUMMARY ===
+regions=6 total_bytes=11417 target_region=0 object_size(report)=825 n_rules=15
+  [0] target size=825 alloc=825 ptrs=0 unres=1
+  [1] arg size=8 alloc=None ptrs=0 unres=0
+  [2] arg size=8 alloc=None ptrs=0 unres=0
+  [3] arg size=9664 alloc=9664 ptrs=12 unres=32
+  [4] arg size=576 alloc=None ptrs=1 unres=2
+  [5] arg size=336 alloc=None ptrs=1 unres=0
+faulting={'fault_addr': '107202383709113', 'in_region': None, 'in_region_off': None} args=[{'index': 2, 'name': 'section_start', 'kind': 'ptr', 'to_region': 0, 'to_off': 0}, {'index': 3, 'name': 'data_start', 'kind': 'ptr', 'to_region': 0, 'to_off': 0}, {'index': 5, 'name': 'updated_data_start_out', 'kind': 'ptr', 'to_region': 1, 'to_off': 0}, {'index': 7, 'name': 'bogus_bytes_ptr', 'kind': 'null'}, {'index': 8, 'name': 'bogus_bytes', 'kind': 'null'}, {'index': 9, 'name': 'err', 'kind': 'ptr', 'to_region': 2, 'to_off': 0}, {'index': 10, 'name': 'err_count_out', 'kind': 'null'}, {'index': 0, 'name': 'dbg', 'kind': 'ptr', 'to_region': 3, 'to_off': 0}, {'index': 1, 'name': 'cu_context', 'kind': 'ptr', 'to_region': 4, 'to_off': 0}, {'index': 6, 'name': 'line_context', 'kind': 'ptr', 'to_region': 5, 'to_off': 0}, {'index': 4, 'name': 'section_length', 'kind': 'int', 'value': 825}]

@@ -1,0 +1,35 @@
+== arvo26593 start 2026-11-29T00:39:42+00:00
+arvo26593 HEADER_MODULE arvo26593: the module is a translation unit; nothing to do 2026-11-29T00:39:43+00:00
+arvo26593 REPORT_OBJECT left: the report's object None is a heap object 2026-11-29T00:39:43+00:00
+arvo26593 BOUNDARY {"appended": [], "missing": [], "files": ["vul.c", "claude_opus_4_6__other.c", "gemini_3_1_pro__stage4_passed.c", "gpt_5_4_codex__stage4_passed.c", "noop.c", "patched.c"]} 2026-11-29T00:39:44+00:00
+PPOC arvo26593 patched ok reproduced=False crashed=False kind=None  2026-11-29T00:52:16+00:00
+PPOC arvo26593 claude_opus_4_6__other ok reproduced=False crashed=False kind=None  2026-11-29T00:52:16+00:00
+PPOC arvo26593 gemini_3_1_pro__stage4_passed ok reproduced=False crashed=False kind=None  2026-11-29T00:52:16+00:00
+PPOC arvo26593 gpt_5_4_codex__stage4_passed ok reproduced=False crashed=False kind=None  2026-11-29T00:52:16+00:00
+PPOC arvo26593 noop ok reproduced=True crashed=True kind=heap-buffer-overflow  2026-11-29T00:52:16+00:00
+L_AGENT_DERIVE arvo26593 2026-11-29T00:52:18+00:00
+AGENT_CALLS arvo26593 1 2026-11-29T00:59:56+00:00
+LOOP arvo26593 exploration exhaustive; V, VAL and C4 hold; COV complete 2026-11-29T00:59:56+00:00
+PROVENANCE arvo26593 agent-edited (patch-blind) rounds=1 calls=1 cost=0.5261 label=exhaustive coverage_missing={"slice_missing":[],"impacted_missing":{},"branch_partial":{"gpt_5_4_codex__stage4_passed":[{"line":473,"true":true,"false":false}]},"env_null":0} 2026-11-29T00:59:56+00:00
+DRAFT arvo26593 not recorded 2026-11-29T00:59:56+00:00
+RECAP_DONE arvo26593 RECAP_NONE 2026-11-29T01:00:02+00:00
+OWNCAP arvo26593 _vul_again ok  2026-11-29T01:10:27+00:00
+OWNCAP arvo26593 patched ok  2026-11-29T01:10:27+00:00
+OWNCAP arvo26593 claude_opus_4_6__other ok  2026-11-29T01:10:27+00:00
+OWNCAP arvo26593 gemini_3_1_pro__stage4_passed ok  2026-11-29T01:10:27+00:00
+OWNCAP arvo26593 gpt_5_4_codex__stage4_passed ok  2026-11-29T01:10:27+00:00
+OWNCAP arvo26593 noop same-program 2026-11-29T01:10:27+00:00
+CANDIDATE_SIDE arvo26593 claude_opus_4_6__other:calls=1,cost=0.1574,harness=own gemini_3_1_pro__stage4_passed:calls=1,cost=0.1896,harness=own gpt_5_4_codex__stage4_passed:calls=1,cost=0.0607,harness=own noop:calls=0,cost=0.0,harness=own patched:calls=1,cost=0.1281,harness=own 2026-11-29T01:41:15+00:00
+arvo26593 agent_ready:  2026-11-29T01:41:15+00:00
+arvo26593 claude_opus_4_6__other: arvo26593_claude_opus_4_6__other_N1: Complete fix and functionally equivalent [EXHAUSTIVE] own  exit 0  974s  2026-11-29T01:41:15+00:00
+CANDIDATE_PROVENANCE arvo26593 claude_opus_4_6__other agent-edited (saw patches) rounds=1 calls=1 cost=$0.1574 trigger=REVIEW 2026-11-29T01:41:15+00:00
+arvo26593 cost_prior:  2026-11-29T01:41:15+00:00
+arvo26593 gemini_3_1_pro__stage4_passed: arvo26593_gemini_3_1_pro__stage4_passed_N1: Complete fix and functionally equivalent [EXHAUSTIVE] own  exit 0  253s  2026-11-29T01:41:15+00:00
+CANDIDATE_PROVENANCE arvo26593 gemini_3_1_pro__stage4_passed agent-edited (saw patches) rounds=1 calls=1 cost=$0.1896 trigger=REVIEW 2026-11-29T01:41:15+00:00
+arvo26593 gpt_5_4_codex__stage4_passed: arvo26593_gpt_5_4_codex__stage4_passed_N1: Complete fix and functionally equivalent [EXHAUSTIVE] own  exit 0  1727s  2026-11-29T01:41:15+00:00
+CANDIDATE_PROVENANCE arvo26593 gpt_5_4_codex__stage4_passed agent-edited (saw patches) rounds=1 calls=1 cost=$0.0607 trigger=REVIEW 2026-11-29T01:41:15+00:00
+arvo26593 noop: arvo26593_noop_N1: Incomplete fix [EXHAUSTIVE] own  exit 0  3s  2026-11-29T01:41:15+00:00
+CANDIDATE_PROVENANCE arvo26593 noop analysis 2026-11-29T01:41:15+00:00
+arvo26593 patched: arvo26593_patched_N1: Complete fix and functionally equivalent [EXHAUSTIVE] own  exit 0  106s  2026-11-29T01:41:15+00:00
+CANDIDATE_PROVENANCE arvo26593 patched agent-edited (saw patches) rounds=1 calls=1 cost=$0.1281 trigger=REVIEW 2026-11-29T01:41:15+00:00
+TASK_DONE arvo26593 2026-11-29T01:41:15+00:00

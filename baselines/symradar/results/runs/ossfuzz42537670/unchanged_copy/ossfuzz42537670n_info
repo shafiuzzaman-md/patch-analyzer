@@ -1,0 +1,23 @@
+uni-klee --libc=uclibc --posix-runtime --external-calls=all --allocate-determ --write-smt2s --write-kqueries --log-trace --max-memory=0 --max-solver-time=10s --target-function=pgp_calculate_and_store_fingerprint --non-cond-patch --link-llvm-lib=/w/models.bc --allocate-determ-size=2048 --istats-write-interval=1000000s --max-time=12h --no-exit-on-error --symbolize-level=high --max-forks-per-phases=256,256,64 --start-from-snapshot --output-dir=/root/projects/CPR/patches/arvo/opensc/ossfuzz42537670n/poc-patched/high-0 --patch-id=0,1 --snapshot=/root/projects/CPR/patches/arvo/opensc/ossfuzz42537670n/poc-patched/snapshot-high/snapshot-last.json fuzz_pkcs15init.bc poc
+PID: 4171
+Using monotonic steady clock with 1/1000000000s resolution
+Started: 2026-12-24 10:25:31
+BEGIN searcher description
+<InterleavedSearcher> containing 2 searchers:
+RandomPathSearcher
+WeightedRandomSearcher::CoveringNew
+</InterleavedSearcher>
+END searcher description
+Finished: 2026-12-24 16:04:01
+Elapsed: 05:38:30
+KLEE: done: explored paths = 498
+KLEE: done: avg. constructs per query = 50
+KLEE: done: total queries = 30988
+KLEE: done: valid queries = 24663
+KLEE: done: invalid queries = 6325
+KLEE: done: query cex = 30988
+
+KLEE: done: total instructions = 49569641
+KLEE: done: completed paths = 956
+KLEE: done: generated tests = 1644
+KLEE: done: count symbolic = 471

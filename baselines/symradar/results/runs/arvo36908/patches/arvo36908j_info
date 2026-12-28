@@ -1,0 +1,23 @@
+uni-klee --libc=uclibc --posix-runtime --external-calls=all --allocate-determ --write-smt2s --write-kqueries --log-trace --max-memory=0 --max-solver-time=10s --target-function=read_config --non-cond-patch --link-llvm-lib=/w/models.bc --allocate-determ-size=2048 --istats-write-interval=1000000s --max-time=12h --no-exit-on-error --symbolize-level=high --max-forks-per-phases=256,256,64 --start-from-snapshot --output-dir=/root/projects/CPR/patches/arvo/net-snmp/arvo36908j/poc-patched/high-0 --patch-id=0,1,2,3 --snapshot=/root/projects/CPR/patches/arvo/net-snmp/arvo36908j/poc-patched/snapshot-high/snapshot-last.json snmp_config_fuzzer.bc poc
+PID: 740
+Using monotonic steady clock with 1/1000000000s resolution
+Started: 2026-12-23 09:02:18
+BEGIN searcher description
+<InterleavedSearcher> containing 2 searchers:
+RandomPathSearcher
+WeightedRandomSearcher::CoveringNew
+</InterleavedSearcher>
+END searcher description
+Finished: 2026-12-23 21:02:35
+Elapsed: 12:00:17
+KLEE: done: explored paths = 2335
+KLEE: done: avg. constructs per query = 185
+KLEE: done: total queries = 800
+KLEE: done: valid queries = 709
+KLEE: done: invalid queries = 91
+KLEE: done: query cex = 800
+
+KLEE: done: total instructions = 406390908
+KLEE: done: completed paths = 2503
+KLEE: done: generated tests = 4986
+KLEE: done: count symbolic = 8

@@ -1,0 +1,24 @@
+[3] quantifying the impact  (under /opt/counting/bin/python)
+target arvo34652, candidate noop, counting with ganak over vp_cut:1B, vp_input:30B, vp_mfail:1B, vp_mfail_1:1B, vp_rec:12B, vp_unsound_addr:8B, vp_unsound_size:4B, vp_win:12B; projected onto vp_input; symbolic on some paths only, counted as a havoc stub's values are: vp_unsound_addr, vp_unsound_size
+  worst-cell assignment: {}
+verdict Incomplete fix [EXHAUSTIVE], 5840 classified path(s) from differential analysis
+  the domain is the 0 inputs the harness admits, of 5192296858534827628530496329220096, counted here: every path's constraint carries the harness's klee_assume
+  vulnerability impact
+    removed                     0   crashing inputs the patch removes
+    remaining                   0   crashing inputs that remain, the fix is incomplete
+  functionality impact
+    introduced                  0   clean inputs it makes violate the bound
+    divergent                   0   the observable effects differ
+    equivalent                  0   observationally equivalent
+    1 path(s) not counted, so every cell is a lower bound and the cells do not sum to the domain
+    total                       0   None% of the domain counted; an absence claim reaches no further
+cells removed=0 remaining=0 introduced=0 divergent=0 equivalent=0 trivially_equivalent=0 environment_incomplete=0 candidate_off_object=0 total=0 domain=0 uncounted=1 counting=exact
+counting time: 4800.6s, 1200s allowed per path, 4800s in all
+
+COUNT_BUDGET_EXHAUSTED: 1 of 5840 path(s) could not be counted, 1 at the counter's time limit: the worst-cell count under the havoc stubs failed: grouping the paths did not return in time (the phase's 4800s are spent; 5461435 pair(s) of 5840 path
+  Some paths could not be counted: their constraints were not written, or the counter did not return. The cells therefore do not partition the domain, and the impact cannot be read as covering it.
+CONTRACT: {"added": [], "built_from": ["noop"], "contract": "contract_arvo34652_N14_sink.json", "determined": [], "domain": {"agent": {"gate": null, "locations": null, "ok": null}, "held_rule": 4, "input_bytes": 14, "rule": null}, "introduced_variables": [], "new_observables": [], "status": "UNCHANGED_PROGRAM", "unresolved": [], "vulnerability_part": "contract_arvo34652_N14_sink.json", "why_C_vul": "no candidate's change adds a deciding byte"}
+
+total time 6595.9s
+=== verification output: Incomplete fix   [EXHAUSTIVE] ===
+=== impact output: partial, COUNT_BUDGET_EXHAUSTED: 1 of 5840 path(s) could not be counted, 1 at the counter's time limit: the worst-cell count under the havoc stubs failed: grouping the paths did not return in time (the phase's 4800s are spent; 5461435 pair(s) of 5840 path   removed=0 remaining=0 introduced=0 divergent=0 equivalent=0 trivially_equivalent=0 environment_incomplete=0 candidate_off_object=0 total=0 domain=0 uncounted=1 counting=exact ===

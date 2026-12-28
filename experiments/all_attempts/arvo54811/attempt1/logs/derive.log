@@ -1,0 +1,38 @@
+contract synthesis: synthesising a harness for xml_check_first_element_from_data, domain = chosen by the agent, up to 11 rounds
+proposer: carve
+
+  loop: facts from facts.py; F's call tree 5 function(s); COV asks for slice lines 544 547 548 551 554 560 561 563 564 566 567 573, claude_opus_4_6__other 563 564 566 567 570 571 573 574, gemini_3_1_pro__stage4_passed 563 564 566 567 570 571 573 574, gpt_5_4_codex__other 563 564 566 567 570 571 573 574, patched 563 564 566 567 570 571 573 574
+  encoding round 1: 2 source(s) translated, 1 admitted; source 2 states width 1 over 512 byte(s)
+  encoding round 2: 2 source(s) translated, 1 admitted; source 2 states width 1 over 133 byte(s)
+  relaxation: the PoC's values fail M natively through this harness 
+  relaxation step 1, the PoC path alone (every location held at its PoC value): violating (1 of 1 path(s) fail M)
+  relaxation step 2, the agent's domain: 4 free location(s), 0 constraint(s): violating (1 of 510 path(s) fail M)
+  relaxation step 3, discharge: inputs outside the hold of scan (line 573), location(s) [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]: no violation, the exploration stopped at its time limit (0 of 0 path(s) fail M)
+    discharge of the hold of scan (line 573), location(s) [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]: no violating input outside the constraint was found, but the exploration stopped at its time limit
+  native enumeration does not apply: 16 live domain byte(s), 340282366920938463463374607431768211456 inputs, more than 65536
+  relaxation: 4 deciding byte(s) (argument 1 byte 0, argument 1 byte 1, argument 1 byte 2, argument 1 byte 3), 16 held
+  round 1: DOMAIN_WIDTH -- the domain agent's gated plan has 4 deciding byte(s), the run's input 2: synthesis runs again at N=4
+
+DOMAIN_WIDTH: the domain agent's gated plan has 4 deciding byte(s), the run's input 2: synthesis runs again at N=4
+contract synthesis: synthesising a harness for xml_check_first_element_from_data, domain = all 4-byte inputs, up to 11 rounds
+proposer: carve
+
+  loop: facts from facts.py; F's call tree 5 function(s); COV asks for slice lines 544 547 548 551 554 560 561 563 564 566 567 573, claude_opus_4_6__other 563 564 566 567 570 571 573 574, gemini_3_1_pro__stage4_passed 563 564 566 567 570 571 573 574, gpt_5_4_codex__other 563 564 566 567 570 571 573 574, patched 563 564 566 567 570 571 573 574
+  domain agent: the gated plan of 4 deciding byte(s) from the run at another width (argument 1 byte 0, argument 1 byte 1, argument 1 byte 2, argument 1 byte 3)
+  agent edit: the agent drafts the harness from the facts and the analysis's draft, up to 8 round(s)
+  agent edit round 1: C1-C3 and the domain lock pass (0 addition(s), domain widened by 0); derivation checks C4
+  round 1: contract ADMITTED (510 paths, 1592.6s)
+  loop: V yes, 1 of 1 violating path(s) at the reported access | VAL 1 of 1 confirmed | COV complete | BRANCH claude_opus_4_6__other 573:no-true; gemini_3_1_pro__stage4_passed 573:no-true; gpt_5_4_codex__other 573:no-true; patched 573:no-true | exploration exhaustive
+  domain: not recorded, 0 location(s) free, 16 held, 3 step(s)
+  PROVENANCE: agent-edited (patch-blind) (agent rounds 1, agent calls 1, cost 1.4759) label=exhaustive
+  frontier: on, the specification run has the same 510 path(s) with it and none ends at a call the PoC run never reached (g_strstr_len); a candidate's path that runs on to such a call ends there
+
+contract admitted after 1 round(s)
+  bound declared by the harness: (not found)
+  domain: 510 paths, exploration completed
+  violation: 1 path(s), witness b'\x00\x02\x00\x00'
+  bound checked on the reported input under the sanitizer: reproduces the report, and M fails on it, 0 missed, 0 spurious
+  loop: exploration exhaustive; V, VAL and C4 hold; COV complete
+  harness kept as harness_arvo54811_agent.c, contract as contract_arvo54811_N4_sink.json
+  budget: 1 of 11 round(s), 1592.6s; agent: 1 call(s), 1035.5s, 20 in / 88042 out tokens, $1.4759
+DOMAIN_DERIVED arvo54811 N=4 (declared by contract synthesis, not given) 2026-11-29T07:22:51+00:00

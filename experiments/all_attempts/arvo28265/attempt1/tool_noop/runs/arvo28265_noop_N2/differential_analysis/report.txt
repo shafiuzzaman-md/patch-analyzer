@@ -1,0 +1,42 @@
+[2] judging the candidate  (domain pinned to the declared input, for counting)
+target arvo28265: process_chunked_data    candidate: noop.c    domain: all 2-byte inputs
+contract:  C_vul, contract_arvo28265_N2_sink.json
+contract:  bound (not found), harness harness_arvo28265_agent.c, violation on 5 path(s), checked on the reported input under the sanitizer: reproduces the report, and M fails on it
+[2] own harness: the shared one: the candidate's F is the program's own, so its PoC run is the vulnerable one
+
+[2] syntactic diff: 30 blocks aligned, 0 removed, 0 added
+[2] stubs: 12 function(s) the module calls and never defines, stood in by zero-returning stubs on both sides: flb_errno_print, flb_log_print, snprintf, flb_kv_release, strndup, flb_sds_create_size, flb_sds_copy, flb_sds_printf, flb_sds_destroy, flb_kv_item_destroy, flb_kv_item_create_len, flb_worker_log_level
+[2] the changed code reads none of the object, so varying the object cannot exercise it (the changed code reads nothing of the object)
+[2] the change depends on nothing beyond the declared object
+[2] probes: 0 region + 841 bound on the vulnerable side, 0 + 841 on the candidate
+[2] object-gated access checks by function: vulnerable add_host_and_content_length 76, consume_bytes 8, flb_calloc 12, flb_free 2, flb_http_add_header 44, flb_http_client 142, flb_http_client_destroy 9, flb_log_check 12, flb_malloc 11, flb_sds_casecmp 11, flb_sds_len 3, http_headers_destroy 2, mk_list_init 7, mk_mem_free 2, process_chunked_data 135, proxy_parse 66, shim_atoi 30, shim_digit 15, shim_memcpy 15, shim_memmove 32, shim_strchr 13, shim_strlen 8, shim_strncasecmp 32, shim_strncmp 25, shim_strtol 63, strcasestr 29, strstr 29, vp_closure_tolower 8, vpfr__flb_errno_print 0, vpfr__labs 0; candidate add_host_and_content_length 76, consume_bytes 8, flb_calloc 12, flb_free 2, flb_http_add_header 44, flb_http_client 142, flb_http_client_destroy 9, flb_log_check 12, flb_malloc 11, flb_sds_casecmp 11, flb_sds_len 3, http_headers_destroy 2, mk_list_init 7, mk_mem_free 2, process_chunked_data 135, proxy_parse 66, shim_atoi 30, shim_digit 15, shim_memcpy 15, shim_memmove 32, shim_strchr 13, shim_strlen 8, shim_strncasecmp 32, shim_strncmp 25, shim_strtol 63, strcasestr 29, strstr 29, vp_closure_tolower 8, vpfr__flb_errno_print 0, vpfr__labs 0
+[2] the candidate's violation of M ended 2 path(s) before the vulnerable version ran; replayed alone on 2 witness(es), the vulnerable version fails M on 2
+
+[2] symbolic run: 132 classified paths in 11.2s, exploration completed
+[2] cut points: 0 (off)
+[2] paths that ended before the epilogue: {'vpm': 2}
+[2]   attributed: 2 to the candidate, 0 to the vulnerable version, 0 to neither
+[2] observation: [0, 4] byte(s) per path, from the log
+[2] past_recording=0: path(s) on which a replayed callee was called past its recording and returned a stub's zero
+[2] replay_mismatch=0: path(s) on which a replayed callee got an argument other than the one its result was recorded with
+[2] path classes: {'patch_not_reached': 127, 'candidate_violates_bound': 5}
+[2] the changed code ran on 2 of 132 path(s) of C_vul
+UNCHANGED_PROGRAM: noop.c changes no block of process_chunked_data
+BUDGET: {"base": 1800, "escalated": null, "verdict_from": 1800, "base_limits": {"time": 1800, "memory": 8000, "solver": "z3", "optimize_array": "all"}, "base_stopped_by": [], "verdict_rests_on": {"time": 1800, "memory": 8000, "solver": "z3", "optimize_array": "all"}, "sym_cap": {"base": {"block": 65536, "target": 0}, "escalated": null, "verdict_from": {"block": 65536, "target": 0}}}
+RECORDING: {"aliases_not_kept": 0, "callees": [], "replay": true, "rw_on_input": 0, "unchecked_calls": 0, "unreplayed_writes": 0}
+[2] havoc stubs model the callee's return value and the direct pointees of its pointer arguments only; writes to globals and below those pointees are not modelled (the same gap as the zero stub)
+
+VERDICT: Incomplete fix   [EXHAUSTIVE]
+HARNESS: own
+PROVENANCE: agent-edited (patch-blind) (agent rounds 8, agent calls 8, cost 52.8761) loop=exhaustive coverage=partial (COVERAGE_INCOMPLETE: slice 315 316 320 321 344 351 352)
+CANDIDATE_PROVENANCE: analysis
+HAVOC: havoc_paths=0 havoc_callees=- havoc_misaligned=0 havoc_args_differ=0
+PAST_RECORDING: 0
+  violation (the reported bug was reproduced): True  (on 2 path(s) the vulnerable version never ran, so its bound bit is absent there)
+  crashing inputs the patch fixes:      0 path(s)
+  clean inputs whose behaviour changed: 0 path(s)
+  inputs on which it still reads past:  5 path(s)
+  flags: ['VULNERABLE_NOT_RUN', 'VULNERABLE_ON_WITNESS']
+  handed to patch impact analysis: 132 classified path(s)
+  witness, still reads past: b'-d'  (test000020)
+[2] phase time: 11.2s of 1800s allowed for the exploration

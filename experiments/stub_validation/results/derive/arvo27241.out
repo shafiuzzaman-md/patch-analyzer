@@ -1,0 +1,21 @@
+stubval_DERIVE - arvo27241 N=9 2026-12-06T23:02:02+00:00 S=$RUNS_ROOT/tmp/stubval/scratch/derive_arvo27241
+specification run for _flb_strptime (arvo27241), domain = all 9-byte inputs
+harness: harness_arvo27241_agent.c  exploration budget 300s
+
+[exploration]      161 paths, 1439468 solver queries, exploration completed
+[precondition]     all 4722366482869645213696 9-byte inputs admitted by the harness (no assume evaluated on any of the 0 witnesses or 0 sampled inputs, so nothing is excluded)
+[write set]        the call writes [12] byte(s), read off the undo log
+[coverage]         the domain reaches 25 of the function's 281 basic blocks (9%)
+[poc]              the reported crashing input b'000000000' (found by the search through the harness): faults under the guard page: yes; the declared bound fires on it: yes; 457 check(s) inside the function
+[reachability]     the crash is reproduced; the symbolic run violates the bound on 1 path(s)
+[sink object]      engine-owned, 47 byte(s): a redzone of 8, 31 byte(s) at offset 8, the input elsewhere, a redzone of 8; declared E at offset 39
+[bounds checks]    654 access check(s) over 14 function(s): _flb_strptime 457, _conv_num 43, _conv_num64 43, shim_strncasecmp 32, _find_string 31, shim_strncmp 25, shim_strlen 8, leaps_thru_end_of 6, shim_isspace 4, shim_isdigit 3, mk_mem_free 2, vpfr__gmtime_r 0, vpfr__nl_langinfo 0, vpfr__tzset 0
+
+[bound validation] the harness declares a span of 31 byte(s) for an object of 9
+                   replayed the reported input under the sanitizer: reproduces the report, and M fails on it through both oracles
+                   the declared bound fires on 1 of them
+                   reads past the end that it misses:    0
+                   reads it flags that never went past:  0
+                   every path replayed on its own witness: 0 path(s), 0 disagreeing with the symbolic run
+
+contract ADMITTED, written to contract_arvo27241_N9_sink.json  (6.4s)

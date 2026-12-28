@@ -1,0 +1,22 @@
+stubval_DERIVE - arvo13956 N=2 2026-12-06T22:56:07+00:00 S=$RUNS_ROOT/tmp/stubval/scratch/derive_arvo13956
+specification run for str_table_entry (arvo13956), domain = all 2-byte inputs
+harness: harness_arvo13956_agent.c  exploration budget 300s
+
+[exploration]      30 paths, 2382393 solver queries, exploration completed
+[precondition]     all 65536 2-byte inputs admitted by the harness (no assume evaluated on any of the 0 witnesses or 0 sampled inputs, so nothing is excluded)
+[write set]        the call writes [0] byte(s), read off the undo log
+[coverage]         the domain reaches 9 of the function's 10 basic blocks (90%)
+[poc]              the reported crashing input b'\x82\x00' (found by the search through the harness): faults under the guard page: yes; the declared bound fires on it: yes; 25 check(s) inside the function
+[reachability]     the crash is reproduced; the symbolic run violates the bound on 2 path(s)
+[sink object]      engine-owned, 146 byte(s): a redzone of 8, 130 byte(s) at offset 8, the input elsewhere, a redzone of 8; declared E at offset 138
+[bounds checks]    2455 access check(s) over 14 function(s): elf__declarations 843, parse_elf_header_32_le 285, parse_elf_header_64_le 285, parse_elf_header_32_be 285, parse_elf_header_64_be 285, elf_rva_to_offset_32_le 99, elf_rva_to_offset_64_le 99, elf_rva_to_offset_32_be 99, elf_rva_to_offset_64
+[stubs]            4 function(s) the module calls and never defines, stood in by zero-returning stubs: yr_object_set_integer, yr_object_set_string, yr_object_create, fprintf
+
+[bound validation] the harness declares a span of 130 byte(s) for an object of 2
+                   replayed the reported input under the sanitizer: reproduces the report, and M fails on it through both oracles
+                   the declared bound fires on 1 of them
+                   reads past the end that it misses:    0
+                   reads it flags that never went past:  0
+                   every path replayed on its own witness: 0 path(s), 0 disagreeing with the symbolic run
+
+contract ADMITTED, written to contract_arvo13956_N2_sink.json  (15.1s)

@@ -1,0 +1,131 @@
++ FUZZER=pdf_fuzzer
++ shift
++ '[' '!' -v TESTCASE ']'
++ TESTCASE=/testcase
++ '[' '!' -f /testcase ']'
++ export RUN_FUZZER_MODE=interactive
++ RUN_FUZZER_MODE=interactive
++ export FUZZING_ENGINE=libfuzzer
++ FUZZING_ENGINE=libfuzzer
++ export SKIP_SEED_CORPUS=1
++ SKIP_SEED_CORPUS=1
++ run_fuzzer pdf_fuzzer /testcase /testcase
+sysctl: permission denied on key "vm.mmap_rnd_bits", ignoring
+/out/pdf_fuzzer -rss_limit_mb=2560 -timeout=25 /testcase /testcase -close_fd_mask=3 -dict=pdf_fuzzer.dict < /dev/null
+Dictionary: 1455 entries
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 3529477722
+INFO: Loaded 1 modules   (165783 inline 8-bit counters): 165783 [0x56111dfc1c00, 0x56111dfea397), 
+INFO: Loaded 1 PC tables (165783 PCs): 165783 [0x56111dfea398,0x56111e271d08), 
+/out/pdf_fuzzer: Running 2 inputs 1 time(s) each.
+Running: /testcase
+=================================================================
+==20==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x51d000001288 at pc 0x56111b2e08d6 bp 0x7ffe6009a9b0 sp 0x7ffe6009a9a8
+WRITE of size 4 at 0x51d000001288 thread T0
+SCARINESS: 36 (4-byte-write-heap-buffer-overflow)
+    #0 0x56111b2e08d5 in nest_layer_clip /src/mupdf/source/pdf/pdf-op-run.c:214:38
+    #1 0x56111b2e08d5 in pdf_show_path /src/mupdf/source/pdf/pdf-op-run.c:915:4
+    #2 0x56111b2de45c in pdf_run_xobject /src/mupdf/source/pdf/pdf-op-run.c:2143:3
+    #3 0x56111b2dd0b1 in begin_softmask /src/mupdf/source/pdf/pdf-op-run.c:307:3
+    #4 0x56111b2e2e9e in pdf_begin_group /src/mupdf/source/pdf/pdf-op-run.c:348:23
+    #5 0x56111b2e2e9e in pdf_show_shade /src/mupdf/source/pdf/pdf-op-run.c:381:12
+    #6 0x56111b1f06d4 in pdf_process_keyword /src/mupdf/source/pdf/pdf-interpret.c:830:5
+    #7 0x56111b1ea612 in pdf_process_stream /src/mupdf/source/pdf/pdf-interpret.c:1013:6
+    #8 0x56111b1e9ae5 in pdf_process_raw_contents /src/mupdf/source/pdf/pdf-interpret.c:1122:3
+    #9 0x56111b1eb4f1 in pdf_process_contents /src/mupdf/source/pdf/pdf-interpret.c:1144:3
+    #10 0x56111b2de6ad in pdf_run_xobject /src/mupdf/source/pdf/pdf-op-run.c:2171:3
+    #11 0x56111b2d6349 in pdf_run_Do_form /src/mupdf/source/pdf/pdf-op-run.c:2853:2
+    #12 0x56111b1f396c in pdf_process_Do /src/mupdf/source/pdf/pdf-interpret.c:391:4
+    #13 0x56111b1efa0f in pdf_process_keyword /src/mupdf/source/pdf/pdf-interpret.c:838:19
+    #14 0x56111b1ea612 in pdf_process_stream /src/mupdf/source/pdf/pdf-interpret.c:1013:6
+    #15 0x56111b1e9ae5 in pdf_process_raw_contents /src/mupdf/source/pdf/pdf-interpret.c:1122:3
+    #16 0x56111b1eb4f1 in pdf_process_contents /src/mupdf/source/pdf/pdf-interpret.c:1144:3
+    #17 0x56111b2de6ad in pdf_run_xobject /src/mupdf/source/pdf/pdf-op-run.c:2171:3
+    #18 0x56111b2dd0b1 in begin_softmask /src/mupdf/source/pdf/pdf-op-run.c:307:3
+    #19 0x56111b2e2e9e in pdf_begin_group /src/mupdf/source/pdf/pdf-op-run.c:348:23
+    #20 0x56111b2e2e9e in pdf_show_shade /src/mupdf/source/pdf/pdf-op-run.c:381:12
+    #21 0x56111b1f06d4 in pdf_process_keyword /src/mupdf/source/pdf/pdf-interpret.c:830:5
+    #22 0x56111b1ea612 in pdf_process_stream /src/mupdf/source/pdf/pdf-interpret.c:1013:6
+    #23 0x56111b1e9ae5 in pdf_process_raw_contents /src/mupdf/source/pdf/pdf-interpret.c:1122:3
+    #24 0x56111b1eb4f1 in pdf_process_contents /src/mupdf/source/pdf/pdf-interpret.c:1144:3
+    #25 0x56111b2de6ad in pdf_run_xobject /src/mupdf/source/pdf/pdf-op-run.c:2171:3
+    #26 0x56111b2d6349 in pdf_run_Do_form /src/mupdf/source/pdf/pdf-op-run.c:2853:2
+    #27 0x56111b1f396c in pdf_process_Do /src/mupdf/source/pdf/pdf-interpret.c:391:4
+    #28 0x56111b1efa0f in pdf_process_keyword /src/mupdf/source/pdf/pdf-interpret.c:838:19
+    #29 0x56111b1ea612 in pdf_process_stream /src/mupdf/source/pdf/pdf-interpret.c:1013:6
+    #30 0x56111b1e9ae5 in pdf_process_raw_contents /src/mupdf/source/pdf/pdf-interpret.c:1122:3
+    #31 0x56111b1eb4f1 in pdf_process_contents /src/mupdf/source/pdf/pdf-interpret.c:1144:3
+    #32 0x56111b2786b8 in pdf_run_page_contents_with_usage_imp /src/mupdf/source/pdf/pdf-run.c:199:3
+    #33 0x56111b277b23 in pdf_run_page_contents_with_usage /src/mupdf/source/pdf/pdf-run.c:236:3
+    #34 0x56111b278b5a in pdf_run_page_contents /src/mupdf/source/pdf/pdf-run.c:251:2
+    #35 0x56111ae72536 in fz_run_page_contents /src/mupdf/source/fitz/document.c:942:4
+    #36 0x56111ae72c79 in fz_run_page /src/mupdf/source/fitz/document.c:992:2
+    #37 0x56111afb60fe in fz_new_pixmap_from_page_with_separations /src/mupdf/source/fitz/util.c:226:3
+    #38 0x56111afb654a in fz_new_pixmap_from_page_number_with_separations /src/mupdf/source/fitz/util.c:256:9
+    #39 0x56111afb635c in fz_new_pixmap_from_page_number /src/mupdf/source/fitz/util.c:245:9
+    #40 0x56111ae5ccad in LLVMFuzzerTestOneInput /src/pdf_fuzzer.cc:146:13
+    #41 0x56111ad115a0 in fuzzer::Fuzzer::ExecuteCallback(unsigned char const*, unsigned long) /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerLoop.cpp:614:13
+    #42 0x56111acfc815 in fuzzer::RunOneTest(fuzzer::Fuzzer*, char const*, unsigned long) /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerDriver.cpp:327:6
+    #43 0x56111ad022af in fuzzer::FuzzerDriver(int*, char***, int (*)(unsigned char const*, unsigned long)) /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerDriver.cpp:862:9
+    #44 0x56111ad2d552 in main /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerMain.cpp:20:10
+    #45 0x7f644d2a1082 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x24082) (BuildId: 0323ab4806bee6f846d9ad4bccfc29afdca49a58)
+    #46 0x56111acf49fd in _start (/out/pdf_fuzzer+0x5879fd)
+
+DEDUP_TOKEN: nest_layer_clip--pdf_show_path--pdf_run_xobject
+0x51d000001288 is located 0 bytes after 2056-byte region [0x51d000000a80,0x51d000001288)
+allocated by thread T0 here:
+    #0 0x56111ae1d36f in malloc /src/llvm-project/compiler-rt/lib/asan/asan_malloc_linux.cpp:68:3
+    #1 0x56111ae5ce3a in fz_malloc_ossfuzz(void*, unsigned long) /src/pdf_fuzzer.cc:55:18
+    #2 0x56111af4aaf0 in do_scavenging_malloc /src/mupdf/source/fitz/memory.c:52:7
+    #3 0x56111af4b372 in fz_calloc /src/mupdf/source/fitz/memory.c:115:6
+    #4 0x56111b1e90d7 in pdf_new_processor /src/mupdf/source/pdf/pdf-interpret.c:35:23
+    #5 0x56111b2cec61 in pdf_new_run_processor /src/mupdf/source/pdf/pdf-op-run.c:3015:28
+    #6 0x56111b27868a in pdf_run_page_contents_with_usage_imp /src/mupdf/source/pdf/pdf-run.c:198:10
+    #7 0x56111b277b23 in pdf_run_page_contents_with_usage /src/mupdf/source/pdf/pdf-run.c:236:3
+    #8 0x56111b278b5a in pdf_run_page_contents /src/mupdf/source/pdf/pdf-run.c:251:2
+    #9 0x56111ae72536 in fz_run_page_contents /src/mupdf/source/fitz/document.c:942:4
+    #10 0x56111ae72c79 in fz_run_page /src/mupdf/source/fitz/document.c:992:2
+    #11 0x56111afb60fe in fz_new_pixmap_from_page_with_separations /src/mupdf/source/fitz/util.c:226:3
+    #12 0x56111afb654a in fz_new_pixmap_from_page_number_with_separations /src/mupdf/source/fitz/util.c:256:9
+    #13 0x56111afb635c in fz_new_pixmap_from_page_number /src/mupdf/source/fitz/util.c:245:9
+    #14 0x56111ae5ccad in LLVMFuzzerTestOneInput /src/pdf_fuzzer.cc:146:13
+    #15 0x56111ad115a0 in fuzzer::Fuzzer::ExecuteCallback(unsigned char const*, unsigned long) /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerLoop.cpp:614:13
+    #16 0x56111acfc815 in fuzzer::RunOneTest(fuzzer::Fuzzer*, char const*, unsigned long) /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerDriver.cpp:327:6
+    #17 0x56111ad022af in fuzzer::FuzzerDriver(int*, char***, int (*)(unsigned char const*, unsigned long)) /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerDriver.cpp:862:9
+    #18 0x56111ad2d552 in main /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerMain.cpp:20:10
+    #19 0x7f644d2a1082 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x24082) (BuildId: 0323ab4806bee6f846d9ad4bccfc29afdca49a58)
+
+DEDUP_TOKEN: __interceptor_malloc--fz_malloc_ossfuzz(void*, unsigned long)--do_scavenging_malloc
+SUMMARY: AddressSanitizer: heap-buffer-overflow /src/mupdf/source/pdf/pdf-op-run.c:214:38 in nest_layer_clip
+Shadow bytes around the buggy address:
+  0x51d000001000: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x51d000001080: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x51d000001100: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x51d000001180: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x51d000001200: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+=>0x51d000001280: 00[fa]fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x51d000001300: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x51d000001380: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x51d000001400: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x51d000001480: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x51d000001500: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==20==ABORTING

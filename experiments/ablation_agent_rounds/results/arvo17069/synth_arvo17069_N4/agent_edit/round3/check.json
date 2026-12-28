@@ -1,0 +1,131 @@
+{
+ "ok": false,
+ "additions": [],
+ "evidence": {
+  "range": [],
+  "replay": []
+ },
+ "advice": [],
+ "constrained": {
+  "objects": [],
+  "by_kind": {},
+  "unrecorded": [],
+  "assumes": 1,
+  "domain": {
+   "bytes": 4,
+   "constrained": 0,
+   "free": 4
+  }
+ },
+ "stub_plan": {
+  "entries": {
+   "FLAC__bitreader_read_raw_uint32": {
+    "influences": "vulnerability",
+    "preserves": "symbolic",
+    "constraint": "source src-vul/flac/src/libFLAC/bitreader.c:409 (br->consumed_words++",
+    "bound": "cw = cw_in + 1 (the callee's own code only ever advances consumed_words by exactly one word per call, never by more, never backwards)",
+    "writes": "br->consumed_words(+20, derived from the value already there plus 1, so it still follows the input), br->consumed_bits(+24, fresh symbolic, unconstrained over uint32_t since it is not a declared input location), *val (fresh symbolic, unconstrained)",
+    "how": "the call-site wrapper vprr__FLAC__bitreader_read_raw_uint32 reads the current (input-derived) br->consumed_words, adds 1 (matching the `br->consumed_words++` lines cited, the only places this callee's own code changes that field in the branch reachable with consumed_bits!=0 straddling a word boundary, which is what the PoC's own recorded call did: entry 2047 -> exit 2048), and writes fresh symbolic values for consumed_bits and *val. This avoids running the callee's real body, which would call br->read_callback, an unresolved (carved-null) pointer, while keeping consumed_words a direct function of the domain all the way to line 867."
+   },
+   "FLAC__bitreader_read_unary_unsigned": {
+    "influences": "vulnerability",
+    "preserves": "symbolic",
+    "constraint": "source src-vul/flac/src/libFLAC/bitreader.c:686 (the tail-bits branch that updates only br->consumed_bits, never br->consumed_words, reached when br->consumed_words==br->words already)",
+    "bound": "cw = cw_in (unchanged: this callee's tail-bits branch, the one the PoC's own recorded call took (entry 2047, exit 2047), never writes consumed_words)",
+    "writes": "br->consumed_words(+20, left equal to the value already there, so it still follows the input), br->consumed_bits(+24, fresh symbolic, unconstrained over uint32_t), *val (fresh symbolic, unconstrained)",
+    "how": "the call-site wrapper vprr__FLAC__bitreader_read_unary_unsigned reads the current (input-derived) br->consumed_words and writes it back unchanged (matching the cited branch), and writes fresh symbolic values for consumed_bits and *val, avoiding its real body's call through the null read_callback."
+   },
+   "FLAC__clz2_uint32": {
+    "influences": "none beyond the inline fast path already covered",
+    "preserves": "real (the module defines it and its own code runs on every call regardless of vp_rr_names",
+    "constraint": "n/a",
+    "writes": "nothing F reads later (pure function, return only)."
+   }
+  },
+  "checked": [
+   {
+    "callee": "vprr__FLAC__bitreader_read_raw_uint32",
+    "kind": "stub",
+    "influence": "none",
+    "evidence": [
+     "what the tool could not trace in FLAC__bitreader_read_rice_signed_block"
+    ],
+    "plan": {
+     "influences": "vulnerability",
+     "preserves": "symbolic",
+     "constraint": "source src-vul/flac/src/libFLAC/bitreader.c:409 (br->consumed_words++",
+     "bound": "cw = cw_in + 1 (the callee's own code only ever advances consumed_words by exactly one word per call, never by more, never backwards)",
+     "writes": "br->consumed_words(+20, derived from the value already there plus 1, so it still follows the input), br->consumed_bits(+24, fresh symbolic, unconstrained over uint32_t since it is not a declared input location), *val (fresh symbolic, unconstrained)",
+     "how": "the call-site wrapper vprr__FLAC__bitreader_read_raw_uint32 reads the current (input-derived) br->consumed_words, adds 1 (matching the `br->consumed_words++` lines cited, the only places this callee's own code changes that field in the branch reachable with consumed_bits!=0 straddling a word boundary, which is what the PoC's own recorded call did: entry 2047 -> exit 2048), and writes fresh symbolic values for consumed_bits and *val. This avoids running the callee's real body, which would call br->read_callback, an unresolved (carved-null) pointer, while keeping consumed_words a direct function of the domain all the way to line 867."
+    },
+    "ok": true,
+    "failures": []
+   },
+   {
+    "callee": "vprr__FLAC__bitreader_read_unary_unsigned",
+    "kind": "stub",
+    "influence": "none",
+    "evidence": [
+     "what the tool could not trace in FLAC__bitreader_read_rice_signed_block"
+    ],
+    "plan": {
+     "influences": "vulnerability",
+     "preserves": "symbolic",
+     "constraint": "source src-vul/flac/src/libFLAC/bitreader.c:686 (the tail-bits branch that updates only br->consumed_bits, never br->consumed_words, reached when br->consumed_words==br->words already)",
+     "bound": "cw = cw_in (unchanged: this callee's tail-bits branch, the one the PoC's own recorded call took (entry 2047, exit 2047), never writes consumed_words)",
+     "writes": "br->consumed_words(+20, left equal to the value already there, so it still follows the input), br->consumed_bits(+24, fresh symbolic, unconstrained over uint32_t), *val (fresh symbolic, unconstrained)",
+     "how": "the call-site wrapper vprr__FLAC__bitreader_read_unary_unsigned reads the current (input-derived) br->consumed_words and writes it back unchanged (matching the cited branch), and writes fresh symbolic values for consumed_bits and *val, avoiding its real body's call through the null read_callback."
+    },
+    "ok": true,
+    "failures": []
+   }
+  ]
+ },
+ "C3": {
+  "ok": true,
+  "failures": []
+ },
+ "summary_requests": [
+  {
+   "callee": "FLAC__bitreader_read_raw_uint32",
+   "entry": "FLAC__bitreader_read_raw_uint32: influences=vulnerability; preserves=summary; constraint=definition bitreader.c:374-450",
+   "text": "CALL SUMMARY (FLAC__bitreader_read_raw_uint32): FLAC__bitreader_read_rice_signed_block's call to FLAC__bitreader_read_raw_uint32 is replayed at its recorded result, but that result decides line 855: a branch that decides reaching the vulnerable statement, and the call reads the domain (its argument 0 points into region 0, which holds input bytes). A recorded value there stands for every input, so summarize FLAC__bitreader_read_raw_uint32 for this vulnerability instead of replaying it.\n  its definition, src-vul/flac/src/libFLAC/bitreader.c:374-450:\n    FLAC__bool FLAC__bitreader_read_raw_uint32(FLAC__BitReader *br, FLAC__uint32 *val, uint32_t bits)\n    {\n    \tFLAC__ASSERT(0 != br);\n    \tFLAC__ASSERT(0 != br->buffer);\n    \n    \tFLAC__ASSERT(bits <= 32);\n    \tFLAC__ASSERT((br->capacity*FLAC__BITS_PER_WORD) * 2 >= bits);\n    \tFLAC__ASSERT(br->consumed_words <= br->words);\n    \n    \t/* WATCHOUT: code does not work with <32bit words; we can make things much faster with this assertion */\n    \tFLAC__ASSERT(FLAC__BITS_PER_WORD >= 32);\n    \n    \tif(bits == 0) { /* OPT: investigate if this can ever happen, maybe change to assertion */\n    \t\t*val = 0;\n    \t\treturn true;\n    \t}\n    \n    \twhile((br->words-br->consumed_words)*FLAC__BITS_PER_WORD + br->bytes*8 - br->consumed_bits < bits) {\n    \t\tif(!bitreader_read_from_client_(br))\n    \t\t\treturn false;\n    \t}\n    \tif(br->consumed_words < br->words) { /* if we've not consumed up to a partial tail word... */\n    \t\t/* OPT: taking out the consumed_bits==0 \"else\" case below might make things faster if less code allows the compiler to inline this function */\n    \t\tif(br->consumed_bits) {\n    \t\t\t/* this also works when consumed_bits==0, it's just a little slower than necessary for that case */\n    \t\t\tconst uint32_t n = FLAC__BITS_PER_WORD - br->consumed_bits;\n    \t\t\tconst brword word = br->buffer[br->consumed_words];\n    \t\t\tif(bits < n) {\n    \t\t\t\t*val = (FLAC__uint32)((word & (FLAC__WORD_ALL_ONES >> br->consumed_bits)) >> (n-bits)); /* The result has <= 32 non-zero bits */\n    \t\t\t\tbr->consumed_bits += bits;\n    \t\t\t\treturn true;\n    \t\t\t}\n    \t\t\t/* (FLAC__BITS_PER_WORD - br->consumed_bits <= bits) ==> (FLAC__WORD_ALL_ONES >> br->consumed_bits) has no more than 'bits' non-zero bits */\n    \t\t\t*val = (FLAC__uint32)(word & (FLAC__WORD_ALL_ONES >> br->consumed_bits));\n    \t\t\tbits -= n;\n    \t\t\tbr->consumed_words++;\n    \t\t\tbr->consumed_bits = 0;\n    \t\t\tif(bits) { /* if there are still bits left to read, there have to be less than 32 so they will all be in the next word */\n    \t\t\t\t*val <<= bits;\n    \t\t\t\t*val |= (FLAC__uint32)(br->buffer[br->consumed_words] >> (FLAC__BITS_PER_WORD-bits));\n    \t\t\t\tbr->consumed_bits = bits;\n    \t\t\t}\n    \t\t\treturn true;\n    \t\t}\n    \t\telse { /* br->consumed_bits == 0 */\n    \t\t\tconst brword word = br->buffer[br->consumed_words];\n    \t\t\tif(bits < FLAC__BITS_PER_WORD) {\n    \t\t\t\t*val = (FLAC__uint32)(word >> (FLAC__BITS_PER_WORD-bits));\n    \t\t\t\tbr->consumed_bits = bits;\n    \t\t\t\treturn true;\n    \t\t\t}\n    \t\t\t/* at this point bits == FLAC__BITS_PER_WORD == 32; because of previous assertions, it can't be larger */\n    \t\t\t*val = (FLAC__uint32)word;\n    \t\t\tbr->consumed_words++;\n    \t\t\treturn true;\n    \t\t}\n    \t}\n    \telse {\n    \t\t/* in this case we're starting our read at a partial tail word;\n  the macro FLAC__ASSERT it uses, src-vul/flac/include/FLAC/assert.h:39:\n    #define FLAC__ASSERT(x) assert(x)\n  the PoC run's recorded call(s):\n    call 0 at line 855: args {0=e000000060600000, 1=b0e821b19f7f0000, 2=1b000000}, returned 01000000, wrote arg 0+20: 000800; arg 0+24: 00; arg 1+0: 00000000\n  answer one of:\n   (a) its own code: FLAC__bitreader_read_rice_signed_block's own file defines FLAC__bitreader_read_raw_uint32, so remove FLAC__bitreader_read_raw_uint32 from vp_rr_names (leave its slot empty, so the other indices keep) and the module's own code runs over the symbolic input (run_callee runs it for you first); or\n   (b) a summary stub: FLAC__bitreader_read_rice_signed_block's own file defines FLAC__bitreader_read_raw_uint32, so a definition of FLAC__bitreader_read_raw_uint32 in the harness or closure.h is a redefinition and does not build; define its leaf instead, in the harness, with the callee's own parameters, `FLAC__bool vprr__FLAC__bitreader_read_raw_uint32(FLAC__BitReader *br, FLAC__uint32 *val, uint32_t bits) { ... }`, and the entry `VP_STUB_PLAN: FLAC__bitreader_read_raw_uint32: influences=vulnerability; preserves=summary; constraint=definition bitreader.c:374-450` (keyed by FLAC__bitreader_read_raw_uint32): FLAC__bitreader_read_rice_signed_block's calls to FLAC__bitreader_read_raw_uint32 go to that leaf, and the module's own FLAC__bitreader_read_raw_uint32 stays as it is. Remove FLAC__bitreader_read_raw_uint32 from vp_rr_names (slot empty) or leave it there; either way the leaf, not the replay, answers. Its return is symbolic over its type (klee_make_symbolic), narrowed only by klee_assume lines whose identifiers and literals the cited lines give; what it writes through a pointer argument comes from what the definition writes there; on the PoC run's recorded arguments it gives the recorded result."
+  },
+  {
+   "callee": "FLAC__bitreader_read_unary_unsigned",
+   "entry": "FLAC__bitreader_read_unary_unsigned: influences=vulnerability; preserves=summary; constraint=definition bitreader.c:637-713",
+   "text": "CALL SUMMARY (FLAC__bitreader_read_unary_unsigned): FLAC__bitreader_read_rice_signed_block's call to FLAC__bitreader_read_unary_unsigned is replayed at its recorded result, but that result decides line 843: a branch that decides reaching the vulnerable statement, and the call reads the domain (its argument 0 points into region 0, which holds input bytes). A recorded value there stands for every input, so summarize FLAC__bitreader_read_unary_unsigned for this vulnerability instead of replaying it.\n  its definition, src-vul/flac/src/libFLAC/bitreader.c:637-713:\n    FLAC__bool FLAC__bitreader_read_unary_unsigned(FLAC__BitReader *br, uint32_t *val)\n    #if 0 /* slow but readable version */\n    {\n    \tuint32_t bit;\n    \n    \tFLAC__ASSERT(0 != br);\n    \tFLAC__ASSERT(0 != br->buffer);\n    \n    \t*val = 0;\n    \twhile(1) {\n    \t\tif(!FLAC__bitreader_read_bit(br, &bit))\n    \t\t\treturn false;\n    \t\tif(bit)\n    \t\t\tbreak;\n    \t\telse\n    \t\t\t*val++;\n    \t}\n    \treturn true;\n    }\n    #else\n    {\n    \tuint32_t i;\n    \n    \tFLAC__ASSERT(0 != br);\n    \tFLAC__ASSERT(0 != br->buffer);\n    \n    \t*val = 0;\n    \twhile(1) {\n    \t\twhile(br->consumed_words < br->words) { /* if we've not consumed up to a partial tail word... */\n    \t\t\tbrword b = br->buffer[br->consumed_words] << br->consumed_bits;\n    \t\t\tif(b) {\n    \t\t\t\ti = COUNT_ZERO_MSBS(b);\n    \t\t\t\t*val += i;\n    \t\t\t\ti++;\n    \t\t\t\tbr->consumed_bits += i;\n    \t\t\t\tif(br->consumed_bits >= FLAC__BITS_PER_WORD) { /* faster way of testing if(br->consumed_bits == FLAC__BITS_PER_WORD) */\n    \t\t\t\t\tbr->consumed_words++;\n    \t\t\t\t\tbr->consumed_bits = 0;\n    \t\t\t\t}\n    \t\t\t\treturn true;\n    \t\t\t}\n    \t\t\telse {\n    \t\t\t\t*val += FLAC__BITS_PER_WORD - br->consumed_bits;\n    \t\t\t\tbr->consumed_words++;\n    \t\t\t\tbr->consumed_bits = 0;\n    \t\t\t\t/* didn't find stop bit yet, have to keep going... */\n    \t\t\t}\n    \t\t}\n    \t\t/* at this point we've eaten up all the whole words; have to try\n    \t\t * reading through any tail bytes before calling the read callback.\n    \t\t * this is a repeat of the above logic adjusted for the fact we\n    \t\t * don't have a whole word.  note though if the client is feeding\n    \t\t * us data a byte at a time (unlikely), br->consumed_bits may not\n    \t\t * be zero.\n    \t\t */\n    \t\tif(br->bytes*8 > br->consumed_bits) {\n    \t\t\tconst uint32_t end = br->bytes * 8;\n    \t\t\tbrword b = (br->buffer[br->consumed_words] & (FLAC__WORD_ALL_ONES << (FLAC__BITS_PER_WORD-end))) << br->consumed_bits;\n    \t\t\tif(b) {\n    \t\t\t\ti = COUNT_ZERO_MSBS(b);\n    \t\t\t\t*val += i;\n    \t\t\t\ti++;\n    \t\t\t\tbr->consumed_bits += i;\n    \t\t\t\tFLAC__ASSERT(br->consumed_bits < FLAC__BITS_PER_WORD);\n    \t\t\t\treturn true;\n    \t\t\t}\n    \t\t\telse {\n    \t\t\t\t*val += end - br->consumed_bits;\n    \t\t\t\tbr->consumed_bits = end;\n    \t\t\t\tFLAC__ASSERT(br->consumed_bits < FLAC__BITS_PER_WORD);\n    \t\t\t\t/* didn't find stop bit yet, have to keep going... */\n    \t\t\t}\n    \t\t}\n    \t\tif(!bitreader_read_from_client_(br))\n    \t\t\treturn false;\n    \t}\n    }\n  the macro FLAC__ASSERT it uses, src-vul/flac/include/FLAC/assert.h:39:\n    #define FLAC__ASSERT(x) assert(x)\n  the macro COUNT_ZERO_MSBS it uses, src-vul/flac/src/libFLAC/bitreader.c:65:\n    #define COUNT_ZERO_MSBS(word) FLAC__clz_uint32(word)\n  the PoC run's recorded call(s):\n    call 0 at line 843: args {0=e000000060600000, 1=c0e821b19f7f0000}, returned 01000000, wrote arg 0+20: ff0700; arg 0+24: 0500; arg 0+28: 184000; arg 0+32: 0000; arg 1+0: e4ff0000\n  answer one of:\n   (a) its own code: FLAC__bitreader_read_rice_signed_block's own file defines FLAC__bitreader_read_unary_unsigned, so remove FLAC__bitreader_read_unary_unsigned from vp_rr_names (leave its slot empty, so the other indices keep) and the module's own code runs over the symbolic input (run_callee runs it for you first); or\n   (b) a summary stub: FLAC__bitreader_read_rice_signed_block's own file defines FLAC__bitreader_read_unary_unsigned, so a definition of FLAC__bitreader_read_unary_unsigned in the harness or closure.h is a redefinition and does not build; define its leaf instead, in the harness, with the callee's own parameters, `FLAC__bool vprr__FLAC__bitreader_read_unary_unsigned(FLAC__BitReader *br, uint32_t *val) { ... }`, and the entry `VP_STUB_PLAN: FLAC__bitreader_read_unary_unsigned: influences=vulnerability; preserves=summary; constraint=definition bitreader.c:637-713` (keyed by FLAC__bitreader_read_unary_unsigned): FLAC__bitreader_read_rice_signed_block's calls to FLAC__bitreader_read_unary_unsigned go to that leaf, and the module's own FLAC__bitreader_read_unary_unsigned stays as it is. Remove FLAC__bitreader_read_unary_unsigned from vp_rr_names (slot empty) or leave it there; either way the leaf, not the replay, answers. Its return is symbolic over its type (klee_make_symbolic), narrowed only by klee_assume lines whose identifiers and literals the cited lines give; what it writes through a pointer argument comes from what the definition writes there; on the PoC run's recorded arguments it gives the recorded result."
+  }
+ ],
+ "C1": {
+  "ok": true,
+  "failures": [],
+  "additions": [],
+  "stub_state": {}
+ },
+ "C2": {
+  "ok": false,
+  "failures": [
+   "C2: FLAC__bitreader_read_rice_signed_block's call to FLAC__bitreader_read_raw_uint32 is replayed at its recorded result, but that result decides line 855: a branch that decides reaching the vulnerable statement, and the call reads the domain (its argument 0 points into region 0, which holds input bytes): the recorded value stands for every input, so the vulnerable access no longer follows the input. Run FLAC__bitreader_read_raw_uint32's own code, or give it a symbolic return constrained by its evidence (constraint=definition|recorded|observed|type; see callee_effects, recorded_calls and run_callee) in a stub with a VP_STUB_PLAN entry",
+   "C2: FLAC__bitreader_read_rice_signed_block's call to FLAC__bitreader_read_unary_unsigned is replayed at its recorded result, but that result decides line 843: a branch that decides reaching the vulnerable statement, and the call reads the domain (its argument 0 points into region 0, which holds input bytes): the recorded value stands for every input, so the vulnerable access no longer follows the input. Run FLAC__bitreader_read_unary_unsigned's own code, or give it a symbolic return constrained by its evidence (constraint=definition|recorded|observed|type; see callee_effects, recorded_calls and run_callee) in a stub with a VP_STUB_PLAN entry"
+  ]
+ },
+ "domain": {
+  "ok": false,
+  "failures": [
+   "DOMAIN: 2 input location(s) of the draft no longer follow the input (pinned), first ('out', 'FLAC__bitreader_read_raw_uint32', 0, 0, 20); the domain may be widened, never narrowed. An input location of the draft stays symbolic: exclude the values the program never gives it with a klee_assume and its VP_RANGE_PLAN line citing the program's code (Evidence)"
+  ],
+  "locations_draft": 6,
+  "locations_agent": 4,
+  "widened": 0,
+  "widened_at": [],
+  "agent_at": [
+   "(0, 20)",
+   "(0, 21)",
+   "(0, 22)",
+   "(0, 23)"
+  ]
+ },
+ "stub_state": {},
+ "message": "DOMAIN: 2 input location(s) of the draft no longer follow the input (pinned), first ('out', 'FLAC__bitreader_read_raw_uint32', 0, 0, 20); the domain may be widened, never narrowed. An input location of the draft stays symbolic: exclude the values the program never gives it with a klee_assume and its VP_RANGE_PLAN line citing the program's code (Evidence); C2: FLAC__bitreader_read_rice_signed_block's call to FLAC__bitreader_read_raw_uint32 is replayed at its recorded result, but that result decides line 855: a branch that decides reaching the vulnerable statement, and the call reads the domain (its argument 0 points into region 0, which holds input bytes): the recorded value stands for every input, so the vulnerable access no longer follows the input. Run FLAC__bitreader_read_raw_uint32's own code, or give it a symbolic return constrained by its evidence (constraint=definition|recorded|observed|type; see callee_effects, recorded_calls and run_callee) in a stub with a VP_STUB_PLAN entry; C2: FLAC__bitreader_read_rice_signed_block's call to FLAC__bitreader_read_unary_unsigned is replayed at its recorded result, but that result decides line 843: a branch that decides reaching the vulnerable statement, and the call reads the domain (its argument 0 points into region 0, which holds input bytes): the recorded value stands for every input, so the vulnerable access no longer follows the input. Run FLAC__bitreader_read_unary_unsigned's own code, or give it a symbolic return constrained by its evidence (constraint=definition|recorded|observed|type; see callee_effects, recorded_calls and run_callee) in a stub with a VP_STUB_PLAN entry"
+}

@@ -1,0 +1,12 @@
+--- a/subprojects/gst-plugins-base/gst/typefind/gsttypefindfunctions.c
++++ b/subprojects/gst-plugins-base/gst/typefind/gsttypefindfunctions.c
+@@ -569,6 +569,9 @@
+     length -= (ptr - data);
+     data = ptr;
+
++    if (length < 2)
++      return FALSE;
++
+     got_xmldec = (memcmp (data, "?>", 2) == 0);
+     if (!got_xmldec)
+       return FALSE;

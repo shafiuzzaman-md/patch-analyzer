@@ -1,0 +1,222 @@
+{
+ "feedback": {
+  "signal": "REPLAY_ARG_MISMATCH",
+  "detail": "on 11 path(s) a replayed call got arguments other than the ones its result was recorded with, so the environment cannot continue them: unexplored",
+  "agent_visible": false,
+  "recheckable": false,
+  "completeness": "PARTIAL",
+  "counts": {
+   "candidate_violates_bound": 0,
+   "crash_removed": 0,
+   "effects_differ": 0,
+   "unexplained_difference": 0,
+   "effects_agree": 1,
+   "patch_not_reached": 0,
+   "regression": 0,
+   "vulnerable_not_run": 0
+  },
+  "witness": ""
+ },
+ "domain": null,
+ "space": 79228162514264337593543950336,
+ "budget": {
+  "base": 1800,
+  "escalated": null,
+  "verdict_from": 1800,
+  "base_limits": {
+   "time": 1800,
+   "memory": 8000,
+   "solver": "z3",
+   "optimize_array": "all"
+  },
+  "base_stopped_by": [],
+  "verdict_rests_on": {
+   "time": 1800,
+   "memory": 8000,
+   "solver": "z3",
+   "optimize_array": "all"
+  },
+  "sym_cap": {
+   "base": {
+    "block": 65536,
+    "target": 0
+   },
+   "escalated": null,
+   "verdict_from": {
+    "block": 65536,
+    "target": 0
+   }
+  }
+ },
+ "harness": {
+  "harness": "own",
+  "equal": false,
+  "extent": 261,
+  "shared_extent": 261,
+  "fixups": 0,
+  "extra_regions": [],
+  "inputs_from": "H's text",
+  "noise": {
+   "bytes": 0,
+   "args": [],
+   "records": 0
+  },
+  "delta": 0,
+  "replay": "own",
+  "boundary_extension": null,
+  "run_real": [],
+  "shared_calls": {},
+  "notes": [],
+  "object_site": null,
+  "object_absent": false,
+  "why": "",
+  "product": "/opt/vp/work/work_arvo30800_patched_N12_zs/own/harness_own_product.c",
+  "alone": "/opt/vp/work/work_arvo30800_patched_N12_zs/own/harness_own_alone.c",
+  "delta_bytes": [],
+  "check": {
+   "replay": {
+    "ran": true,
+    "declared": false,
+    "faulted": false,
+    "excluded": false,
+    "why": null
+   },
+   "ppoc_reproduced": false,
+   "agrees": true
+  },
+  "provenance": {
+   "kind": "analysis",
+   "trigger": "REPLAY_ARG_MISMATCH",
+   "rounds": 3,
+   "calls": 3,
+   "cost_usd": 6.3652,
+   "checks": {
+    "last": "C1: the harness differs from the draft outside the candidate's own stubs (the shared harness's state is locked): draft `void vp_harness_setup(void)`, edit `extern int snprintf(char *str, size_t size, const char *format, ...);`"
+   },
+   "mismatch": [
+    {
+     "callee": "sc_dump_hex",
+     "seq": 0,
+     "arg": 1,
+     "seen": 1,
+     "recorded": 0,
+     "input": "010000000000000000000000"
+    },
+    {
+     "callee": "sc_dump_hex",
+     "seq": 0,
+     "arg": 1,
+     "seen": 2,
+     "recorded": 0,
+     "input": "020000000000000000000000"
+    },
+    {
+     "callee": "sc_dump_hex",
+     "seq": 0,
+     "arg": 1,
+     "seen": 101,
+     "recorded": 0,
+     "input": "680000000000000000000000"
+    },
+    {
+     "callee": "sc_dump_hex",
+     "seq": 0,
+     "arg": 1,
+     "seen": 101,
+     "recorded": 0,
+     "input": "790000000000000000000000"
+    },
+    {
+     "callee": "sc_dump_hex",
+     "seq": 0,
+     "arg": 1,
+     "seen": 101,
+     "recorded": 0,
+     "input": "b00000000000000000000000"
+    },
+    {
+     "callee": "sc_dump_hex",
+     "seq": 0,
+     "arg": 1,
+     "seen": 101,
+     "recorded": 0,
+     "input": "b80000000000000000000000"
+    },
+    {
+     "callee": "sc_dump_hex",
+     "seq": 0,
+     "arg": 1,
+     "seen": 101,
+     "recorded": 0,
+     "input": "f90000000000000000000000"
+    },
+    {
+     "callee": "sc_dump_hex",
+     "seq": 0,
+     "arg": 1,
+     "seen": 101,
+     "recorded": 0,
+     "input": "fc0000000000000000000000"
+    }
+   ],
+   "tool_calls": [
+    {
+     "by_kind": {
+      "build": 1,
+      "concrete": 1,
+      "symbolic": 1,
+      "static": 4
+     },
+     "check_harness": []
+    },
+    {
+     "by_kind": {
+      "build": 1,
+      "concrete": 1,
+      "symbolic": 1
+     },
+     "check_harness": []
+    },
+    {
+     "by_kind": {
+      "build": 1,
+      "concrete": 1,
+      "symbolic": 1
+     },
+     "check_harness": []
+    }
+   ]
+  }
+ },
+ "recording": {
+  "unreplayed_writes": 0,
+  "callees": [],
+  "unchecked_calls": 0,
+  "rw_on_input": 0,
+  "aliases_not_kept": 0,
+  "replay": true
+ },
+ "change_covered": true,
+ "contract": {
+  "part": "C_vul",
+  "name": "contract_arvo30800_N12_sink.json",
+  "patch_exercised": true
+ },
+ "paths": [],
+ "havoc": {
+  "paths": 2,
+  "keys": [
+   "vpic:1100:7:iso7816_process_fci",
+   "closure_sc_asn1_find_tag",
+   "sc_do_log",
+   "sc_dump_hex",
+   "sc_file_add_acl_entry"
+  ],
+  "callees": [],
+  "misaligned": 0,
+  "args_differ": 0,
+  "added": [],
+  "rests_on_stubs": false,
+  "confirmed": false
+ }
+}

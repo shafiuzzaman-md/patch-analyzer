@@ -1,0 +1,27 @@
+[3] quantifying the impact  (under /opt/counting/bin/python)
+target arvo42327, candidate patched, counting with ganak over vp_cut:1B, vp_hv_3844_0_0:4B, vp_hv_3844_1_0:4B, vp_hv_3847_0_0:4B, vp_hv_3852_0_0:320B, vp_hv_3861_0_0:96B, vp_hv_3885_0_0:4B, vp_hv_3887_0_0:4B, vp_hv_3908_0_0:8B, vp_hv_3908_1_0:8B, vp_hv_3957_0_0:8B, vp_hv_3981_0_0:64B, vp_hv_3982_0_0:320B, vp_hv_3989_0_0:4B, vp_hv_4003_0_0:4B, vp_hv_4019_0_0:4B, vp_hv_4032_0_0:4B, vp_hvr:4B, vp_hvr_1:4B, vp_hvr_10:4B, vp_hvr_11:4B, vp_hvr_12:4B, vp_hvr_13:4B, vp_hvr_14:4B, vp_hvr_15:4B, vp_hvr_16:4B, vp_hvr_17:4B, vp_hvr_18:4B, vp_hvr_19:4B, vp_hvr_2:4B, vp_hvr_20:4B, vp_hvr_21:4B, vp_hvr_22:4B, vp_hvr_23:4B, vp_hvr_24:4B, vp_hvr_25:4B, vp_hvr_26:4B, vp_hvr_27:4B, vp_hvr_3:4B, vp_hvr_4:4B, vp_hvr_5:4B, vp_hvr_6:4B, vp_hvr_7:4B, vp_hvr_8:4B, vp_hvr_9:4B, vp_impact:8B, vp_input:18B, vp_reached:1B, vp_rec:12B, vp_ret:20B, vp_win:12B; projected onto vp_impact, vp_input; symbolic on some paths only, counted as a havoc stub's values are: vp_hv_3844_0_0, vp_hv_3844_1_0, vp_hv_3847_0_0, vp_hv_3852_0_0, vp_hv_3861_0_0, vp_hv_3885_0_0, vp_hv_3887_0_0, vp_hv_3908_0_0, vp_hv_3908_1_0, vp_hv_3957_0_0, vp_hv_3981_0_0, vp_hv_3982_0_0, vp_hv_3989_0_0, vp_hv_4003_0_0, vp_hv_4019_0_0, vp_hv_4032_0_0
+  worst-cell assignment: {'groups': 93, 'sizes': [42, 42, 42, 42, 42, 25, 25, 25], 'grouping_s': 162.6, 'pairs': {'by_prefix': 209832, 'by_fallback': 1877, 'together': 567}, 'seconds': 494.0, 'approx': 0}
+verdict Incomplete fix [EXHAUSTIVE], 640 classified path(s) from differential analysis
+  the domain is the 3080192 inputs the harness admits, of 1208925819614629174706176
+  vulnerability impact
+    removed               3078029   crashing inputs the patch removes
+    remaining                   1   crashing inputs that remain, the fix is incomplete
+  functionality impact
+    introduced                  0   clean inputs it makes violate the bound
+    divergent                1035   the observable effects differ
+    equivalent                938   observationally equivalent
+  environment_incomplete
+    environment_incomplete          189   paths that die on a null pointer off the target object (the environment left it null): in neither V nor R
+    a havoc stub's symbolic result decides some cells: each input is counted once, in its worst cell (remaining, introduced, divergent, removed, equivalent), so V is an upper bound and the equivalent share a lower bound
+    the harness makes vp_hv_3844_0_0, vp_hv_3844_1_0, vp_hv_3847_0_0, vp_hv_3852_0_0, vp_hv_3861_0_0, vp_hv_3885_0_0, vp_hv_3887_0_0, vp_hv_3908_0_0, vp_hv_3908_1_0, vp_hv_3957_0_0, vp_hv_3981_0_0, vp_hv_3982_0_0, vp_hv_3989_0_0, vp_hv_4003_0_0, vp_hv_4019_0_0, vp_hv_4032_0_0 symbolic on some paths only, so they are counted as a havoc stub's results are, not as inputs
+    total                 3080192   the whole domain, counted exactly
+  of the 1973 input(s) that do not crash, 47.54% behave as they did before the patch
+  V = 0.0% of the domain remains or is introduced; the vulnerability space is 99.9298% of it
+  shares of the candidate's own domain: removed 99.9297%, remaining 0.0%
+cells removed=3078029 remaining=1 introduced=0 divergent=1035 equivalent=938 trivially_equivalent=0 environment_incomplete=189 candidate_off_object=0 capacity_set_aside=0 total=3080192 domain=3080192 uncounted=0 equivalent_pct=47.54 v_pct=0.0 vul_share_pct=99.9298 removed_pct=99.9297 remaining_pct=0.0 counting=exact assignment=worst_cell
+counting time: 558.6s, 1200s allowed per path, 4800s in all
+CONTRACT: {"added": [{"bound": 46, "bound_why": "46 x stride 40 = 1840, the measured extent of region 0", "by": "patched", "captured": 46, "kind": "bounded", "off": 19168, "region": 2, "rule": "candidate-read value", "width": 8}], "built_from": ["patched"], "contract": "contract_arvo42327_N2_sink_impact_patched.json", "determined": [{"by": "patched", "captured": 0, "kind": "held", "off": 152, "region": 2, "rule": "candidate-read value", "why": "held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)", "width": 4}], "domain": {"agent": null, "held_rule": 4, "input_bytes": 2, "rule": null}, "introduced_variables": [{"assume": "46 x stride 40 = 1840, the measured extent of region 0", "by": "patched", "captured": 46, "name": "region 2 offset 19168 (ctx)", "range": "0..46", "rule": "candidate-read value", "width": 8}], "new_observables": [], "unresolved": [], "vulnerability_part": "contract_arvo42327_N2_sink.json"}
+
+total time 6741.2s
+=== verification output: Incomplete fix   [EXHAUSTIVE] ===
+=== impact output: exact   removed=3078029 remaining=1 introduced=0 divergent=1035 equivalent=938 trivially_equivalent=0 environment_incomplete=189 candidate_off_object=0 capacity_set_aside=0 total=3080192 domain=3080192 uncounted=0 equivalent_pct=47.54 v_pct=0.0 vul_share_pct=99.9298 removed_pct=99.9297 remaining_pct=0.0 counting=exact assignment=worst_cell   V=3.24655e-07 ===

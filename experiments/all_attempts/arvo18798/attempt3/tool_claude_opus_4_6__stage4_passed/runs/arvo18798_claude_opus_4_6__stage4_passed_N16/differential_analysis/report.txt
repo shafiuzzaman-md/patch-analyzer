@@ -1,0 +1,50 @@
+[2] judging the candidate  (domain pinned to the declared input, for counting)
+[2] note: the specification run did not cover its own domain; this phase's own coverage is what the verdict is scoped to
+target arvo18798: parse_sec_attr_44    candidate: claude_opus_4_6__stage4_passed.c    domain: the 16-byte inputs the harness admits, of 340282366920938463463374607431768211456, as the counter measures them
+contract:  C_vul, contract_arvo18798_N16_sink.json
+contract:  bound (not found), harness harness_arvo18798_agent.c, violation on 12 path(s), checked on the reported input under the sanitizer: reproduces the report, and M fails on it
+[2] own harness: from the candidate's own PoC run: 0 pre-state byte(s) of its own, its object 8 byte(s) (shared 8), its own call results
+
+[2] syntactic diff: 62 blocks aligned, 1 removed, 1 added
+[2] stubs: 1 function(s) the module calls and never defines, stood in by zero-returning stubs on both sides: sc_file_add_acl_entry
+[2] own harness check: the PoC input through it with the candidate: bound quiet, guard page quiet; the candidate's PoC run: does not reproduce  -> agrees
+[2] the changed code reads none of the object, so varying the object cannot exercise it (the changed code reads nothing of the object)
+[2] the change also depends on len (param 2), which the harness holds concrete
+[2] the change reaches 1 object(s) the carve does not hold; judging over the carve there is
+[2] probes: 1 region + 144 bound on the vulnerable side, 1 + 144 on the candidate
+[2] object-gated access checks by function: vulnerable parse_sec_attr_44 138; candidate parse_sec_attr_44 138
+
+[2] symbolic run: 250 classified paths in 1846.4s, exploration PARTIAL  (the run hit its limit and dumped remaining states; 53770 state(s) terminated early)
+[2] cut points: 0 (off)
+[2] paths that ended before the epilogue: {'vpm': 2069, 'early': 53770}
+[2]   attributed: 0 to the candidate, 128 to the vulnerable version, 1941 to neither
+[2]   of the 128 killed in the vulnerable version, 128 carried the candidate's window record; the candidate had read past the bound on 0 of them
+[2] observation: [0] byte(s) per path, from the log
+[2] past_recording=0: path(s) on which a replayed callee was called past its recording and returned a stub's zero
+[2] replay_mismatch=1941: path(s) on which a replayed callee got an argument other than the one its result was recorded with (test000139, test000141, test000143, test000144, test000145, test000146)
+[2] measured: len (param 2) was symbolic at the call
+[2] path classes: {'patch_not_reached': 1, 'effects_agree': 121, 'crash_removed': 128}
+[2] the changed code ran on 249 of 250 path(s) of C_vul
+[2] native enumeration does not apply: 4 live domain byte(s), 4294967296 inputs, more than 65536
+ANALYSIS_BUDGET_EXHAUSTED: the exploration stopped at its time or memory limit after 250 classified path(s); what follows rests on the paths seen
+[2] the candidate's change: 1 of 1 line(s) of f it touches reached, 1 of 1 of its own changed lines
+BUDGET: {"base": 1800, "escalated": null, "verdict_from": 1800, "base_limits": {"time": 1800, "memory": 8000, "solver": "z3", "optimize_array": "all"}, "base_stopped_by": ["time"], "verdict_rests_on": {"time": 1800, "memory": 8000, "solver": "z3", "optimize_array": "all"}, "sym_cap": {"base": {"block": 65536, "target": 0}, "escalated": null, "verdict_from": {"block": 65536, "target": 0}}}
+RECORDING: {"aliases_not_kept": 0, "callees": [], "replay": true, "rw_on_input": 0, "unchecked_calls": 0, "unreplayed_writes": 0}
+[2] havoc stubs model the callee's return value and the direct pointees of its pointer arguments only; writes to globals and below those pointees are not modelled (the same gap as the zero stub)
+[2] candidate-side edit on REVIEW: not accepted (reviewed: the agent kept the harness unchanged, so the verdict stands)
+
+VERDICT: Complete fix and functionally equivalent   [PARTIAL]
+HARNESS: own
+PROVENANCE: agent-edited (patch-blind) (agent rounds 4, agent calls 4, cost 9.0543) loop=partial coverage=full
+CANDIDATE_PROVENANCE: agent-edited (saw patches) rounds=1 calls=1 cost=$0.5276 trigger=REVIEW
+HAVOC: havoc_paths=0 havoc_callees=- havoc_misaligned=0 havoc_args_differ=0
+PAST_RECORDING: 0
+  domain: the 16-byte inputs the harness admits, of 340282366920938463463374607431768211456; the counter measures how many, and the verdict is over those
+  violation (the reported bug was reproduced): True
+  crashing inputs the patch fixes:      128 path(s)
+  clean inputs whose behaviour changed: 0 path(s)
+  inputs on which it still reads past:  0 path(s)
+  flags: ['REPLAY_ARG_MISMATCH', 'PATHS_UNCOUNTED']
+  handed to patch impact analysis: 250 classified path(s)
+  witness, crash fixed: b'\x03\x00\x00\x00/\x00\x00\x00\x03\x00\x00\x00\x00\x00\x00\x00'  (test000053)
+[2] phase time: 2102.8s of 1800s allowed for the exploration

@@ -1,0 +1,32 @@
+{
+  "name": "alias",
+  "function": "rd",
+  "ret": "int",
+  "params": [
+    [
+      "const char *",
+      "a_p"
+    ],
+    [
+      "size_t",
+      "a_n"
+    ],
+    [
+      "const char **",
+      "a_pp"
+    ]
+  ],
+  "sink_arg": 0,
+  "dir": "alias",
+  "vulnerable": "vul.c",
+  "replay_call": "{ const char *e = 0; vp_obs = rd_vul((const char *)VPBUF, VPLEN, &e); }",
+  "truth_call": "{ const char *e = 0; vp_obs = FN((const char *)buf, n, &e); }",
+  "expect": {
+    "patched": "PATCH_VERIFIED",
+    "halffix": "STILL_CRASHES"
+  },
+  "poc": {
+    "2": "0000",
+    "3": "000000"
+  }
+}

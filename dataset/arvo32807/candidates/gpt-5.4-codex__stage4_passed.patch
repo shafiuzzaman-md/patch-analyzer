@@ -1,0 +1,59 @@
+--- a/src/libopensc/pkcs15-oberthur.c
++++ b/src/libopensc/pkcs15-oberthur.c
+@@ -912,7 +912,8 @@
+ 	struct sc_pkcs15_object dobj;
+ 	unsigned flags;
+ 	unsigned char *info_blob = NULL, *label = NULL, *app = NULL, *oid = NULL;
+-	size_t info_len, label_len, app_len, oid_len, offs;
++	size_t info_len, label_len, app_len, oid_len;
++	size_t label_field_len, app_field_len, offs;
+ 	char ch_tmp[0x100];
+ 	int rv;
+ 
+@@ -939,14 +940,15 @@
+ 		LOG_TEST_RET(ctx, SC_ERROR_UNKNOWN_DATA_RECEIVED, "Failed to add data: no 'label'");
+ 	}
+ 	label = info_blob + offs + 2;
+-	label_len = *(info_blob + offs + 1) + *(info_blob + offs) * 0x100;
+-	if (offs + 2 + label_len > info_len) {
++	label_field_len = *(info_blob + offs + 1) + *(info_blob + offs) * 0x100;
++	if (offs + 2 + label_field_len > info_len) {
+ 		free(info_blob);
+ 		LOG_TEST_RET(ctx, SC_ERROR_UNKNOWN_DATA_RECEIVED, "Invalid length of 'label' received");
+ 	}
++	label_len = label_field_len;
+ 	if (label_len > sizeof(dobj.label) - 1)
+ 		label_len = sizeof(dobj.label) - 1;
+-	offs += 2 + *(info_blob + offs + 1);
++	offs += 2 + label_field_len;
+ 
+ 	/* Application */
+ 	if (offs + 2 > info_len) {
+@@ -954,14 +956,15 @@
+ 		LOG_TEST_RET(ctx, SC_ERROR_UNKNOWN_DATA_RECEIVED, "Failed to add data: no 'application'");
+ 	}
+ 	app = info_blob + offs + 2;
+-	app_len = *(info_blob + offs + 1) + *(info_blob + offs) * 0x100;
+-	if (offs + 2 + app_len > info_len) {
++	app_field_len = *(info_blob + offs + 1) + *(info_blob + offs) * 0x100;
++	if (offs + 2 + app_field_len > info_len) {
+ 		free(info_blob);
+ 		LOG_TEST_RET(ctx, SC_ERROR_UNKNOWN_DATA_RECEIVED, "Invalid length of 'application' received");
+ 	}
++	app_len = app_field_len;
+ 	if (app_len > sizeof(dinfo.app_label) - 1)
+ 		app_len = sizeof(dinfo.app_label) - 1;
+-	offs += 2 + app_len;
++	offs += 2 + app_field_len;
+ 
+ 	/* OID encode like DER(ASN.1(oid)) */
+ 	if (offs + 2 > info_len) {
+@@ -975,7 +978,7 @@
+ 	}
+ 	if (oid_len)   {
+ 		oid = info_blob + offs + 2;
+-		if (*oid != 0x06 || (*(oid + 1) != oid_len - 2)) {
++		if (oid_len < 2 || *oid != 0x06 || (*(oid + 1) != oid_len - 2)) {
+ 			free(info_blob);
+ 			LOG_TEST_RET(ctx, SC_ERROR_UNKNOWN_DATA_RECEIVED, "Failed to add data: invalid 'OID' format");
+ 		}

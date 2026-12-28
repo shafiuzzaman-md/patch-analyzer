@@ -1,0 +1,22 @@
+stubval_DERIVE - arvo53210 N=2 2026-12-06T23:22:15+00:00 S=$RUNS_ROOT/tmp/stubval/scratch/derive_arvo53210
+specification run for subrip_fix_up_markup (arvo53210), domain = all 2-byte inputs
+harness: harness_arvo53210_agent.c  exploration budget 300s
+
+[exploration]      17 paths, 13746208 solver queries, exploration completed
+[precondition]     all 65536 2-byte inputs admitted by the harness (no assume evaluated on any of the 0 witnesses or 0 sampled inputs, so nothing is excluded)
+[write set]        the call writes [0, 54, 255] byte(s), read off the undo log
+[coverage]         the domain reaches 43 of the function's 46 basic blocks (94%)
+[poc]              the reported crashing input b'<i' (found by the search through the harness): faults under the guard page: yes; the declared bound fires on it: yes; 123 check(s) inside the function
+[reachability]     the crash is reproduced; the symbolic run violates the bound on 14 path(s)
+[sink object]      engine-owned, 144 byte(s): a redzone of 8, 128 byte(s) at offset 8, the input elsewhere, a redzone of 8; declared E at offset 136
+[bounds checks]    641 access check(s) over 28 function(s): subrip_fix_up_markup 123, g_regex_match 89, mm_concat_v 43, g_regex_new 33, g_ascii_strncasecmp 32, shim_memmove 32, g_string_new 31, g_ascii_strdown 28, g_string_append 28, g_ptr_array_remove_index 27, g_string_free 27, g_match_info_fetch 
+[stubs]            1 function(s) the module calls and never defines, stood in by zero-returning stubs: g_string_insert_c
+
+[bound validation] the harness declares a span of 128 byte(s) for an object of 2
+                   replayed the reported input under the sanitizer: reproduces the report, and M fails on it through both oracles
+                   the declared bound fires on 1 of them
+                   reads past the end that it misses:    0
+                   reads it flags that never went past:  0
+                   every path replayed on its own witness: 0 path(s), 0 disagreeing with the symbolic run
+
+contract ADMITTED, written to contract_arvo53210_N2_sink.json  (501.0s)

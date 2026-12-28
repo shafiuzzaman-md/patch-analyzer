@@ -1,0 +1,33 @@
+{
+ "functions": {
+  "src/string.c:mrb_memsearch": {
+   "state": "split",
+   "n_cus": 1,
+   "n_valid": 0,
+   "compiles": true,
+   "dse_inputs": true,
+   "cmp": {
+    "equal": [
+     "mrb_memsearch_qs(((const unsigned char *)x0), m, ((const unsigned char *)y0), n)",
+     "-1",
+     "(S64 # memchr(y, x0, n)) - (S64 # y0)",
+     "(S64 # memchr(y, x0, (S64 # ys + n - m + 1) - (S64 # y0))) - (S64 # y0)",
+     "0"
+    ],
+    "restricted": [],
+    "changed": [],
+    "lost": [],
+    "new": [],
+    "z3_error": []
+   },
+   "dse": "no_difference"
+  },
+  "src/string.c:mrb_memsearch_qs": {
+   "state": "no_change_units"
+  }
+ },
+ "notes": [],
+ "verdict": "not_safe",
+ "reason": "mrb_memsearch: all 1 CUs blacklisted (loop/pointer); skipped by SPatch (no edit action in extracted function): mrb_memsearch_qs",
+ "seconds": 50.9
+}

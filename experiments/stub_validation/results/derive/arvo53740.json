@@ -1,0 +1,125 @@
+{
+ "mode": "report",
+ "version": "vul.c",
+ "harness": "harness_arvo53740_agent.c",
+ "witnesses": 1,
+ "reproduced": 1,
+ "checked": 1,
+ "callees": [
+  {
+   "callee": "bfd_alloc",
+   "stub": "replayed",
+   "built": true,
+   "added": [],
+   "stood_in": [],
+   "library": [],
+   "inner": [],
+   "globals": [
+    "pef_namebuf_end"
+   ],
+   "recorded": true
+  },
+  {
+   "callee": "_bfd_bool_bfd_false_error",
+   "stub": "closure",
+   "built": false,
+   "why": "its definition does not compile with the module: src-vul/binutils-gdb/bfd/libbfd.c:62:18: error: use of undeclared identifier 'bfd_error_invalid_operation'"
+  },
+  {
+   "callee": "_bfd_bool_bfd_true",
+   "stub": "closure",
+   "built": true,
+   "added": [
+    "_bfd_bool_bfd_true"
+   ],
+   "stood_in": [],
+   "library": [],
+   "inner": [],
+   "globals": [],
+   "recorded": true
+  },
+  {
+   "callee": "_bfd_dummy_target",
+   "stub": "closure",
+   "built": true,
+   "added": [
+    "_bfd_dummy_target"
+   ],
+   "stood_in": [],
+   "library": [],
+   "inner": [],
+   "globals": [],
+   "recorded": true
+  },
+  {
+   "callee": "bfd_bread",
+   "stub": "closure",
+   "built": false,
+   "why": "its definition does not compile with the module: src-vul/binutils-gdb/bfd/bfdio.c:226:16: error: no member named 'my_archive' in 'struct vp_opaque_bfd'"
+  },
+  {
+   "callee": "bfd_get_file_size",
+   "stub": "closure",
+   "built": false,
+   "why": "its definition does not compile with the module: src-vul/binutils-gdb/bfd/bfdio.c:511:13: error: no member named 'my_archive' in 'struct vp_opaque_bfd'"
+  },
+  {
+   "callee": "bfd_get_section_by_name",
+   "stub": "closure",
+   "built": false,
+   "why": "its definition does not compile with the module: src-vul/binutils-gdb/bfd/section.c:904:36: error: no member named 'section_htab' in 'struct vp_opaque_bfd'"
+  },
+  {
+   "callee": "bfd_make_section_anyway",
+   "stub": "closure",
+   "built": true,
+   "added": [
+    "bfd_make_section_anyway"
+   ],
+   "stood_in": [
+    "bfd_make_section_anyway_with_flags"
+   ],
+   "library": [],
+   "inner": [],
+   "globals": [],
+   "recorded": true
+  },
+  {
+   "callee": "bfd_seek",
+   "stub": "closure",
+   "built": false,
+   "why": "its definition does not compile with the module: src-vul/binutils-gdb/bfd/bfdio.c:357:16: error: no member named 'my_archive' in 'struct vp_opaque_bfd'"
+  },
+  {
+   "callee": "bfd_set_error",
+   "stub": "closure",
+   "built": false,
+   "why": "its definition does not compile with the module: src-vul/binutils-gdb/bfd/bfd.c:747:16: error: unknown type name 'bfd_error_type'"
+  },
+  {
+   "callee": "bfd_zalloc",
+   "stub": "closure",
+   "built": true,
+   "added": [
+    "bfd_zalloc"
+   ],
+   "stood_in": [],
+   "library": [],
+   "inner": [],
+   "globals": [
+    "pef_namebuf_end"
+   ],
+   "recorded": true
+  }
+ ],
+ "outcomes": {
+  "unchecked": 1
+ },
+ "inconsistent": [],
+ "unchecked": [
+  {
+   "witness": "vp_input=f8f8f8f8f8f8f8f8ff0800000000f87f000000000000f8f8f8f8f8f8f8f8",
+   "why": "_bfd_bool_bfd_false_error: its definition does not compile with the module: src-vul/binutils-gdb/bfd/libbfd.c:62:18: error: use of undeclared identifier 'bfd_error_invalid_operation'; bfd_bread: its definition does not compile with the module: src-vul/binutils-gdb/bfd/bfdio.c:226:16: error: no member named 'my_archive' in 'struct vp_opaque_bfd'; bfd_get_file_size: its definition does not compile with the module: src-vul/binutils-gdb/bfd/bfdio.c:511:13: error: no member named 'my_archive' in 'struct vp_opaque_bfd'; bfd_get_section_by_name: its definition does not compile with the module: src-vu"
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+[1] contract already admitted, reusing contract_arvo36908_N1_sink.json
+
+[1] C: extending contract_arvo36908_N1_sink.json once with the bytes 1 candidate(s)' changes decide on
+  domain agent: the gated plan of 1 deciding byte(s) from the run at another width (region 2 offset 0)
+[1] C: carve: C_vul's; slicing 1 candidates' changed operations: 0 captured value(s) made symbolic, 0 held, 0 argument(s) and 0 pointer offset(s) made symbolic
+[1] C:   changed-region slice, line 821: the result of shim_strlen (a call result: its own value is not made symbolic; the objects its pointer arguments point into are, where it is defined in the module)
+[1] C:   changed-region slice, line 821: unresolved: read_config.depth is a global, not a carved argument
+[1] C:   changed-region slice, line 821: unresolved: read_config.files is a global, not a carved argument
+[1] C:   changed-region slice, line 821: unresolved: %_ is neither a parameter nor a load (phi i8* [ %_, %_ ], [ %_, %_ ])
+[1] C:   changed-region slice, line 821: the result of rcfg_strcasecmp (a call result: its own value is not made symbolic; the objects its pointer arguments point into are, where it is defined in the module)
+[1] C:   changed-region slice, line 821: the result of rcfg_strncasecmp (a call result: its own value is not made symbolic; the objects its pointer arguments point into are, where it is defined in the module)
+[1] C:   changed-region slice, line 821: the result of rcfg_realloc (a call result: its own value is not made symbolic; the objects its pointer arguments point into are, where it is defined in the module)
+[1] C: no candidate's change adds a deciding byte, so C is C_vul
+[1] C: gpt_5_4_codex__stage4_passed is judged on contract_arvo36908_N1_sink.json
+[1] PoC on the candidate: no error
+
+contract for read_config  (harness harness_arvo36908_agent.c, admitted: True)
+  bound         (not found)
+  exploration   12 paths, completed: True
+  domain        256 of 256 1-byte inputs admitted, 0 excluded, counted: True
+  coverage      35 of 118 blocks
+  poc           b'\x00': faulted True, declared bound fired True
+  violation        present True, on 1 path(s)
+  validation    bound fires on 1 of 256 replayed, missed 0, spurious 0
+  stubs         16 function(s) the module never defines, stood in: netsnmp_ds_get_string, rcfg_obj_get, netsnmp_ds_get_boolean, snprintf, sprintf, snmp_vlog, strerror, snmp_log_perror, vprr__rcfg_realloc, netsnmp_getenv, strdup, stat
+  closure       5526 byte(s) from the agent: 21 macro(s), 1 type(s), 16 function(s): if, rcfg_closedir, rcfg_fclose, rcfg_fgets, rcfg_fopen, rcfg_free, rcfg_opendir, rcfg_own
+  synthesis     2 round(s): 1: CALL_PAST_RECORDING; 2: ADMITTED

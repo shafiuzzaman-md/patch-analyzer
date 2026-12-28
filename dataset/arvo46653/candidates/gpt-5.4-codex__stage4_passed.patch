@@ -1,0 +1,13 @@
+diff --git a/src/pkcs15init/pkcs15-lib.c b/src/pkcs15init/pkcs15-lib.c
+--- a/src/pkcs15init/pkcs15-lib.c
++++ b/src/pkcs15init/pkcs15-lib.c
+@@ -580,6 +580,9 @@ sc_pkcs15init_delete_by_path(struct sc_profile *profile, struct sc_pkcs15_card *
+ 	LOG_FUNC_CALLED(ctx);
+ 	sc_log(ctx, "trying to delete '%s'", sc_print_path(file_path));
+ 
++	if (file_path == NULL || file_path->len < 2)
++		LOG_FUNC_RETURN(ctx, SC_ERROR_INVALID_ARGUMENTS);
++
+ 	/* For some cards, to delete file should be satisfied the 'DELETE' ACL of the file itself,
+ 	 * for the others the 'DELETE' ACL of parent.
+ 	 * Let's start from the file's 'DELETE' ACL.

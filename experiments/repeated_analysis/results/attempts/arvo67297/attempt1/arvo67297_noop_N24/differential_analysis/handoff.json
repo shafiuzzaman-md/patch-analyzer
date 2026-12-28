@@ -1,0 +1,81 @@
+{
+ "feedback": {
+  "signal": "MEASUREMENT_INCONSISTENT",
+  "detail": "the two versions differ on 144 path(s) where no changed block ran; witness test000130: input 000000000000000000000000000000001000000000000000 (24 byte(s)), the vulnerable version returned 0x0 and the candidate 0x0 (4-byte return), a changed block ran in neither version, return equal, memory effects differ, havoc values vp_hv_4010_0_0 = 00000000, vp_hv_3869_0_0 = 00, vp_hv_4018_0_0 = 00000000, vp_hv_3933_0_0 = ff, vp_hv_3909_0_0 = ffffffff, vp_hv_3909_1_0 = ff (callee 3869 read by the candidate and the vulnerable version; callee 3881 read by the candidate and the vulnerable version; callee 3900 read by the candidate and the vulnerable version; callee 3901 read by the vulnerable version; callee 3909 read by the candidate and the vulnerable version; callee 3921 read by the vulnerable version; callee 3933 read by the candidate and the vulnerable version; callee 3949 read by the candidate and the vulnerable version; callee 3987 read by the candidate and the vulnerable version; callee 4001 read by the candidate and the vulnerable version; callee 4010 read by the candidate and the vulnerable version; callee 4013 read by the vulnerable version; callee 4018 read by the candidate and the vulnerable version)",
+  "agent_visible": false,
+  "recheckable": false,
+  "completeness": "PARTIAL",
+  "counts": {
+   "candidate_violates_bound": 194,
+   "crash_removed": 0,
+   "effects_differ": 0,
+   "unexplained_difference": 144,
+   "effects_agree": 0,
+   "patch_not_reached": 82,
+   "regression": 0,
+   "vulnerable_not_run": 86
+  },
+  "witness": "test000130"
+ },
+ "domain": null,
+ "space": 6277101735386680763835789423207666416102355444464034512896,
+ "budget": {
+  "base": 1800,
+  "escalated": null,
+  "verdict_from": 1800,
+  "base_limits": {
+   "time": 1800,
+   "memory": 8000,
+   "solver": "z3",
+   "optimize_array": "all"
+  },
+  "base_stopped_by": [],
+  "verdict_rests_on": {
+   "time": 1800,
+   "memory": 8000,
+   "solver": "z3",
+   "optimize_array": "all"
+  },
+  "sym_cap": {
+   "base": {
+    "block": 65536,
+    "target": 0
+   },
+   "escalated": null,
+   "verdict_from": {
+    "block": 65536,
+    "target": 0
+   }
+  }
+ },
+ "harness": {
+  "harness": "own",
+  "equal": true,
+  "why": "the candidate's F is the program's own, so its PoC run is the vulnerable one"
+ },
+ "recording": {
+  "unreplayed_writes": 0,
+  "callees": [],
+  "unchecked_calls": 0,
+  "rw_on_input": 0,
+  "aliases_not_kept": 0,
+  "replay": false
+ },
+ "change_covered": null,
+ "contract": {
+  "part": "C_vul",
+  "name": "contract_arvo67297_N24_sink.json",
+  "patch_exercised": true
+ },
+ "paths": [],
+ "havoc": {
+  "paths": 507,
+  "keys": [],
+  "callees": [],
+  "misaligned": 0,
+  "args_differ": 0,
+  "added": [],
+  "rests_on_stubs": false,
+  "confirmed": false
+ }
+}

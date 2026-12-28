@@ -1,0 +1,51 @@
+boundary: the program's own ext2fs_dir_open_meta, tsk_fs_unix_get_default_attr_type, tsk_fs_dir_alloc, tsk_malloc appended
+contract synthesis: synthesising a harness for ext4_load_attrs_inline, domain = chosen by the agent, up to 11 rounds
+proposer: carve
+
+  loop: facts from facts.py; F's call tree 2 function(s); COV asks for slice lines 603 607 608 612 624 638 639 641 650 656 664 674 677, claude_opus_4_6__stage4_passed 639 640, gemini_3_1_pro__stage4_passed 639 640, gpt_5_4_codex__stage4_passed 603 607 608 638 639 640 641 642 643, patched 639 640
+  encoding round 1: 9 source(s) translated, 8 admitted; the encoding names source 10, which the analysis did not report
+  encoding round 2: 8 source(s) translated, 8 admitted
+  encoding: 4 contributing source(s) of the reported access are not in the domain (source 10 at line 677, source 2 at line 677, source 9 at line 677, source 11 at line 677): the domain holds no byte for them, so inputs that decide M through them are outside it
+  relaxation: the harness does not compile, so the concrete reproduction could not run; a tool fault, not the domain
+  relaxation: the harness does not compile, so nothing was run: a tool fault, not the domain and not the environment: the native replay stopped: replay: malloc.c:2617: sysmalloc: Assertion `(old_top == initial_top (av) && old_size == 0) || ((unsigned long) (old_size) >= MINSIZE && prev_inuse (old_top) && ((unsigned long) old_end & (pagesize - 1)) == 0)' failed.
+  domain agent round 1: region 0 offset 164, region 0 offset 165, region 0 offset 166, region 0 offset 167, region 0 offset 172, region 0 offset 173, region 0 offset 174, region 0 offset 175 -- the gate passes
+  round 1: DOMAIN_WIDTH -- the domain agent's gated plan has 8 deciding byte(s), the run's input 2: synthesis runs again at N=8
+
+DOMAIN_WIDTH: the domain agent's gated plan has 8 deciding byte(s), the run's input 2: synthesis runs again at N=8
+boundary: the program's own ext2fs_dir_open_meta, tsk_fs_unix_get_default_attr_type, tsk_fs_dir_alloc, tsk_malloc appended
+contract synthesis: synthesising a harness for ext4_load_attrs_inline, domain = all 8-byte inputs, up to 11 rounds
+proposer: carve
+
+  loop: facts from facts.py; F's call tree 2 function(s); COV asks for slice lines 603 607 608 612 624 638 639 641 650 656 664 674 677, claude_opus_4_6__stage4_passed 639 640, gemini_3_1_pro__stage4_passed 639 640, gpt_5_4_codex__stage4_passed 603 607 608 638 639 640 641 642 643, patched 639 640
+  domain agent: the gated plan of 8 deciding byte(s) from the run at another width (region 0 offset 164, region 0 offset 165, region 0 offset 166, region 0 offset 167, region 0 offset 172, region 0 offset 173, region 0 offset 174, region 0 offset 175)
+  agent edit: the agent drafts the harness from the facts and the analysis's draft, up to 8 round(s)
+  agent edit round 1: C1-C3 and the domain lock pass (0 addition(s), domain widened by 0); derivation checks C4
+  round 1: REPLAY_NOT_CONFIRMED -- test000013: M holds on it natively (outside the domain: a klee_assume is false on it); KLEE ended it with "out of bound 
+  loop: V yes, 10 of 284 violating path(s) at the reported access | VAL 276 of 284 confirmed | COV complete | exploration exhaustive
+  cost: $3.70 spent on this task by every agent, of which $1.27 by this one
+  offset bound: no rule from round 1's unconfirmed input(s)
+  agent edit round 2: C1-C3 and the domain lock pass (0 addition(s), domain widened by 0); derivation checks C4
+  round 2: REPLAY_NOT_CONFIRMED -- test000013: M holds on it natively (outside the domain: a klee_assume is false on it); KLEE ended it with "out of bound 
+  loop: V yes, 10 of 284 violating path(s) at the reported access | VAL 276 of 284 confirmed | COV complete | exploration exhaustive
+  cost: $7.37 spent on this task by every agent, of which $4.94 by this one
+  offset bound: no rule from round 2's unconfirmed input(s)
+  agent edit round 3: C1-C3 and the domain lock pass (0 addition(s), domain widened by 0); derivation checks C4
+  round 3: REPLAY_NOT_CONFIRMED -- test000013: M holds on it natively (outside the domain: a klee_assume is false on it); KLEE ended it with "out of bound 
+  loop: V yes, 10 of 284 violating path(s) at the reported access | VAL 276 of 284 confirmed | COV complete | exploration exhaustive
+  cost: $11.97 spent on this task by every agent, of which $9.54 by this one
+  offset bound: no rule from round 3's unconfirmed input(s)
+  agent edit round 4: C1-C3 and the domain lock pass (0 addition(s), domain widened by 0); derivation checks C4
+  round 4: REPLAY_NOT_CONFIRMED -- test000013: M holds on it natively (outside the domain: a klee_assume is false on it); KLEE ended it with "out of bound 
+  loop: V yes, 10 of 284 violating path(s) at the reported access | VAL 276 of 284 confirmed | COV complete | exploration exhaustive
+  cost: $16.94 spent on this task by every agent, of which $14.51 by this one
+  offset bound: no rule from round 4's unconfirmed input(s)
+  agent edit round 5: C1-C3 and the domain lock pass (0 addition(s), domain widened by 0); derivation checks C4
+  round 5: REPLAY_NOT_CONFIRMED -- test000013: M holds on it natively (outside the domain: a klee_assume is false on it); KLEE ended it with "out of bound 
+  loop: V yes, 10 of 284 violating path(s) at the reported access | VAL 276 of 284 confirmed | COV complete | exploration exhaustive
+
+  stopping after round 5: REPLAY_NOT_CONFIRMED three times with the same detail: the agent is not moving it
+
+
+UNDECIDED: VAL: REPLAY_NOT_CONFIRMED: test000013: M holds on it natively (outside the domain: a klee_assume is false on it); KLEE ended it with "out of bound pointer" at shim.h:141 in shim_memcpy, at an address computed from input byte(s) 10, 11: nothing bounds that offset to the object (the report: ext4_load_attrs_inline ext2fs.c:677); (after 5 round(s))
+  agent: 5 call(s), 4986.2s, $19.8676
+DOMAIN_DERIVED arvo38872v N=8 (declared by contract synthesis, not given) 2026-12-04T05:29:31+00:00

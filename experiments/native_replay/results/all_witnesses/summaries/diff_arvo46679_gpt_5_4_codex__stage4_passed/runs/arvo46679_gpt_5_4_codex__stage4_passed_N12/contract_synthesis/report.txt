@@ -1,0 +1,37 @@
+[1] the admitted contract is reused although the engine has changed since it was derived (VP_REUSE_ADMITTED=1; derived under 639376c6b04bdc57, now f1510cf5871ac268)
+[1] contract already admitted, reusing contract_arvo46679_N12_sink.json
+
+[1] C: extending contract_arvo46679_N12_sink.json once with the bytes 1 candidate(s)' changes decide on
+[1] C: the impact carve cannot carry C_vul's domain (D1: sc_transmit_apdu has no recorded call with a return value; 1 more): C is built on C_vul's carve, the impact rules outside it uncovered
+  domain agent: the gated plan of 12 deciding byte(s) from the run at another width does not fit this carve (D7: the plan names 12 location(s); at most 8 keep the exploration and the count tractable); the analysis's plan stands
+  relaxation: the PoC's values fail M natively through this harness 
+  relaxation step 1, the PoC path alone (every location held at its PoC value): violating (1 of 1 path(s) fail M)
+  native enumeration does not apply: 8 live domain byte(s), 18446744073709551616 inputs, more than 65536
+  relaxation step 2, free argument whole (argument 2 byte 0, argument 2 byte 1, argument 2 byte 2, argument 2 byte 3, argument 2 byte 4, argument 2 byte 5, argument 2 byte 6, argument 2 byte 7): no violation, the exploration stopped at its time limit (0 of 705 path(s) fail M)
+  relaxation step 3, bound argument by a range (argument 2 byte 0, argument 2 byte 1, argument 2 byte 2, argument 2 byte 3, argument 2 byte 4, argument 2 byte 5, argument 2 byte 6, argument 2 byte 7): violating (1 of 2 path(s) fail M)
+  relaxation step 4, free call whole (the return of sc_transmit_apdu byte 0, the return of sc_transmit_apdu byte 1, the return of sc_transmit_apdu byte 2, the return of sc_transmit_apdu byte 3): violating (2 of 4 path(s) fail M)
+  relaxation step 5, free captured whole (region 2 offset 20, region 2 offset 21, region 2 offset 22, region 2 offset 23): violating (3 of 7 path(s) fail M)
+  native enumeration does not apply: 8 live domain byte(s), 18446744073709551616 inputs, more than 65536
+  relaxation: 16 deciding byte(s) (argument 2 byte 0, argument 2 byte 1, argument 2 byte 2, argument 2 byte 3, argument 2 byte 4, argument 2 byte 5, argument 2 byte 6, argument 2 byte 7, the return of sc_transmit_apdu byte 0, the return of sc_transmit_apdu byte 1, the return of sc_transmit_apdu byte 2, the return of sc_transmit_apdu byte 3 ...), 0 held
+  the gated plan has 16 deciding byte(s) and this contract's width is fixed at 12; the analysis's plan stands
+[1] C: carve: C_vul's, the impact carve cannot carry the domain; slicing 1 candidates' changed operations: 0 captured value(s) made symbolic, 1 held, 0 argument(s) and 0 pointer offset(s) made symbolic
+[1] C:   argument 2: read by the change, an input location of C_vul; it stays as C_vul has it
+[1] C:   region 2 offset 20 stays 0: held at its PoC value: nothing in the program bounds it, and a value symbolic over its type admits states no run reaches (constrained-symbolic rule; the candidate-side agent may widen it toward the change with VP_REACH_PLAN)
+[1] C:   unresolved: %_ is neither a parameter nor a load (alloca %_, align 8)
+[1] C:   changed-region slice, line 928: the result of sc_strerror (a call result: its own value is not made symbolic; the objects its pointer arguments point into are, where it is defined in the module)
+[1] C:   changed-region slice, line 919: the result of sc_transmit_apdu (a call result: its own value is not made symbolic; the objects its pointer arguments point into are, where it is defined in the module)
+[1] C: no candidate's change adds a deciding byte, so C is C_vul
+[1] C: gpt_5_4_codex__stage4_passed is judged on contract_arvo46679_N12_sink.json
+[1] PoC on the candidate: no error
+
+contract for sc_hsm_list_files  (harness harness_arvo46679_agent.c, admitted: True)
+  bound         (not found)
+  exploration   1026 paths, completed: True
+  domain        None of 79228162514264337593543950336 12-byte inputs admitted, None excluded, counted: True
+  coverage      15 of 16 blocks
+  poc           b'\x02\x00\x01\x00\x00\x00\x00\x00\x00\x00\x00\x00': faulted True, declared bound fired True
+  violation        present True, on 9 path(s)
+  validation    bound fires on 1 of 1026 replayed, missed 0, spurious 0
+  stubs         4 function(s) the module never defines, stood in: sc_format_apdu, sc_do_log, sc_strerror, sc_do_log_color
+  closure       95 byte(s) from the agent: 0 macro(s), 0 type(s), 0 function(s)
+  synthesis     1 round(s): 1: ADMITTED

@@ -1,0 +1,13 @@
+--- a/src/flb_utils.c
++++ b/src/flb_utils.c
+@@ -470,6 +470,10 @@
+     int len;
+     size_t val;
+ 
++    if (!time || time[0] == '\0') {
++        return 0;
++    }
++
+     len = strlen(time);
+     val = atoi(time);
+ 

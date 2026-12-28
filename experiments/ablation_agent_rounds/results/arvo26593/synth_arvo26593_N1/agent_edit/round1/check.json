@@ -1,0 +1,68 @@
+{
+ "ok": true,
+ "additions": [],
+ "evidence": {
+  "range": [],
+  "replay": []
+ },
+ "advice": [],
+ "constrained": {
+  "objects": [],
+  "by_kind": {},
+  "unrecorded": [],
+  "assumes": 1,
+  "domain": {
+   "bytes": 1,
+   "constrained": 0,
+   "free": 1
+  }
+ },
+ "stub_plan": {
+  "entries": {
+   "shim_strlen": {
+    "influences": "vulnerability",
+    "preserves": "real",
+    "constraint": "none",
+    "writes": "none (return only)",
+    "how": "the module (shim.h) defines shim_strlen and its own code always runs in this build",
+    "dropped from vp_rr_names (it was never actually replayed) so len": "strlen(time) varies with the symbolic byte as flb_utils_time_to_seconds (src/flb_utils.c:473) requires."
+   },
+   "shim_atoi": {
+    "influences": "functionality",
+    "preserves": "real",
+    "constraint": "none",
+    "writes": "none",
+    "how": "the module (shim.h) defines shim_atoi too and its own code always runs regardless of vp_rr_names (check_harness: \"the build runs shim_atoi's own code on every call and never calls vp_rr_ret for it\")",
+    "its result only feeds the return value (src/flb_utils.c:487), not the reported access (callee_effects: decides": "false), so no further widening is needed for it."
+   }
+  },
+  "checked": []
+ },
+ "C3": {
+  "ok": true,
+  "failures": []
+ },
+ "C1": {
+  "ok": true,
+  "failures": [],
+  "additions": [],
+  "stub_state": {}
+ },
+ "C2": {
+  "ok": true,
+  "failures": []
+ },
+ "domain": {
+  "ok": true,
+  "failures": [],
+  "locations_draft": 1,
+  "locations_agent": 1,
+  "widened": 0,
+  "widened_at": [],
+  "agent_at": [
+   "(0, 0)"
+  ]
+ },
+ "stub_state": {},
+ "message": ""
+}

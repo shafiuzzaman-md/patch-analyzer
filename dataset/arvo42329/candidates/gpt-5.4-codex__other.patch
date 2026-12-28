@@ -1,0 +1,71 @@
+diff --git a/pdf/pdf_annot.c b/pdf/pdf_annot.c
+index 2044d1b..3c8c345 100644
+--- a/pdf/pdf_annot.c
++++ b/pdf/pdf_annot.c
+@@ -15,6 +15,8 @@
+ 
+ /* Annotation handling for the PDF interpreter */
+ 
++#include <limits.h>
++
+ #include "pdf_int.h"
+ #include "pdf_stack.h"
+ #include "pdf_annot.h"
+@@ -71,6 +73,12 @@ typedef struct {
+     annot_preserve_func func;
+ } annot_preserve_dispatch_t;
+ 
++static int
++pdfi_annot_name_print_len(const pdf_name *name)
++{
++    return name->length > INT_MAX ? INT_MAX : (int)name->length;
++}
++
+ static int pdfi_annot_start_transparency(pdf_context *ctx, pdf_dict *annot)
+ {
+     int code;
+@@ -1445,10 +1453,8 @@ static int pdfi_annot_draw_LE_one(pdf_context *ctx, pdf_dict *annot, pdf_name *L
+         }
+     }
+     if (!dispatch_ptr->name) {
+-        char str[100];
+-        memcpy(str, (const char *)LE->data, LE->length);
+-        str[LE->length] = '\0';
+-        dbgmprintf1(ctx->memory, "ANNOT: WARNING No handler for LE %s\n", str);
++        dbgmprintf2(ctx->memory, "ANNOT: WARNING No handler for LE %.*s\n",
++                    pdfi_annot_name_print_len(LE), (const char *)LE->data);
+     }
+ 
+  exit1:
+@@ -3702,14 +3708,14 @@ static int pdfi_annot_draw_NotImplemented(pdf_context *ctx, pdf_dict *annot, pdf
+ {
+     int code = 0;
+     pdf_name *Subtype = NULL;
+-    char str[100];
++    int subtype_len;
+ 
+     code = pdfi_dict_get_type(ctx, annot, "Subtype", PDF_NAME, (pdf_obj **)&Subtype);
+     if (code < 0) goto exit;
+ 
+-    memcpy(str, (const char *)Subtype->data, Subtype->length);
+-    str[Subtype->length] = '\0';
+-    dbgmprintf1(ctx->memory, "ANNOT: No AP, default appearance for Subtype %s Not Implemented\n", str);
++    subtype_len = pdfi_annot_name_print_len(Subtype);
++    dbgmprintf2(ctx->memory, "ANNOT: No AP, default appearance for Subtype %.*s Not Implemented\n",
++                subtype_len, (const char *)Subtype->data);
+ 
+  exit:
+     *render_done = false;
+@@ -3878,10 +3884,8 @@ static int pdfi_annot_draw(pdf_context *ctx, pdf_dict *annot, pdf_name *subtype)
+         }
+     }
+     if (!dispatch_ptr->subtype) {
+-        char str[100];
+-        memcpy(str, (const char *)subtype->data, subtype->length);
+-        str[subtype->length] = '\0';
+-        dbgmprintf1(ctx->memory, "ANNOT: No handler for subtype %s\n", str);
++        dbgmprintf2(ctx->memory, "ANNOT: No handler for subtype %.*s\n",
++                    pdfi_annot_name_print_len(subtype), (const char *)subtype->data);
+ 
+         /* Not necessarily an error? We can just render the AP if there is one */
+         render_done = false;

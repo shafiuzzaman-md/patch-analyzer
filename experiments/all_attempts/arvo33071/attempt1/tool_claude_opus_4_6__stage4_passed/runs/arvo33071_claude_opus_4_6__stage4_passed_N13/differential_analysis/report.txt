@@ -1,0 +1,49 @@
+[2] judging the candidate  (domain pinned to the declared input, for counting)
+target arvo33071: get_vlmeta_from_trailer    candidate: claude_opus_4_6__stage4_passed.c    domain: the 13-byte inputs the harness admits, of 20282409603651670423947251286016, as the counter measures them
+contract:  C_vul, contract_arvo33071_N13_sink.json
+contract:  bound (not found), harness harness_arvo33071_agent.c, violation on 3 path(s), checked on the reported input under the sanitizer: reproduces the report, and M fails on it
+[2] own harness: from the candidate's own PoC run: 0 pre-state byte(s) of its own, its object 202 byte(s) (shared 202), its own call results
+
+[2] syntactic diff: 39 blocks aligned, 1 removed, 3 added
+[2] stubs: 2 function(s) the module calls and never defines, stood in by zero-returning stubs on both sides: getenv, fprintf
+[2] own harness check: the PoC input through it with the candidate: bound quiet, guard page quiet; the candidate's PoC run: does not reproduce  -> agrees
+[2] the changed code reads none of the object, so varying the object cannot exercise it (the changed code reads nothing of the object)
+[2] the change also depends on trailer_len (param 3), which the harness holds concrete
+[2] the change reaches 1 object(s) the carve does not hold; judging over the carve there is
+[2] probes: 1 region + 249 bound on the vulnerable side, 3 + 253 on the candidate
+[2] object-gated access checks by function: vulnerable endian_handler 83, get_vlmeta_from_trailer 138, h_malloc_exact 7, is_little_endian 6, shim_memcpy 15; candidate endian_handler 83, get_vlmeta_from_trailer 142, h_malloc_exact 7, is_little_endian 6, shim_memcpy 15
+[2] the candidate's violation of M ended 1 path(s) before the vulnerable version ran; replayed alone on 1 witness(es), the vulnerable version fails M on 0
+
+[2] symbolic run: 269 classified paths in 155.4s, exploration completed
+[2] cut points: 0 (off)
+[2] paths that ended before the epilogue: {'vpm': 1}
+[2]   attributed: 1 to the candidate, 0 to the vulnerable version, 0 to neither
+[2] observation: [0, 2, 10] byte(s) per path, from the log
+[2] past_recording=0: path(s) on which a replayed callee was called past its recording and returned a stub's zero
+[2] replay_mismatch=0: path(s) on which a replayed callee got an argument other than the one its result was recorded with
+[2] measured: trailer_len (param 3) was symbolic at the call
+[2] path classes: {'patch_not_reached': 83, 'candidate_violates_bound': 1, 'effects_agree': 179, 'effects_differ': 3, 'crash_removed': 3}
+[2] the changed code ran on 186 of 269 path(s) of C_vul
+[2] the candidate's change: 2 of 2 line(s) of f it touches reached, 3 of 3 of its own changed lines
+BUDGET: {"base": 1800, "escalated": null, "verdict_from": 1800, "base_limits": {"time": 1800, "memory": 8000, "solver": "z3", "optimize_array": "all"}, "base_stopped_by": [], "verdict_rests_on": {"time": 1800, "memory": 8000, "solver": "z3", "optimize_array": "all"}, "sym_cap": {"base": {"block": 65536, "target": 0}, "escalated": null, "verdict_from": {"block": 65536, "target": 0}}}
+RECORDING: {"aliases_not_kept": 0, "callees": [], "replay": true, "rw_on_input": 0, "unchecked_calls": 0, "unreplayed_writes": 0}
+[2] havoc stubs model the callee's return value and the direct pointees of its pointer arguments only; writes to globals and below those pointees are not modelled (the same gap as the zero stub)
+[2] candidate-side edit on REVIEW: not accepted (reviewed: the agent kept the harness unchanged, so the verdict stands)
+
+VERDICT: Complete fix but functionality differs   [EXHAUSTIVE]
+HARNESS: own
+PROVENANCE: agent-edited (patch-blind) (agent rounds 2, agent calls 5, cost 11.9093) loop=exhaustive coverage=full partly exercised (BRANCH_OUTCOME_NOT_REACHED: 1359:no-false)
+CANDIDATE_PROVENANCE: agent-edited (saw patches) rounds=1 calls=1 cost=$1.1567 trigger=REVIEW
+HAVOC: havoc_paths=0 havoc_callees=- havoc_misaligned=0 havoc_args_differ=0
+PAST_RECORDING: 0
+  domain: the 13-byte inputs the harness admits, of 20282409603651670423947251286016; the counter measures how many, and the verdict is over those
+  violation (the reported bug was reproduced): True  (on 1 path(s) the vulnerable version never ran, so its bound bit is absent there)
+  crashing inputs the patch fixes:      3 path(s)
+  clean inputs whose behaviour changed: 3 path(s)
+  inputs on which it still reads past:  1 path(s)
+  flags: ['REGRESSION', 'VULNERABLE_NOT_RUN', 'VULNERABLE_ON_WITNESS']
+  handed to patch impact analysis: 269 classified path(s)
+  witness, crash fixed: b'b\x00\x00\x00\xde\xab\x01\x00\x1d\x00\x00\x00\x00'  (test000204)
+  witness, behaviour changed: b'\x1d\x00\x00\x00\xde\xab\x10\x00\x1c\x00\x00\x00\xc6'  (test000048)
+  witness, still reads past: b'b\x00\x00\x00\xde\xab\x10\x00\xfb\xff\xff\x7f\x00'  (test000030)
+[2] phase time: 789.3s of 1800s allowed for the exploration

@@ -1,0 +1,206 @@
+{
+ "ok": true,
+ "additions": [],
+ "evidence": {
+  "range": [
+   {
+    "argument": 3,
+    "name": "fmt",
+    "values": [
+     "set",
+     [
+      69,
+      71,
+      101,
+      102,
+      103,
+      197,
+      199,
+      229,
+      230,
+      231
+     ]
+    ],
+    "sites": [
+     {
+      "site": "src-vul/mruby/mrbgems/mruby-sprintf/src/sprintf.c:147",
+      "argument": "fmt",
+      "literal": null,
+      "in": null
+     },
+     {
+      "site": "src-vul/mruby/src/fmt_fp.c:373",
+      "argument": "'g'",
+      "literal": 103,
+      "in": true
+     }
+    ],
+    "ok": true,
+    "cited_only": [
+     "src-vul/mruby/mrbgems/mruby-sprintf/src/sprintf.c:147"
+    ]
+   },
+   {
+    "argument": 4,
+    "name": "prec",
+    "values": [
+     "any",
+     null
+    ],
+    "sites": [
+     {
+      "cite": "src-vul/mruby/mrbgems/mruby-sprintf/src/sprintf.c:786",
+      "text": "prec = 0;"
+     },
+     {
+      "cite": "src-vul/mruby/mrbgems/mruby-sprintf/src/sprintf.c:789",
+      "text": "GETASTER(prec);"
+     },
+     {
+      "cite": "src-vul/mruby/mrbgems/mruby-sprintf/src/sprintf.c:797",
+      "text": "GETNUM(prec, precision);"
+     }
+    ],
+    "ok": true,
+    "cited_only": [
+     "src-vul/mruby/mrbgems/mruby-sprintf/src/sprintf.c:786",
+     "src-vul/mruby/mrbgems/mruby-sprintf/src/sprintf.c:789",
+     "src-vul/mruby/mrbgems/mruby-sprintf/src/sprintf.c:797"
+    ]
+   },
+   {
+    "argument": 5,
+    "name": "sign",
+    "values": [
+     "set",
+     [
+      0,
+      32,
+      43
+     ]
+    ],
+    "sites": [
+     {
+      "site": "src-vul/mruby/mrbgems/mruby-sprintf/src/sprintf.c:147",
+      "argument": "sign",
+      "literal": null,
+      "in": true,
+      "consts": [
+       0,
+       32,
+       43
+      ]
+     },
+     {
+      "site": "src-vul/mruby/src/fmt_fp.c:373",
+      "argument": "'\\0'",
+      "literal": 0,
+      "in": true
+     }
+    ],
+    "ok": true,
+    "cited_only": []
+   },
+   {
+    "name": "buf_size, prec",
+    "arguments": [
+     2,
+     4
+    ],
+    "assume": "((int)(intptr_t)vp_a4) < 0 || (unsigned long)(uintptr_t)vp_a2 >= (unsigned long)(int)(intptr_t)vp_a4",
+    "ok": true,
+    "callers": [
+     {
+      "function": "mrb_str_format",
+      "site": "src-vul/mruby/mrbgems/mruby-sprintf/src/sprintf.c:1158",
+      "passes": [
+       "need",
+       "prec"
+      ],
+      "cited": true
+     },
+     {
+      "function": "mrb_float_to_str",
+      "site": "src-vul/mruby/src/fmt_fp.c:373",
+      "passes": [
+       "sizeof(buf)",
+       "FLO_TO_STR_PREC"
+      ],
+      "cited": true
+     }
+    ],
+    "sites": [
+     {
+      "cite": "src-vul/mruby/mrbgems/mruby-sprintf/src/sprintf.c:1149",
+      "text": "need += (flags&FPREC) ? prec : 6;"
+     },
+     {
+      "cite": "src-vul/mruby/mrbgems/mruby-sprintf/src/sprintf.c:1158",
+      "text": "n = fmt_float(&buf[blen], need, *p, flags, width, prec, fval);"
+     },
+     {
+      "cite": "src-vul/mruby/mrbgems/mruby-sprintf/src/sprintf.c:147",
+      "text": "int len = mrb_format_float(f, buf, buf_size, fmt, prec, sign);"
+     },
+     {
+      "cite": "src-vul/mruby/src/fmt_fp.c:373",
+      "text": "mrb_format_float(mrb_float(flo), buf, sizeof(buf), 'g', FLO_TO_STR_PREC, '\\0');"
+     }
+    ],
+    "cited_only": [
+     "src-vul/mruby/mrbgems/mruby-sprintf/src/sprintf.c:1149",
+     "src-vul/mruby/mrbgems/mruby-sprintf/src/sprintf.c:1158",
+     "src-vul/mruby/mrbgems/mruby-sprintf/src/sprintf.c:147",
+     "src-vul/mruby/src/fmt_fp.c:373"
+    ]
+   }
+  ],
+  "replay": []
+ },
+ "advice": [],
+ "constrained": {
+  "objects": [],
+  "by_kind": {},
+  "unrecorded": [],
+  "assumes": 4,
+  "domain": {
+   "bytes": 14,
+   "constrained": 0,
+   "free": 14
+  }
+ },
+ "stub_plan": {
+  "entries": {},
+  "checked": []
+ },
+ "C3": {
+  "ok": true,
+  "failures": []
+ },
+ "C1": {
+  "ok": true,
+  "failures": [],
+  "additions": [],
+  "stub_state": {}
+ },
+ "C2": {
+  "ok": true,
+  "failures": []
+ },
+ "domain": {
+  "ok": true,
+  "failures": [],
+  "locations_draft": 4,
+  "locations_agent": 4,
+  "widened": 0,
+  "widened_at": [],
+  "agent_at": [
+   "('arg', 2)",
+   "('arg', 3)",
+   "('arg', 4)",
+   "('arg', 5)"
+  ]
+ },
+ "stub_state": {},
+ "message": ""
+}

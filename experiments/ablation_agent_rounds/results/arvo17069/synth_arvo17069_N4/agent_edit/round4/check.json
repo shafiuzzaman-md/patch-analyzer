@@ -1,0 +1,114 @@
+{
+ "ok": true,
+ "additions": [],
+ "evidence": {
+  "range": [],
+  "replay": []
+ },
+ "advice": [],
+ "constrained": {
+  "objects": [],
+  "by_kind": {},
+  "unrecorded": [],
+  "assumes": 1,
+  "domain": {
+   "bytes": 4,
+   "constrained": 0,
+   "free": 4
+  }
+ },
+ "stub_plan": {
+  "entries": {
+   "FLAC__bitreader_read_raw_uint32": {
+    "influences": "vulnerability",
+    "preserves": "summary",
+    "constraint": "definition src-vul/flac/src/libFLAC/bitreader.c:374-450",
+    "writes": "br->consumed_words(+20, derived from the value already there plus 1, matching the `br->consumed_words++",
+    "how": "the leaf vprr__FLAC__bitreader_read_raw_uint32, called with the callee's own parameter types, reads the current (input-derived) br->consumed_words, adds 1 (the PoC's own recorded call took exactly this branch: entry 2047 -> exit 2048), and writes fresh symbolic values for consumed_bits and *val",
+    "its return is symbolic over flac__bool (klee_make_symbolic, no narrowing assume). this avoids running the definition's real body, which would call br->read_callback, an unresolved (carved-null) pointer, while keeping consumed_words a direct function of the domain all the way to line 867. on the poc's own recorded call (entry br->consumed_words": "2047) it gives exactly the recorded result (ret=true, consumed_words=2048)."
+   },
+   "FLAC__bitreader_read_unary_unsigned": {
+    "influences": "vulnerability",
+    "preserves": "summary",
+    "constraint": "definition src-vul/flac/src/libFLAC/bitreader.c:637-713",
+    "writes": "br->consumed_words(+20, left equal to the value already there, matching the tail-bits branch at bitreader.c:665-686 which never writes consumed_words, so it still follows the input), br->consumed_bits(+24, fresh symbolic, unconstrained over uint32_t), *val (fresh symbolic, unconstrained)",
+    "how": "the leaf vprr__FLAC__bitreader_read_unary_unsigned, called with the callee's own parameter types, reads the current (input-derived) br->consumed_words and writes it back unchanged (the PoC's own recorded call took exactly this tail-bits branch: entry 2047 -> exit 2047), and writes fresh symbolic values for consumed_bits and *val",
+    "its return is symbolic over flac__bool (klee_make_symbolic, no narrowing assume). avoids the definition's real body's call through the null read_callback. on the poc's own recorded call it gives exactly the recorded result (ret": "true, consumed_words=2047)."
+   },
+   "FLAC__clz2_uint32": {
+    "influences": "none beyond the inline fast path already covered",
+    "preserves": "real (the module defines it and its own code runs on every call regardless of vp_rr_names",
+    "constraint": "n/a",
+    "writes": "nothing F reads later (pure function, return only)."
+   }
+  },
+  "checked": [
+   {
+    "callee": "vprr__FLAC__bitreader_read_raw_uint32",
+    "kind": "stub",
+    "influence": "none",
+    "evidence": [
+     "what the tool could not trace in FLAC__bitreader_read_rice_signed_block"
+    ],
+    "plan": {
+     "influences": "vulnerability",
+     "preserves": "summary",
+     "constraint": "definition src-vul/flac/src/libFLAC/bitreader.c:374-450",
+     "writes": "br->consumed_words(+20, derived from the value already there plus 1, matching the `br->consumed_words++",
+     "how": "the leaf vprr__FLAC__bitreader_read_raw_uint32, called with the callee's own parameter types, reads the current (input-derived) br->consumed_words, adds 1 (the PoC's own recorded call took exactly this branch: entry 2047 -> exit 2048), and writes fresh symbolic values for consumed_bits and *val",
+     "its return is symbolic over flac__bool (klee_make_symbolic, no narrowing assume). this avoids running the definition's real body, which would call br->read_callback, an unresolved (carved-null) pointer, while keeping consumed_words a direct function of the domain all the way to line 867. on the poc's own recorded call (entry br->consumed_words": "2047) it gives exactly the recorded result (ret=true, consumed_words=2048)."
+    },
+    "ok": true,
+    "failures": []
+   },
+   {
+    "callee": "vprr__FLAC__bitreader_read_unary_unsigned",
+    "kind": "stub",
+    "influence": "none",
+    "evidence": [
+     "what the tool could not trace in FLAC__bitreader_read_rice_signed_block"
+    ],
+    "plan": {
+     "influences": "vulnerability",
+     "preserves": "summary",
+     "constraint": "definition src-vul/flac/src/libFLAC/bitreader.c:637-713",
+     "writes": "br->consumed_words(+20, left equal to the value already there, matching the tail-bits branch at bitreader.c:665-686 which never writes consumed_words, so it still follows the input), br->consumed_bits(+24, fresh symbolic, unconstrained over uint32_t), *val (fresh symbolic, unconstrained)",
+     "how": "the leaf vprr__FLAC__bitreader_read_unary_unsigned, called with the callee's own parameter types, reads the current (input-derived) br->consumed_words and writes it back unchanged (the PoC's own recorded call took exactly this tail-bits branch: entry 2047 -> exit 2047), and writes fresh symbolic values for consumed_bits and *val",
+     "its return is symbolic over flac__bool (klee_make_symbolic, no narrowing assume). avoids the definition's real body's call through the null read_callback. on the poc's own recorded call it gives exactly the recorded result (ret": "true, consumed_words=2047)."
+    },
+    "ok": true,
+    "failures": []
+   }
+  ]
+ },
+ "C3": {
+  "ok": true,
+  "failures": []
+ },
+ "C1": {
+  "ok": true,
+  "failures": [],
+  "additions": [],
+  "stub_state": {}
+ },
+ "C2": {
+  "ok": true,
+  "failures": []
+ },
+ "domain": {
+  "ok": true,
+  "failures": [],
+  "locations_draft": 6,
+  "locations_agent": 4,
+  "widened": 0,
+  "widened_at": [],
+  "agent_at": [
+   "(0, 20)",
+   "(0, 21)",
+   "(0, 22)",
+   "(0, 23)"
+  ]
+ },
+ "stub_state": {},
+ "message": ""
+}

@@ -1,0 +1,44 @@
+[2] judging the candidate  (domain pinned to the declared input, for counting)
+[2] note: the specification run did not cover its own domain; this phase's own coverage is what the verdict is scoped to
+target arvo48959: huffman_tree_create_lengths    candidate: noop.c    domain: all 18-byte inputs
+contract:  C_vul, contract_arvo48959_N18_sink.json
+contract:  bound (not found), harness harness_arvo48959_agent.c, violation on 29 path(s), checked on the reported input under the sanitizer: reproduces the report, and M fails on it
+[2] blcount, a local of huffman_tree_create_lengths, takes the engine's object in both versions (local_rewrite.py)
+[2] own harness: the shared one: the candidate's F is the program's own, so its PoC run is the vulnerable one
+
+[2] syntactic diff: 42 blocks aligned, 0 removed, 0 added
+[2] the change depends on nothing beyond the declared object
+[2] probes: 0 region + 146 bound on the vulnerable side, 0 + 146 on the candidate
+[2] object-gated access checks by function: vulnerable huffman_tree_create_lengths 133, shim_memset 13; candidate huffman_tree_create_lengths 133, shim_memset 13
+[2] the candidate's violation of M ended 39 path(s) before the vulnerable version ran; replayed alone on 39 witness(es), the vulnerable version fails M on 39
+
+[2] symbolic run: 39 classified paths in 1834.7s, exploration PARTIAL  (the run hit its limit and dumped remaining states; 482 state(s) terminated early)
+[2] cut points: 0 (off)
+[2] paths that ended before the epilogue: {'vpm': 38, 'ptr': 1, 'early': 482}
+[2]   attributed: 39 to the candidate, 0 to the vulnerable version, 0 to neither
+[2] observation: [] byte(s) per path, from the log
+[2] past_recording=0: path(s) on which a replayed callee was called past its recording and returned a stub's zero
+[2] replay_mismatch=0: path(s) on which a replayed callee got an argument other than the one its result was recorded with
+[2] path classes: {'candidate_violates_bound': 39}
+[2] the changed code ran on 39 of 39 path(s) of C_vul
+UNCHANGED_PROGRAM: noop.c changes no block of huffman_tree_create_lengths
+[2] native enumeration does not apply: 18 live domain byte(s), 22300745198530623141535718272648361505980416 inputs, more than 65536
+ANALYSIS_BUDGET_EXHAUSTED: the exploration stopped at its time or memory limit after 39 classified path(s); what follows rests on the paths seen
+BUDGET: {"base": 1800, "escalated": null, "verdict_from": 1800, "base_limits": {"time": 1800, "memory": 8000, "solver": "z3", "optimize_array": "all"}, "base_stopped_by": ["time"], "verdict_rests_on": {"time": 1800, "memory": 8000, "solver": "z3", "optimize_array": "all"}, "sym_cap": {"base": {"block": 65536, "target": 0}, "escalated": null, "verdict_from": {"block": 65536, "target": 0}}}
+RECORDING: {"aliases_not_kept": 0, "callees": [], "replay": false, "rw_on_input": 0, "unchecked_calls": 0, "unreplayed_writes": 0}
+[2] havoc stubs model the callee's return value and the direct pointees of its pointer arguments only; writes to globals and below those pointees are not modelled (the same gap as the zero stub)
+
+VERDICT: Incomplete fix   [PARTIAL]
+HARNESS: own
+PROVENANCE: agent-edited (patch-blind) (agent rounds 1, agent calls 1, cost 0.4997) loop=partial coverage=full
+CANDIDATE_PROVENANCE: analysis
+HAVOC: havoc_paths=0 havoc_callees=- havoc_misaligned=0 havoc_args_differ=0
+PAST_RECORDING: 0
+  violation (the reported bug was reproduced): False  (on 39 path(s) the vulnerable version never ran, so its bound bit is absent there)
+  crashing inputs the patch fixes:      0 path(s)
+  clean inputs whose behaviour changed: 0 path(s)
+  inputs on which it still reads past:  39 path(s)
+  flags: ['VULNERABLE_NOT_RUN', 'VULNERABLE_ON_WITNESS']
+  handed to patch impact analysis: 39 classified path(s)
+  witness, still reads past: b'\x80\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\xff\x00'  (test000001)
+[2] phase time: 1835.9s of 1800s allowed for the exploration

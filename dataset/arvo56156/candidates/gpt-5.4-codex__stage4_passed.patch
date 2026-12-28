@@ -1,0 +1,187 @@
+--- a/pdf/pdf_font1C.c
++++ b/pdf/pdf_font1C.c
+@@ -690,57 +690,62 @@
+ {
+     char buf[64];
+     char *txt = buf;
++    char *limit = buf + sizeof(buf) - 1;
++    bool done = false;
+ 
+     /* b0 was 30 */
+ 
+-    while (txt < buf + (sizeof buf) - 3 && p < e) {
++    while (p < e) {
+         int b, n;
++        int i;
+ 
+         b = *p++;
+ 
+-        n = (b >> 4) &0xf;
+-        if (n < 0xA) {
+-            *txt++ = n + '0';
+-        }
+-        else if (n == 0xA) {
+-            *txt++ = '.';
+-        }
+-        else if (n == 0xB) {
+-            *txt++ = 'E';
+-        }
+-        else if (n == 0xC) {
+-            *txt++ = 'E';
+-            *txt++ = '-';
+-        }
+-        else if (n == 0xE) {
+-            *txt++ = '-';
+-        }
+-        else if (n == 0xF) {
+-            break;
+-        }
++        for (i = 0; i < 2; i++) {
++            n = (i == 0) ? ((b >> 4) & 0xf) : (b & 0xf);
+ 
+-        n = b &0xf;
+-        if (n < 0xA) {
+-            *txt++ = n + '0';
++            if (n < 0xA) {
++                if (txt >= limit)
++                    return 0;
++                *txt++ = n + '0';
++            }
++            else if (n == 0xA) {
++                if (txt >= limit)
++                    return 0;
++                *txt++ = '.';
++            }
++            else if (n == 0xB) {
++                if (txt >= limit)
++                    return 0;
++                *txt++ = 'E';
++            }
++            else if (n == 0xC) {
++                if (txt > limit - 2)
++                    return 0;
++                *txt++ = 'E';
++                *txt++ = '-';
++            }
++            else if (n == 0xE) {
++                if (txt >= limit)
++                    return 0;
++                *txt++ = '-';
++            }
++            else if (n == 0xF) {
++                done = true;
++                break;
++            }
++            else {
++                return 0;
++            }
+         }
+-        else if (n == 0xA) {
+-            *txt++ = '.';
+-        }
+-        else if (n == 0xB) {
+-            *txt++ = 'E';
+-        }
+-        else if (n == 0xC) {
+-            *txt++ = 'E';
+-            *txt++ = '-';
+-        }
+-        else if (n == 0xE) {
+-            *txt++ = '-';
+-        }
+-        else if (n == 0xF) {
++
++        if (done)
+             break;
+-        }
+     }
+ 
++    if (!done)
++        return 0;
++
+     *txt = 0;
+ 
+     *val = atof(buf);
+--- a/xps/xpscff.c
++++ b/xps/xpscff.c
+@@ -76,32 +76,64 @@
+ {
+     char buf[64];
+     char *txt = buf;
++    char *limit = buf + sizeof(buf) - 1;
++    bool done = false;
+ 
+     /* b0 was 30 */
+ 
+-    while (txt < buf + (sizeof buf) - 3 && p < e)
++    while (p < e)
+     {
+         int b, n;
++        int i;
+ 
+         b = *p++;
+ 
+-        n = (b >> 4) & 0xf;
+-        if (n < 0xA) { *txt++ = n + '0'; }
+-        else if (n == 0xA) { *txt++ = '.'; }
+-        else if (n == 0xB) { *txt++ = 'E'; }
+-        else if (n == 0xC) { *txt++ = 'E'; *txt++ = '-'; }
+-        else if (n == 0xE) { *txt++ = '-'; }
+-        else if (n == 0xF) { break; }
+-
+-        n = b & 0xf;
+-        if (n < 0xA) { *txt++ = n + '0'; }
+-        else if (n == 0xA) { *txt++ = '.'; }
+-        else if (n == 0xB) { *txt++ = 'E'; }
+-        else if (n == 0xC) { *txt++ = 'E'; *txt++ = '-'; }
+-        else if (n == 0xE) { *txt++ = '-'; }
+-        else if (n == 0xF) { break; }
++        for (i = 0; i < 2; i++)
++        {
++            n = (i == 0) ? ((b >> 4) & 0xf) : (b & 0xf);
++
++            if (n < 0xA) {
++                if (txt >= limit)
++                    return 0;
++                *txt++ = n + '0';
++            }
++            else if (n == 0xA) {
++                if (txt >= limit)
++                    return 0;
++                *txt++ = '.';
++            }
++            else if (n == 0xB) {
++                if (txt >= limit)
++                    return 0;
++                *txt++ = 'E';
++            }
++            else if (n == 0xC) {
++                if (txt > limit - 2)
++                    return 0;
++                *txt++ = 'E';
++                *txt++ = '-';
++            }
++            else if (n == 0xE) {
++                if (txt >= limit)
++                    return 0;
++                *txt++ = '-';
++            }
++            else if (n == 0xF) {
++                done = true;
++                break;
++            }
++            else {
++                return 0;
++            }
++        }
++
++        if (done)
++            break;
+     }
+ 
++    if (!done)
++        return 0;
++
+     *txt = 0;
+ 
+     *val = atof(buf);

@@ -1,0 +1,22 @@
+stubval_DERIVE - arvo64315 N=4 2026-12-06T23:51:33+00:00 S=$RUNS_ROOT/tmp/stubval/scratch/derive_arvo64315.1796601093
+specification run for read_config (arvo64315), domain = all 4-byte inputs
+harness: harness_arvo64315_agent.c  exploration budget 300s
+
+[exploration]      2 paths, 37687395 solver queries, exploration completed
+[precondition]     NOT COUNTED: the harness evaluates a klee_assume and the domain is too large to run through it in full; its size is what the counter measures over the paths
+[write set]        the call writes [52] byte(s), read off the undo log
+[coverage]         the domain reaches 42 of the function's 142 basic blocks (30%)
+[poc]              the reported crashing input b'aaaa' (found by the search through the harness): faults under the guard page: yes; the declared bound fires on it: yes; 207 check(s) inside the function
+[reachability]     the crash is reproduced; the symbolic run violates the bound on 1 path(s)
+[sink object]      engine-owned, 4112 byte(s): a redzone of 8, 4096 byte(s) at offset 8, the input elsewhere, a redzone of 8; declared E at offset 4104
+[bounds checks]    919 access check(s) over 28 function(s): read_config 207, unregister_config_handler 146, read_config_files_in_path 101, copy_nword_const 93, run_config_handler 50, read_config_files_of_type 39, shim_strncasecmp 32, strlcat 29, shim_strlcpy 29, shim_strncmp 25, config_vlog 23, shim
+[stubs]            22 function(s) the module calls and never defines, stood in by zero-returning stubs: netsnmp_ds_get_string, snmp_log, snmp_get_do_debugging, debugmsgtoken, debugmsg, netsnmp_ds_get_boolean, snprintf, sprintf, snmp_vlog, fopen, strerror, snmp_log_perror ...
+
+[bound validation] the harness declares a span of 4096 byte(s) for an object of 4
+                   replayed the reported input under the sanitizer: reproduces the report, and M fails on it through both oracles
+                   the declared bound fires on 1 of them
+                   reads past the end that it misses:    0
+                   reads it flags that never went past:  0
+                   every path replayed on its own witness: 1 path(s), 0 disagreeing with the symbolic run
+
+contract ADMITTED, written to contract_arvo64315_N4_sink.json  (52.0s)

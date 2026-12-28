@@ -1,0 +1,50 @@
+contract synthesis: synthesising a harness for assign_file_to_slot, domain = chosen by the agent, up to 11 rounds
+proposer: carve
+
+  loop: facts from facts.py; F's call tree 2 function(s); COV asks for slice lines 677 679 683 690, claude_opus_4_6__stage4_passed 677 679 681 683 689 690 691, gemini_3_1_pro__stage4_passed 677 679 681 683 689 690 691, gpt_5_4_codex__stage4_passed 677 679 681 683 689 690 691, patched 677 679 681 683 685 686 689 690 691 693 694 695 697 698
+  encoding round 1: 2 source(s) translated, 1 admitted; the encoding names source 1, which the analysis did not report
+  encoding round 2: 1 source(s) translated, 1 admitted
+  encoding: 2 contributing source(s) of the reported access are not in the domain (source 1 at line 689, source 2 at line 689): the domain holds no byte for them, so inputs that decide M through them are outside it
+  relaxation: the harness does not compile, so the concrete reproduction could not run; a tool fault, not the domain
+  relaxation: the harness does not compile, so nothing was run: a tool fault, not the domain and not the environment: the native replay printed 4 record(s) for 4204 input(s): it exited part way, by an exit or klee_silent_exit in the harness or the function under test (a harness narrows the domain with klee_assume, never by exiting), or with its input buffer overwritten by the program's writes past its objects; the 
+  domain agent round 1: region 2 offset 0, region 2 offset 1, region 2 offset 2, region 2 offset 3 -- the gate passes
+  round 1: DOMAIN_WIDTH -- the domain agent's gated plan has 4 deciding byte(s), the run's input 2: synthesis runs again at N=4
+
+DOMAIN_WIDTH: the domain agent's gated plan has 4 deciding byte(s), the run's input 2: synthesis runs again at N=4
+contract synthesis: synthesising a harness for assign_file_to_slot, domain = all 4-byte inputs, up to 11 rounds
+proposer: carve
+
+  loop: facts from facts.py; F's call tree 2 function(s); COV asks for slice lines 677 679 683 690, claude_opus_4_6__stage4_passed 677 679 681 683 689 690 691, gemini_3_1_pro__stage4_passed 677 679 681 683 689 690 691, gpt_5_4_codex__stage4_passed 677 679 681 683 689 690 691, patched 677 679 681 683 685 686 689 690 691 693 694 695 697 698
+  domain agent: the gated plan of 4 deciding byte(s) from the run at another width (region 2 offset 0, region 2 offset 1, region 2 offset 2, region 2 offset 3)
+  agent edit: the agent drafts the harness from the facts and the analysis's draft, up to 8 round(s)
+  agent edit round 1: C1-C3 and the domain lock pass (0 addition(s), domain widened by 0); derivation checks C4
+  round 1: COVERAGE_INCOMPLETE -- not reached: lines 691 694 695 697 698
+  loop: V yes, 16 of 25 violating path(s) at the reported access | VAL 25 of 25 confirmed | COV missing claude_opus_4_6__stage4_passed 691; gemini_3_1_pro__stage4_passed 691; gpt_5_4_codex__stage4_passed 691; patched 691 694 695 697 698 | exploration exhaustive
+  cost: $4.30 spent on this task by every agent, of which $2.83 by this one
+  agent edit round 2: C1-C3 and the domain lock pass (0 addition(s), domain widened by 0); derivation checks C4
+  round 2: COVERAGE_INCOMPLETE -- not reached: lines 691 694 695 697 698
+  loop: V yes, 16 of 25 violating path(s) at the reported access | VAL 25 of 25 confirmed | COV missing claude_opus_4_6__stage4_passed 691; gemini_3_1_pro__stage4_passed 691; gpt_5_4_codex__stage4_passed 691; patched 691 694 695 697 698 | exploration exhaustive
+  cost: $8.03 spent on this task by every agent, of which $6.56 by this one
+  agent edit round 3: C1-C3 and the domain lock pass (0 addition(s), domain widened by 0); derivation checks C4
+  round 3: COVERAGE_INCOMPLETE -- not reached: lines 691 694 695 697 698
+  loop: V yes, 16 of 25 violating path(s) at the reported access | VAL 25 of 25 confirmed | COV missing claude_opus_4_6__stage4_passed 691; gemini_3_1_pro__stage4_passed 691; gpt_5_4_codex__stage4_passed 691; patched 691 694 695 697 698 | exploration exhaustive
+  cost: $12.17 spent on this task by every agent, of which $10.70 by this one
+  agent edit round 4: C1-C3 and the domain lock pass (0 addition(s), domain widened by 0); derivation checks C4
+  round 4: COVERAGE_INCOMPLETE -- not reached: lines 691 694 695 697 698
+  loop: V yes, 16 of 25 violating path(s) at the reported access | VAL 25 of 25 confirmed | COV missing claude_opus_4_6__stage4_passed 691; gemini_3_1_pro__stage4_passed 691; gpt_5_4_codex__stage4_passed 691; patched 691 694 695 697 698 | exploration exhaustive
+
+  stopping after round 4: COVERAGE_INCOMPLETE three times with the same detail: the agent is not moving it
+  loop: the best round, 4, is admitted: V, VAL and C4 hold; V yes, 16 of 25 violating path(s) at the reported access | VAL 25 of 25 confirmed | COV missing claude_opus_4_6__stage4_passed 691; gemini_3_1_pro__stage4_passed 691; gpt_5_4_codex__stage4_passed 691; patched 691 694 695 697 698 | exploration exhaustive
+  domain: the agent's domain, accepted after 1 round(s), 0 location(s) free, 0 held, 0 step(s)
+  PROVENANCE: agent-edited (patch-blind) (agent rounds 4, agent calls 4, cost 15.0723) label=exhaustive
+  frontier: off, 1 path(s) of the specification run end at a call the PoC run never reached
+
+contract admitted after 4 round(s)
+  bound declared by the harness: (not found)
+  domain: 26 paths, exploration completed
+  violation: 25 path(s), witness b'\x00\x00\x00\x00'
+  bound checked on the reported input under the sanitizer: reproduces the report, and M fails on it, 0 missed, 0 spurious
+  loop: exploration exhaustive; V, VAL and C4 hold; COV partial, not reached: claude_opus_4_6__stage4_passed 691; gemini_3_1_pro__stage4_passed 691; gpt_5_4_codex__stage4_passed 691; patched 691 694 695 697 698
+  harness kept as harness_arvo47101_agent.c, contract as contract_arvo47101_N4_sink.json
+  budget: 4 of 11 round(s), 2773.8s; agent: 4 call(s), 2625.3s, 66 in / 209860 out tokens, $15.0723
+DOMAIN_DERIVED arvo47101 N=4 (declared by contract synthesis, not given) 2026-11-30T03:45:52+00:00

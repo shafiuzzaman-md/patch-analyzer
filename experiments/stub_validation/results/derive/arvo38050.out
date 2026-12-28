@@ -1,0 +1,21 @@
+stubval_DERIVE - arvo38050 N=2 2026-12-06T23:05:23+00:00 S=$RUNS_ROOT/tmp/stubval/scratch/derive_arvo38050
+specification run for parse_content_length (arvo38050), domain = all 2-byte inputs
+harness: harness_arvo38050_agent.c  exploration budget 300s
+
+[exploration]      24 paths, 74350 solver queries, exploration completed
+[precondition]     all 65536 2-byte inputs admitted by the harness (no assume evaluated on any of the 0 witnesses or 0 sampled inputs, so nothing is excluded)
+[write set]        the call writes [4, 8] byte(s), read off the undo log
+[coverage]         the domain reaches 44 of the function's 44 basic blocks (100%)
+[poc]              the reported crashing input b'3 ' (found by the search through the harness): faults under the guard page: yes; the declared bound fires on it: yes; 75 check(s) inside the function
+[reachability]     the crash is reproduced; the symbolic run violates the bound on 17 path(s)
+[sink object]      engine-owned, 33 byte(s): a redzone of 8, 17 byte(s) at offset 8, the input elsewhere, a redzone of 8; declared E at offset 25
+[bounds checks]    78 access check(s) over 2 function(s): parse_content_length 75, vp_log 3
+
+[bound validation] the harness declares a span of 17 byte(s) for an object of 2
+                   replayed the reported input under the sanitizer: reproduces the report, and M fails on it through both oracles
+                   the declared bound fires on 1 of them
+                   reads past the end that it misses:    0
+                   reads it flags that never went past:  0
+                   every path replayed on its own witness: 0 path(s), 0 disagreeing with the symbolic run
+
+contract ADMITTED, written to contract_arvo38050_N2_sink.json  (3.8s)

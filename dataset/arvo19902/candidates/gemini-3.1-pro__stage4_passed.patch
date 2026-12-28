@@ -1,0 +1,59 @@
+diff --git a/src/string.c b/src/string.c
+index e61a85cff..3865abfd1 100644
+--- a/src/string.c
++++ b/src/string.c
+@@ -2492,6 +2492,7 @@ double
+ mrb_str_len_to_dbl(mrb_state *mrb, const char *s, size_t len, mrb_bool badcheck)
+ {
+   char buf[DBL_DIG * 4 + 10];
++  char *fbuf = buf;
+   const char *p = s;
+   const char *pend = p + len;
+   char *end;
+@@ -2526,13 +2527,16 @@ mrb_str_len_to_dbl(mrb_state *mrb, const char *s, size_t len, mrb_bool badcheck)
+     if (*p == '_') break;
+     p++;
+   }
++  if (pend - s >= sizeof(buf)) {
++    fbuf = (char *)mrb_malloc(mrb, pend - s + 1);
++  }
+   p = s;
+-  n = buf;
++  n = fbuf;
+   while (p < pend) {
+     char c = *p++;
+     if (c == '_') {
+       /* remove an underscore between digits */
+-      if (n == buf || !ISDIGIT(prev) || p == pend) {
++      if (n == fbuf || !ISDIGIT(prev) || p == pend) {
+         if (badcheck) goto bad;
+         break;
+       }
+@@ -2544,16 +2548,18 @@ mrb_str_len_to_dbl(mrb_state *mrb, const char *s, size_t len, mrb_bool badcheck)
+     prev = c;
+   }
+   *n = '\0';
+-  p = buf;
++  p = fbuf;
+   pend = n;
+ nocopy:
+   d = mrb_float_read(p, &end);
+   if (p == end) {
+     if (badcheck) {
+ bad:
++      if (fbuf != buf) mrb_free(mrb, fbuf);
+       mrb_raisef(mrb, E_ARGUMENT_ERROR, "invalid string for float(%!s)", s);
+       /* not reached */
+     }
++    if (fbuf != buf) mrb_free(mrb, fbuf);
+     return d;
+   }
+   if (badcheck) {
+@@ -2561,6 +2567,7 @@ bad:
+     while (end<pend && ISSPACE(*end)) end++;
+     if (end<pend) goto bad;
+   }
++  if (fbuf != buf) mrb_free(mrb, fbuf);
+   return d;
+ }
+ 

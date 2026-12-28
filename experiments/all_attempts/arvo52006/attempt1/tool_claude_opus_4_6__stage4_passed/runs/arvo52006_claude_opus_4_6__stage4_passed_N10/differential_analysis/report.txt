@@ -1,0 +1,43 @@
+[2] judging the candidate  (domain pinned to the declared input, for counting)
+target arvo52006: cdp_decode    candidate: claude_opus_4_6__stage4_passed.c    domain: the 10-byte inputs the harness admits, of 309485009821345068724781056, as the counter measures them
+contract:  C, the impact extension of contract_arvo52006_N10_sink.json, contract_arvo52006_N10_sink_impact_claude_opus_4_6__stage4_passed.json
+contract:  bound (not found), harness harness_arvo52006_impact_claude_opus_4_6__stage4_passed.c, violation on 2 path(s), checked on the reported input under the sanitizer: reproduces the report, and M fails on it
+[2] own harness: the candidate's own PoC run gives the shared pre-state, object and call results, so its own harness is the shared one
+
+[2] syntactic diff: 189 blocks aligned, 1 removed, 1 added
+[2] stubs: 10 function(s) the module calls and never defines, stood in by zero-returning stubs on both sides: log_debug, log_warn, log_info, ntohs, log_warnx, ntohl, lldpd_alloc_mgmt, asprintf, lldpd_chassis_cleanup, lldpd_port_cleanup
+[2] the changed code reads none of the object, so varying the object cannot exercise it (the changed code reads nothing of the object)
+[2] the change depends on nothing beyond the declared object
+[2] probes: 1 region + 623 bound on the vulnerable side, 1 + 626 on the candidate
+[2] object-gated access checks by function: vulnerable cdp_decode 551, shim_memcmp 20, shim_memcpy 15, shim_strlen 8, shim_strncmp 25; candidate cdp_decode 554, shim_memcmp 20, shim_memcpy 15, shim_strlen 8, shim_strncmp 25
+
+[2] symbolic run: 19 classified paths in 65.1s, exploration completed
+[2] cut points: 0 (off)
+[2] paths that ended before the epilogue: {'ptr': 2}
+[2]   attributed: 0 to the candidate, 2 to the vulnerable version, 0 to neither
+[2]   of the 2 killed in the vulnerable version, 2 carried the candidate's window record; the candidate had read past the bound on 0 of them
+[2] observation: [0, 6, 14] byte(s) per path, from the log
+[2] past_recording=0: path(s) on which a replayed callee was called past its recording and returned a stub's zero
+[2] replay_mismatch=0: path(s) on which a replayed callee got an argument other than the one its result was recorded with
+[2] path classes: {'patch_not_reached': 17, 'crash_removed': 2}
+[2] the changed code ran on 2 of 19 path(s) of C
+[2] the candidate's change: 2 of 2 line(s) of f it touches reached, 1 of 1 of its own changed lines
+BUDGET: {"base": 1800, "escalated": null, "verdict_from": 1800, "base_limits": {"time": 1800, "memory": 8000, "solver": "z3", "optimize_array": "all"}, "base_stopped_by": [], "verdict_rests_on": {"time": 1800, "memory": 8000, "solver": "z3", "optimize_array": "all"}, "sym_cap": {"base": {"block": 65536, "target": 0}, "escalated": null, "verdict_from": {"block": 65536, "target": 0}}}
+RECORDING: {"aliases_not_kept": 0, "callees": [], "replay": true, "rw_on_input": 0, "unchecked_calls": 0, "unreplayed_writes": 0}
+[2] havoc stubs model the callee's return value and the direct pointees of its pointer arguments only; writes to globals and below those pointees are not modelled (the same gap as the zero stub)
+[2] candidate-side edit on REVIEW: not accepted (reviewed: the agent kept the harness unchanged, so the verdict stands)
+
+VERDICT: Complete fix and functionally equivalent   [EXHAUSTIVE]
+HARNESS: own
+CANDIDATE_PROVENANCE: agent-edited (saw patches) rounds=1 calls=1 cost=$0.4037 trigger=REVIEW
+HAVOC: havoc_paths=0 havoc_callees=- havoc_misaligned=0 havoc_args_differ=0
+PAST_RECORDING: 0
+  domain: the 10-byte inputs the harness admits, of 309485009821345068724781056; the counter measures how many, and the verdict is over those
+  violation (the reported bug was reproduced): True
+  crashing inputs the patch fixes:      2 path(s)
+  clean inputs whose behaviour changed: 0 path(s)
+  inputs on which it still reads past:  0 path(s)
+  flags: ['UNCOVERED']
+  handed to patch impact analysis: 19 classified path(s)
+  witness, crash fixed: b'\x00\x00\x00\x00\x00jx\x00\x00\x00'  (test000018)
+[2] phase time: 317.2s of 1800s allowed for the exploration

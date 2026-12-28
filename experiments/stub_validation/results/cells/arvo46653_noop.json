@@ -1,0 +1,78 @@
+{
+ "p": {
+  "mode": "report",
+  "version": "noop.c",
+  "harness": "harness_arvo46653_agent.c",
+  "witnesses": 126,
+  "reproduced": 2,
+  "checked": 2,
+  "callees": [
+   {
+    "callee": "sc_card_ctl",
+    "stub": "defined",
+    "built": true,
+    "added": [
+     "sc_card_ctl",
+     "sc_do_log_color",
+     "sc_strerror"
+    ],
+    "stood_in": [
+     "DIM",
+     "sc_do_log_va"
+    ],
+    "library": [],
+    "inner": [],
+    "globals": [],
+    "recorded": true
+   },
+   {
+    "callee": "sc_file_get_acl_entry",
+    "stub": "defined",
+    "built": true,
+    "added": [
+     "sc_file_get_acl_entry"
+    ],
+    "stood_in": [],
+    "library": [],
+    "inner": [],
+    "globals": [],
+    "recorded": true
+   },
+   {
+    "callee": "sc_select_file",
+    "stub": "replayed",
+    "built": true,
+    "added": [
+     "sc_select_file",
+     "sc_do_log_color",
+     "sc_path_print",
+     "sc_strerror"
+    ],
+    "stood_in": [
+     "DIM",
+     "sc_do_log_va"
+    ],
+    "library": [
+     "snprintf"
+    ],
+    "inner": [],
+    "globals": [],
+    "recorded": true
+   }
+  ],
+  "outcomes": {
+   "unchecked": 2
+  },
+  "inconsistent": [],
+  "unchecked": [
+   {
+    "witness": "vp_input=00000000000000000100000000000000000000000000000000000000 vp_hv_4050_0_0=0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "why": "sc_select_file: the run with the callee's own code faults outside the target object"
+   },
+   {
+    "witness": "vp_input=00000000000000000000000000000000000000000000000000000000 vp_hv_4050_0_0=0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "why": "sc_select_file: the run with the callee's own code faults outside the target object"
+   }
+  ]
+ }
+}

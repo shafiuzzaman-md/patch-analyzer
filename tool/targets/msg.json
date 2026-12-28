@@ -1,0 +1,22 @@
+{
+  "name": "msg",
+  "function": "msg_sum",
+  "ret": "int",
+  "params": [
+    [
+      "const struct msg *",
+      "a_m"
+    ]
+  ],
+  "sink_arg": 0,
+  "dir": "msg",
+  "headers": [
+    "msg.h"
+  ],
+  "vulnerable": "vul.c",
+  "replay_call": "{ (void)VPLEN; vp_obs = msg_sum_vul((const struct msg *)VPBUF); }",
+  "truth_call": "{ (void)n; vp_obs = FN((const struct msg *)buf); }",
+  "poc": {
+    "6": "ff0000000000"
+  }
+}

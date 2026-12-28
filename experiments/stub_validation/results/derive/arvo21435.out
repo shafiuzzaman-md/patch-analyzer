@@ -1,0 +1,23 @@
+stubval_DERIVE - arvo21435 N=28 2026-12-06T22:58:59+00:00 S=$RUNS_ROOT/tmp/stubval/scratch/derive_arvo21435
+specification run for pixReadFromTiffStream (arvo21435), domain = all 28-byte inputs
+harness: harness_arvo21435_agent.c  exploration budget 300s
+
+  native enumeration does not apply: no PoC of the domain's length (28 byte(s)) to hold the dead bytes at
+[exploration]      36 paths, 19959468 solver queries, exploration PARTIAL  (the run hit its limit and dumped remaining states; 33 state(s) terminated early)
+[precondition]     NOT COUNTED: the harness evaluates a klee_assume and the domain is too large to run through it in full; its size is what the counter measures over the paths
+[write set]        the call writes [4, 8, 63] byte(s), read off the undo log
+[coverage]         the domain reaches 35 of the function's 135 basic blocks (26%)
+[poc]              the reported crashing input b'\x00\x00\x00\x80\x01\x00\x00\x00\x04\x00\x01\x01\x01\x00\x01\x01\x1d\x00\x00\x00\x00\x00\x00\x00\x01\x01\x01\x01' (found by the search through the harness): faults under the guard page: yes; the declared bound fires on it: yes; 303 check(s) inside the
+[reachability]     the crash is reproduced; the symbolic run violates the bound on 8 path(s)
+[sink object]      engine-owned, 1229808 byte(s): a redzone of 8, 1229792 byte(s) at offset 8, the input elsewhere, a redzone of 8; declared E at offset 1229800
+[bounds checks]    547 access check(s) over 11 function(s): pixReadFromTiffStream 303, h_tiff_get 96, getTiffStreamResolution 51, h_tiff_read_rgba 23, h_tiff_read_scanline 20, shim_memcpy 15, h_tiff_comp 15, getTiffCompressedFormat 11, pixGetWpl 7, h_tiff_is_tiled 3, h_tiff_scanline_size 3
+[stubs]            20 function(s) the module calls and never defines, stood in by zero-returning stubs: pixCreate, pixSetInputFormat, pixGetData, pixDestroy, pixEndianByteSwap, pixEndianTwoByteSwap, pixSetSpp, composeRGBPixel, composeRGBAPixel, pixSetXRes, pixSetYRes, pixcmapCreate ...
+
+[bound validation] the harness declares a span of 1229792 byte(s) for an object of 28
+                   replayed the reported input under the sanitizer: reproduces the report, and M fails on it through both oracles
+                   the declared bound fires on 1 of them
+                   reads past the end that it misses:    0
+                   reads it flags that never went past:  0
+                   every path replayed on its own witness: 28 path(s), 0 disagreeing with the symbolic run
+
+contract ADMITTED, written to contract_arvo21435_N28_sink.json  (355.9s)

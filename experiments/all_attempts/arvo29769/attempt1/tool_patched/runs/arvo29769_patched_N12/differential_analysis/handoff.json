@@ -1,0 +1,277 @@
+{
+ "verdict": {
+  "verdict": "Complete fix but functionality differs",
+  "completeness": "EXHAUSTIVE",
+  "reason": "",
+  "counts": {
+   "candidate_violates_bound": 0,
+   "crash_removed": 2,
+   "effects_differ": 1,
+   "unexplained_difference": 0,
+   "effects_agree": 1,
+   "patch_not_reached": 0,
+   "regression": 0,
+   "vulnerable_not_run": 0
+  },
+  "witness": "test000001",
+  "flags": [
+   "DOMAIN_BLIND",
+   "CHANGE_PARTLY_EXERCISED"
+  ]
+ },
+ "budget": {
+  "base": 1800,
+  "escalated": null,
+  "verdict_from": 1800,
+  "base_limits": {
+   "time": 1800,
+   "memory": 8000,
+   "solver": "z3",
+   "optimize_array": "all"
+  },
+  "base_stopped_by": [],
+  "verdict_rests_on": {
+   "time": 1800,
+   "memory": 8000,
+   "solver": "z3",
+   "optimize_array": "all"
+  },
+  "sym_cap": {
+   "base": {
+    "block": 65536,
+    "target": 0
+   },
+   "escalated": null,
+   "verdict_from": {
+    "block": 65536,
+    "target": 0
+   }
+  }
+ },
+ "harness": {
+  "harness": "own",
+  "equal": false,
+  "extent": 24,
+  "shared_extent": 24,
+  "fixups": 0,
+  "extra_regions": [],
+  "inputs_from": "H's text",
+  "noise": {
+   "bytes": 287,
+   "args": [],
+   "records": 0
+  },
+  "delta": 4,
+  "replay": "own",
+  "boundary_extension": null,
+  "run_real": [],
+  "shared_calls": {},
+  "notes": [],
+  "object_site": null,
+  "object_absent": false,
+  "why": "",
+  "product": "/opt/vp/work/work_arvo29769_patched_N12_zs/own/harness_own_product_agent.c",
+  "alone": "/opt/vp/work/work_arvo29769_patched_N12_zs/own/harness_own_alone_agent.c",
+  "delta_bytes": [
+   [
+    1,
+    17109,
+    0
+   ],
+   [
+    1,
+    17124,
+    23
+   ],
+   [
+    1,
+    52840,
+    0
+   ],
+   [
+    1,
+    52855,
+    23
+   ]
+  ],
+  "provenance": {
+   "kind": "agent-edited (saw patches)",
+   "trigger": "ENVIRONMENT_INCOMPLETE",
+   "rounds": 3,
+   "calls": 3,
+   "cost_usd": 8.7244,
+   "checks": {
+    "static": "ok",
+    "g": {
+     "C1": {
+      "ok": true,
+      "failures": [],
+      "additions": [],
+      "stub_state": {}
+     },
+     "C2": {
+      "ok": true,
+      "failures": []
+     },
+     "C3": {
+      "ok": true,
+      "failures": []
+     },
+     "domain": {
+      "ok": true,
+      "failures": [],
+      "locations_draft": 5,
+      "locations_agent": 5,
+      "widened": 0
+     },
+     "additions": []
+    },
+    "C4": "agrees",
+    "C3": "ok",
+    "DOMAIN": "ok"
+   },
+   "tool_calls": [
+    {
+     "by_kind": {
+      "symbolic": 2,
+      "static": 3,
+      "reach": 1,
+      "build": 1
+     },
+     "check_harness": []
+    },
+    {
+     "by_kind": {
+      "build": 1
+     },
+     "check_harness": []
+    },
+    {
+     "by_kind": {},
+     "check_harness": []
+    }
+   ],
+   "additions": [
+    {
+     "stub": "_libssh2_copy_string",
+     "assume": true,
+     "native_value": false
+    },
+    {
+     "stub": "_libssh2_get_string",
+     "assume": true,
+     "native_value": false
+    }
+   ],
+   "flags": [
+    "agent-dependent",
+    "AGENT_STUB_HAVOC"
+   ],
+   "diff": "/opt/vp/work/work_arvo29769_patched_N12_zs/own/harness_own_agent.diff",
+   "draft": "/opt/vp/work/work_arvo29769_patched_N12_zs/own/harness_own_draft.c"
+  },
+  "check": {
+   "replay": {
+    "ran": true,
+    "declared": false,
+    "faulted": false,
+    "excluded": false,
+    "why": null
+   },
+   "ppoc_reproduced": false,
+   "agrees": true
+  }
+ },
+ "recording": {
+  "unreplayed_writes": 0,
+  "callees": [],
+  "unchecked_calls": 0,
+  "rw_on_input": 0,
+  "aliases_not_kept": 0,
+  "replay": false
+ },
+ "domain": null,
+ "space": 2135987035920910082395021706169552114602704522356652769947041607822219725780640550022962086936576,
+ "region_bytes": {
+  "bytes": 1,
+  "whole": false,
+  "why": "the changed code reads nothing of the object",
+  "declared": 12,
+  "covered": true,
+  "reads_object": false
+ },
+ "change_covered": false,
+ "contract": {
+  "part": "C",
+  "name": "contract_arvo29769_N12_sink_impact_patched.json",
+  "patch_exercised": true
+ },
+ "added_calls": {
+  "defined": [],
+  "exit": [],
+  "exit_local": [],
+  "agent_stub": [],
+  "unmodelled": []
+ },
+ "agent_stub": false,
+ "havoc": {
+  "paths": 0,
+  "keys": [
+   "_libssh2_error",
+   "fk_bn_free",
+   "fk_bn_new",
+   "fk_copy_string"
+  ],
+  "callees": [],
+  "misaligned": 0,
+  "args_differ": 0,
+  "added": [],
+  "rests_on_stubs": false,
+  "confirmed": false
+ },
+ "spec_split": {
+  "complete": true,
+  "excluded": [],
+  "violating": [
+   "(set-logic QF_AUFBV )\n(declare-fun vp_impact () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_input () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_mfail () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(assert (let ( (?B1 (concat  (select  vp_input (_ bv15 32) ) (concat  (select  vp_input (_ bv14 32) ) (concat  (select  vp_input (_ bv13 32) ) (concat  (select  vp_input (_ bv12 32) ) (concat  (select  vp_input (_ bv11 32) ) (concat  (select  vp_input (_ bv10 32) ) (concat  (select  vp_input (_ bv9 32) ) (select  vp_input (_ bv8 32) ) ) ) ) ) ) ) ) ) ) (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (bvule  (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) ((_ extract 7  0)  (bvxor  (_ bv8 32) ((_ zero_extend 24)  (select  vp_impact (_ bv0 32) ) ) ) ) ) ) ) ) ) ) ) (_ bv8 64) ) (bvule  (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) ((_ extract 7  0)  (bvxor  (_ bv8 32) ((_ zero_extend 24)  (select  vp_impact (_ bv1 32) ) ) ) ) ) ) ) ) ) ) ) (_ bv8 64) ) ) (bvule  (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) ((_ extract 7  0)  (bvxor  (_ bv72 32) ((_ zero_extend 24)  (select  vp_impact (_ bv2 32) ) ) ) ) ) ) ) ) ) ) ) (_ bv72 64) ) ) (bvule  (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) ((_ extract 7  0)  (bvxor  (_ bv8 32) ((_ zero_extend 24)  (select  vp_impact (_ bv3 32) ) ) ) ) ) ) ) ) ) ) ) (_ bv8 64) ) ) (bvule  (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) ((_ extract 7  0)  (bvxor  (_ bv72 32) ((_ zero_extend 24)  (select  vp_impact (_ bv4 32) ) ) ) ) ) ) ) ) ) ) ) (_ bv72 64) ) ) (bvule  (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) ((_ extract 7  0)  (bvxor  (_ bv8 32) ((_ zero_extend 24)  (select  vp_impact (_ bv5 32) ) ) ) ) ) ) ) ) ) ) ) (_ bv8 64) ) ) (bvule  (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) ((_ extract 7  0)  (bvxor  (_ bv8 32) ((_ zero_extend 24)  (select  vp_impact (_ bv6 32) ) ) ) ) ) ) ) ) ) ) ) (_ bv8 64) ) ) (bvule  (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) ((_ extract 7  0)  (bvxor  (_ bv72 32) ((_ zero_extend 24)  (select  vp_impact (_ bv7 32) ) ) ) ) ) ) ) ) ) ) ) (_ bv72 64) ) ) (bvule  (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) ((_ extract 7  0)  (bvxor  (_ bv8 32) ((_ zero_extend 24)  (select  vp_impact (_ bv8 32) ) ) ) ) ) ) ) ) ) ) ) (_ bv8 64) ) ) (bvule  (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) ((_ extract 7  0)  (bvxor  (_ bv8 32) ((_ zero_extend 24)  (select  vp_impact (_ bv9 32) ) ) ) ) ) ) ) ) ) ) ) (_ bv8 64) ) ) (bvule  (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) ((_ extract 7  0)  (bvxor  (_ bv72 32) ((_ zero_extend 24)  (select  vp_impact (_ bv10 32) ) ) ) ) ) ) ) ) ) ) ) (_ bv72 64) ) ) (bvule  (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) ((_ extract 7  0)  (bvxor  (_ bv8 32) ((_ zero_extend 24)  (select  vp_impact (_ bv11 32) ) ) ) ) ) ) ) ) ) ) ) (_ bv8 64) ) ) (bvule  (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) ((_ extract 7  0)  (bvxor  (_ bv72 32) ((_ zero_extend 24)  (select  vp_impact (_ bv12 32) ) ) ) ) ) ) ) ) ) ) ) (_ bv72 64) ) ) (bvule  (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) ((_ extract 7  0)  (bvxor  (_ bv72 32) ((_ zero_extend 24)  (select  vp_impact (_ bv13 32) ) ) ) ) ) ) ) ) ) ) ) (_ bv72 64) ) ) (bvule  (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) ((_ extract 7  0)  (bvxor  (_ bv24 32) ((_ zero_extend 24)  (select  vp_impact (_ bv14 32) ) ) ) ) ) ) ) ) ) ) ) (_ bv24 64) ) ) (bvule  (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) ((_ extract 7  0)  (bvxor  (_ bv8 32) ((_ zero_extend 24)  (select  vp_impact (_ bv15 32) ) ) ) ) ) ) ) ) ) ) ) (_ bv8 64) ) ) (bvule  (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) ((_ extract 7  0)  (bvxor  (_ bv8 32) ((_ zero_extend 24)  (select  vp_impact (_ bv16 32) ) ) ) ) ) ) ) ) ) ) ) (_ bv8 64) ) ) (bvule  (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) ((_ extract 7  0)  (bvxor  (_ bv8 32) ((_ zero_extend 24)  (select  vp_impact (_ bv17 32) ) ) ) ) ) ) ) ) ) ) ) (_ bv8 64) ) ) (bvule  (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) ((_ extract 7  0)  (bvxor  (_ bv40 32) ((_ zero_extend 24)  (select  vp_impact (_ bv18 32) ) ) ) ) ) ) ) ) ) ) ) (_ bv40 64) ) ) (bvule  (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) ((_ extract 7  0)  (bvxor  (_ bv40 32) ((_ zero_extend 24)  (select  vp_impact (_ bv19 32) ) ) ) ) ) ) ) ) ) ) ) (_ bv40 64) ) ) (bvule  (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) ((_ extract 7  0)  (bvxor  (_ bv72 32) ((_ zero_extend 24)  (select  vp_impact (_ bv20 32) ) ) ) ) ) ) ) ) ) ) ) (_ bv72 64) ) ) (bvule  (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) ((_ extract 7  0)  (bvxor  (_ bv5 32) ((_ zero_extend 24)  (select  vp_impact (_ bv21 32) ) ) ) ) ) ) ) ) ) ) ) (_ bv5 64) ) ) (bvule  (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) ((_ extract 7  0)  (bvxor  (_ bv5 32) ((_ zero_extend 24)  (select  vp_impact (_ bv22 32) ) ) ) ) ) ) ) ) ) ) ) (_ bv5 64) ) ) (bvule  (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) ((_ extract 7  0)  (bvxor  (_ bv8 32) ((_ zero_extend 24)  (select  vp_impact (_ bv23 32) ) ) ) ) ) ) ) ) ) ) ) (_ bv8 64) ) ) (bvule  (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) ((_ extract 7  0)  (bvxor  (_ bv8 32) ((_ zero_extend 24)  (select  vp_impact (_ bv24 32) ) ) ) ) ) ) ) ) ) ) ) (_ bv8 64) ) ) (bvule  (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) ((_ extract 7  0)  (bvxor  (_ bv8 32) ((_ zero_extend 24)  (select  vp_impact (_ bv25 32) ) ) ) ) ) ) ) ) ) ) ) (_ bv8 64) ) ) (bvule  (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) ((_ extract 7  0)  (bvxor  (_ bv24 32) ((_ zero_extend 24)  (select  vp_impact (_ bv26 32) ) ) ) ) ) ) ) ) ) ) ) (_ bv24 64) ) ) (bvule  (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) ((_ extract 7  0)  (bvxor  (_ bv24 32) ((_ zero_extend 24)  (select  vp_impact (_ bv27 32) ) ) ) ) ) ) ) ) ) ) ) (_ bv24 64) ) ) (bvule  ?B1 (_ bv24 64) ) ) (=  false (bvult  ?B1 (_ bv5 64) ) ) ) (=  (_ bv0 32) (concat  (select  vp_input (_ bv19 32) ) (concat  (select  vp_input (_ bv18 32) ) (concat  (select  vp_input (_ bv17 32) ) (select  vp_input (_ bv16 32) ) ) ) ) ) ) (=  (_ bv1 8) (select  vp_mfail (_ bv0 32) ) ) ) ) )\n(check-sat)\n(exit)\n",
+   "(set-logic QF_AUFBV )\n(declare-fun vp_impact () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_input () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(declare-fun vp_mfail () (Array (_ BitVec 32) (_ BitVec 8) ) )\n(assert (let ( (?B1 (concat  (select  vp_input (_ bv15 32) ) (concat  (select  vp_input (_ bv14 32) ) (concat  (select  vp_input (_ bv13 32) ) (concat  (select  vp_input (_ bv12 32) ) (concat  (select  vp_input (_ bv11 32) ) (concat  (select  vp_input (_ bv10 32) ) (concat  (select  vp_input (_ bv9 32) ) (select  vp_input (_ bv8 32) ) ) ) ) ) ) ) ) ) ) (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (and  (bvule  (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) ((_ extract 7  0)  (bvxor  (_ bv8 32) ((_ zero_extend 24)  (select  vp_impact (_ bv0 32) ) ) ) ) ) ) ) ) ) ) ) (_ bv8 64) ) (bvule  (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) ((_ extract 7  0)  (bvxor  (_ bv8 32) ((_ zero_extend 24)  (select  vp_impact (_ bv1 32) ) ) ) ) ) ) ) ) ) ) ) (_ bv8 64) ) ) (bvule  (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) ((_ extract 7  0)  (bvxor  (_ bv72 32) ((_ zero_extend 24)  (select  vp_impact (_ bv2 32) ) ) ) ) ) ) ) ) ) ) ) (_ bv72 64) ) ) (bvule  (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) ((_ extract 7  0)  (bvxor  (_ bv8 32) ((_ zero_extend 24)  (select  vp_impact (_ bv3 32) ) ) ) ) ) ) ) ) ) ) ) (_ bv8 64) ) ) (bvule  (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) ((_ extract 7  0)  (bvxor  (_ bv72 32) ((_ zero_extend 24)  (select  vp_impact (_ bv4 32) ) ) ) ) ) ) ) ) ) ) ) (_ bv72 64) ) ) (bvule  (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) ((_ extract 7  0)  (bvxor  (_ bv8 32) ((_ zero_extend 24)  (select  vp_impact (_ bv5 32) ) ) ) ) ) ) ) ) ) ) ) (_ bv8 64) ) ) (bvule  (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) ((_ extract 7  0)  (bvxor  (_ bv8 32) ((_ zero_extend 24)  (select  vp_impact (_ bv6 32) ) ) ) ) ) ) ) ) ) ) ) (_ bv8 64) ) ) (bvule  (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) ((_ extract 7  0)  (bvxor  (_ bv72 32) ((_ zero_extend 24)  (select  vp_impact (_ bv7 32) ) ) ) ) ) ) ) ) ) ) ) (_ bv72 64) ) ) (bvule  (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) ((_ extract 7  0)  (bvxor  (_ bv8 32) ((_ zero_extend 24)  (select  vp_impact (_ bv8 32) ) ) ) ) ) ) ) ) ) ) ) (_ bv8 64) ) ) (bvule  (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) ((_ extract 7  0)  (bvxor  (_ bv8 32) ((_ zero_extend 24)  (select  vp_impact (_ bv9 32) ) ) ) ) ) ) ) ) ) ) ) (_ bv8 64) ) ) (bvule  (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) ((_ extract 7  0)  (bvxor  (_ bv72 32) ((_ zero_extend 24)  (select  vp_impact (_ bv10 32) ) ) ) ) ) ) ) ) ) ) ) (_ bv72 64) ) ) (bvule  (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) ((_ extract 7  0)  (bvxor  (_ bv8 32) ((_ zero_extend 24)  (select  vp_impact (_ bv11 32) ) ) ) ) ) ) ) ) ) ) ) (_ bv8 64) ) ) (bvule  (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) ((_ extract 7  0)  (bvxor  (_ bv72 32) ((_ zero_extend 24)  (select  vp_impact (_ bv12 32) ) ) ) ) ) ) ) ) ) ) ) (_ bv72 64) ) ) (bvule  (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) ((_ extract 7  0)  (bvxor  (_ bv72 32) ((_ zero_extend 24)  (select  vp_impact (_ bv13 32) ) ) ) ) ) ) ) ) ) ) ) (_ bv72 64) ) ) (bvule  (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) ((_ extract 7  0)  (bvxor  (_ bv24 32) ((_ zero_extend 24)  (select  vp_impact (_ bv14 32) ) ) ) ) ) ) ) ) ) ) ) (_ bv24 64) ) ) (bvule  (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) ((_ extract 7  0)  (bvxor  (_ bv8 32) ((_ zero_extend 24)  (select  vp_impact (_ bv15 32) ) ) ) ) ) ) ) ) ) ) ) (_ bv8 64) ) ) (bvule  (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) ((_ extract 7  0)  (bvxor  (_ bv8 32) ((_ zero_extend 24)  (select  vp_impact (_ bv16 32) ) ) ) ) ) ) ) ) ) ) ) (_ bv8 64) ) ) (bvule  (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) ((_ extract 7  0)  (bvxor  (_ bv8 32) ((_ zero_extend 24)  (select  vp_impact (_ bv17 32) ) ) ) ) ) ) ) ) ) ) ) (_ bv8 64) ) ) (bvule  (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) ((_ extract 7  0)  (bvxor  (_ bv40 32) ((_ zero_extend 24)  (select  vp_impact (_ bv18 32) ) ) ) ) ) ) ) ) ) ) ) (_ bv40 64) ) ) (bvule  (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) ((_ extract 7  0)  (bvxor  (_ bv40 32) ((_ zero_extend 24)  (select  vp_impact (_ bv19 32) ) ) ) ) ) ) ) ) ) ) ) (_ bv40 64) ) ) (bvule  (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) ((_ extract 7  0)  (bvxor  (_ bv72 32) ((_ zero_extend 24)  (select  vp_impact (_ bv20 32) ) ) ) ) ) ) ) ) ) ) ) (_ bv72 64) ) ) (bvule  (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) ((_ extract 7  0)  (bvxor  (_ bv5 32) ((_ zero_extend 24)  (select  vp_impact (_ bv21 32) ) ) ) ) ) ) ) ) ) ) ) (_ bv5 64) ) ) (bvule  (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) ((_ extract 7  0)  (bvxor  (_ bv5 32) ((_ zero_extend 24)  (select  vp_impact (_ bv22 32) ) ) ) ) ) ) ) ) ) ) ) (_ bv5 64) ) ) (bvule  (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) ((_ extract 7  0)  (bvxor  (_ bv8 32) ((_ zero_extend 24)  (select  vp_impact (_ bv23 32) ) ) ) ) ) ) ) ) ) ) ) (_ bv8 64) ) ) (bvule  (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) ((_ extract 7  0)  (bvxor  (_ bv8 32) ((_ zero_extend 24)  (select  vp_impact (_ bv24 32) ) ) ) ) ) ) ) ) ) ) ) (_ bv8 64) ) ) (bvule  (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) ((_ extract 7  0)  (bvxor  (_ bv8 32) ((_ zero_extend 24)  (select  vp_impact (_ bv25 32) ) ) ) ) ) ) ) ) ) ) ) (_ bv8 64) ) ) (bvule  (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) ((_ extract 7  0)  (bvxor  (_ bv24 32) ((_ zero_extend 24)  (select  vp_impact (_ bv26 32) ) ) ) ) ) ) ) ) ) ) ) (_ bv24 64) ) ) (bvule  (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) (concat  (_ bv0 8) ((_ extract 7  0)  (bvxor  (_ bv24 32) ((_ zero_extend 24)  (select  vp_impact (_ bv27 32) ) ) ) ) ) ) ) ) ) ) ) (_ bv24 64) ) ) (bvule  ?B1 (_ bv24 64) ) ) (=  false (bvult  ?B1 (_ bv5 64) ) ) ) (=  (_ bv2 32) (concat  (select  vp_input (_ bv19 32) ) (concat  (select  vp_input (_ bv18 32) ) (concat  (select  vp_input (_ bv17 32) ) (select  vp_input (_ bv16 32) ) ) ) ) ) ) (=  (_ bv1 8) (select  vp_mfail (_ bv0 32) ) ) ) ) )\n(check-sat)\n(exit)\n"
+  ],
+  "n_excluded": 0,
+  "n_violating": 2
+ },
+ "env_paths": [
+  "test000002",
+  "test000003"
+ ],
+ "cand_off_paths": [],
+ "paths": [
+  {
+   "ktest": "test000001",
+   "class": "effects_differ",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000004",
+   "class": "effects_agree",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000005",
+   "class": "crash_removed",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  },
+  {
+   "ktest": "test000006",
+   "class": "crash_removed",
+   "regression": false,
+   "v_ran": true,
+   "viol_w": null
+  }
+ ]
+}

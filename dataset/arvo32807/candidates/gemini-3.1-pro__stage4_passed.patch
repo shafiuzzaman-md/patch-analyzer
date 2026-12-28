@@ -1,0 +1,57 @@
+--- src/opensc/src/libopensc/pkcs15-oberthur.c
++++ src/opensc/src/libopensc/pkcs15-oberthur.c
+@@ -617,7 +617,7 @@
+ 			len = sizeof(key_obj.label) - 1;
+ 		memcpy(key_obj.label, info_blob + offs + 2, len);
+ 	}
+-	offs += 2 + len;
++	offs += 2 + *(info_blob + offs + 1) + *(info_blob + offs) * 0x100;
+ 
+ 	/* ID */
+ 	if (offs + 2 > info_len) {
+@@ -702,7 +702,7 @@
+ 			len = sizeof(cobj.label) - 1;
+ 		memcpy(cobj.label, info_blob + offs + 2, len);
+ 	}
+-	offs += 2 + len;
++	offs += 2 + *(info_blob + offs + 1) + *(info_blob + offs) * 0x100;
+ 
+ 	/* ID */
+ 	if (offs + 2 > info_len) {
+@@ -831,7 +831,7 @@
+ 			len = sizeof(kobj.label) - 1;
+ 		strncpy(kobj.label, (char *)(info_blob + offs + 2), len);
+ 	}
+-	offs += 2 + len;
++	offs += 2 + *(info_blob + offs + 1) + *(info_blob + offs) * 0x100;
+ 
+ 	/* ID */
+ 	if (offs + 2 > info_len) {
+@@ -946,7 +946,7 @@
+ 	}
+ 	if (label_len > sizeof(dobj.label) - 1)
+ 		label_len = sizeof(dobj.label) - 1;
+-	offs += 2 + *(info_blob + offs + 1);
++	offs += 2 + *(info_blob + offs + 1) + *(info_blob + offs) * 0x100;
+ 
+ 	/* Application */
+ 	if (offs + 2 > info_len) {
+@@ -961,7 +961,7 @@
+ 	}
+ 	if (app_len > sizeof(dinfo.app_label) - 1)
+ 		app_len = sizeof(dinfo.app_label) - 1;
+-	offs += 2 + app_len;
++	offs += 2 + *(info_blob + offs + 1) + *(info_blob + offs) * 0x100;
+ 
+ 	/* OID encode like DER(ASN.1(oid)) */
+ 	if (offs + 2 > info_len) {
+@@ -975,6 +975,10 @@
+ 	}
+ 	if (oid_len)   {
++		if (oid_len < 2) {
++			free(info_blob);
++			LOG_TEST_RET(ctx, SC_ERROR_UNKNOWN_DATA_RECEIVED, "Failed to add data: invalid 'OID' length");
++		}
+ 		oid = info_blob + offs + 2;
+ 		if (*oid != 0x06 || (*(oid + 1) != oid_len - 2)) {
+ 			free(info_blob);

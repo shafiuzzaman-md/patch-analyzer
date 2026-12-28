@@ -1,0 +1,42 @@
+[2] judging the candidate  (domain pinned to the declared input, for counting)
+target arvo12420: idn2_to_ascii_4i    candidate: patched.c    domain: the 16-byte inputs the harness admits, of 87112285931760246646623899502532662132736, as the counter measures them
+contract:  C, the impact extension of contract_arvo12420_N16_sink.json, contract_arvo12420_N16_sink_impact_patched.json
+contract:  bound (not found), harness harness_arvo12420_impact_patched.c, violation on 1 path(s), checked on the reported input under the sanitizer: reproduces the report, and M fails on it
+[2] own harness: from the candidate's own PoC run: 0 pre-state byte(s) of its own, its object 64 byte(s) (shared 64), its own call results
+
+[2] syntactic diff: 16 blocks aligned, 0 removed, 2 added
+[2] stubs: 14 function(s) the module calls and never defines, stood in by zero-returning stubs on both sides: u8_strlen, strchrnul, _idn2_ascii_p, _idn2_u8_to_u32_nfc, _idn2_label_test, _idn2_punycode_encode, u8_to_u32, get_idna_map, map_is, get_map_data, u32_normalize, u32_to_u8 ...
+[2] own harness check: the PoC input through it with the candidate: bound quiet, guard page quiet; the candidate's PoC run: does not reproduce  -> agrees
+[2] the changed code reads none of the object, so varying the object cannot exercise it (the changed code reads nothing of the object)
+[2] the change depends on nothing beyond the declared object
+[2] probes: 0 region + 433 bound on the vulnerable side, 2 + 446 on the candidate
+[2] object-gated access checks by function: vulnerable _tr46 192, idn2_lookup_u8 80, idn2_to_ascii_4i 39, label 63, set_default_flags 18, shim_memcpy 15, shim_strcpy 18; candidate _tr46 192, idn2_lookup_u8 80, idn2_to_ascii_4i 44, label 63, set_default_flags 18, shim_memcpy 15, shim_strcpy 18, shim_strlen 8
+
+[2] symbolic run: 8 classified paths in 11.2s, exploration completed  (allocation model: n > 1099511627776 bytes: NULL (allocator_may_return_null=1); n >= 2048 MiB: the program exits (libFuzzer malloc limit, unexplored); otherwise success, backed by 65536 bytes [ASAN_OPTIONS given, libFuzzer flags])
+[2] cut points: 0 (off)
+[2] observation: [1, 20] byte(s) per path, from the log
+[2] past_recording=0: path(s) on which a replayed callee was called past its recording and returned a stub's zero
+[2] replay_mismatch=34: path(s) on which a replayed callee got an argument other than the one its result was recorded with (test000007, test000008, test000009, test000010, test000011, test000012)
+[2] path classes: {'patch_not_reached': 6, 'effects_differ': 1, 'crash_removed': 1}
+[2] the changed code ran on 2 of 8 path(s) of C
+[2] the candidate's change: 3 of 3 line(s) of f it touches reached, 4 of 6 of its own changed lines; not reached: own 629 own 631
+[2] the candidate's change not reached: the candidate's own changed lines not reached: 629 631; conditions of the change taken one way only: line 622: the false outcome is never taken
+[2] CHANGE_PARTLY_EXERCISED: 3 of 3 line(s) of f, 4 of 6 of its own; not reached: own 629 own 631
+BUDGET: {"base": 20, "escalated": null, "verdict_from": 20, "base_limits": {"time": 20, "memory": 8000, "solver": "z3", "optimize_array": "all"}, "base_stopped_by": [], "verdict_rests_on": {"time": 20, "memory": 8000, "solver": "z3", "optimize_array": "all"}, "sym_cap": {"base": {"block": 65536, "target": 0}, "escalated": null, "verdict_from": {"block": 65536, "target": 0}}}
+RECORDING: {"aliases_not_kept": 2, "callees": [], "replay": true, "rw_on_input": 0, "unchecked_calls": 0, "unreplayed_writes": 0}
+[2] havoc stubs model the callee's return value and the direct pointees of its pointer arguments only; writes to globals and below those pointees are not modelled (the same gap as the zero stub)
+
+VERDICT: Complete fix but functionality differs   [PARTIAL]
+HARNESS: own
+HAVOC: havoc_paths=0 havoc_callees=- havoc_misaligned=0 havoc_args_differ=0
+PAST_RECORDING: 0
+  domain: the 16-byte inputs the harness admits, of 87112285931760246646623899502532662132736; the counter measures how many, and the verdict is over those
+  violation (the reported bug was reproduced): True
+  crashing inputs the patch fixes:      1 path(s)
+  clean inputs whose behaviour changed: 1 path(s)
+  inputs on which it still reads past:  0 path(s)
+  flags: ['REPLAY_ARG_MISMATCH', 'PATHS_UNCOUNTED', 'CHANGE_PARTLY_EXERCISED']
+  handed to patch impact analysis: 8 classified path(s)
+  witness, crash fixed: b'\x00\x00\x00\x00\x04\x00\x00\x00\r\x00\x00\x00\x00\x00\x00\x00'  (test000020)
+  witness, behaviour changed: b'\x00\x00\xff\x00\x04\x00\x00\x00\r\x00\x00\x00\x00\x00\x00\x00'  (test000017)
+[2] phase time: 11.3s of 20s allowed for the exploration
