@@ -69,7 +69,7 @@ M = {"srVul": len(vul), "srPatches": sum(dec.values()), "srNotCovered": sum(r["d
      "srComAccPct": f"{100 * (dec['eq', 'accepted'] + dec['diff', 'accepted']) / (n('eq') + n('diff')):.0f}",
      "srEq": n("eq"), "srEqAcc": dec["eq", "accepted"], "srDiff": n("diff"), "srDiffAcc": dec["diff", "accepted"],
      "srNoVerdict": n("none"), "srCopyAcc": copy_acc, "srSameCopy": same, "srSep": sep,
-     "srTimeLimit": outcome["time limit"], "srEngineLimit": outcome["engine limit"], "srOtherTree": outcome["other source tree"],
+     "srTimeLimit": outcome["time limit"], "srEngineLimit": outcome["engine limit"], "srMemoryLimit": outcome["memory limit"],
      "srNotDetected": outcome["not detected"], "srNoCoveredPatch": outcome["no covered patch"],
      "srEngineCrash": outcome["engine crash"], "srRunLimit": len(halted), "srPathLimit": len(paths), "srChoose": choose, "srChooseInc": choose_inc,
      "srHeurIncRej": heur["inc", False], "srHeurComAcc": heur_com, "srHeurComAccPct": f"{100 * heur_com / (n('eq') + n('diff')):.0f}",

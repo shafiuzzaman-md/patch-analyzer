@@ -2,7 +2,9 @@
 
 PatchAnalyzer assesses candidate patches for a reported spatial memory error in a C program. It determines whether a patch eliminates the reported error across an analysis domain and whether it preserves program behavior on safe input.
 
-This repository contains the tool, the benchmark, and the evaluation artifacts reported in the paper.
+This repository contains the tool, the benchmark, and the evaluation artifacts reported in the paper
+*PatchAnalyzer: Symbolic Min-Max Analysis for Assessing Security Patches* by Md Shafiuzzaman, Achintya Desai, and
+Tevfik Bultan (University of California, Santa Barbara).
 
 | Folder | Content |
 | :--- | :--- |
@@ -39,3 +41,5 @@ See `tool/README.md` for Docker setup and usage instructions.
 - To keep the archive compact, LLVM bitcode modules are omitted.
 - The records name the verdicts *Incomplete fix*, *Complete fix but functionality differs* and *Complete fix and
   functionally equivalent*, and say `native` for what the paper calls concrete replay and concrete enumeration.
+
+Third-party material in this repository keeps the license of its source (`THIRD_PARTY.md`).
