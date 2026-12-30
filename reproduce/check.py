@@ -3,8 +3,8 @@
 import json, os, subprocess, sys, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SCRIPTS = ["rq1.py", "validity.py", "rq2.py", "ranking_baselines.py", "rq3.py", "rounds.py", "edit_kinds.py",
-           "approx.py", "cases.py", "rq4.py", "synthesis.py", "timing.py", "rq4_all_attempts.py", "stub_validation.py", "symradar.py"]
+SCRIPTS = ["rq1.py", "validity.py", "rq2.py", "rq2_table.py", "ranking_baselines.py", "rq3.py", "rounds.py", "edit_kinds.py",
+           "approx.py", "cases.py", "rq4.py", "synthesis.py", "timing.py", "rq4_patch_agent.py", "stub_validation.py", "symradar.py"]
 norm = lambda v: str(v).replace("{,}", "").replace(",", "").strip()
 
 

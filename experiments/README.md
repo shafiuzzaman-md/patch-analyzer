@@ -16,7 +16,7 @@ removed from `manifest.json`, and files over 5 MB are gzipped, except `manifest.
 | `ablation_harness_extension/` | RQ3, Patch-specific environment |
 | `stub_validation/` | RQ3, Stub validation |
 | `repeated_analysis/` | RQ4, Repeated analysis |
-| `all_attempts/` | RQ4, Contract synthesis (cost and attempts across all attempts) |
+| `reported_attempts/` | RQ4, Contract synthesis and the cost of the patch-side agent |
 | `case_arvo33251/` | Qualitative Study, `arvo:33251` |
 
 The assertion, input-partitioning and model-counting ablations of RQ3 have no runs of their own. They recompute

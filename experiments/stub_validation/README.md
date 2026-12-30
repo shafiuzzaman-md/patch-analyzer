@@ -32,7 +32,9 @@ For `arvo:38872`, `arvo:44089` and `arvo:65383` these are the runs at the benchm
 - `all_witnesses/`: the repeated runs (`arvo42329` and `arvo56213`, no-change patch). The run of `arvo62911` gave no
   record.
 - `stub_validation.csv`: one row per vulnerability, version and outcome group, written by `aggregate.py`.
+- `audited_contract_arvo46653/`: the attempt of `arvo46653` whose contract the audit finds inconsistent, with its
+  progress lines, logs and the run records of its patches, staged as in `../../artifacts/`.
 
-The audited contract of `arvo:46653` is attempt 3 in `../all_attempts/`. Its reported run in `../../artifacts/` comes
+The audited contract of `arvo:46653` is the one in `results/audited_contract_arvo46653/`. Its reported run in `../../artifacts/` comes
 from a later attempt with stub validation enforced, and its run records list the paths that the check excludes
 (`stub_inconsistent` in `manifest.json`, `stub_inconsistent_paths` in `differential_analysis/handoff.json`).

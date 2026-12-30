@@ -23,6 +23,7 @@ Each script can also run alone and prints its values as JSON, for example `pytho
 | `validity.py` | concrete replay of every witness, concrete enumeration of the domains of one or two bytes, the scope and classes of the whole-program check |
 | `rq2.py` | the comparison with crash replay, static analysis, SPatch and both variants of quantitative partial equivalence analysis |
 | `symradar.py` | the comparison with SymRadar: its decisions on the vulnerabilities with a result, and the outcome of every vulnerability |
+| `rq2_table.py` | the comparison figure and table: the decision of every technique on each of the 292 patches, how many decisions match or contradict the verdict of PatchAnalyzer, and the answers to Q2 of the techniques that answer it |
 | `ranking_baselines.py` | how each of these baselines orders the patches of a vulnerability, against the min-max order |
 | `rq3.py` | the min-max ranking, the ablation of model counting, the ablation of the ranking order, the ablation of the patch-specific environment |
 | `rounds.py` | what the agent rounds before admission fail |
@@ -32,7 +33,7 @@ Each script can also run alone and prints its values as JSON, for example `pytho
 | `rq4.py` | the repeated analysis |
 | `synthesis.py` | contract synthesis on the reported attempt: rounds, agent calls, wall time and agent cost |
 | `timing.py` | the split of a patch's analysis time, and time against the number of domain bytes |
-| `rq4_all_attempts.py` | attempts per vulnerability and synthesis cost over all attempts; needs `../experiments/all_attempts/` and skips without it |
+| `rq4_patch_agent.py` | the calls and cost of the patch-side agent in the reported run of every patch |
 | `stub_validation.py` | the stub validation audit of the admitted contracts, and the paths that stub validation excludes in the reported runs |
 
 ## Rules applied on top of the tool's labels
@@ -50,7 +51,8 @@ None. `check.py` reproduces every value in `expected.json`.
 ## Values not recomputed
 
 `check.py` recomputes the values that a script derives from the records. A few values in the paper were read by hand
-and are not recomputed: the causes behind domain widening, further attempts and inconclusive outcomes, the class of
+and are not recomputed: the causes behind domain widening and inconclusive outcomes, the class of
 each verdict in `../experiments/whole_program_check/results/verdicts.csv`, and the later fixes in the projects'
 repositories. The fuzzing numbers come from the `apb_check*.json` files and the trial records in
-`../baselines/fuzzing/results/`, and no script here recomputes them.
+`../baselines/fuzzing/results/`. `rq2_table.py` recomputes the fuzzing decisions of the comparison from them, and no script
+here recomputes the other fuzzing numbers.

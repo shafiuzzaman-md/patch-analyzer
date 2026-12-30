@@ -86,16 +86,26 @@ def replay():
 def enumeration():
     """Exhaustive native check of the removed, remaining and introduced counts on domains of at most two bytes."""
     D = os.path.join(EXP, "native_enumeration", "results", "violation_counts")
+    D2 = os.path.join(EXP, "native_enumeration", "results", "violation_counts_direct")   # both binaries built directly
     T = C.table()
     rows = []
-    for d in sorted(x for x in os.listdir(D) if "__" in x):
+
+    def record(base, d):
+        p = os.path.join(base, d, "run.out")
+        js = [l for l in open(p) if l.startswith("ENJSON")] if os.path.exists(p) else []
+        return json.loads(js[0][7:]) if js else None
+
+    for d in sorted({x for b in (D, D2) for x in os.listdir(b) if "__" in x}):
         t, cand = d.split("__", 1)
         if cand == "noop" or (t, C.slot(cand)) not in T:
             continue
         o = T[(t, C.slot(cand))]
-        p = os.path.join(D, d, "run.out")
-        js = [l for l in open(p) if l.startswith("ENJSON")] if os.path.exists(p) else []
-        e = json.loads(js[0][7:]) if js else None
+        e, e2 = record(D, d), record(D2, d)
+        if e2 and isinstance(e2.get("vul"), dict) and "cells" in e2:
+            if e and isinstance(e.get("vul"), dict) and "violating" in e["vul"] and e["vul"]["violating"] != e2["vul"]["violating"]:
+                sys.exit(f"{d}: the two enumerations of the vulnerable version differ")
+            if not (e and isinstance(e.get("cand"), dict) and "cells" in e):
+                e = e2                     # the patched version was not enumerated before
         r = {"task": t}
         c = o["counts"]
         if not e or not isinstance(e.get("vul"), dict) or "error" in e["vul"]:

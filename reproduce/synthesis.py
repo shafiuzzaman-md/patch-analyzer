@@ -1,8 +1,8 @@
 """RQ4, contract synthesis on the reported attempt: rounds, agent calls, wall time and agent cost per vulnerability.
 A vulnerability with an admitted contract takes them from the synthesis record in its run manifests; one without a
-contract from the synthesis record of its reported attempt (experiments/all_attempts/reported.txt names it), which
-../artifacts/<task>/contract_synthesis/ holds. The cost is the one of the reported attempt in
-experiments/all_attempts/attempts.csv, which counts each agent session once."""
+contract from the synthesis record of its reported attempt, which ../artifacts/<task>/contract_synthesis/ holds. The
+cost is the one of the reported attempt in experiments/reported_attempts/attempts.csv, which counts each agent session
+once."""
 import csv, json, os, statistics, sys
 import common as C
 
@@ -12,10 +12,8 @@ def pct(xs, q):
     return xs[lo] + (xs[hi] - xs[lo]) * (i - lo)
 
 
-rep = os.path.join(C.ROOT, "experiments", "all_attempts", "reported.txt")
-reported = dict(l.split() for l in open(rep) if l.strip() and not l.startswith("#")) if os.path.exists(rep) else {}
-att = os.path.join(C.ROOT, "experiments", "all_attempts", "attempts.csv")
-usd_of = {r["task"]: float(r["agent_cost_usd"]) for r in csv.DictReader(open(att)) if r["reported"] == "yes" and r["agent_cost_usd"]}
+att = list(csv.DictReader(open(os.path.join(C.ROOT, "experiments", "reported_attempts", "attempts.csv"))))
+usd_of = {r["task"]: float(r["agent_cost_usd"]) for r in att if r["agent_cost_usd"]}
 rounds, calls, cost, mins = [], [], [], []
 for t in C.tasks():
     rs = C.runs(t)
@@ -39,7 +37,7 @@ M = {"evSynthTasks": len(C.tasks()), "evSynthRoundsMedian": f"{statistics.median
      "evSynthCostMedian": f"{statistics.median(cost):.2f}", "evSynthCostPninety": f"{pct(cost, .9):.2f}",
      "evSynthCostTotal": f"{sum(cost):,.0f}", "evSynthCostTasks": len(cost),
      "evSynthMinMedian": f"{statistics.median(mins):.0f}", "evSynthMinPninety": f"{pct(mins, .9):.0f}"}
-if reported and sorted(reported) != C.tasks():
-    sys.exit("synthesis: reported.txt does not name one attempt per vulnerability")
+if sorted(r["task"] for r in att) != C.tasks():
+    sys.exit("synthesis: attempts.csv does not hold one attempt per vulnerability")
 if __name__ == "__main__":
     json.dump(M, sys.stdout, indent=0)
